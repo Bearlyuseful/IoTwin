@@ -135,9 +135,10 @@ static void on_stress_frame(void* context, const CanFrame* frame)
 /* One handler set per client, context = client index. */
 static BusLinkHandlers g_client_handlers[MAX_STRESS_CLIENTS];
 
-static bool parse_status_routed(const char* answer, unsigned long long* routed, unsigned long long* dropped)
+static bool parse_status_routed(const char* answer, unsigned long long* routed,
+                                unsigned long long* dropped, unsigned long long* backpressure)
 {
-  /* "!status nodes=%u routed=%llu dropped=%llu delayed=%llu ..." */
+  /* "!status nodes=%u routed=%llu dropped=%llu backpressure=%llu delayed=%llu ..." */
   const char* r = strstr(answer, "routed=");
   const char* d = strstr(answer, "dropped=");
   if (r == NULL || d == NULL) {
@@ -145,6 +146,8 @@ static bool parse_status_routed(const char* answer, unsigned long long* routed, 
   }
   *routed = strtoull(r + 7, NULL, 10);
   *dropped = strtoull(d + 8, NULL, 10);
+  const char* b = strstr(answer, "backpressure=");
+  *backpressure = b != NULL ? strtoull(b + 13, NULL, 10) : 0ull;
   return true;
 }
 
@@ -251,10 +254,10 @@ int main(int argc, char** argv)
 
   /* Baseline counters so the report only covers this run. */
   char status[256];
-  unsigned long long routed0 = 0, dropped0 = 0;
+  unsigned long long routed0 = 0, dropped0 = 0, backpressure0 = 0;
   if (bus_link_command(&g_clients[0].link, "status", status, sizeof(status), 1000,
                        &g_client_handlers[0]) &&
-      parse_status_routed(status, &routed0, &dropped0)) {
+      parse_status_routed(status, &routed0, &dropped0, &backpressure0)) {
     /* ok */
   } else {
     fprintf(stderr, "Warning: no !status answer from the bus\n");
@@ -336,14 +339,16 @@ int main(int argc, char** argv)
   const uint64_t lost = expected_received > received_total ? expected_received - received_total : 0;
 
   char status_end[256];
-  unsigned long long routed1 = routed0, dropped1 = dropped0;
+  unsigned long long routed1 = routed0, dropped1 = dropped0, backpressure1 = backpressure0;
   if (bus_link_command(&g_clients[0].link, "status", status_end, sizeof(status_end), 1000,
                        &g_client_handlers[0]) &&
-      parse_status_routed(status_end, &routed1, &dropped1)) {
+      parse_status_routed(status_end, &routed1, &dropped1, &backpressure1)) {
     /* ok */
   }
   const unsigned long long routed_delta = routed1 >= routed0 ? routed1 - routed0 : routed1;
   const unsigned long long dropped_delta = dropped1 >= dropped0 ? dropped1 - dropped0 : dropped1;
+  const unsigned long long backpressure_delta =
+      backpressure1 >= backpressure0 ? backpressure1 - backpressure0 : backpressure1;
 
   const double elapsed_s = (double)(pal_time_monotonic_ns() - start_ns) * 1e-9;
   uint32_t p50 = 0, p90 = 0, p99 = 0;
@@ -383,7 +388,8 @@ int main(int argc, char** argv)
            g_latency.min_us, (double)g_latency.sum_us / (double)g_latency.count, p50, p90, p99,
            g_latency.max_us, (unsigned long long)g_latency.count);
   }
-  printf("bus routed=%llu dropped=%llu\n", routed_delta, dropped_delta);
+  printf("bus routed=%llu dropped=%llu backpressure=%llu\n", routed_delta, dropped_delta,
+         backpressure_delta);
   if (g_config.verbose) {
     for (uint32_t c = 0; c < clients; c++) {
       printf("client %u id=0x%03X sent=%u received=%u\n", c, g_clients[c].id, g_clients[c].sent,
@@ -393,11 +399,11 @@ int main(int argc, char** argv)
   /* Machine readable single line for scripts. */
   printf("RESULT clients=%u rate=%u sent=%llu received=%llu expected=%llu lost=%llu "
          "lat_avg_us=%.1f lat_p50_us=%u lat_p90_us=%u lat_p99_us=%u lat_max_us=%u "
-         "routed=%llu dropped=%llu\n",
+         "routed=%llu dropped=%llu backpressure=%llu\n",
          clients, rate, (unsigned long long)sent_total, (unsigned long long)received_total,
          (unsigned long long)expected_received, (unsigned long long)lost,
          g_latency.have ? (double)g_latency.sum_us / (double)g_latency.count : 0.0, p50, p90, p99,
-         g_latency.max_us, routed_delta, dropped_delta);
+         g_latency.max_us, routed_delta, dropped_delta, backpressure_delta);
 
   for (uint32_t c = 0; c < clients; c++) {
     bus_link_close(&g_clients[c].link);

@@ -249,10 +249,11 @@ bool FIoTwinBusStatusTest::RunTest(const FString& Parameters)
 {
 	FIoTwinBusStatus Status;
 	TestTrue(TEXT("parses"), FIoTwinBusStatus::Parse(
-		TEXT("!status nodes=3 routed=120 dropped=4 delayed=9 drop=100.0%(filtered) delay=250 jitter=50 silence=1200"), Status));
+		TEXT("!status nodes=3 routed=120 dropped=4 backpressure=7 delayed=9 drop=100.0%(filtered) delay=250 jitter=50 silence=1200"), Status));
 	TestTrue(TEXT("valid"), Status.bValid);
 	TestEqual(TEXT("nodes"), Status.Nodes, 3);
 	TestEqual(TEXT("dropped"), Status.FramesDropped, int64(4));
+	TestEqual(TEXT("backpressure"), Status.FramesBackpressureDropped, int64(7));
 	TestTrue(TEXT("filtered"), Status.bDropFiltered);
 	TestEqual(TEXT("drop"), Status.DropPercent, 100.0f);
 	TestEqual(TEXT("silence"), Status.SilenceMs, 1200);

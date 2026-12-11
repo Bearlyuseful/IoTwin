@@ -37,6 +37,26 @@ load with an inrush-current power model, a stall DTC and its own fuse.
   Tests: 8 cases in `test_component_params` including a round trip that
   verifies the demo database reproduces the built-in model.
 
+### Bus scaling and reliability
+- **Batch write per client**: the bus now flushes each client's send queue once
+  per poll cycle instead of one `send()` per frame. The saturation collapse at
+  ~16k frames/s is gone: 16 × 1000 Hz runs loss-free (was 116 450 lost frames,
+  p99 8192 µs -> 0 lost, p99 203 µs) and 32 × 1000 Hz (~3 M deliveries/s) now
+  completes with p99 436 µs where the bus used to time out
+  (docs/dev/performance.md, `build/perf_batch`).
+- **Backpressure cap per client**: bounded 64 KiB send buffer with drop-oldest
+  per connection, so a client that stops reading can no longer stall the whole
+  bus (CAN state messages are idempotent). `!status` reports the new
+  `backpressure=` counter (docs/dev/protocol.md); the visualizer bus status
+  parses it (`FramesBackpressureDropped`). New test: "Bus server protects fast
+  nodes from a slow reader" (600k-frame flood, bus stays responsive).
+- Fix: ring-wraparound in `outbuf_flush()` could call `net_send()` across the
+  64 KiB buffer end (garbage bytes + loss) — caught by the new backpressure
+  test, `net_send()` never scatters past the buffer end now.
+- Fix: `test_component_params` used a fixed temp dir, so parallel CTest jobs
+  could delete each other's scratch files (flaky "lamp parameters"); the dir
+  is now unique per process.
+
 ### Compatibility
 - DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and
   `SWITCH_FAN` (0x203). Receivers that do not know them are unaffected.

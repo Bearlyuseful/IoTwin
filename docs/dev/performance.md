@@ -33,18 +33,45 @@ Report: `build/perf/perf_results.md`). Zwei Messwege:
 - Ein frueherer scheinbarer "Frame-Verlust beim ersten Frame" war ein separater Bug
   (nur ein neuer Client pro Poll-Zyklus) — behoben via Accept-Drain in `bus_server.c`.
 
+### Status: behoben (Backpressure-Cap + Batch-Write, Dezember 2026)
+
+Die beiden Massnahmen 1 und 3 der Liste unten sind umgesetzt (`apps/bus/bus_server.c`:
+per-Client-OutBuf mit 64-KiB-Cap und Drop-Oldest; ein Flush pro Poll-Zyklus statt
+einem `send()` pro Frame). Messung `build/perf_batch` gegen `build/perf_after`:
+
+| Szenario | Verlust vorher | Verlust jetzt | p99 vorher | p99 jetzt |
+|---|---:|---:|---:|---:|
+| 16 × 1000 Hz | 116 450 | **0** | > 8.19 ms | **203 µs** |
+| 32 × 500 Hz | 882 424 | **0** | > 8.19 ms | **413 µs** |
+| 32 × 1000 Hz | Timeout (Bus kollabierte) | **0** | — | **436 µs** |
+| 16 × 1000 Hz (log) | 193 769 | **0** | > 8.19 ms | **258 µs** |
+
+- Die Saeftigungsklemme bei ~16k Frames/s ist **weg**: 32 × 1000 Hz (~3 Mio.
+  Zustellungen/s) laufen verlustfrei mit avg 256 µs / p99 436 µs.
+- Kleine Konfigurationen (≤ 8k Frames/s) unveraendert (Rauschen, avg 21–98 µs).
+- Der Backpressure-Cap haelt zusaetzlich ein, dass ein **langamer Consumer** den Bus
+  nicht aufhaelt: Test "Bus server protects fast nodes from a slow reader"
+  (600k-Frame-Flut auf einen blockierten Client: Bus bleibt responsive, nur der
+  langsame Client verliert eigene Frames). Dabei wurde ein Ring-Wraparound-Bug in
+  `outbuf_flush()` gefunden und behoben (`net_send` darf nie ueber das Buffer-Ende
+  hinausstreuen).
+- Massnahmen 2 (epoll/IOCP) und 4 (Worker-Threads) sind dadurch **nicht mehr noetig**
+  fuer den gemessenen Lastbereich; Massnahme 5 (Visualizer-Dedupe) bleibt offen.
+
 ### Loesungsvorschlaege (der Reihe nach)
 
-1. **Backpressure-Cap pro Client** (einfachster Grossgewinn): Wenn ein Client laenger
-   nicht liest, seinen Output-Puffer bounded halten und ueberlaufte Frames verwerfen
-   (CAN-Zustandsmeldungen sind idempotent — der letzte Stand waere irrelevant).
-   Verhindert, dass ein langsamer Consumer den ganzen Bus aufhaelt.
+1. ~~**Backpressure-Cap pro Client**~~ — **umgesetzt** (64-KiB-OutBuf pro Client,
+   Drop-Oldest, `!status backpressure=` zaehlt Verwerfungen). Haelt ausserdem
+   langsame Consumer davon ab, den Bus aufzuhalten.
 2. **epoll/IOCP statt Poll-Loop** (Windows: Select-Set skaliert ab ~64 Knoten; mit
-   32+ Knoten lineares Scannen pro Iteration).
-3. **Batch-Write pro Client**: mehrere Frames in einem `send()` bundeln (ein Frame
-   ≈ 16 Byte, bei 1kHz × 32 Nodes = 512 syscalls/s mehr als noetig).
+   32+ Knoten lineares Scannen pro Iteration) — nach Batch-Write nicht mehr noetig
+   im gemessenen Lastbereich (32 × 1000 Hz verlustfrei).
+3. ~~**Batch-Write pro Client**~~ — **umgesetzt** (ein Flush pro Poll-Zyklus statt
+   einem `send()` pro Frame; das war die eigentliche Saeftigungsursache: ~240k–3M
+   Syscalls/s fielen auf ~2k). Resultat siehe "Status: behoben" oben.
 4. **Worker-Threads**: Sockets in 2–4 Threads aufteilen; der Bus routet nur noch
-   memcpy, I/O parallel.
+   memcpy, I/O parallel — wie Massnahme 2 erst bei deutlich hoeherem Lastbedarf
+   relevant.
 5. **Visualizer-Seite**: Frames ausserhalb des Sichtbereichs / aelter als 1 Tick
    im selben Frame sameln (dedupe), damit 200 Actors nicht 200× ticken.
 
@@ -95,11 +122,11 @@ Logs: `build/logs/scene_*.log`).
 
 ## Fazit
 
-Der **Bus-Transport ist der dominierende Performance-Faktor**, nicht die
-Elektro-Simulation, nicht das Logging und nicht der Visualizer: Der Bus kollabiert
-bei ~16k Frames/s (Verluste + Sekunden-Latenz), wogegen 825 Actors im Visualizer
-noch ~107 FPS ergeben und 96-Stromkreise-Haeuser den Solver unter 1 ms halten.
-Fuer aktuelle Szenarien (≤ 8k Frames/s) ist alles verlustfrei. Die erste
-gempfohlene Massnahme ist der **Backpressure-Cap** (pro Client, mit
-Frame-Verwerfung), weil er den Saeftigungs-Kollaps verhindert, bevor
-epoll/Threads noetig werden.
+Der **Bus-Transport war der dominierende Performance-Faktor**, nicht die
+Elektro-Simulation, nicht das Logging und nicht der Visualizer — und ist es nach
+der Umsetzung von Backpressure-Cap + Batch-Write (Dezember 2026) nicht mehr:
+Der fruehere Kollaps bei ~16k Frames/s (Verluste + Sekunden-Latenz) ist behoben,
+32 × 1000 Hz laufen verlustfrei (p99 436 µs). 825 Actors im Visualizer ergeben
+~107 FPS, 96-Stromkreise-Haeuser halten den Solver unter 1 ms.
+Offen bleiben nur noch Massnahme 5 (Visualizer-Dedupe) und — bei deutlich hoeherem
+Lastbedarf — epoll/IOCP bzw. Worker-Threads.

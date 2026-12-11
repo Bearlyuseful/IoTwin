@@ -55,8 +55,8 @@ class RunningServer {
     return false;
   }
 
-  bool wait_for_routed(uint64_t routed) const {
-    const auto deadline = Clock::now() + std::chrono::seconds(3);
+  bool wait_for_routed(uint64_t routed, int timeout_ms = 3000) const {
+    const auto deadline = Clock::now() + std::chrono::milliseconds(timeout_ms);
     while (Clock::now() < deadline) {
       if (stats().frames_routed + stats().frames_rejected >= routed) {
         return true;
@@ -74,10 +74,15 @@ class RunningServer {
 
 class TestClient {
  public:
-  explicit TestClient(uint16_t port) {
+  // receive_buffer_bytes > 0 fixes the TCP receive buffer (disables
+  // auto-tuning) so a client that never reads fills its window predictably.
+  explicit TestClient(uint16_t port, int receive_buffer_bytes = 0) {
     REQUIRE(net_init());
     socket_ = net_connect_tcp("127.0.0.1", port);
     REQUIRE(socket_ != NET_INVALID_SOCKET);
+    if (receive_buffer_bytes > 0) {
+      REQUIRE(net_set_receive_buffer(socket_, receive_buffer_bytes));
+    }
     line_reader_init(&reader_);
   }
 

@@ -30,7 +30,7 @@ Lines that start with `!` or `@` are not CAN traffic:
 |------|---------|
 | `!name ecu` | name of the node in the bus log |
 | `!testbench on` | the node wants to receive test bench lines |
-| `!status` | counters and active faults: `!status nodes=3 routed=120 dropped=4 ...` |
+| `!status` | counters and active faults: `!status nodes=3 routed=120 dropped=4 backpressure=0 ...` (`backpressure` = frames dropped because a client's 64 KiB send buffer was full; 0 with an older bus) |
 | `!fault drop P [ID[/MASK]]`, `!fault delay MS [JITTER]`, `!fault silence MS`, `!fault seed N`, `!fault clear` | fault injection of the medium, see [Scenarios](scenarios.md#bus-faults) |
 | `@<node> <command>` | test bench command, forwarded only to nodes with `!testbench on` |
 

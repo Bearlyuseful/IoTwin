@@ -2,11 +2,20 @@
 // lamp, fuse, smart switch and fan parameters from data/components instead of
 // the built-in defaults of libs/power.
 
+#include <atomic>
 #include <cmath>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <string>
+
+#ifdef _WIN32
+#include <process.h>
+#define IOTWIN_GETPID() ((unsigned)_getpid())
+#else
+#include <unistd.h>
+#define IOTWIN_GETPID() ((unsigned)getpid())
+#endif
 
 #include <catch2/catch_all.hpp>
 
@@ -16,8 +25,13 @@
 namespace {
 
 std::filesystem::path scratch_dir() {
-  const auto dir = std::filesystem::temp_directory_path() / "iotwin_component_params_test";
-  std::filesystem::remove_all(dir);
+  // Unique per call: ctest may run several test cases of this binary in
+  // parallel (-j), and a shared fixed directory would be wiped out from
+  // under a running test case (race -> flaky failures).
+  static std::atomic<unsigned> counter{0};
+  const auto dir = std::filesystem::temp_directory_path() /
+                   ("iotwin_component_params_test_" + std::to_string(IOTWIN_GETPID()) + "_" +
+                    std::to_string(counter.fetch_add(1)));
   std::filesystem::create_directories(dir);
   return dir;
 }

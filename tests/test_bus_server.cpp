@@ -2,6 +2,8 @@
 
 #include <catch2/catch_all.hpp>
 
+#include <cstdio>
+
 #include "bus_test_helpers.hpp"
 
 using bus_test::RunningServer;
@@ -197,3 +199,59 @@ TEST_CASE("Bus server delays frames and keeps their order", "[bus][integration]"
   REQUIRE(b.wait_lines(4));
   CHECK(b.lines[3] == "104#04");
 }
+
+TEST_CASE("Bus server protects fast nodes from a slow reader (backpressure cap)", "[bus][integration]") {
+  RunningServer server;
+  TestClient sender(server.port());
+  // Connects but never reads a single line. Windows loopback absorbs several
+  // megabytes in kernel buffers even with a fixed 2 KB receive window
+  // (measured ~2.6 MB), so the flood must run well past that to reach the
+  // server's 64 KiB output buffer for this client.
+  TestClient slow(server.port(), 2048);
+  REQUIRE(server.wait_for_clients(2));
+
+  // Flooding past the buffer capacity makes the server drop the oldest queued
+  // frames instead of blocking the bus. 600k frames (~7.8 MB) is >3x the
+  // worst-case observed OS absorption, so drops are guaranteed on Windows.
+  constexpr int kMaxFrames = 600000;
+  int frames = 0;
+  uint64_t dropped = 0;
+  char line[32];
+  while (frames < kMaxFrames && dropped == 0) {
+    for (int batch = 0; batch < 10000 && frames < kMaxFrames; batch++, frames++) {
+      snprintf(line, sizeof(line), "123#%08X\n", frames);
+      sender.send(line);
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    dropped = server.stats().frames_backpressure_dropped;
+  }
+  REQUIRE(dropped > 0); // otherwise the flood never reached the cap - test invalid
+  // Wait until the server has processed every frame; only then is the drop
+  // counter final (the last batches may still have been queued when sampled).
+  REQUIRE(server.wait_for_routed(frames, 15000));
+  std::this_thread::sleep_for(std::chrono::milliseconds(100)); // let the last delivery settle
+  dropped = server.stats().frames_backpressure_dropped;
+
+  CHECK(server.stats().frames_routed == (uint64_t)frames);
+  CHECK(dropped < (uint64_t)frames); // but not all of it
+
+  // The bus stays responsive: a fresh client gets its control answer.
+  TestClient ctrl(server.port()); // joined late, so it never saw the flood
+  REQUIRE(server.wait_for_clients(3));
+  ctrl.send("!status\n");
+  REQUIRE(ctrl.wait_lines(1));
+  CHECK(ctrl.lines[0].find("backpressure=") != std::string::npos);
+
+  // Drop-oldest keeps the newest frames: the slow client receives exactly
+  // frames - dropped lines, ending with the last one sent.
+  const size_t received = (size_t)frames - (size_t)dropped;
+  const bool got_all = slow.wait_lines(received, 15000);
+  INFO("frames=" << frames << " dropped=" << dropped << " expected=" << received
+       << " actual=" << slow.lines.size() << " routed=" << server.stats().frames_routed
+       << " rejected=" << server.stats().frames_rejected);
+  REQUIRE(got_all);
+  CHECK(slow.lines.size() == received);
+  snprintf(line, sizeof(line), "123#%08X", frames - 1);
+  CHECK(slow.lines.back() == line);
+}
+

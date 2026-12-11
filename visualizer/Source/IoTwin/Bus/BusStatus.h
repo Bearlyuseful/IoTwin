@@ -25,6 +25,12 @@ struct IOTWIN_API FIoTwinBusStatus
 	UPROPERTY(BlueprintReadOnly, Category = "IoTwin|Bus")
 	int64 FramesDropped = 0;
 
+	/** Frames dropped because a client stopped reading: the bus bounds every
+	 *  client's send buffer (64 KiB, drop-oldest) so one slow node cannot stall
+	 *  the others. 0 with an older bus that does not report it. */
+	UPROPERTY(BlueprintReadOnly, Category = "IoTwin|Bus")
+	int64 FramesBackpressureDropped = 0;
+
 	UPROPERTY(BlueprintReadOnly, Category = "IoTwin|Bus")
 	int64 FramesDelayed = 0;
 
@@ -50,6 +56,6 @@ struct IOTWIN_API FIoTwinBusStatus
 	/** "drop 100 % (filtered), delay 250 +-50 ms, silent 1.2 s" or empty. */
 	FString DescribeFaults() const;
 
-	/** Parses "!status nodes=2 routed=10 dropped=0 delayed=0 drop=0.0% delay=0 jitter=0 silence=0". */
+	/** Parses "!status nodes=2 routed=10 dropped=0 backpressure=0 delayed=0 drop=0.0% delay=0 jitter=0 silence=0". */
 	static bool Parse(const FString& Line, FIoTwinBusStatus& OutStatus);
 };

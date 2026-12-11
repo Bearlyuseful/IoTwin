@@ -81,10 +81,35 @@ uint16_t net_local_port(net_socket_t socket);
 bool net_set_nonblocking(net_socket_t socket, bool nonblocking);
 
 /**
+ * @brief Fixes the TCP receive buffer size, which disables auto-tuning for
+ *        this socket (useful for tests that need bounded socket buffers).
+ * @return true on success.
+ */
+bool net_set_receive_buffer(net_socket_t socket, int bytes);
+
+/**
  * @brief Sends all bytes, waiting up to @p timeout_ms whenever the send buffer is full.
  * @return 0 on success, -1 on error or timeout.
  */
 int net_send_all(net_socket_t socket, const void* data, size_t length, int timeout_ms);
+
+/** @name Return codes of net_send() */
+/**@{*/
+#define NET_SEND_ERROR (-1)        /**< Socket error, connection unusable. */
+#define NET_SEND_WOULD_BLOCK (-2)  /**< Non-blocking socket send buffer is full right now. */
+/**@}*/
+
+/**
+ * @brief Sends up to @p length bytes without ever waiting.
+ *
+ * The socket must be non-blocking; the rest is sent by calling net_send()
+ * again once net_poll() reports NET_POLL_OUT. Unlike net_send_all() no
+ * bytes are lost when the buffer is full: the caller learns exactly how
+ * many were accepted.
+ *
+ * @return Number of bytes sent (> 0), NET_SEND_WOULD_BLOCK or NET_SEND_ERROR.
+ */
+int net_send(net_socket_t socket, const void* data, size_t length);
 
 /**
  * @brief Receives up to @p length bytes.
