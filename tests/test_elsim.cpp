@@ -239,6 +239,85 @@ TEST_CASE("Installation building rejects wrong references", "[elsim]") {
   CHECK(type == EL_RCD);
   CHECK_FALSE(el_device_type_from_name("toaster", &type));
   CHECK(std::string(el_terminal_name(EL_RCD, 2)) == "L_out");
+  CHECK(el_device_type_from_name("motor", &type));
+  CHECK(type == EL_MOTOR);
+  CHECK(std::string(el_terminal_name(EL_MOTOR, 2)) == "L3");
+  el_model_free(&m);
+}
+
+TEST_CASE("Reactive load: cos phi makes the current lag the voltage", "[elsim]") {
+  ElModel m;
+  el_model_init(&m);
+  const int s = el_model_add_device(&m, "supply", EL_SUPPLY);
+  const int l = el_model_add_device(&m, "load", EL_LOAD);
+  m.devices[s].loop_impedance_ohm = 0.35; /* default */
+  m.devices[l].rated_power_w = 2300.0;
+  m.devices[l].power_factor = 0.8;
+  REQUIRE(el_model_connect(&m, "l", "supply:L1", "load:L", "L", nullptr) >= 0);
+  REQUIRE(el_model_connect(&m, "n", "supply:N", "load:N", "N", nullptr) >= 0);
+  REQUIRE(el_model_connect(&m, "pe", "supply:PE", "load:PE", "PE", nullptr) >= 0);
+  REQUIRE(el_model_step(&m, 0.01));
+
+  ElDevice& dev = m.devices[l];
+  // |Z| = V^2 cos(phi) / P = 18.4 Ohm; behind Ze = 0.35 Ohm: I = 230 / |0.35 + Z| = 12.31 A
+  CHECK(dev.current_a == Approx(12.31).margin(0.05));
+  CHECK(dev.power_w == Approx(2231).margin(6));    // I^2 R
+  CHECK(dev.power_var == Approx(1673).margin(8));  // I^2 X, inductive = positive
+  CHECK(dev.voltage_v_measured == Approx(226.5).margin(0.5));
+
+  // The complex power S = U * conj(I) has the angle phi = acos(0.8) = 36.87 degrees.
+  const ElPhasor u = el_sub(el_circuit_voltage(&m.circuit, el_model_terminal_node(&m, "load:L")),
+                            el_circuit_voltage(&m.circuit, el_model_terminal_node(&m, "load:N")));
+  const ElPhasor i = el_circuit_current(&m.circuit, dev.element[0]);
+  const ElPhasor s_cplx = el_mul(u, el_conj(i));
+  CHECK(el_angle_deg(s_cplx) == Approx(36.87).margin(0.1));
+  CHECK(el_abs(s_cplx) == Approx(2789).margin(15));  // apparent power S = U I
+
+  // Default cos phi = 1: purely resistive, no reactive power, I = 230 / (0.35 + 23) A.
+  m.devices[l].power_factor = 1.0;
+  REQUIRE(el_model_step(&m, 0.01));
+  CHECK(dev.power_var == Approx(0.0).margin(0.01));
+  CHECK(dev.current_a == Approx(230.0 / 23.35).margin(0.02));
+  el_model_free(&m);
+}
+
+TEST_CASE("Three-phase motor: balanced star, 400 V line-to-line, cos phi 0.8", "[elsim]") {
+  ElModel m;
+  el_model_init(&m);
+  const int s = el_model_add_device(&m, "supply", EL_SUPPLY);
+  m.devices[s].voltage_v = 400.0 / sqrt(3.0); /* line-to-line voltage exactly 400 V */
+  const int motor = el_model_add_device(&m, "motor", EL_MOTOR);
+  m.devices[motor].rated_power_w = 3000.0;
+  m.devices[motor].power_factor = 0.8; /* rated_voltage stays 400 V (line-to-line) */
+  REQUIRE(el_model_connect(&m, "a", "supply:L1", "motor:L1", "L", nullptr) >= 0);
+  REQUIRE(el_model_connect(&m, "b", "supply:L2", "motor:L2", "L", nullptr) >= 0);
+  REQUIRE(el_model_connect(&m, "c", "supply:L3", "motor:L3", "L", nullptr) >= 0);
+  REQUIRE(el_model_connect(&m, "p", "supply:PE", "motor:PE", "PE", nullptr) >= 0);
+  REQUIRE(el_model_step(&m, 0.01));
+
+  ElDevice& dev = m.devices[motor];
+  // |Z| = Vll^2 cos(phi) / P = 42.67 Ohm per winding; I = 400/sqrt(3) / |0.175 + Z| = 5.39 A
+  CHECK(dev.current_a == Approx(5.39).margin(0.02));
+  CHECK(dev.power_w == Approx(2980).margin(10));   // 3 I^2 R
+  CHECK(dev.power_var == Approx(2235).margin(10)); // 3 I^2 X
+  CHECK(el_device_powered(&dev));
+
+  // Balanced: all three line currents have the same magnitude and are 120 degrees apart.
+  const ElPhasor i1 = el_circuit_current(&m.circuit, dev.element[0]);
+  const ElPhasor i2 = el_circuit_current(&m.circuit, dev.element[1]);
+  const ElPhasor i3 = el_circuit_current(&m.circuit, dev.element[2]);
+  CHECK(el_abs(i2) == Approx(el_abs(i1)).epsilon(1e-9));
+  CHECK(el_abs(i3) == Approx(el_abs(i1)).epsilon(1e-9));
+  CHECK(el_angle_deg(i2) == Approx(el_angle_deg(i1) - 120.0).margin(1e-6));
+  CHECK(el_angle_deg(i3) == Approx(el_angle_deg(i1) + 120.0).margin(1e-6));
+
+  // Switch the motor off: no current, no power.
+  REQUIRE(el_model_set_on(&m, "motor", false));
+  REQUIRE(el_model_step(&m, 0.01));
+  CHECK(dev.current_a == Approx(0.0).margin(1e-6));
+  CHECK(dev.power_w == Approx(0.0).margin(1e-6));
+  CHECK(dev.power_var == Approx(0.0).margin(1e-6));
+  CHECK_FALSE(el_device_powered(&dev));
   el_model_free(&m);
 }
 
@@ -261,6 +340,16 @@ TEST_CASE("Loader: the demo flat from data/ with components", "[elsim]") {
   CHECK(lamp.power_w == Approx(59).margin(1.5));
   CHECK(kettle.power_w == Approx(1915).margin(25));
   CHECK(m.devices[el_model_find_device(&m, "rcd")].residual_rated_a == Approx(0.03));
+  // The three-phase ventilation motor from the component database.
+  const ElDevice& motor = m.devices[el_model_find_device(&m, "m1")];
+  CHECK(motor.type == EL_MOTOR);
+  CHECK(motor.rated_power_w == 750.0);
+  CHECK(motor.voltage_v == Approx(400.0));
+  CHECK(motor.power_factor == Approx(0.8));
+  CHECK(motor.power_w == Approx(743).margin(15));  // ~398 V line-to-line behind the cable
+  CHECK(motor.current_a > 1.0);
+  CHECK(motor.current_a < 1.6);
+  CHECK(el_device_powered(&motor));
   el_model_free(&m);
 
   el_model_init(&m);

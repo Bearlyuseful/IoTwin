@@ -28,7 +28,7 @@ digital-twin features.
 | SocketCAN bridge | step 4 | ✅ `socketcan_bridge` ([CAN Tools](dev/can_tools.md)); live test needs `vcan0` |
 | Real-time measurements on PREEMPT_RT | step 4 | ❌ needs PREEMPT_RT hardware |
 | DBC, ISO-TP, UDS | step 5 | ✅ DBC reader + `can_monitor`, ISO-TP, UDS server in ECU and gateway, `uds_client`, SecurityAccess (27), RoutineControl (31), firmware download (34/36/37) ([Diagnostics](dev/diagnostics.md)) |
-| Scenarios, more devices, extensions | Oct 2025 outlook | scenarios ✅ ([Scenarios and Faults](dev/scenarios.md)), more devices ✅ (light sensor E2, fan/motor with motor model E3) |
+| Scenarios, more devices, extensions | Oct 2025 outlook | scenarios ✅ ([Scenarios and Faults](dev/scenarios.md)), more devices ✅ (light sensor E2, fan/motor with motor model E3, reactive loads and three-phase motor in the electrical core) |
 
 ## Next phase (agreed November 2026)
 
@@ -45,7 +45,7 @@ Order of work:
 | B | **Bus / schematic view in Unreal** ✅ (first version) | 2D view of nodes, buses and live messages, switch to 3D ([Visualizer](dev/visualizer.md#schematic-view-sourceiotwinschematic)); open: generated from circuit diagrams, wireless traffic, jump to the matching 3D object |
 | C | **UDS diagnostics** ✅ | on top of ISO-TP: server in ECU and gateway, `uds_client`, injectable faults as DTCs, SecurityAccess (27) with lockout, RoutineControl (31), firmware download (34/36/37) ([Diagnostics](dev/diagnostics.md)) |
 | D | **Scenarios and faults** ✅ | record/replay (candump format), scripted scenarios as tests, bus faults (loss, delay, silence), test bench faults in the ECU ([Scenarios and Faults](dev/scenarios.md)); faults shown in the schematic view; per-node bus-off and error frames (ISO 11898-1 error confinement) |
-| E | **More devices and electrical model** ✅ (dimmer, current, fuse, sensors) | dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, `LAMP_STATUS` ([Power and Dimming](dev/power.md)); simulated light sensor with ECU automatic mode and hysteresis ([Sensors and Automation](dev/sensors.md)); fan/motor with inrush current, stall DTC `B1005-11` and fan fuse `B1006-13`; power model parameters from the component database ([Power](dev/power.md)) |
+| E | **More devices and electrical model** ✅ (dimmer, current, fuse, sensors) | dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, `LAMP_STATUS` ([Power and Dimming](dev/power.md)); simulated light sensor with ECU automatic mode and hysteresis ([Sensors and Automation](dev/sensors.md)); fan/motor with inrush current, stall DTC `B1005-11` and fan fuse `B1006-13`; power model parameters from the component database ([Power](dev/power.md)); reactive loads and a three-phase motor (cos φ, 400 V star) in the electrical core ([Electrical Simulation](dev/electrical.md)) |
 | F | **Real bus and real time** | transceiver + second node, PREEMPT_RT measurements (needs hardware) |
 
 Housekeeping: clearer repository structure, release 0.2.0, Git LFS, branch cleanup (all done).
@@ -71,8 +71,9 @@ All three need an electrical simulation that owns the results, with Unreal
 only displaying them. Its core is done ([ADR 0007](adr/0007-electrical-simulation-core.md),
 [Electrical Simulation](dev/electrical.md)) and runs inside the visualizer
 ([ADR 0008](adr/0008-simulation-interface.md)); the sparse solver for whole
-houses is done in v0.4.0; next are the Zenoh adapter, reactive and
-three-phase loads, and the fault generator.
+houses is done in v0.4.0; reactive and three-phase loads (motors, power
+factor, 400 V) followed; next are the Zenoh adapter, conductor heating with
+real trip curves, and the fault generator.
 
 ## Order of the post-MVP steps
 

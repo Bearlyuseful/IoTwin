@@ -21,6 +21,7 @@
  *   supply  L1 L2 L3 N PE       breaker, fuse, switch, dimmer  in out
  *   rcd     L_in N_in L_out N_out
  *   load    L N PE              socket, junction  L N PE
+ *   motor   L1 L2 L3 PE         three-phase motor, star-connected
  *
  * Change the state only through the el_model_* functions: they mark the
  * network as changed (ElModel.revision), which dimmers need.
@@ -58,6 +59,7 @@ typedef enum {
   EL_SOCKET,
   EL_JUNCTION, /**< junction box / terminal block: L N PE, no internal elements */
   EL_DIMMER,   /**< series dimmer in/out with a level 0..1 */
+  EL_MOTOR,    /**< three-phase motor L1 L2 L3 PE, star-connected, reactive */
   EL_DEVICE_TYPES
 } ElDeviceType;
 
@@ -83,7 +85,8 @@ typedef struct {
   double magnetic_multiple;   /**< breaker: instantaneous trip at this multiple of In */
   double thermal_limit;       /**< breaker: integral of ((I/In)^2 - 1) dt in s; fuse: melting I^2 t in A^2 s */
   double residual_rated_a;    /**< rcd: rated residual current (I delta n) */
-  double rated_power_w;       /**< load */
+  double rated_power_w;       /**< load, motor: real power at rated voltage */
+  double power_factor;        /**< load, motor: cos phi, 1 = resistive, < 1 = inductive (current lags) */
   double contact_ohm;         /**< breaker, fuse, rcd pole, switch/dimmer contact */
   int plugged_into;           /**< load: index of the socket it is plugged into, -1 = fixed wiring */
 
@@ -99,7 +102,8 @@ typedef struct {
   double current_a;  /**< load, breaker, fuse, switch; rcd: line pole; supply: L1 */
   double residual_a; /**< rcd */
   double voltage_v_measured; /**< load, socket, junction: across L-N */
-  double power_w;    /**< load */
+  double power_w;    /**< load, motor: real power */
+  double power_var;  /**< load, motor: reactive power (var), inductive = positive */
   int element[3];    /**< circuit elements of the last solution, -1 if not present */
 } ElDevice;
 

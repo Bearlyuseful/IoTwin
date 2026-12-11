@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+Reactive loads and a three-phase motor in the electrical simulation core
+(`libs/elsim`).
+
+### New
+- Loads are complex impedances now: parameter `power_factor` (cos φ, default
+  1) splits the rated impedance into R and X; every load reports `power_var`
+  (reactive power, inductive positive) next to `power_w` and `current_a`.
+- New device type `motor` (`EL_MOTOR`, terminals `L1 L2 L3 PE`): 400 V
+  three-phase induction motor, star-connected with an internal star point;
+  `power_w`/`power_var` are the sum over the three windings, `current_a` is
+  the L1 line current.
+- Component database: `generic.motor-750w` (750 W / 400 V / cos φ 0.8); the
+  demo flat gained a ventilation motor behind three B16 breakers (one per
+  phase) and cable `w-motor`.
+
+### Changed
+- Schema (`data/schema/installation.schema.json`): type `motor`, property
+  `power_factor`; `tools/validate_data.py` knows both.
+- Tests: reactive-load case (P/Q/S at cos φ 0.8 and 1), balanced three-phase
+  motor case (equal currents 120° apart, switch-off), loader case for the
+  demo-flat motor — full suite green (203 test cases).
+
 ## 0.6.0 - 2026-12-11
 
 Fan and motor load (E3, part 1): the light ECU drives a second, inductive
