@@ -1,4 +1,7 @@
-// Electrical model of a switched output: supply, fuse, smart switch, resistive load.
+// Electrical model of a switched output: supply, fuse, smart switch, resistive
+// load (E1) and inductive motor load with inrush current (E3).
+
+#include <cmath>
 
 #include <catch2/catch_all.hpp>
 
@@ -90,4 +93,139 @@ TEST_CASE("Power path: open load and low supply", "[power]") {
   power_path_step(&path, true, 1.0, 10, &r);
   CHECK(r.supply_v < 9.8);
   CHECK(r.current_a == Catch::Approx(9.8 / (12.0 * 12.0 / 21.0 + 0.07)));
+}
+
+// --- E3: inductive motor load (fan) with inrush current ---
+
+TEST_CASE("Power path: motor starts with locked rotor current and settles at the running current", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  PowerReading r;
+  const double locked = 12.6 / (1.68 + 0.07);  // 7.2 A
+  const double running = (12.6 - 10.08) / (1.68 + 0.07);  // 1.44 A
+  CHECK(power_path_nominal_current(&path) == Catch::Approx(running));
+
+  power_path_step(&path, true, 1.0, 10, &r);
+  CHECK(r.current_a == Catch::Approx(locked));  // full inrush at standstill
+  CHECK(r.speed_pu < 0.1);  // the rotor barely moved within the 10 ms step
+  CHECK_FALSE(r.fuse_blown);
+  CHECK_FALSE(r.tripped);  // 7.2 A stays below the 15 A limit
+
+  // The inrush decays as the back-EMF grows; after 2 s the fan runs at nominal speed.
+  for (int i = 0; i < 200; i++) {
+    power_path_step(&path, true, 1.0, 10, &r);
+  }
+  CHECK(r.speed_pu == Catch::Approx(1.0).margin(0.02));
+  CHECK(r.current_a == Catch::Approx(running).margin(0.05));
+  CHECK(r.speed_pu > 0.9);
+  // A normal start must not damage the 3 A slow fuse (40 A^2 s).
+  CHECK_FALSE(r.fuse_blown);
+  CHECK(path.fuse.heat < 20.0);
+  CHECK(r.power_w > 0.0);
+  CHECK(r.supply_v < 12.6);
+}
+
+TEST_CASE("Power path: stalled rotor keeps the locked rotor current and blows the fuse", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  path.motor.stalled = true;
+  PowerReading r;
+  const double locked = 12.6 / (1.68 + 0.07);
+
+  power_path_step(&path, true, 1.0, 100, &r);
+  CHECK(r.current_a == Catch::Approx(locked));
+  CHECK(r.speed_pu == 0.0);
+  CHECK_FALSE(r.tripped);
+
+  // (I^2 - In^2) = 42.8 A^2/s excess -> the 40 A^2 s fuse blows after about 0.93 s.
+  for (int i = 0; i < 8; i++) {
+    power_path_step(&path, true, 1.0, 100, &r);  // t = 0.9 s, heat ~ 38.6 A^2 s
+  }
+  CHECK_FALSE(r.fuse_blown);
+  power_path_step(&path, true, 1.0, 100, &r);  // t = 1.0 s, heat ~ 42.8 A^2 s
+  CHECK(r.fuse_blown);
+  CHECK(path.fuse.heat >= 40.0);
+
+  // Replace the fuse and release the rotor: the fan starts again like new.
+  power_path_replace_fuse(&path);
+  CHECK(path.motor.speed_pu == 0.0);
+  path.motor.stalled = false;
+  for (int i = 0; i < 200; i++) {
+    power_path_step(&path, true, 1.0, 10, &r);
+  }
+  CHECK_FALSE(r.fuse_blown);
+  CHECK(r.speed_pu == Catch::Approx(1.0).margin(0.02));
+  CHECK(r.current_a == Catch::Approx(1.44).margin(0.05));
+}
+
+TEST_CASE("Power path: motor at half duty reaches a lower equilibrium speed", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  PowerReading r;
+  for (int i = 0; i < 400; i++) {
+    power_path_step(&path, true, 0.5, 10, &r);
+  }
+  // Equilibrium: 1.44 s^2 + 5.76 s - 3.6 = 0 -> s ~ 0.55.
+  CHECK(r.speed_pu == Catch::Approx(0.55).margin(0.03));
+  CHECK(r.current_a == Catch::Approx(1.44 * 0.55 * 0.55).margin(0.05));
+  CHECK(path.fuse.heat < 5.0);
+  CHECK_FALSE(r.fuse_blown);
+}
+
+TEST_CASE("Power path: motor coasts down when the output switches off", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  PowerReading r;
+  for (int i = 0; i < 200; i++) {
+    power_path_step(&path, true, 1.0, 10, &r);
+  }
+  CHECK(r.speed_pu == Catch::Approx(1.0).margin(0.02));
+
+  power_path_step(&path, false, 1.0, 100, &r);
+  CHECK(r.current_a == 0.0);
+  CHECK(r.speed_pu > 0.9);  // the rotor keeps spinning for a while
+
+  // Restarting from a spinning rotor needs no full inrush: the back-EMF is
+  // still there, so the current stays far below the locked rotor value.
+  power_path_step(&path, true, 1.0, 10, &r);
+  CHECK(r.current_a < 12.6 / (1.68 + 0.07) - 1.0);
+  CHECK(r.current_a > 1.0);
+
+  // Friction and windage bring the rotor to a standstill after a few seconds.
+  for (int i = 0; i < 2000; i++) {
+    power_path_step(&path, false, 1.0, 10, &r);
+  }
+  CHECK(r.speed_pu < 0.01);
+}
+
+TEST_CASE("Power path: motor faults short and open behave like on the resistive output", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  PowerReading r;
+
+  path.load.shorted = true;
+  power_path_step(&path, true, 1.0, 10, &r);
+  CHECK(r.tripped);
+  CHECK(r.current_a == 0.0);
+  CHECK_FALSE(r.fuse_blown);
+
+  path.load.shorted = false;
+  path.load.open = true;
+  power_path_step(&path, true, 1.0, 100, &r);  // waits out the 100 ms restart delay
+  CHECK_FALSE(r.tripped);
+  CHECK(r.current_a == 0.0);
+  path.load.open = false;
+}
+
+TEST_CASE("Power path: motor integration is stable with large time steps", "[power][motor]") {
+  PowerPath path;
+  power_path_init_motor(&path);
+  PowerReading r;
+  power_path_step(&path, true, 1.0, 5000, &r);  // 5 s in one step
+  CHECK(r.speed_pu <= 1.5);
+  CHECK(r.speed_pu > 0.5);
+  CHECK_FALSE(std::isnan(r.current_a));
+  CHECK_FALSE(r.fuse_blown);  // the short inrush does not melt the fuse
+  power_path_step(&path, true, 1.0, 10, &r);
+  CHECK(r.current_a == Catch::Approx(1.44).margin(0.1));
 }
