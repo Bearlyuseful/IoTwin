@@ -1,6 +1,8 @@
 # Plan für den nächsten Schritt: E2 – Sensoren und Automation
 
-Status: geplant, nicht begonnen. Erstellt 2026-12-09 nach v0.4.0.
+Status: in Arbeit — Schritte 0–4 und 6 erledigt (2026-12-11),
+offen: Schritt 5 (Visualizer) und Schritt 7 (Doku).
+Erstellt 2026-12-09 nach v0.4.0.
 Begründung: `PLAN.md` markiert E2 als "Next"; E1 (Power/Dimming) ist fertig;
 kein neues Fundament nötig, keine neue Hardware nötig. Deckt die gesamte
 Kette ab: Bus → ECU-Logik → Datenbanken → Visualizer → Szenarien.
@@ -43,7 +45,7 @@ größer bzw. hängen an offenen Architektur-/Lizenzentscheidungen.
   prüft, dass die ECU `SENSOR_DATA` ignoriert und der Lampenzustand
   unverändert bleibt. ctest: **153/153 bestanden**.
 
-## Schritt 2: Light-ECU Auto-Modus in `can_sim` (M)
+## Schritt 2: Light-ECU Auto-Modus in `can_sim` (M) ✅ erledigt 2026-12-11 (`73b8822`)
 
 In `apps/can_sim/light_ecu.c` (Muster beibehalten: Logik frei von I/O und
 Zeitquellen → Catch2-testbar):
@@ -58,14 +60,14 @@ Zeitquellen → Catch2-testbar):
   `@ecu sensor fail` injizierbar → DTC über den bestehenden UDS-Fehlerpfad
 - Steuerung: Test-Bench-Befehl `@ecu mode auto|manual` (Kanal existiert schon)
 
-## Schritt 3: Sensor-Simulator (S–M)
+## Schritt 3: Sensor-Simulator (S–M) ✅ erledigt 2026-12-11 (`249f156`)
 
 - Neue App `apps/can_sensor` (eigener Bus-Knoten im System-File):
   - sendet `SENSOR_DATA` zyklisch
   - Test-Bench-Befehle: `lux <wert>`, `dusk` (Rampe runter), `sensor fail`
   - wiederverwendet `libs/can`, Catch2-Test für Zykluszeit
 
-## Schritt 4: Daten & Validierung (S)
+## Schritt 4: Daten & Validierung (S) ✅ erledigt 2026-12-11 (`465bbc7`)
 
 - Komponenten-Datenbank: `data/components/sensors/generic-lux-sensor.json`
   (Kategorie `sensor`, Quellen/Datasheet, `verified`-Flag wie beim NUCLEO)
@@ -80,7 +82,16 @@ Zeitquellen → Catch2-testbar):
 - 3D/HUD: Lux-Wert sichtbar, einstellbares "Tageslicht" ( simulated ambient value)
 - Smoke-Test: Tageslicht runterregeln → Lampe geht im Auto-Modus an, dimmt mit
 
-## Schritt 6: Szenarien & Tests (S–M)
+## Schritt 6: Szenarien & Tests (S–M) ✅ erledigt 2026-12-11 (`7f59d02`)
+
+- `dusk-auto.scn`: Rampe 80→5 lx, An bei <30 lx (Hysterese-Grenzfälle
+  exakt 30 lx = noch AUS, 50 lx = noch AN), Dimmkurve invers (71 %→90 %→50 %).
+- `sensor-fail.scn`: `@sensor sensor fail` → ok-Bit 0; `@* sensor ok` =
+  Recovery-Broadcast; DTC `B1004-11` (0x900411) via UDS-Read und
+  Clear-Verhalten; Timeout-Pfad (>5 s ohne gültigen Frame) mit abgedeckt.
+- Catch2-Teile (Hysterese-Grenzfälle, Timeout, Prioritäts-Override) bereits
+  in Schritt 2 (`73b8822`) abgedeckt.
+- ctest: **165/165 bestanden**, Szenario-Suite 11/11 (28,8 s).
 
 - Neue Szenarien in `data/scenarios/light-demo/`:
   - `dusk-auto.scn`: Lux-Rampe → Schwelle unterschritten → Lampe an, Hysterese prüfen
@@ -106,12 +117,12 @@ Zeitquellen → Catch2-testbar):
 | # | Paket | Größe |
 |---|-------|-------|
 | 0 | Working-Tree-Bereinigung | S ✅ |
-| 1 | DBC + Protokoll | S |
-| 2 | ECU-Auto-Logik + Unit-Tests | M |
-| 3 | `can_sensor` | S–M |
-| 4 | Komponenten + Systembeschreibung | S |
+| 1 | DBC + Protokoll | S ✅ |
+| 2 | ECU-Auto-Logik + Unit-Tests | M ✅ |
+| 3 | `can_sensor` | S–M ✅ |
+| 4 | Komponenten + Systembeschreibung | S ✅ |
 | 5 | Visualizer (Schematic + HUD) | M |
-| 6 | Szenarien | S–M |
+| 6 | Szenarien | S–M ✅ |
 | 7 | Doku | S |
 
 Gesamt ca. M–L, teilbar in 2–3 PRs (z. B. PR1: Schritte 1–4 + Tests;
