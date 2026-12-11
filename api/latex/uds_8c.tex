@@ -19,6 +19,12 @@ void \mbox{\hyperlink{uds_8c_a124fca5f3fb151771c54384adbbb71e7}{uds\+\_\+server\
 \item 
 \mbox{\hyperlink{uds_8h_a14c292a934c57255f398625b3498b8e5}{Uds\+Session}} \mbox{\hyperlink{uds_8c_a02c4c54121bcf8f056610e21d7682d19}{uds\+\_\+server\+\_\+session}} (const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server)
 \item 
+uint8\+\_\+t \mbox{\hyperlink{uds_8c_a9c0df11e406cebfa0261c16c184fb7cd}{uds\+\_\+server\+\_\+security\+\_\+level}} (const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server)
+\begin{DoxyCompactList}\small\item\em Unlocked security level -\/ the odd seed sub-\/function of the unlocked seed/key pair (0 = locked). \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{uds_8c_a2a68e6175c11dea2b64b88f54c31ffc9}{uds\+\_\+security\+\_\+default\+\_\+seed}} (uint32\+\_\+t secret, uint8\+\_\+t level, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Built-\/in placeholder seed\+: four bytes from a xorshift32 stream seeded with {\ttfamily secret} mixed with {\ttfamily level}. The algorithm is public on purpose -\/ a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{uds_8c_a6af394e1b22255d823cf8effd1e25991}{uds\+\_\+security\+\_\+default\+\_\+key}} (uint32\+\_\+t secret, uint8\+\_\+t level, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}seed, size\+\_\+t seed\+\_\+length, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Built-\/in placeholder key for {\ttfamily seed} (inverse of uds\+\_\+security\+\_\+default\+\_\+seed). \end{DoxyCompactList}\item 
 size\+\_\+t \mbox{\hyperlink{uds_8c_afa4fd3f7d9d89b7711130fd0bbc990d7}{uds\+\_\+server\+\_\+process}} (\mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}request, size\+\_\+t length, bool functional, uint8\+\_\+t \texorpdfstring{$\ast$}{*}response, size\+\_\+t capacity, uint64\+\_\+t now\+\_\+us)
 \begin{DoxyCompactList}\small\item\em Processes one request without transport (used internally, public for tests). \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{uds_8c_a8bdc2d03cde7939685bb1ed03b6a260d}{uds\+\_\+server\+\_\+on\+\_\+frame}} (\mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server, const \mbox{\hyperlink{structCanFrame}{Can\+Frame}} \texorpdfstring{$\ast$}{*}frame, uint64\+\_\+t now\+\_\+us)
@@ -96,6 +102,29 @@ bool uds\+\_\+parse\+\_\+dtc (\begin{DoxyParamCaption}\item[{const char \texorpd
 
 Parses "{}\+B1001-\/11"{}, "{}\+B1001"{} (failure type 00) or 6 hex digits ("{}900111"{}). 
 
+\Hypertarget{uds_8c_a6af394e1b22255d823cf8effd1e25991}\index{uds.c@{uds.c}!uds\_security\_default\_key@{uds\_security\_default\_key}}
+\index{uds\_security\_default\_key@{uds\_security\_default\_key}!uds.c@{uds.c}}
+\doxysubsubsection{\texorpdfstring{uds\_security\_default\_key()}{uds\_security\_default\_key()}}
+{\footnotesize\ttfamily \label{uds_8c_a6af394e1b22255d823cf8effd1e25991} 
+size\+\_\+t uds\+\_\+security\+\_\+default\+\_\+key (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{secret}{, }\item[{uint8\+\_\+t}]{level}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{seed}{, }\item[{size\+\_\+t}]{seed\+\_\+length}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Built-\/in placeholder key for {\ttfamily seed} (inverse of uds\+\_\+security\+\_\+default\+\_\+seed). 
+
+\Hypertarget{uds_8c_a2a68e6175c11dea2b64b88f54c31ffc9}\index{uds.c@{uds.c}!uds\_security\_default\_seed@{uds\_security\_default\_seed}}
+\index{uds\_security\_default\_seed@{uds\_security\_default\_seed}!uds.c@{uds.c}}
+\doxysubsubsection{\texorpdfstring{uds\_security\_default\_seed()}{uds\_security\_default\_seed()}}
+{\footnotesize\ttfamily \label{uds_8c_a2a68e6175c11dea2b64b88f54c31ffc9} 
+size\+\_\+t uds\+\_\+security\+\_\+default\+\_\+seed (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{secret}{, }\item[{uint8\+\_\+t}]{level}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Built-\/in placeholder seed\+: four bytes from a xorshift32 stream seeded with {\ttfamily secret} mixed with {\ttfamily level}. The algorithm is public on purpose -\/ a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm. 
+
+\begin{DoxyReturn}{Returns}
+4, or 0 if {\ttfamily capacity} \texorpdfstring{$<$}{<} 4. 
+\end{DoxyReturn}
 \Hypertarget{uds_8c_ae720773f124fbc9e4dce8a295868611d}\index{uds.c@{uds.c}!uds\_server\_default\_config@{uds\_server\_default\_config}}
 \index{uds\_server\_default\_config@{uds\_server\_default\_config}!uds.c@{uds.c}}
 \doxysubsubsection{\texorpdfstring{uds\_server\_default\_config()}{uds\_server\_default\_config()}}
@@ -158,6 +187,16 @@ Processes one request without transport (used internally, public for tests).
 \begin{DoxyReturn}{Returns}
 Length of the response in {\ttfamily response}, 0 = no response (suppressed). 
 \end{DoxyReturn}
+\Hypertarget{uds_8c_a9c0df11e406cebfa0261c16c184fb7cd}\index{uds.c@{uds.c}!uds\_server\_security\_level@{uds\_server\_security\_level}}
+\index{uds\_server\_security\_level@{uds\_server\_security\_level}!uds.c@{uds.c}}
+\doxysubsubsection{\texorpdfstring{uds\_server\_security\_level()}{uds\_server\_security\_level()}}
+{\footnotesize\ttfamily \label{uds_8c_a9c0df11e406cebfa0261c16c184fb7cd} 
+uint8\+\_\+t uds\+\_\+server\+\_\+security\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}}]{server}{}\end{DoxyParamCaption})}
+
+
+
+Unlocked security level -\/ the odd seed sub-\/function of the unlocked seed/key pair (0 = locked). 
+
 \Hypertarget{uds_8c_a02c4c54121bcf8f056610e21d7682d19}\index{uds.c@{uds.c}!uds\_server\_session@{uds\_server\_session}}
 \index{uds\_server\_session@{uds\_server\_session}!uds.c@{uds.c}}
 \doxysubsubsection{\texorpdfstring{uds\_server\_session()}{uds\_server\_session()}}

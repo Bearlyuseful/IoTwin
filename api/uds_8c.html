@@ -108,6 +108,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae720773f124fbc9e4dce8a295868611d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defaults: functional id 0x7DF, P2 50 ms, P2* 5 s, S3 5 s, standard ids.  <br /></td></tr>
 <tr class="memitem:a124fca5f3fb151771c54384adbbb71e7" id="r_a124fca5f3fb151771c54384adbbb71e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a124fca5f3fb151771c54384adbbb71e7">uds_server_init</a> (<a class="el" href="structUdsServer.html">UdsServer</a> *server, const <a class="el" href="structUdsServerConfig.html">UdsServerConfig</a> *config)</td></tr>
 <tr class="memitem:a02c4c54121bcf8f056610e21d7682d19" id="r_a02c4c54121bcf8f056610e21d7682d19"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uds_8h.html#a14c292a934c57255f398625b3498b8e5">UdsSession</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02c4c54121bcf8f056610e21d7682d19">uds_server_session</a> (const <a class="el" href="structUdsServer.html">UdsServer</a> *server)</td></tr>
+<tr class="memitem:a9c0df11e406cebfa0261c16c184fb7cd" id="r_a9c0df11e406cebfa0261c16c184fb7cd"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c0df11e406cebfa0261c16c184fb7cd">uds_server_security_level</a> (const <a class="el" href="structUdsServer.html">UdsServer</a> *server)</td></tr>
+<tr class="memdesc:a9c0df11e406cebfa0261c16c184fb7cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unlocked security level - the odd seed sub-function of the unlocked seed/key pair (0 = locked).  <br /></td></tr>
+<tr class="memitem:a2a68e6175c11dea2b64b88f54c31ffc9" id="r_a2a68e6175c11dea2b64b88f54c31ffc9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a68e6175c11dea2b64b88f54c31ffc9">uds_security_default_seed</a> (uint32_t secret, uint8_t level, uint8_t *out, size_t capacity)</td></tr>
+<tr class="memdesc:a2a68e6175c11dea2b64b88f54c31ffc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Built-in placeholder seed: four bytes from a xorshift32 stream seeded with <code class="param">secret</code> mixed with <code class="param">level</code>. The algorithm is public on purpose - a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm.  <br /></td></tr>
+<tr class="memitem:a6af394e1b22255d823cf8effd1e25991" id="r_a6af394e1b22255d823cf8effd1e25991"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6af394e1b22255d823cf8effd1e25991">uds_security_default_key</a> (uint32_t secret, uint8_t level, const uint8_t *seed, size_t seed_length, uint8_t *out, size_t capacity)</td></tr>
+<tr class="memdesc:a6af394e1b22255d823cf8effd1e25991"><td class="mdescLeft">&#160;</td><td class="mdescRight">Built-in placeholder key for <code class="param">seed</code> (inverse of uds_security_default_seed).  <br /></td></tr>
 <tr class="memitem:afa4fd3f7d9d89b7711130fd0bbc990d7" id="r_afa4fd3f7d9d89b7711130fd0bbc990d7"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa4fd3f7d9d89b7711130fd0bbc990d7">uds_server_process</a> (<a class="el" href="structUdsServer.html">UdsServer</a> *server, const uint8_t *request, size_t length, bool functional, uint8_t *response, size_t capacity, uint64_t now_us)</td></tr>
 <tr class="memdesc:afa4fd3f7d9d89b7711130fd0bbc990d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Processes one request without transport (used internally, public for tests).  <br /></td></tr>
 <tr class="memitem:a8bdc2d03cde7939685bb1ed03b6a260d" id="r_a8bdc2d03cde7939685bb1ed03b6a260d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bdc2d03cde7939685bb1ed03b6a260d">uds_server_on_frame</a> (<a class="el" href="structUdsServer.html">UdsServer</a> *server, const <a class="el" href="structCanFrame.html">CanFrame</a> *frame, uint64_t now_us)</td></tr>
@@ -253,6 +259,83 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Parses "B1001-11", "B1001" (failure type 00) or 6 hex digits ("900111"). </p>
+
+</div>
+</div>
+<a id="a6af394e1b22255d823cf8effd1e25991" name="a6af394e1b22255d823cf8effd1e25991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af394e1b22255d823cf8effd1e25991">&#9670;&#160;</a></span>uds_security_default_key()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t uds_security_default_key </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>secret</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>seed_length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>capacity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Built-in placeholder key for <code class="param">seed</code> (inverse of uds_security_default_seed). </p>
+
+</div>
+</div>
+<a id="a2a68e6175c11dea2b64b88f54c31ffc9" name="a2a68e6175c11dea2b64b88f54c31ffc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a68e6175c11dea2b64b88f54c31ffc9">&#9670;&#160;</a></span>uds_security_default_seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t uds_security_default_seed </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>secret</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>capacity</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Built-in placeholder seed: four bytes from a xorshift32 stream seeded with <code class="param">secret</code> mixed with <code class="param">level</code>. The algorithm is public on purpose - a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm. </p>
+<dl class="section return"><dt>Returns</dt><dd>4, or 0 if <code class="param">capacity</code> &lt; 4. </dd></dl>
 
 </div>
 </div>
@@ -426,6 +509,25 @@ Functions</h2></td></tr>
 
 <p>Processes one request without transport (used internally, public for tests). </p>
 <dl class="section return"><dt>Returns</dt><dd>Length of the response in <code class="param">response</code>, 0 = no response (suppressed). </dd></dl>
+
+</div>
+</div>
+<a id="a9c0df11e406cebfa0261c16c184fb7cd" name="a9c0df11e406cebfa0261c16c184fb7cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c0df11e406cebfa0261c16c184fb7cd">&#9670;&#160;</a></span>uds_server_security_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t uds_server_security_level </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structUdsServer.html">UdsServer</a> *</td>          <td class="paramname"><span class="paramname"><em>server</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Unlocked security level - the odd seed sub-function of the unlocked seed/key pair (0 = locked). </p>
 
 </div>
 </div>

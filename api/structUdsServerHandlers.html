@@ -107,6 +107,18 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a04ee09f2e700138a2f2688e410930d40"><td class="mdescLeft">&#160;</td><td class="mdescRight">ECUReset, called once the positive response has been transmitted.  <br /></td></tr>
 <tr class="memitem:abb2b5e56b38b92ae6fdf397799af93ac" id="r_abb2b5e56b38b92ae6fdf397799af93ac"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb2b5e56b38b92ae6fdf397799af93ac">session_changed</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, <a class="el" href="uds_8h.html#a14c292a934c57255f398625b3498b8e5">UdsSession</a> session)</td></tr>
 <tr class="memdesc:abb2b5e56b38b92ae6fdf397799af93ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">The active session changed (request or S3 timeout).  <br /></td></tr>
+<tr class="memitem:a45a2d33e05b094e51087b3f6d045d624" id="r_a45a2d33e05b094e51087b3f6d045d624"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45a2d33e05b094e51087b3f6d045d624">security_seed</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t level, uint8_t *out, size_t capacity)</td></tr>
+<tr class="memdesc:a45a2d33e05b094e51087b3f6d045d624"><td class="mdescLeft">&#160;</td><td class="mdescRight">SecurityAccess requestSeed: writes the seed for <code class="param">level</code> into <code class="param">out</code>.  <br /></td></tr>
+<tr class="memitem:a68df0145db4bf897d5fd61636c0eef13" id="r_a68df0145db4bf897d5fd61636c0eef13"><td class="memItemLeft" align="right" valign="top">uint8_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68df0145db4bf897d5fd61636c0eef13">security_key</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t level, const uint8_t *key, size_t length)</td></tr>
+<tr class="memdesc:a68df0145db4bf897d5fd61636c0eef13"><td class="mdescLeft">&#160;</td><td class="mdescRight">SecurityAccess sendKey: checks the key for <code class="param">level</code> (the received even sub-function; the matching requestSeed used <code class="param">level</code> - 1).  <br /></td></tr>
+<tr class="memitem:ac0931745d8684092456d049e50018e67" id="r_ac0931745d8684092456d049e50018e67"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0931745d8684092456d049e50018e67">routine_control</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t subfunction, uint16_t routine_id, const uint8_t *input, size_t input_length, uint8_t *status, size_t capacity)</td></tr>
+<tr class="memdesc:ac0931745d8684092456d049e50018e67"><td class="mdescLeft">&#160;</td><td class="mdescRight">RoutineControl: runs an application routine.  <br /></td></tr>
+<tr class="memitem:af4f66e5dc55abc74ea121e92518ce8f0" id="r_af4f66e5dc55abc74ea121e92518ce8f0"><td class="memItemLeft" align="right" valign="top">uint8_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4f66e5dc55abc74ea121e92518ce8f0">download_begin</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t address, uint32_t size)</td></tr>
+<tr class="memdesc:af4f66e5dc55abc74ea121e92518ce8f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">RequestDownload (0x34) accepted: the ECU is ready for a download.  <br /></td></tr>
+<tr class="memitem:a1ce70ed0351dc9717cbaf7fcadd6de99" id="r_a1ce70ed0351dc9717cbaf7fcadd6de99"><td class="memItemLeft" align="right" valign="top">uint8_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ce70ed0351dc9717cbaf7fcadd6de99">download_write</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t address, const uint8_t *data, size_t length)</td></tr>
+<tr class="memdesc:a1ce70ed0351dc9717cbaf7fcadd6de99"><td class="mdescLeft">&#160;</td><td class="mdescRight">TransferData (0x36): one data block of the download.  <br /></td></tr>
+<tr class="memitem:a94fc5cb02fbbb5933b8f871522d994a6" id="r_a94fc5cb02fbbb5933b8f871522d994a6"><td class="memItemLeft" align="right" valign="top">uint8_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94fc5cb02fbbb5933b8f871522d994a6">download_exit</a> )(void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t total_bytes)</td></tr>
+<tr class="memdesc:a94fc5cb02fbbb5933b8f871522d994a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">RequestTransferExit (0x37): every declared byte has arrived.  <br /></td></tr>
 <tr class="memitem:af8c76ffbb43056d0ff534625b9d3c837" id="r_af8c76ffbb43056d0ff534625b9d3c837"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -123,6 +135,77 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4f66e5dc55abc74ea121e92518ce8f0" name="af4f66e5dc55abc74ea121e92518ce8f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4f66e5dc55abc74ea121e92518ce8f0">&#9670;&#160;</a></span>download_begin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t(* UdsServerHandlers::download_begin) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t address, uint32_t size)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RequestDownload (0x34) accepted: the ECU is ready for a download. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>target memory address from the request </td></tr>
+    <tr><td class="paramname">size</td><td>total number of bytes the tester will send </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 = start the download, otherwise the NRC (e.g. UDS_NRC_GENERAL_PROGRAMMING_FAILURE). NULL = always allowed within download_max_size. </dd></dl>
+
+</div>
+</div>
+<a id="a94fc5cb02fbbb5933b8f871522d994a6" name="a94fc5cb02fbbb5933b8f871522d994a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94fc5cb02fbbb5933b8f871522d994a6">&#9670;&#160;</a></span>download_exit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t(* UdsServerHandlers::download_exit) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t total_bytes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RequestTransferExit (0x37): every declared byte has arrived. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">total_bytes</td><td>number of bytes received (equals the declared size) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 = download finished, otherwise the NRC. NULL = always finish. </dd></dl>
+
+</div>
+</div>
+<a id="a1ce70ed0351dc9717cbaf7fcadd6de99" name="a1ce70ed0351dc9717cbaf7fcadd6de99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce70ed0351dc9717cbaf7fcadd6de99">&#9670;&#160;</a></span>download_write</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t(* UdsServerHandlers::download_write) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint32_t address, const uint8_t *data, size_t length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>TransferData (0x36): one data block of the download. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>target address of this block (download address + offset) </td></tr>
+    <tr><td class="paramname">data</td><td>the block's bytes </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 = block accepted, otherwise the NRC (e.g. UDS_NRC_GENERAL_PROGRAMMING_FAILURE for an address outside the allowed region). NULL = accept and discard (learning ECU). </dd></dl>
 
 </div>
 </div>
@@ -156,6 +239,66 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>ECUReset, called once the positive response has been transmitted. </p>
+
+</div>
+</div>
+<a id="ac0931745d8684092456d049e50018e67" name="ac0931745d8684092456d049e50018e67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0931745d8684092456d049e50018e67">&#9670;&#160;</a></span>routine_control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* UdsServerHandlers::routine_control) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t subfunction, uint16_t routine_id, const uint8_t *input, size_t input_length, uint8_t *status, size_t capacity)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RoutineControl: runs an application routine. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subfunction</td><td>1 = start, 2 = stop, 3 = requestResults </td></tr>
+    <tr><td class="paramname">routine_id</td><td>two-byte identifier from the request </td></tr>
+    <tr><td class="paramname">input</td><td>optionRecord bytes after the routine id (may be empty) </td></tr>
+    <tr><td class="paramname">status</td><td>statusRecord bytes written into this buffer </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of statusRecord bytes written (0..UDS_MAX_ROUTINE_STATUS), or the negated NRC (e.g. -UDS_NRC_REQUEST_OUT_OF_RANGE for an unknown id). NULL = RoutineControl not supported. </dd></dl>
+
+</div>
+</div>
+<a id="a68df0145db4bf897d5fd61636c0eef13" name="a68df0145db4bf897d5fd61636c0eef13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68df0145db4bf897d5fd61636c0eef13">&#9670;&#160;</a></span>security_key</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t(* UdsServerHandlers::security_key) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t level, const uint8_t *key, size_t length)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SecurityAccess sendKey: checks the key for <code class="param">level</code> (the received even sub-function; the matching requestSeed used <code class="param">level</code> - 1). </p>
+<dl class="section return"><dt>Returns</dt><dd>0 = key accepted (server unlocks the level), otherwise the NRC (usually UDS_NRC_INVALID_KEY). NULL = compare against the built-in placeholder key. </dd></dl>
+
+</div>
+</div>
+<a id="a45a2d33e05b094e51087b3f6d045d624" name="a45a2d33e05b094e51087b3f6d045d624"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45a2d33e05b094e51087b3f6d045d624">&#9670;&#160;</a></span>security_seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* UdsServerHandlers::security_seed) (void *<a class="el" href="#af8c76ffbb43056d0ff534625b9d3c837">context</a>, uint8_t level, uint8_t *out, size_t capacity)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SecurityAccess requestSeed: writes the seed for <code class="param">level</code> into <code class="param">out</code>. </p>
+<dl class="section return"><dt>Returns</dt><dd>Seed length (1..UDS_MAX_SEED), or the negated NRC (e.g. -UDS_NRC_SUBFUNCTION_NOT_SUPPORTED for an unknown level). NULL = use the built-in placeholder algorithm (config.security_secret). </dd></dl>
 
 </div>
 </div>

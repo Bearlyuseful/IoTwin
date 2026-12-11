@@ -10,6 +10,7 @@
 {\ttfamily \#include "{}line\+\_\+reader.\+h"{}}\newline
 {\ttfamily \#include "{}log.\+h"{}}\newline
 {\ttfamily \#include "{}net.\+h"{}}\newline
+{\ttfamily \#include "{}outbuf.\+h"{}}\newline
 {\ttfamily \#include "{}pal\+\_\+time.\+h"{}}\newline
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
@@ -32,6 +33,8 @@ struct \mbox{\hyperlink{structBusServer}{Bus\+Server}}
 \#define \mbox{\hyperlink{bus__server_8c_a42ad198e3e68bcade63e8454f1097575}{MAX\+\_\+\+DELAY\+\_\+\+MS}}~10000u
 \item 
 \#define \mbox{\hyperlink{bus__server_8c_aeaddace79507f3db82a455b774c0a37c}{MAX\+\_\+\+SILENCE\+\_\+\+MS}}~600000u
+\item 
+\#define \mbox{\hyperlink{bus__server_8c_a210883b41cdcc6c16871a2dff6dc7184}{BUS\+\_\+\+BACKLOG\+\_\+\+FLUSH\+\_\+\+TIMEOUT\+\_\+\+MS}}~10
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
@@ -55,7 +58,13 @@ void \mbox{\hyperlink{bus__server_8c_a846e70f1895f6c60a0e680c8c941636d}{bus\+\_\
 \label{doc-define-members}
 \Hypertarget{bus__server_8c_doc-define-members}
 \doxysubsection{Macro Definition Documentation}
-\Hypertarget{bus__server_8c_a42ad198e3e68bcade63e8454f1097575}\index{bus\_server.c@{bus\_server.c}!MAX\_DELAY\_MS@{MAX\_DELAY\_MS}}
+\Hypertarget{bus__server_8c_a210883b41cdcc6c16871a2dff6dc7184}\index{bus\_server.c@{bus\_server.c}!BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS@{BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS}}
+\index{BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS@{BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS}!bus\_server.c@{bus\_server.c}}
+\doxysubsubsection{\texorpdfstring{BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS}{BUS\_BACKLOG\_FLUSH\_TIMEOUT\_MS}}
+{\footnotesize\ttfamily \label{bus__server_8c_a210883b41cdcc6c16871a2dff6dc7184} 
+\#define BUS\+\_\+\+BACKLOG\+\_\+\+FLUSH\+\_\+\+TIMEOUT\+\_\+\+MS~10}
+
+Poll timeout while a client buffer is not empty. \Hypertarget{bus__server_8c_a42ad198e3e68bcade63e8454f1097575}\index{bus\_server.c@{bus\_server.c}!MAX\_DELAY\_MS@{MAX\_DELAY\_MS}}
 \index{MAX\_DELAY\_MS@{MAX\_DELAY\_MS}!bus\_server.c@{bus\_server.c}}
 \doxysubsubsection{\texorpdfstring{MAX\_DELAY\_MS}{MAX\_DELAY\_MS}}
 {\footnotesize\ttfamily \label{bus__server_8c_a42ad198e3e68bcade63e8454f1097575} 

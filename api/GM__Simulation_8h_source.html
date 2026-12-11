@@ -130,29 +130,42 @@ $(function(){initNavTree('GM__Simulation_8h_source.html','',''); });
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>protected:</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    virtual <span class="keywordtype">void</span> <a class="code hl_function" href="classAGM__Simulation.html#a63c096f576a552986cab9913b73a964d">HandleStartingNewPlayer_Implementation</a>(APlayerController* NewPlayer) override;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>private:</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">void</span> SpawnDemoScene();</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    AActor* SpawnBlock(UStaticMesh* Mesh, const FVector&amp; Location, const FVector&amp; Scale, const FLinearColor&amp; Color);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">void</span> AddLabel(AActor* LabelOwner, const FString&amp; Text, const FVector&amp; WorldLocation, <span class="keywordtype">float</span> Size = 12.0f);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    UPROPERTY()</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    TObjectPtr&lt;UStaticMesh&gt; CubeMesh;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    UPROPERTY()</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    TObjectPtr&lt;UStaticMesh&gt; PlaneMesh;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    UPROPERTY()</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    TObjectPtr&lt;UMaterialInterface&gt; ColorMaterial;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    UPROPERTY(Transient)</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    TObjectPtr&lt;ACameraActor&gt; DemoCamera;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>};</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    virtual <span class="keywordtype">void</span> <a class="code hl_function" href="classAGM__Simulation.html#a5f8af5b51729ffa2ad7d658ff5ab38f7">Tick</a>(<span class="keywordtype">float</span> DeltaTime) override;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>private:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">void</span> SpawnDemoScene();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">void</span> SpawnScaledScene(int32 Scale);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    AActor* SpawnBlock(UStaticMesh* Mesh, const FVector&amp; Location, const FVector&amp; Scale, const FLinearColor&amp; Color);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> AddLabel(AActor* LabelOwner, const FString&amp; Text, const FVector&amp; WorldLocation, <span class="keywordtype">float</span> Size = 12.0f);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    UPROPERTY()</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    TObjectPtr&lt;UStaticMesh&gt; CubeMesh;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    UPROPERTY()</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    TObjectPtr&lt;UStaticMesh&gt; PlaneMesh;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    UPROPERTY()</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    TObjectPtr&lt;UMaterialInterface&gt; ColorMaterial;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    UPROPERTY(Transient)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    TObjectPtr&lt;ACameraActor&gt; DemoCamera;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    int32 SceneScale = 1;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">float</span> StatsElapsed = 0.f;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    int32 StatsFrames = 0;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="comment">// -IoTwinQuitAfter=&lt;s&gt;: seconds of game time after which Tick requests exit.</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">float</span> QuitDelayAfter = 0.f;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="comment">// Independent accumulators (StatsElapsed/StatsFrames are reset every 5 s).</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">float</span> QuitElapsed = 0.f;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    int32 TotalFrames = 0;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
 </div>
-<div class="ttc" id="aclassAGM__Simulation_html_a2eab520c26568f748bf25d4a22d00d57"><div class="ttname"><a href="classAGM__Simulation.html#a2eab520c26568f748bf25d4a22d00d57">AGM_Simulation::AGM_Simulation</a></div><div class="ttdeci">AGM_Simulation()</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:37</div></div>
-<div class="ttc" id="aclassAGM__Simulation_html_a63c096f576a552986cab9913b73a964d"><div class="ttname"><a href="classAGM__Simulation.html#a63c096f576a552986cab9913b73a964d">AGM_Simulation::HandleStartingNewPlayer_Implementation</a></div><div class="ttdeci">virtual void HandleStartingNewPlayer_Implementation(APlayerController *NewPlayer) override</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:95</div></div>
+<div class="ttc" id="aclassAGM__Simulation_html_a2eab520c26568f748bf25d4a22d00d57"><div class="ttname"><a href="classAGM__Simulation.html#a2eab520c26568f748bf25d4a22d00d57">AGM_Simulation::AGM_Simulation</a></div><div class="ttdeci">AGM_Simulation()</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:38</div></div>
+<div class="ttc" id="aclassAGM__Simulation_html_a5f8af5b51729ffa2ad7d658ff5ab38f7"><div class="ttname"><a href="classAGM__Simulation.html#a5f8af5b51729ffa2ad7d658ff5ab38f7">AGM_Simulation::Tick</a></div><div class="ttdeci">virtual void Tick(float DeltaTime) override</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:103</div></div>
+<div class="ttc" id="aclassAGM__Simulation_html_a63c096f576a552986cab9913b73a964d"><div class="ttname"><a href="classAGM__Simulation.html#a63c096f576a552986cab9913b73a964d">AGM_Simulation::HandleStartingNewPlayer_Implementation</a></div><div class="ttdeci">virtual void HandleStartingNewPlayer_Implementation(APlayerController *NewPlayer) override</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:131</div></div>
 <div class="ttc" id="aclassAGM__Simulation_html_a739c440bb49245a78616bea59a6b3d2d"><div class="ttname"><a href="classAGM__Simulation.html#a739c440bb49245a78616bea59a6b3d2d">AGM_Simulation::bSpawnDemoScene</a></div><div class="ttdeci">bool bSpawnDemoScene</div><div class="ttdef"><b>Definition</b> GM_Simulation.h:36</div></div>
-<div class="ttc" id="aclassAGM__Simulation_html_a829db21849456c7e13f88f1adf826627"><div class="ttname"><a href="classAGM__Simulation.html#a829db21849456c7e13f88f1adf826627">AGM_Simulation::StartPlay</a></div><div class="ttdeci">virtual void StartPlay() override</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:51</div></div>
+<div class="ttc" id="aclassAGM__Simulation_html_a829db21849456c7e13f88f1adf826627"><div class="ttname"><a href="classAGM__Simulation.html#a829db21849456c7e13f88f1adf826627">AGM_Simulation::StartPlay</a></div><div class="ttdeci">virtual void StartPlay() override</div><div class="ttdef"><b>Definition</b> GM_Simulation.cpp:56</div></div>
 <div class="ttc" id="aclassAGM__Simulation_html_a947a2d078317f1614db9e4479fd38e9f"><div class="ttname"><a href="classAGM__Simulation.html#a947a2d078317f1614db9e4479fd38e9f">AGM_Simulation::DemoTag</a></div><div class="ttdeci">static const FName DemoTag</div><div class="ttdef"><b>Definition</b> GM_Simulation.h:32</div></div>
 <div class="ttc" id="aclassAGM__Simulation_html_ab0fb7a43acbf972f33ee188ce579d092"><div class="ttname"><a href="classAGM__Simulation.html#ab0fb7a43acbf972f33ee188ce579d092">AGM_Simulation::SwitchCanId</a></div><div class="ttdeci">FString SwitchCanId</div><div class="ttdef"><b>Definition</b> GM_Simulation.h:48</div></div>
 <div class="ttc" id="aclassAGM__Simulation_html_ab1e72a523ed3167c6478296dcea64936"><div class="ttname"><a href="classAGM__Simulation.html#ab1e72a523ed3167c6478296dcea64936">AGM_Simulation::DemoOrigin</a></div><div class="ttdeci">FVector DemoOrigin</div><div class="ttdef"><b>Definition</b> GM_Simulation.h:40</div></div>

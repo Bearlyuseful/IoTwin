@@ -31,10 +31,11 @@ var searchData=
   ['getpulses_28',['GetPulses',['../classUIoTwinSchematicSubsystem.html#a41b5afdcf09124861aa7f7d8c25ad464',1,'UIoTwinSchematicSubsystem']]],
   ['getrecentevents_29',['GetRecentEvents',['../classUIoTwinElectricalSubsystem.html#a8e971060f75228ce932fee5b78b07d2d',1,'UIoTwinElectricalSubsystem']]],
   ['getrecenttraffic_30',['GetRecentTraffic',['../classUIoTwinBusSubsystem.html#ac03153ea778e165fc8ddc99d721b1cd0',1,'UIoTwinBusSubsystem']]],
-  ['getsimulatedtime_31',['GetSimulatedTime',['../classUIoTwinElectricalSubsystem.html#af53623d642f3e547f1445e3efa666e0e',1,'UIoTwinElectricalSubsystem']]],
-  ['getstatid_32',['GetStatId',['../classUIoTwinElectricalSubsystem.html#a83c09af05dbc588787fcf9e7017833fb',1,'UIoTwinElectricalSubsystem']]],
-  ['getsystem_33',['GetSystem',['../classUIoTwinSchematicSubsystem.html#abb860dee7abbbcb764dcf122555b024a',1,'UIoTwinSchematicSubsystem']]],
-  ['getsystempath_34',['GetSystemPath',['../classUIoTwinSchematicSubsystem.html#ac83a702d8c6208d52799dd37f3261998',1,'UIoTwinSchematicSubsystem']]],
-  ['gettotalframes_35',['GetTotalFrames',['../classUIoTwinSchematicSubsystem.html#acbde610cd7e58e111c1eb70b04fb37f9',1,'UIoTwinSchematicSubsystem']]],
-  ['guessproducer_36',['GuessProducer',['../classUIoTwinSchematicSubsystem.html#a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8',1,'UIoTwinSchematicSubsystem']]]
+  ['getsensorstate_31',['GetSensorState',['../classUIoTwinSchematicSubsystem.html#a8cbf3f9e813d7716090bde74ebc2f263',1,'UIoTwinSchematicSubsystem']]],
+  ['getsimulatedtime_32',['GetSimulatedTime',['../classUIoTwinElectricalSubsystem.html#af53623d642f3e547f1445e3efa666e0e',1,'UIoTwinElectricalSubsystem']]],
+  ['getstatid_33',['GetStatId',['../classUIoTwinElectricalSubsystem.html#a83c09af05dbc588787fcf9e7017833fb',1,'UIoTwinElectricalSubsystem']]],
+  ['getsystem_34',['GetSystem',['../classUIoTwinSchematicSubsystem.html#abb860dee7abbbcb764dcf122555b024a',1,'UIoTwinSchematicSubsystem']]],
+  ['getsystempath_35',['GetSystemPath',['../classUIoTwinSchematicSubsystem.html#ac83a702d8c6208d52799dd37f3261998',1,'UIoTwinSchematicSubsystem']]],
+  ['gettotalframes_36',['GetTotalFrames',['../classUIoTwinSchematicSubsystem.html#acbde610cd7e58e111c1eb70b04fb37f9',1,'UIoTwinSchematicSubsystem']]],
+  ['guessproducer_37',['GuessProducer',['../classUIoTwinSchematicSubsystem.html#a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8',1,'UIoTwinSchematicSubsystem']]]
 ];

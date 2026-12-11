@@ -31,6 +31,32 @@ uint8\+\_\+t \mbox{\hyperlink{structUdsServer_a07bd209b1d0cc684d2986cbefea5e995}
 uint32\+\_\+t \mbox{\hyperlink{structUdsServer_a9477b8b1d66e22e7ec7cd63fd03a8ea0}{requests}}
 \item 
 uint32\+\_\+t \mbox{\hyperlink{structUdsServer_aaeaf5a26bf14592e12f139e200a5f8c9}{negative\+\_\+responses}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_a7ab11b28449b0c22373098a2e420083a}{security\+\_\+level}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_ab49576fe33ad564f61a022ceaaeff0a8}{security\+\_\+seed\+\_\+level}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_af55162b6140e886e37b479347ad3aade}{security\+\_\+seed}} \mbox{[}\mbox{\hyperlink{uds_8h_a2e470ebb502fa0ea45afb0b1ae199a73}{UDS\+\_\+\+MAX\+\_\+\+SEED}}\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_a36a44815833bf1b36a802127628ae8c5}{security\+\_\+seed\+\_\+length}}
+\item 
+bool \mbox{\hyperlink{structUdsServer_a386d6db401dd917d7633d7b131e06ac5}{security\+\_\+seed\+\_\+pending}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_a232bbacc0a17f554ede2e0686981a0c8}{security\+\_\+attempts}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structUdsServer_a26ab956ae052d9c55c3edaed5d60f293}{security\+\_\+lockout\+\_\+us}}
+\item 
+bool \mbox{\hyperlink{structUdsServer_a95cf0d66bd9adb5bf5661e192c2db491}{download\+\_\+active}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServer_aa07720bcff540ace646d8f6f9f7aadb4}{download\+\_\+address}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServer_aa8ee87f6a0988c6fb857d43b11f497e7}{download\+\_\+size}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServer_ae3217067ea11a037d956969fd700522a}{download\+\_\+bytes}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_a48da12f740d3d7a1bf9c1c79f9c3b7b3}{download\+\_\+max\+\_\+block}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServer_acc708f47a0785269c409609eb3a5ca41}{download\+\_\+seq}}
 \end{DoxyCompactItemize}
 
 
@@ -46,7 +72,43 @@ Server state.
 {\footnotesize\ttfamily \label{structUdsServer_afb53c2c6e657cd1df6329d838bfa2a44} 
 \mbox{\hyperlink{structUdsServerConfig}{Uds\+Server\+Config}} Uds\+Server\+::config}
 
-\Hypertarget{structUdsServer_a774cedd86067929078977af2fadbcd79}\index{UdsServer@{UdsServer}!last\_request\_us@{last\_request\_us}}
+\Hypertarget{structUdsServer_a95cf0d66bd9adb5bf5661e192c2db491}\index{UdsServer@{UdsServer}!download\_active@{download\_active}}
+\index{download\_active@{download\_active}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_active}{download\_active}}
+{\footnotesize\ttfamily \label{structUdsServer_a95cf0d66bd9adb5bf5661e192c2db491} 
+bool Uds\+Server\+::download\+\_\+active}
+
+A Request\+Download is in progress. \Hypertarget{structUdsServer_aa07720bcff540ace646d8f6f9f7aadb4}\index{UdsServer@{UdsServer}!download\_address@{download\_address}}
+\index{download\_address@{download\_address}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_address}{download\_address}}
+{\footnotesize\ttfamily \label{structUdsServer_aa07720bcff540ace646d8f6f9f7aadb4} 
+uint32\+\_\+t Uds\+Server\+::download\+\_\+address}
+
+Target address of the first block. \Hypertarget{structUdsServer_ae3217067ea11a037d956969fd700522a}\index{UdsServer@{UdsServer}!download\_bytes@{download\_bytes}}
+\index{download\_bytes@{download\_bytes}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_bytes}{download\_bytes}}
+{\footnotesize\ttfamily \label{structUdsServer_ae3217067ea11a037d956969fd700522a} 
+uint32\+\_\+t Uds\+Server\+::download\+\_\+bytes}
+
+Bytes received so far. \Hypertarget{structUdsServer_a48da12f740d3d7a1bf9c1c79f9c3b7b3}\index{UdsServer@{UdsServer}!download\_max\_block@{download\_max\_block}}
+\index{download\_max\_block@{download\_max\_block}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_max\_block}{download\_max\_block}}
+{\footnotesize\ttfamily \label{structUdsServer_a48da12f740d3d7a1bf9c1c79f9c3b7b3} 
+uint8\+\_\+t Uds\+Server\+::download\+\_\+max\+\_\+block}
+
+Reported max\+Number\+Of\+Block\+Length (SID + seq + data). \Hypertarget{structUdsServer_acc708f47a0785269c409609eb3a5ca41}\index{UdsServer@{UdsServer}!download\_seq@{download\_seq}}
+\index{download\_seq@{download\_seq}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_seq}{download\_seq}}
+{\footnotesize\ttfamily \label{structUdsServer_acc708f47a0785269c409609eb3a5ca41} 
+uint8\+\_\+t Uds\+Server\+::download\+\_\+seq}
+
+Next expected block sequence counter. \Hypertarget{structUdsServer_aa8ee87f6a0988c6fb857d43b11f497e7}\index{UdsServer@{UdsServer}!download\_size@{download\_size}}
+\index{download\_size@{download\_size}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{download\_size}{download\_size}}
+{\footnotesize\ttfamily \label{structUdsServer_aa8ee87f6a0988c6fb857d43b11f497e7} 
+uint32\+\_\+t Uds\+Server\+::download\+\_\+size}
+
+Total bytes the download declares. \Hypertarget{structUdsServer_a774cedd86067929078977af2fadbcd79}\index{UdsServer@{UdsServer}!last\_request\_us@{last\_request\_us}}
 \index{last\_request\_us@{last\_request\_us}!UdsServer@{UdsServer}}
 \doxysubsubsection{\texorpdfstring{last\_request\_us}{last\_request\_us}}
 {\footnotesize\ttfamily \label{structUdsServer_a774cedd86067929078977af2fadbcd79} 
@@ -94,7 +156,49 @@ uint8\+\_\+t Uds\+Server\+::reset\+\_\+type}
 {\footnotesize\ttfamily \label{structUdsServer_ad1182067334a58d256963e61b91adecd} 
 uint8\+\_\+t Uds\+Server\+::response\mbox{[}\mbox{\hyperlink{uds_8h_af340deb274e5a528ed94d4e806ce4cad}{UDS\+\_\+\+MAX\+\_\+\+RESPONSE}}\mbox{]}}
 
-\Hypertarget{structUdsServer_a5d2e8012e9d6529aa909b4930a5a843e}\index{UdsServer@{UdsServer}!session@{session}}
+\Hypertarget{structUdsServer_a232bbacc0a17f554ede2e0686981a0c8}\index{UdsServer@{UdsServer}!security\_attempts@{security\_attempts}}
+\index{security\_attempts@{security\_attempts}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_attempts}{security\_attempts}}
+{\footnotesize\ttfamily \label{structUdsServer_a232bbacc0a17f554ede2e0686981a0c8} 
+uint8\+\_\+t Uds\+Server\+::security\+\_\+attempts}
+
+Failed keys since the last seed request or unlock. \Hypertarget{structUdsServer_a7ab11b28449b0c22373098a2e420083a}\index{UdsServer@{UdsServer}!security\_level@{security\_level}}
+\index{security\_level@{security\_level}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_level}{security\_level}}
+{\footnotesize\ttfamily \label{structUdsServer_a7ab11b28449b0c22373098a2e420083a} 
+uint8\+\_\+t Uds\+Server\+::security\+\_\+level}
+
+Unlocked security level (odd seed sub-\/function), 0 = locked. \Hypertarget{structUdsServer_a26ab956ae052d9c55c3edaed5d60f293}\index{UdsServer@{UdsServer}!security\_lockout\_us@{security\_lockout\_us}}
+\index{security\_lockout\_us@{security\_lockout\_us}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_lockout\_us}{security\_lockout\_us}}
+{\footnotesize\ttfamily \label{structUdsServer_a26ab956ae052d9c55c3edaed5d60f293} 
+uint64\+\_\+t Uds\+Server\+::security\+\_\+lockout\+\_\+us}
+
+Until when failed keys are blocked, 0 = not locked. \Hypertarget{structUdsServer_af55162b6140e886e37b479347ad3aade}\index{UdsServer@{UdsServer}!security\_seed@{security\_seed}}
+\index{security\_seed@{security\_seed}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_seed}{security\_seed}}
+{\footnotesize\ttfamily \label{structUdsServer_af55162b6140e886e37b479347ad3aade} 
+uint8\+\_\+t Uds\+Server\+::security\+\_\+seed\mbox{[}\mbox{\hyperlink{uds_8h_a2e470ebb502fa0ea45afb0b1ae199a73}{UDS\+\_\+\+MAX\+\_\+\+SEED}}\mbox{]}}
+
+\Hypertarget{structUdsServer_a36a44815833bf1b36a802127628ae8c5}\index{UdsServer@{UdsServer}!security\_seed\_length@{security\_seed\_length}}
+\index{security\_seed\_length@{security\_seed\_length}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_seed\_length}{security\_seed\_length}}
+{\footnotesize\ttfamily \label{structUdsServer_a36a44815833bf1b36a802127628ae8c5} 
+uint8\+\_\+t Uds\+Server\+::security\+\_\+seed\+\_\+length}
+
+\Hypertarget{structUdsServer_ab49576fe33ad564f61a022ceaaeff0a8}\index{UdsServer@{UdsServer}!security\_seed\_level@{security\_seed\_level}}
+\index{security\_seed\_level@{security\_seed\_level}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_seed\_level}{security\_seed\_level}}
+{\footnotesize\ttfamily \label{structUdsServer_ab49576fe33ad564f61a022ceaaeff0a8} 
+uint8\+\_\+t Uds\+Server\+::security\+\_\+seed\+\_\+level}
+
+Odd level the pending seed was issued for (send\+Key uses level + 1). \Hypertarget{structUdsServer_a386d6db401dd917d7633d7b131e06ac5}\index{UdsServer@{UdsServer}!security\_seed\_pending@{security\_seed\_pending}}
+\index{security\_seed\_pending@{security\_seed\_pending}!UdsServer@{UdsServer}}
+\doxysubsubsection{\texorpdfstring{security\_seed\_pending}{security\_seed\_pending}}
+{\footnotesize\ttfamily \label{structUdsServer_a386d6db401dd917d7633d7b131e06ac5} 
+bool Uds\+Server\+::security\+\_\+seed\+\_\+pending}
+
+A request\+Seed waits for its send\+Key. \Hypertarget{structUdsServer_a5d2e8012e9d6529aa909b4930a5a843e}\index{UdsServer@{UdsServer}!session@{session}}
 \index{session@{session}!UdsServer@{UdsServer}}
 \doxysubsubsection{\texorpdfstring{session}{session}}
 {\footnotesize\ttfamily \label{structUdsServer_a5d2e8012e9d6529aa909b4930a5a843e} 

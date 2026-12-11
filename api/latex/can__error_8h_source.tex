@@ -1,0 +1,57 @@
+\doxysection{can\+\_\+error.\+h}
+\hypertarget{can__error_8h_source}{}\label{can__error_8h_source}\index{libs/can/can\_error.h@{libs/can/can\_error.h}}
+\mbox{\hyperlink{can__error_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_CAN\_ERROR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_CAN\_ERROR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00033\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ CAN\_ERROR\_BUSOFF\_RECOVERY\_MS\_DEFAULT\ 1000u}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00041\ \ \ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851a82f59a5c7e9b15a5a36a5690ebca78ab}{CAN\_ERROR\_ACTIVE}}\ =\ 0,\ \ }
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851a69f2f1a5bb6e1abe4898069586701ef8}{CAN\_ERROR\_PASSIVE}}\ =\ 1,\ }
+\DoxyCodeLine{00043\ \ \ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851a4511d28d43ddbe02afe87c617ba9e22c}{CAN\_ERROR\_BUS\_OFF}}\ =\ 2\ \ }
+\DoxyCodeLine{00044\ \}\ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{CanErrorState}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00047\ \ \ uint16\_t\ \mbox{\hyperlink{structCanErrorCounters_affe15b264038e9a5b41a4fa6ca88f03e}{tec}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00048\ \ \ uint16\_t\ \mbox{\hyperlink{structCanErrorCounters_a72960643460875d374f51dbbcfe56b69}{rec}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ uint32\_t\ \mbox{\hyperlink{structCanErrorCounters_ab8a53b860591e1cb39273e7a58515c6d}{recovery\_ms}};\ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ uint64\_t\ \mbox{\hyperlink{structCanErrorCounters_a6021ce44b94ccb0371027eefb1400ff7}{busoff\_until\_ms}};\ }
+\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a60c7630b68ea79ccf46c528d77b6ce88}{can\_error\_init}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters,\ uint32\_t\ recovery\_ms);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a0d132be6733365c24bc3d3d232e32926}{can\_error\_tx\_success}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a864a9adedc3a35091fc2c7e78f657cfa}{can\_error\_tx\_error}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a8951047862860e2b8a5b14b56e86f5fb}{can\_error\_rx\_error}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00066\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a4967cd5cd6639ce6da2505ffcf524656}{can\_error\_rx\_success}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00072\ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{CanErrorState}}\ \mbox{\hyperlink{can__error_8h_af84c3ac4073990043e7eaf618c6c94ce}{can\_error\_state}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{can__error_8h_a527bd2e5c55b0349c6c80ea0a5c58f0c}{can\_error\_is\_bus\_off}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{can__error_8h_aa0d967b8566b07396941134f3282374b}{can\_error\_state\_name}}(\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{CanErrorState}}\ state);}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00081\ \mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{CanErrorState}}\ \mbox{\hyperlink{can__error_8h_a0dea44ae697b60b6436e994a7e73cdb5}{can\_error\_force\_bus\_off}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{can__error_8h_a0b2d9c10c0e1921332ea9cdc409cd1a0}{can\_error\_force\_recovery}}(\mbox{\hyperlink{structCanErrorCounters}{CanErrorCounters}}*\ counters);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00087\ \}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_CAN\_ERROR\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

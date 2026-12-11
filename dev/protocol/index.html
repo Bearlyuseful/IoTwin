@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -881,6 +881,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors and Automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../origin-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origin Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../electrical/" class="md-nav__link">
         
   
@@ -889,6 +945,34 @@
     
   
     Electrical Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -1356,7 +1440,7 @@ connected nodes and drops invalid lines.</p>
 </tr>
 <tr>
 <td><code>!status</code></td>
-<td>counters and active faults: <code>!status nodes=3 routed=120 dropped=4 ...</code></td>
+<td>counters and active faults: <code>!status nodes=3 routed=120 dropped=4 backpressure=0 ...</code> (<code>backpressure</code> = frames dropped because a client's 64 KiB send buffer was full; 0 with an older bus)</td>
 </tr>
 <tr>
 <td><code>!fault drop P [ID[/MASK]]</code>, <code>!fault delay MS [JITTER]</code>, <code>!fault silence MS</code>, <code>!fault seed N</code>, <code>!fault clear</code></td>
@@ -1395,10 +1479,16 @@ existing nodes (visualizer, <code>serial_bridge</code>) are not affected.</p>
 <td>current, supply voltage, duty, flags (<a href="../power/#lamp_status-0x101">Power</a>)</td>
 </tr>
 <tr>
+<td><code>111</code></td>
+<td><code>FAN_STATUS</code></td>
+<td><code>can_sim</code> (light ECU)</td>
+<td>motor current, supply voltage, speed %, flags (<a href="../power/#fan_status-0x111">Power</a>)</td>
+</tr>
+<tr>
 <td><code>200</code></td>
 <td><code>SWITCH_STATE</code></td>
-<td>Visualizer wall switch</td>
-<td><code>data[0]</code> bit 0: 1 = switch on</td>
+<td>Visualizer wall switch, NUCLEO gateway</td>
+<td><code>data[0]</code> bit 0: 1 = switch on; <code>data[2]</code>: event origin (0 = none, 1 = NUCLEO button, 2 = visualizer shortcut)</td>
 </tr>
 <tr>
 <td><code>201</code></td>
@@ -1406,10 +1496,32 @@ existing nodes (visualizer, <code>serial_bridge</code>) are not affected.</p>
 <td>Visualizer (mouse wheel)</td>
 <td><code>data[0]</code>: brightness 0..100 %</td>
 </tr>
+<tr>
+<td><code>202</code></td>
+<td><code>SENSOR_DATA</code></td>
+<td>Sensor node (<code>can_sensor</code>)</td>
+<td><code>data[0..1]</code>: ambient light 0..65535 lx (1 lx/bit); <code>data[2]</code> bit 0: sensor ok</td>
+</tr>
+<tr>
+<td><code>203</code></td>
+<td><code>SWITCH_FAN</code></td>
+<td>console <code>fan on\|off</code> (<code>can_sim</code>)</td>
+<td><code>data[0]</code> bit 0: 1 = fan on</td>
+</tr>
 </tbody>
 </table>
 <p>The ECU sends <code>LAMP_CMD</code> on every change and cyclically (default every
 500 ms), so a node that connects later learns the state within one cycle.</p>
+<p>The fan output (E3) is a second switched output with an inductive motor
+load: the console command <code>fan on|off</code> (or a <code>SWITCH_FAN</code> frame) commands
+it, <code>FAN_STATUS</code> reports current, speed and flags every 200 ms. A stalled
+rotor keeps the locked rotor current until the fan fuse blows
+(<a href="../power/#fan-motor-load-e3">Power</a>).</p>
+<p><code>SENSOR_DATA</code> is sent cyclically (200–500 ms) by the sensor node and feeds
+the automatic lamp mode of the ECU. Backwards compatibility: the ECU must
+tolerate missing or faulty sensor frames — if no valid <code>SENSOR_DATA</code> arrives
+within 5 s (or <code>SensorOk</code> = 0), the automatic mode keeps its fallback
+behaviour and manual <code>SWITCH_STATE</code>/<code>DIMMER_CMD</code> always win.</p>
 <h2 id="serial-side">Serial side<a class="headerlink" href="#serial-side" title="Permanent link">&para;</a></h2>
 <p>Microcontroller nodes are attached through <code>serial_bridge</code>, which speaks
 <strong>SLCAN</strong> (Lawicel) on the serial link and translates every frame 1:1 into the

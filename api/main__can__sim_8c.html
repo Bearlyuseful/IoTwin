@@ -94,7 +94,8 @@ $(function(){initNavTree('main__can__sim_8c.html','',''); });
 
 <p>can_sim: simulated light control ECU on the <a class="el" href="classIoTwin.html">IoTwin</a> CAN bus.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;pthread.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;dirent.h&gt;</code><br />
+<code>#include &lt;pthread.h&gt;</code><br />
 <code>#include &lt;signal.h&gt;</code><br />
 <code>#include &lt;stdatomic.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
@@ -102,7 +103,9 @@ $(function(){initNavTree('main__can__sim_8c.html','',''); });
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="can__bus_8h_source.html">can_bus.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="can__frame_8h_source.html">can_frame.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="can__error_8h_source.html">can_error.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="cli_8h_source.html">cli.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="component__params_8h_source.html">component_params.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="cycle__timer_8h_source.html">cycle_timer.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="light__ecu_8h_source.html">light_ecu.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="light__ecu__diag_8h_source.html">light_ecu_diag.h</a>&quot;</code><br />

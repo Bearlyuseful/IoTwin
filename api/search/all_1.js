@@ -21,5 +21,6 @@ var searchData=
   ['any_5fpayload_18',['any_payload',['../structFramePattern.html#a0f6a22b11f2fd701827c16667a9b3593',1,'FramePattern']]],
   ['apowersourceactor_19',['APowerSourceActor',['../classAPowerSourceActor.html',1,'APowerSourceActor'],['../classAPowerSourceActor.html#a3f6f8ae7c44cc508d9455343deb13448',1,'APowerSourceActor::APowerSourceActor()']]],
   ['applyelectrical_20',['ApplyElectrical',['../classIElectricalElement.html#a6bab038e29705a8fdac3960d7d2c229d',1,'IElectricalElement::ApplyElectrical()'],['../classAPowerSourceActor.html#ae8f9d1dbb1082c72ed8394fe8eb7f6a2',1,'APowerSourceActor::ApplyElectrical()']]],
-  ['awallswitchactor_21',['AWallSwitchActor',['../classAWallSwitchActor.html',1,'AWallSwitchActor'],['../classAWallSwitchActor.html#ae7bf8bdf7613a85b298ee7a54d8e6731',1,'AWallSwitchActor::AWallSwitchActor()']]]
+  ['auto_5fmode_21',['auto_mode',['../structLightEcu.html#a5ecdeb124ce1e0b8fc9af24ada703609',1,'LightEcu']]],
+  ['awallswitchactor_22',['AWallSwitchActor',['../classAWallSwitchActor.html',1,'AWallSwitchActor'],['../classAWallSwitchActor.html#ae7bf8bdf7613a85b298ee7a54d8e6731',1,'AWallSwitchActor::AWallSwitchActor()']]]
 ];

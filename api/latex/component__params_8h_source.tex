@@ -1,0 +1,43 @@
+\doxysection{component\+\_\+params.\+h}
+\hypertarget{component__params_8h_source}{}\label{component__params_8h_source}\index{apps/can\_sim/component\_params.h@{apps/can\_sim/component\_params.h}}
+\mbox{\hyperlink{component__params_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_COMPONENT\_PARAMS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_PARAMS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{power__path_8h}{power\_path.h}}"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00034\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ COMPONENT\_PATH\_MAX\ 512}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_LAMP\ "{}generic.lamp-\/12v-\/21w"{}}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_LAMP\_FUSE\ "{}generic.fuse-\/lamp-\/3a"{}}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_SWITCH\ "{}generic.hs-\/switch-\/12v"{}}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_FAN\ "{}generic.fan-\/12v"{}}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ IOTWIN\_COMPONENT\_FAN\_FUSE\ "{}generic.fuse-\/fan-\/40a2s"{}}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{component__params_8h_a33af7ca579a472c03a6982c7fd2e8d1d}{component\_params\_find\_file}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ component\_id,\ \textcolor{keywordtype}{char}*\ path\_out,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ path\_size,\ \textcolor{keywordtype}{char}*\ err,\ \textcolor{keywordtype}{size\_t}\ err\_size);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{component__params_8h_aeb35345b78d592301f0af70f0f9a4f4a}{component\_params\_apply\_fan}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ json\_path,\ \mbox{\hyperlink{structPowerPath}{PowerPath}}*\ path,\ \textcolor{keywordtype}{char}*\ err,\ \textcolor{keywordtype}{size\_t}\ err\_size);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{component__params_8h_aa3866dc271ebe17151c9d9ce51c32dd2}{component\_params\_apply\_fuse}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ json\_path,\ \mbox{\hyperlink{structPowerPath}{PowerPath}}*\ path,\ \textcolor{keywordtype}{char}*\ err,\ \textcolor{keywordtype}{size\_t}\ err\_size);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{component__params_8h_a0e0877065df6a438dcf98f6503414184}{component\_params\_apply\_lamp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ json\_path,\ \mbox{\hyperlink{structPowerPath}{PowerPath}}*\ path,\ \textcolor{keywordtype}{char}*\ err,\ \textcolor{keywordtype}{size\_t}\ err\_size);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{component__params_8h_acd329bced1534ce7c68439c160473f64}{component\_params\_apply\_switch}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ json\_path,\ \mbox{\hyperlink{structPowerPath}{PowerPath}}*\ path,\ \textcolor{keywordtype}{char}*\ err,\ \textcolor{keywordtype}{size\_t}\ err\_size);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00079\ \}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_COMPONENT\_PARAMS\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -141,6 +141,7 @@ Functions</h2></td></tr>
 <li>control commands "!name ecu", "!testbench on", "!status" and the fault injection of the medium: "!fault drop 10 200/7FF", "!fault delay 50 10", "!fault silence 2000", "!fault seed 1", "!fault clear"; the server answers the sender with "!ok", "!error ..." or "!status ...";</li>
 <li>test bench lines "@&lt;target&gt; &lt;command&gt;", forwarded only to nodes that sent "!testbench on" (e.g. can_sim executes "@ecu fault short on").</li>
 </ul>
+<p>Output to each client is buffered (64 KiB per client, drop-oldest on overflow), so a client that stops reading never blocks the others.</p>
 <p>The server is single threaded: call <a class="el" href="#af0c8b52525ef74ebf7f1ff95a6825277" title="Waits up to timeout_ms for network activity and processes it.">bus_server_poll()</a> in a loop. <a class="el" href="#aa3f74a060dbfd568d4019369650e9bbb" title="Port the server listens on (useful with port 0).">bus_server_port()</a>, <a class="el" href="#a27404fa633d7ead7fbb20ed610fa78a5" title="Number of currently connected clients.">bus_server_client_count()</a> and <a class="el" href="#a070d80b79cad3620cb1b1819f1106a49" title="Snapshot of the counters.">bus_server_get_stats()</a> may be called from other threads. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ad0847debb1fd581c6ce7344e734ce4ef" name="ad0847debb1fd581c6ce7344e734ce4ef"></a>

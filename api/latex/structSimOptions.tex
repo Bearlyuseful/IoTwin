@@ -19,6 +19,10 @@ bool \mbox{\hyperlink{structSimOptions_ab4ea81fde4f4dc3a31e96f63a95275af}{intera
 \item 
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSimOptions_ab2af3125f9e8cd3e872b3df579465e0f}{name}}
 \item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSimOptions_a1ced120395d31dc61111c68eec7ce948}{components\+\_\+dir}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structSimOptions_a1f746adbb8bec0d67c184d0020e585d6}{busoff\+\_\+recovery\+\_\+ms}}
+\item 
 \mbox{\hyperlink{structPalRtConfig}{Pal\+Rt\+Config}} \mbox{\hyperlink{structSimOptions_a32f338f93324bc9da622058f9d96c5b7}{rt}}
 \end{DoxyCompactItemize}
 
@@ -32,7 +36,19 @@ const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSimOptions_ab2af312
 {\footnotesize\ttfamily \label{structSimOptions_a07834e3cd07d5521e1e5a51b2bcf196f} 
 uint32\+\_\+t Sim\+Options\+::blink\+\_\+ms}
 
-\Hypertarget{structSimOptions_a42cb6f93b7fea410bff9cb8d2083d8f5}\index{SimOptions@{SimOptions}!cycle\_ms@{cycle\_ms}}
+\Hypertarget{structSimOptions_a1f746adbb8bec0d67c184d0020e585d6}\index{SimOptions@{SimOptions}!busoff\_recovery\_ms@{busoff\_recovery\_ms}}
+\index{busoff\_recovery\_ms@{busoff\_recovery\_ms}!SimOptions@{SimOptions}}
+\doxysubsubsection{\texorpdfstring{busoff\_recovery\_ms}{busoff\_recovery\_ms}}
+{\footnotesize\ttfamily \label{structSimOptions_a1f746adbb8bec0d67c184d0020e585d6} 
+uint32\+\_\+t Sim\+Options\+::busoff\+\_\+recovery\+\_\+ms}
+
+Bus-\/off recovery time of the error confinement (PLAN D). \Hypertarget{structSimOptions_a1ced120395d31dc61111c68eec7ce948}\index{SimOptions@{SimOptions}!components\_dir@{components\_dir}}
+\index{components\_dir@{components\_dir}!SimOptions@{SimOptions}}
+\doxysubsubsection{\texorpdfstring{components\_dir}{components\_dir}}
+{\footnotesize\ttfamily \label{structSimOptions_a1ced120395d31dc61111c68eec7ce948} 
+const char\texorpdfstring{$\ast$}{*} Sim\+Options\+::components\+\_\+dir}
+
+Component database for the power model parameters. \Hypertarget{structSimOptions_a42cb6f93b7fea410bff9cb8d2083d8f5}\index{SimOptions@{SimOptions}!cycle\_ms@{cycle\_ms}}
 \index{cycle\_ms@{cycle\_ms}!SimOptions@{SimOptions}}
 \doxysubsubsection{\texorpdfstring{cycle\_ms}{cycle\_ms}}
 {\footnotesize\ttfamily \label{structSimOptions_a42cb6f93b7fea410bff9cb8d2083d8f5} 

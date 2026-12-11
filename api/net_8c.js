@@ -14,6 +14,8 @@ var net_8c =
     [ "net_local_port", "net_8c.html#a4f3d2c6573d5b378fd3bbb06768efb6d", null ],
     [ "net_poll", "net_8c.html#a2b9beae339774515025e2613a5937cca", null ],
     [ "net_recv", "net_8c.html#ad3fc9c7449f5fb4e158856cecff1161f", null ],
+    [ "net_send", "net_8c.html#a014285527953edea6de242abf40425b3", null ],
     [ "net_send_all", "net_8c.html#aec6ff90c6613781c56b1f5877bf43691", null ],
-    [ "net_set_nonblocking", "net_8c.html#af639b53af266e50cfdcc203224c2f905", null ]
+    [ "net_set_nonblocking", "net_8c.html#af639b53af266e50cfdcc203224c2f905", null ],
+    [ "net_set_receive_buffer", "net_8c.html#a437f6c732189364bd421c3169887ebd5", null ]
 ];

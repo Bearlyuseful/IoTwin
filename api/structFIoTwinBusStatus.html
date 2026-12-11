@@ -109,6 +109,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a542622fa8a073a87c439cc2dbf9455fe" id="r_a542622fa8a073a87c439cc2dbf9455fe"><td class="memItemLeft" align="right" valign="top">int32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a542622fa8a073a87c439cc2dbf9455fe">Nodes</a> = 0</td></tr>
 <tr class="memitem:ac4ad466aa7adbc9753f730a735fa97ce" id="r_ac4ad466aa7adbc9753f730a735fa97ce"><td class="memItemLeft" align="right" valign="top">int64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4ad466aa7adbc9753f730a735fa97ce">FramesRouted</a> = 0</td></tr>
 <tr class="memitem:a6ed6b6651506e2f9a5a442353ed88f69" id="r_a6ed6b6651506e2f9a5a442353ed88f69"><td class="memItemLeft" align="right" valign="top">int64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ed6b6651506e2f9a5a442353ed88f69">FramesDropped</a> = 0</td></tr>
+<tr class="memitem:a694c2a518425f2c9dca65c5a19c11f94" id="r_a694c2a518425f2c9dca65c5a19c11f94"><td class="memItemLeft" align="right" valign="top">int64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a694c2a518425f2c9dca65c5a19c11f94">FramesBackpressureDropped</a> = 0</td></tr>
 <tr class="memitem:aad9cb259057fec2198dc25bf71519f1f" id="r_aad9cb259057fec2198dc25bf71519f1f"><td class="memItemLeft" align="right" valign="top">int64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad9cb259057fec2198dc25bf71519f1f">FramesDelayed</a> = 0</td></tr>
 <tr class="memitem:aa5d5f0eda642bb322f519f433e8b4d93" id="r_aa5d5f0eda642bb322f519f433e8b4d93"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5d5f0eda642bb322f519f433e8b4d93">DropPercent</a> = 0.0f</td></tr>
 <tr class="memitem:a5caf9f20d480648aa86b9be9b49c46da" id="r_a5caf9f20d480648aa86b9be9b49c46da"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5caf9f20d480648aa86b9be9b49c46da">bDropFiltered</a> = false</td></tr>
@@ -188,7 +189,7 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Parses "!status nodes=2 routed=10 dropped=0 delayed=0 drop=0.0% delay=0 jitter=0 silence=0". </p>
+<p>Parses "!status nodes=2 routed=10 dropped=0 backpressure=0 delayed=0 drop=0.0% delay=0 jitter=0 silence=0". </p>
 
 </div>
 </div>
@@ -248,6 +249,21 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a694c2a518425f2c9dca65c5a19c11f94" name="a694c2a518425f2c9dca65c5a19c11f94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a694c2a518425f2c9dca65c5a19c11f94">&#9670;&#160;</a></span>FramesBackpressureDropped</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64 FIoTwinBusStatus::FramesBackpressureDropped = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Frames dropped because a client stopped reading: the bus bounds every client's send buffer (64 KiB, drop-oldest) so one slow node cannot stall the others. 0 with an older bus that does not report it. </p>
 
 </div>
 </div>

@@ -41,22 +41,34 @@
 \DoxyCodeLine{00050\ protected:}
 \DoxyCodeLine{00051\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAGM__Simulation_a63c096f576a552986cab9913b73a964d}{HandleStartingNewPlayer\_Implementation}}(APlayerController*\ NewPlayer)\ override;}
 \DoxyCodeLine{00052\ }
-\DoxyCodeLine{00053\ private:}
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ SpawnDemoScene();}
-\DoxyCodeLine{00055\ \ \ \ \ AActor*\ SpawnBlock(UStaticMesh*\ Mesh,\ const\ FVector\&\ Location,\ const\ FVector\&\ Scale,\ const\ FLinearColor\&\ Color);}
-\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ AddLabel(AActor*\ LabelOwner,\ const\ FString\&\ Text,\ const\ FVector\&\ WorldLocation,\ \textcolor{keywordtype}{float}\ Size\ =\ 12.0f);}
-\DoxyCodeLine{00057\ }
-\DoxyCodeLine{00058\ \ \ \ \ UPROPERTY()}
-\DoxyCodeLine{00059\ \ \ \ \ TObjectPtr<UStaticMesh>\ CubeMesh;}
-\DoxyCodeLine{00060\ }
-\DoxyCodeLine{00061\ \ \ \ \ UPROPERTY()}
-\DoxyCodeLine{00062\ \ \ \ \ TObjectPtr<UStaticMesh>\ PlaneMesh;}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \ \ \ \ UPROPERTY()}
-\DoxyCodeLine{00065\ \ \ \ \ TObjectPtr<UMaterialInterface>\ ColorMaterial;}
-\DoxyCodeLine{00066\ }
-\DoxyCodeLine{00067\ \ \ \ \ UPROPERTY(Transient)}
-\DoxyCodeLine{00068\ \ \ \ \ TObjectPtr<ACameraActor>\ DemoCamera;}
-\DoxyCodeLine{00069\ \};}
+\DoxyCodeLine{00054\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAGM__Simulation_a5f8af5b51729ffa2ad7d658ff5ab38f7}{Tick}}(\textcolor{keywordtype}{float}\ DeltaTime)\ override;}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ private:}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ SpawnDemoScene();}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ SpawnScaledScene(int32\ Scale);}
+\DoxyCodeLine{00060\ \ \ \ \ AActor*\ SpawnBlock(UStaticMesh*\ Mesh,\ const\ FVector\&\ Location,\ const\ FVector\&\ Scale,\ const\ FLinearColor\&\ Color);}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ AddLabel(AActor*\ LabelOwner,\ const\ FString\&\ Text,\ const\ FVector\&\ WorldLocation,\ \textcolor{keywordtype}{float}\ Size\ =\ 12.0f);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ UPROPERTY()}
+\DoxyCodeLine{00064\ \ \ \ \ TObjectPtr<UStaticMesh>\ CubeMesh;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ UPROPERTY()}
+\DoxyCodeLine{00067\ \ \ \ \ TObjectPtr<UStaticMesh>\ PlaneMesh;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ UPROPERTY()}
+\DoxyCodeLine{00070\ \ \ \ \ TObjectPtr<UMaterialInterface>\ ColorMaterial;}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ UPROPERTY(Transient)}
+\DoxyCodeLine{00073\ \ \ \ \ TObjectPtr<ACameraActor>\ DemoCamera;}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ \ \ \ \ int32\ SceneScale\ =\ 1;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{float}\ StatsElapsed\ =\ 0.f;}
+\DoxyCodeLine{00078\ \ \ \ \ int32\ StatsFrames\ =\ 0;}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ -\/IoTwinQuitAfter=<s>:\ seconds\ of\ game\ time\ after\ which\ Tick\ requests\ exit.}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{float}\ QuitDelayAfter\ =\ 0.f;}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ Independent\ accumulators\ (StatsElapsed/StatsFrames\ are\ reset\ every\ 5\ s).}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{float}\ QuitElapsed\ =\ 0.f;}
+\DoxyCodeLine{00083\ \ \ \ \ int32\ TotalFrames\ =\ 0;}
+\DoxyCodeLine{00084\ \};}
 
 \end{DoxyCode}

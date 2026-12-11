@@ -17,26 +17,56 @@
 \item 
 \mbox{\hyperlink{structPowerReading}{Power\+Reading}} \mbox{\hyperlink{structLightEcuDiag_af7eca108d7de4382fc743cbf34e00803}{reading}}
 \item 
+\mbox{\hyperlink{structPowerPath}{Power\+Path}} \mbox{\hyperlink{structLightEcuDiag_aeeaa0bfa7414bc7217937f71b932d331}{fan}}
+\item 
+\mbox{\hyperlink{structPowerReading}{Power\+Reading}} \mbox{\hyperlink{structLightEcuDiag_a6d56fa5b2e1be5537c215f52252d6d48}{fan\+\_\+reading}}
+\item 
+bool \mbox{\hyperlink{structLightEcuDiag_a8876db052467b7170655c10e4239c81f}{fan\+\_\+on}}
+\item 
 uint8\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56}{faults}}
 \item 
 uint32\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a5c3d8cb270a1375b6fdd8a90021c7134}{resets}}
 \item 
 uint32\+\_\+t \mbox{\hyperlink{structLightEcuDiag_ac02b53ca62ca0e07bb03c6edf32f7ea5}{overcurrent\+\_\+ms}}
 \item 
+uint32\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a37c90688f00371d2610807d48d3ce48c}{fan\+\_\+stall\+\_\+ms}}
+\item 
 uint64\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a05c3375d853b9632945b6e5db0957d07}{last\+\_\+step\+\_\+ms}}
 \item 
 uint64\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1}{last\+\_\+status\+\_\+ms}}
 \item 
+uint64\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a6100ebac506b25d0e8f6584a8d721982}{last\+\_\+fan\+\_\+status\+\_\+ms}}
+\item 
 bool \mbox{\hyperlink{structLightEcuDiag_aee9b402b74e179a1df408323ded79f4f}{stepped}}
 \item 
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4}{software\+\_\+version}}
+\item 
+bool \mbox{\hyperlink{structLightEcuDiag_a73ad3e6463bd9d9a603b94e22075c60c}{selftest\+\_\+run}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structLightEcuDiag_ad643e5989f1b264306a8eb3d5b8277b4}{selftest\+\_\+status}} \mbox{[}4\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structLightEcuDiag_a9af884cfd01cd34084639c7c7591a4c1}{download\+\_\+image}} \mbox{[}\mbox{\hyperlink{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b}{LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+SIZE}}\mbox{]}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structLightEcuDiag_abd7ad80f991257aa443c1e91f3235e8e}{downloaded\+\_\+bytes}}
 \end{DoxyCompactItemize}
 
 
 \label{doc-variable-members}
 \Hypertarget{structLightEcuDiag_doc-variable-members}
 \doxysubsection{Member Data Documentation}
-\Hypertarget{structLightEcuDiag_adb9d2e5625de28ed4c88543ab5c549ee}\index{LightEcuDiag@{LightEcuDiag}!dtcs@{dtcs}}
+\Hypertarget{structLightEcuDiag_a9af884cfd01cd34084639c7c7591a4c1}\index{LightEcuDiag@{LightEcuDiag}!download\_image@{download\_image}}
+\index{download\_image@{download\_image}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{download\_image}{download\_image}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a9af884cfd01cd34084639c7c7591a4c1} 
+uint8\+\_\+t Light\+Ecu\+Diag\+::download\+\_\+image\mbox{[}\mbox{\hyperlink{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b}{LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+SIZE}}\mbox{]}}
+
+RAM image of the last download. \Hypertarget{structLightEcuDiag_abd7ad80f991257aa443c1e91f3235e8e}\index{LightEcuDiag@{LightEcuDiag}!downloaded\_bytes@{downloaded\_bytes}}
+\index{downloaded\_bytes@{downloaded\_bytes}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{downloaded\_bytes}{downloaded\_bytes}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_abd7ad80f991257aa443c1e91f3235e8e} 
+uint32\+\_\+t Light\+Ecu\+Diag\+::downloaded\+\_\+bytes}
+
+Bytes of the last completed download. \Hypertarget{structLightEcuDiag_adb9d2e5625de28ed4c88543ab5c549ee}\index{LightEcuDiag@{LightEcuDiag}!dtcs@{dtcs}}
 \index{dtcs@{dtcs}!LightEcuDiag@{LightEcuDiag}}
 \doxysubsubsection{\texorpdfstring{dtcs}{dtcs}}
 {\footnotesize\ttfamily \label{structLightEcuDiag_adb9d2e5625de28ed4c88543ab5c549ee} 
@@ -48,13 +78,43 @@ const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLightEcuDiag_a7f2ef
 {\footnotesize\ttfamily \label{structLightEcuDiag_aa8396abc1905a2aa797884f736724168} 
 \mbox{\hyperlink{structLightEcu}{Light\+Ecu}}\texorpdfstring{$\ast$}{*} Light\+Ecu\+Diag\+::ecu}
 
-\Hypertarget{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56}\index{LightEcuDiag@{LightEcuDiag}!faults@{faults}}
+\Hypertarget{structLightEcuDiag_aeeaa0bfa7414bc7217937f71b932d331}\index{LightEcuDiag@{LightEcuDiag}!fan@{fan}}
+\index{fan@{fan}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{fan}{fan}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_aeeaa0bfa7414bc7217937f71b932d331} 
+\mbox{\hyperlink{structPowerPath}{Power\+Path}} Light\+Ecu\+Diag\+::fan}
+
+Second output\+: the 12 V fan motor (E3). \Hypertarget{structLightEcuDiag_a8876db052467b7170655c10e4239c81f}\index{LightEcuDiag@{LightEcuDiag}!fan\_on@{fan\_on}}
+\index{fan\_on@{fan\_on}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{fan\_on}{fan\_on}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a8876db052467b7170655c10e4239c81f} 
+bool Light\+Ecu\+Diag\+::fan\+\_\+on}
+
+Fan commanded on (SWITCH\+\_\+\+FAN). \Hypertarget{structLightEcuDiag_a6d56fa5b2e1be5537c215f52252d6d48}\index{LightEcuDiag@{LightEcuDiag}!fan\_reading@{fan\_reading}}
+\index{fan\_reading@{fan\_reading}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{fan\_reading}{fan\_reading}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a6d56fa5b2e1be5537c215f52252d6d48} 
+\mbox{\hyperlink{structPowerReading}{Power\+Reading}} Light\+Ecu\+Diag\+::fan\+\_\+reading}
+
+Last result of the fan model. \Hypertarget{structLightEcuDiag_a37c90688f00371d2610807d48d3ce48c}\index{LightEcuDiag@{LightEcuDiag}!fan\_stall\_ms@{fan\_stall\_ms}}
+\index{fan\_stall\_ms@{fan\_stall\_ms}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{fan\_stall\_ms}{fan\_stall\_ms}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a37c90688f00371d2610807d48d3ce48c} 
+uint32\+\_\+t Light\+Ecu\+Diag\+::fan\+\_\+stall\+\_\+ms}
+
+Time the fan rotor has stood while commanded on. \Hypertarget{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56}\index{LightEcuDiag@{LightEcuDiag}!faults@{faults}}
 \index{faults@{faults}!LightEcuDiag@{LightEcuDiag}}
 \doxysubsubsection{\texorpdfstring{faults}{faults}}
 {\footnotesize\ttfamily \label{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56} 
 uint8\+\_\+t Light\+Ecu\+Diag\+::faults}
 
-Active \doxylink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{Light\+Ecu\+Fault} bits. \Hypertarget{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1}\index{LightEcuDiag@{LightEcuDiag}!last\_status\_ms@{last\_status\_ms}}
+Active \doxylink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{Light\+Ecu\+Fault} bits. \Hypertarget{structLightEcuDiag_a6100ebac506b25d0e8f6584a8d721982}\index{LightEcuDiag@{LightEcuDiag}!last\_fan\_status\_ms@{last\_fan\_status\_ms}}
+\index{last\_fan\_status\_ms@{last\_fan\_status\_ms}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{last\_fan\_status\_ms}{last\_fan\_status\_ms}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a6100ebac506b25d0e8f6584a8d721982} 
+uint64\+\_\+t Light\+Ecu\+Diag\+::last\+\_\+fan\+\_\+status\+\_\+ms}
+
+\Hypertarget{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1}\index{LightEcuDiag@{LightEcuDiag}!last\_status\_ms@{last\_status\_ms}}
 \index{last\_status\_ms@{last\_status\_ms}!LightEcuDiag@{LightEcuDiag}}
 \doxysubsubsection{\texorpdfstring{last\_status\_ms}{last\_status\_ms}}
 {\footnotesize\ttfamily \label{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1} 
@@ -90,7 +150,19 @@ Last result of the electrical model. \Hypertarget{structLightEcuDiag_a5c3d8cb270
 {\footnotesize\ttfamily \label{structLightEcuDiag_a5c3d8cb270a1375b6fdd8a90021c7134} 
 uint32\+\_\+t Light\+Ecu\+Diag\+::resets}
 
-ECUReset requests executed. \Hypertarget{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4}\index{LightEcuDiag@{LightEcuDiag}!software\_version@{software\_version}}
+ECUReset requests executed. \Hypertarget{structLightEcuDiag_a73ad3e6463bd9d9a603b94e22075c60c}\index{LightEcuDiag@{LightEcuDiag}!selftest\_run@{selftest\_run}}
+\index{selftest\_run@{selftest\_run}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{selftest\_run}{selftest\_run}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_a73ad3e6463bd9d9a603b94e22075c60c} 
+bool Light\+Ecu\+Diag\+::selftest\+\_\+run}
+
+LIGHT\+\_\+\+ECU\+\_\+\+ROUTINE\+\_\+\+SELF\+\_\+\+TEST was started and not stopped. \Hypertarget{structLightEcuDiag_ad643e5989f1b264306a8eb3d5b8277b4}\index{LightEcuDiag@{LightEcuDiag}!selftest\_status@{selftest\_status}}
+\index{selftest\_status@{selftest\_status}!LightEcuDiag@{LightEcuDiag}}
+\doxysubsubsection{\texorpdfstring{selftest\_status}{selftest\_status}}
+{\footnotesize\ttfamily \label{structLightEcuDiag_ad643e5989f1b264306a8eb3d5b8277b4} 
+uint8\+\_\+t Light\+Ecu\+Diag\+::selftest\+\_\+status\mbox{[}4\mbox{]}}
+
+Saved status\+Record of the last self-\/test start. \Hypertarget{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4}\index{LightEcuDiag@{LightEcuDiag}!software\_version@{software\_version}}
 \index{software\_version@{software\_version}!LightEcuDiag@{LightEcuDiag}}
 \doxysubsubsection{\texorpdfstring{software\_version}{software\_version}}
 {\footnotesize\ttfamily \label{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4} 

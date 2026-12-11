@@ -10,6 +10,8 @@ var net_8h =
     [ "NET_RECV_CLOSED", "net_8h.html#aecd11948b2d2007153ce7938f4822e16", null ],
     [ "NET_RECV_ERROR", "net_8h.html#a144985aa24b48a6163301b25eebf7cdf", null ],
     [ "NET_RECV_WOULD_BLOCK", "net_8h.html#ad0d31dc8ab290a6630fe9f57bd08351c", null ],
+    [ "NET_SEND_ERROR", "net_8h.html#a99467d6c99dc7999fb2e8730c96b56ad", null ],
+    [ "NET_SEND_WOULD_BLOCK", "net_8h.html#aed4016798e1d2cc20744398b38e43ac7", null ],
     [ "net_socket_t", "net_8h.html#ac55f128edf45073869b140a7daf019ce", null ],
     [ "net_accept", "net_8h.html#ae0ba5046f8b13ff3619ce546bebc827b", null ],
     [ "net_cleanup", "net_8h.html#a80e1786701da5f7d8ec92ef997909106", null ],
@@ -21,6 +23,8 @@ var net_8h =
     [ "net_local_port", "net_8h.html#a4f3d2c6573d5b378fd3bbb06768efb6d", null ],
     [ "net_poll", "net_8h.html#a2b9beae339774515025e2613a5937cca", null ],
     [ "net_recv", "net_8h.html#ad3fc9c7449f5fb4e158856cecff1161f", null ],
+    [ "net_send", "net_8h.html#a014285527953edea6de242abf40425b3", null ],
     [ "net_send_all", "net_8h.html#aec6ff90c6613781c56b1f5877bf43691", null ],
-    [ "net_set_nonblocking", "net_8h.html#af639b53af266e50cfdcc203224c2f905", null ]
+    [ "net_set_nonblocking", "net_8h.html#af639b53af266e50cfdcc203224c2f905", null ],
+    [ "net_set_receive_buffer", "net_8h.html#a437f6c732189364bd421c3169887ebd5", null ]
 ];

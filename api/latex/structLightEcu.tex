@@ -31,6 +31,20 @@ uint64\+\_\+t \mbox{\hyperlink{structLightEcu_a20c6979600f3bcb2eb7f0faafbd85dd5}
 bool \mbox{\hyperlink{structLightEcu_a7712dea6d676285b53546cce940e143f}{dirty}}
 \item 
 bool \mbox{\hyperlink{structLightEcu_a2daad4c84d5329da21825b09a8b86ec0}{started}}
+\item 
+bool \mbox{\hyperlink{structLightEcu_a5ecdeb124ce1e0b8fc9af24ada703609}{auto\+\_\+mode}}
+\item 
+bool \mbox{\hyperlink{structLightEcu_ad8256c172814bbb0e158a666294d4691}{sensor\+\_\+ok}}
+\item 
+bool \mbox{\hyperlink{structLightEcu_a10c225d83e7f566919d6340973c9e509}{sensor\+\_\+rx\+\_\+pending}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structLightEcu_a1521982a750a9b66464f488568029ff3}{lux}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structLightEcu_a158a640c59a8018bc6b2fa1132f59ef5}{last\+\_\+sensor\+\_\+rx\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structLightEcu_a0163121008dc2d9d88b84ca7b51797c1}{lux\+\_\+on\+\_\+threshold}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structLightEcu_a711b271891bb052605f9303d82524540}{lux\+\_\+off\+\_\+threshold}}
 \end{DoxyCompactItemize}
 
 
@@ -40,7 +54,13 @@ ECU state.
 \label{doc-variable-members}
 \Hypertarget{structLightEcu_doc-variable-members}
 \doxysubsection{Member Data Documentation}
-\Hypertarget{structLightEcu_a03303065311638e2df54c46092d30864}\index{LightEcu@{LightEcu}!blink\_period\_ms@{blink\_period\_ms}}
+\Hypertarget{structLightEcu_a5ecdeb124ce1e0b8fc9af24ada703609}\index{LightEcu@{LightEcu}!auto\_mode@{auto\_mode}}
+\index{auto\_mode@{auto\_mode}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{auto\_mode}{auto\_mode}}
+{\footnotesize\ttfamily \label{structLightEcu_a5ecdeb124ce1e0b8fc9af24ada703609} 
+bool Light\+Ecu\+::auto\+\_\+mode}
+
+Automatic light control (E2). \Hypertarget{structLightEcu_a03303065311638e2df54c46092d30864}\index{LightEcu@{LightEcu}!blink\_period\_ms@{blink\_period\_ms}}
 \index{blink\_period\_ms@{blink\_period\_ms}!LightEcu@{LightEcu}}
 \doxysubsubsection{\texorpdfstring{blink\_period\_ms}{blink\_period\_ms}}
 {\footnotesize\ttfamily \label{structLightEcu_a03303065311638e2df54c46092d30864} 
@@ -70,7 +90,13 @@ Commanded lamp state. \Hypertarget{structLightEcu_a586b43ec34ea02c87c55bd5a72ccf
 {\footnotesize\ttfamily \label{structLightEcu_a586b43ec34ea02c87c55bd5a72ccf5e0} 
 uint64\+\_\+t Light\+Ecu\+::last\+\_\+send\+\_\+ms}
 
-Time of the last LAMP\+\_\+\+CMD. \Hypertarget{structLightEcu_a20c6979600f3bcb2eb7f0faafbd85dd5}\index{LightEcu@{LightEcu}!last\_toggle\_ms@{last\_toggle\_ms}}
+Time of the last LAMP\+\_\+\+CMD. \Hypertarget{structLightEcu_a158a640c59a8018bc6b2fa1132f59ef5}\index{LightEcu@{LightEcu}!last\_sensor\_rx\_ms@{last\_sensor\_rx\_ms}}
+\index{last\_sensor\_rx\_ms@{last\_sensor\_rx\_ms}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{last\_sensor\_rx\_ms}{last\_sensor\_rx\_ms}}
+{\footnotesize\ttfamily \label{structLightEcu_a158a640c59a8018bc6b2fa1132f59ef5} 
+uint64\+\_\+t Light\+Ecu\+::last\+\_\+sensor\+\_\+rx\+\_\+ms}
+
+Time the last valid SENSOR\+\_\+\+DATA frame was applied. \Hypertarget{structLightEcu_a20c6979600f3bcb2eb7f0faafbd85dd5}\index{LightEcu@{LightEcu}!last\_toggle\_ms@{last\_toggle\_ms}}
 \index{last\_toggle\_ms@{last\_toggle\_ms}!LightEcu@{LightEcu}}
 \doxysubsubsection{\texorpdfstring{last\_toggle\_ms}{last\_toggle\_ms}}
 {\footnotesize\ttfamily \label{structLightEcu_a20c6979600f3bcb2eb7f0faafbd85dd5} 
@@ -82,13 +108,43 @@ Time of the last blink toggle. \Hypertarget{structLightEcu_abd7e04b57a01f8aa014c
 {\footnotesize\ttfamily \label{structLightEcu_abd7e04b57a01f8aa014cdaa8d78fb682} 
 uint8\+\_\+t Light\+Ecu\+::level}
 
-Brightness 0..100 \% (PWM duty of the output). \Hypertarget{structLightEcu_a5de29a874ebf7f6f7ed198f13df44be6}\index{LightEcu@{LightEcu}!output\_inhibit@{output\_inhibit}}
+Brightness 0..100 \% (PWM duty of the output). \Hypertarget{structLightEcu_a1521982a750a9b66464f488568029ff3}\index{LightEcu@{LightEcu}!lux@{lux}}
+\index{lux@{lux}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{lux}{lux}}
+{\footnotesize\ttfamily \label{structLightEcu_a1521982a750a9b66464f488568029ff3} 
+uint16\+\_\+t Light\+Ecu\+::lux}
+
+Last valid ambient light in lx. \Hypertarget{structLightEcu_a711b271891bb052605f9303d82524540}\index{LightEcu@{LightEcu}!lux\_off\_threshold@{lux\_off\_threshold}}
+\index{lux\_off\_threshold@{lux\_off\_threshold}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{lux\_off\_threshold}{lux\_off\_threshold}}
+{\footnotesize\ttfamily \label{structLightEcu_a711b271891bb052605f9303d82524540} 
+uint32\+\_\+t Light\+Ecu\+::lux\+\_\+off\+\_\+threshold}
+
+Lamp off above this lux (auto mode). \Hypertarget{structLightEcu_a0163121008dc2d9d88b84ca7b51797c1}\index{LightEcu@{LightEcu}!lux\_on\_threshold@{lux\_on\_threshold}}
+\index{lux\_on\_threshold@{lux\_on\_threshold}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{lux\_on\_threshold}{lux\_on\_threshold}}
+{\footnotesize\ttfamily \label{structLightEcu_a0163121008dc2d9d88b84ca7b51797c1} 
+uint32\+\_\+t Light\+Ecu\+::lux\+\_\+on\+\_\+threshold}
+
+Lamp on below this lux (auto mode). \Hypertarget{structLightEcu_a5de29a874ebf7f6f7ed198f13df44be6}\index{LightEcu@{LightEcu}!output\_inhibit@{output\_inhibit}}
 \index{output\_inhibit@{output\_inhibit}!LightEcu@{LightEcu}}
 \doxysubsubsection{\texorpdfstring{output\_inhibit}{output\_inhibit}}
 {\footnotesize\ttfamily \label{structLightEcu_a5de29a874ebf7f6f7ed198f13df44be6} 
 bool Light\+Ecu\+::output\+\_\+inhibit}
 
-Output switched off by a protection (e.\+g. short circuit). \Hypertarget{structLightEcu_a2daad4c84d5329da21825b09a8b86ec0}\index{LightEcu@{LightEcu}!started@{started}}
+Output switched off by a protection (e.\+g. short circuit). \Hypertarget{structLightEcu_ad8256c172814bbb0e158a666294d4691}\index{LightEcu@{LightEcu}!sensor\_ok@{sensor\_ok}}
+\index{sensor\_ok@{sensor\_ok}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{sensor\_ok}{sensor\_ok}}
+{\footnotesize\ttfamily \label{structLightEcu_ad8256c172814bbb0e158a666294d4691} 
+bool Light\+Ecu\+::sensor\+\_\+ok}
+
+Last SENSOR\+\_\+\+DATA frame was valid and not timed out. \Hypertarget{structLightEcu_a10c225d83e7f566919d6340973c9e509}\index{LightEcu@{LightEcu}!sensor\_rx\_pending@{sensor\_rx\_pending}}
+\index{sensor\_rx\_pending@{sensor\_rx\_pending}!LightEcu@{LightEcu}}
+\doxysubsubsection{\texorpdfstring{sensor\_rx\_pending}{sensor\_rx\_pending}}
+{\footnotesize\ttfamily \label{structLightEcu_a10c225d83e7f566919d6340973c9e509} 
+bool Light\+Ecu\+::sensor\+\_\+rx\+\_\+pending}
+
+A SENSOR\+\_\+\+DATA frame arrived since the last step. \Hypertarget{structLightEcu_a2daad4c84d5329da21825b09a8b86ec0}\index{LightEcu@{LightEcu}!started@{started}}
 \index{started@{started}!LightEcu@{LightEcu}}
 \doxysubsubsection{\texorpdfstring{started}{started}}
 {\footnotesize\ttfamily \label{structLightEcu_a2daad4c84d5329da21825b09a8b86ec0} 

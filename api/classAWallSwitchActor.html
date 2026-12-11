@@ -113,7 +113,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ab2719744ed2dd21c5bddb714ad1c33ef" id="r_ab2719744ed2dd21c5bddb714ad1c33ef"><td class="memItemLeft" align="right" valign="top">UStaticMeshComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2719744ed2dd21c5bddb714ad1c33ef">Plate</a></td></tr>
 <tr class="memitem:aab75951279166ce04591136c18973e26" id="r_aab75951279166ce04591136c18973e26"><td class="memItemLeft" align="right" valign="top">UStaticMeshComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab75951279166ce04591136c18973e26">Rocker</a></td></tr>
 <tr class="memitem:a4720137c5b03e98a8cc5a372d96a5a2d" id="r_a4720137c5b03e98a8cc5a372d96a5a2d"><td class="memItemLeft" align="right" valign="top">UCanSignalComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4720137c5b03e98a8cc5a372d96a5a2d">Signal</a></td></tr>
+<tr class="memitem:a2581682478b79ea9c00337431c4529b0" id="r_a2581682478b79ea9c00337431c4529b0"><td class="memItemLeft" align="right" valign="top">UCanByteSignalComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2581682478b79ea9c00337431c4529b0">OriginSignal</a></td></tr>
 <tr class="memitem:a5b9173a09e2386223c48f07c742636d2" id="r_a5b9173a09e2386223c48f07c742636d2"><td class="memItemLeft" align="right" valign="top">TObjectPtr&lt; UMaterialInterface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b9173a09e2386223c48f07c742636d2">BaseMaterial</a></td></tr>
+<tr class="memitem:a2ddbda52b977ec40795246a7f79164cf" id="r_a2ddbda52b977ec40795246a7f79164cf"><td class="memItemLeft" align="right" valign="top">uint8&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ddbda52b977ec40795246a7f79164cf">Origin</a> = 0x01</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -237,6 +239,36 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Material with a "Color" vector parameter used for plate and rocker. </p>
+
+</div>
+</div>
+<a id="a2ddbda52b977ec40795246a7f79164cf" name="a2ddbda52b977ec40795246a7f79164cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ddbda52b977ec40795246a7f79164cf">&#9670;&#160;</a></span>Origin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8 AWallSwitchActor::Origin = 0x01</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The origin of the switch event: 0x01 for Nucleo board, 0x02 for shortcuts. </p>
+
+</div>
+</div>
+<a id="a2581682478b79ea9c00337431c4529b0" name="a2581682478b79ea9c00337431c4529b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2581682478b79ea9c00337431c4529b0">&#9670;&#160;</a></span>OriginSignal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UCanByteSignalComponent* AWallSwitchActor::OriginSignal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The CAN signal that reports the switch event origin. </p>
 
 </div>
 </div>

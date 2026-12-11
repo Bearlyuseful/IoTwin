@@ -99,7 +99,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ae79e748e17a4dce850888ef4cdf73604" id="r_ae79e748e17a4dce850888ef4cdf73604"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae79e748e17a4dce850888ef4cdf73604">power_path_init</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
 <tr class="memdesc:ae79e748e17a4dce850888ef4cdf73604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defaults of the light demo: 12.6 V battery with 50 mOhm, 3 A slow fuse (melting 40 A^2 s), 15 A current limit with 100 ms restart, 20 mOhm wire, 21 W / 12 V bulb.  <br /></td></tr>
 <tr class="memitem:a8c6fd7bd38a466f64a20287187fefe55" id="r_a8c6fd7bd38a466f64a20287187fefe55"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c6fd7bd38a466f64a20287187fefe55">power_path_nominal_current</a> (const <a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
-<tr class="memdesc:a8c6fd7bd38a466f64a20287187fefe55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nominal on-current of the load at the rated voltage (P / U).  <br /></td></tr>
+<tr class="memdesc:a8c6fd7bd38a466f64a20287187fefe55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nominal on-current of the load: P / U for the resistive load, the running current at the present supply voltage for the motor.  <br /></td></tr>
+<tr class="memitem:a198946036acd1e6c49cb3e1e3c99ffc6" id="r_a198946036acd1e6c49cb3e1e3c99ffc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a198946036acd1e6c49cb3e1e3c99ffc6">power_path_init_motor</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
+<tr class="memdesc:a198946036acd1e6c49cb3e1e3c99ffc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defaults of the fan demo (E3): same supply, fuse and switch as the light demo, but an inductive 12 V fan as the load (winding 1.68 Ohm, back-EMF 10.08 V at nominal speed, mechanical time constant 1 s). Locked rotor about 7.2 A (5 x the running current of 1.44 A), the fuse survives a normal start and blows after about 1 s of stall.  <br /></td></tr>
 <tr class="memitem:a0baf3d5fc81e1ba24e010370178ae8f8" id="r_a0baf3d5fc81e1ba24e010370178ae8f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0baf3d5fc81e1ba24e010370178ae8f8">power_path_replace_fuse</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
 <tr class="memdesc:a0baf3d5fc81e1ba24e010370178ae8f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces a blown fuse (cold).  <br /></td></tr>
 <tr class="memitem:a81be6b784de6a6a4e1acd1813772b553" id="r_a81be6b784de6a6a4e1acd1813772b553"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81be6b784de6a6a4e1acd1813772b553">power_path_step</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path, bool on, double duty, uint32_t dt_ms, <a class="el" href="structPowerReading.html">PowerReading</a> *reading)</td></tr>
@@ -125,6 +127,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a198946036acd1e6c49cb3e1e3c99ffc6" name="a198946036acd1e6c49cb3e1e3c99ffc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a198946036acd1e6c49cb3e1e3c99ffc6">&#9670;&#160;</a></span>power_path_init_motor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void power_path_init_motor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPowerPath.html">PowerPath</a> *</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Defaults of the fan demo (E3): same supply, fuse and switch as the light demo, but an inductive 12 V fan as the load (winding 1.68 Ohm, back-EMF 10.08 V at nominal speed, mechanical time constant 1 s). Locked rotor about 7.2 A (5 x the running current of 1.44 A), the fuse survives a normal start and blows after about 1 s of stall. </p>
+
+</div>
+</div>
 <a id="a8c6fd7bd38a466f64a20287187fefe55" name="a8c6fd7bd38a466f64a20287187fefe55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8c6fd7bd38a466f64a20287187fefe55">&#9670;&#160;</a></span>power_path_nominal_current()</h2>
 
@@ -140,7 +161,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Nominal on-current of the load at the rated voltage (P / U). </p>
+<p>Nominal on-current of the load: P / U for the resistive load, the running current at the present supply voltage for the motor. </p>
 
 </div>
 </div>

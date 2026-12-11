@@ -41,6 +41,8 @@ FString \mbox{\hyperlink{classUIoTwinSchematicSubsystem_a180dc3f13a6548d64d0492d
 \item 
 FString \mbox{\hyperlink{classUIoTwinSchematicSubsystem_a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8}{Guess\+Producer}} (const FString \&Message\+Name, bool b\+Sent\+By\+This\+Node) const
 \item 
+const \mbox{\hyperlink{structFSchematicSensorState}{FSchematic\+Sensor\+State}} \& \mbox{\hyperlink{classUIoTwinSchematicSubsystem_a8cbf3f9e813d7716090bde74ebc2f263}{Get\+Sensor\+State}} () const
+\item 
 TArray$<$ FString $>$ \mbox{\hyperlink{classUIoTwinSchematicSubsystem_a797fe1205691b7e4f6cb0e117e6e5ef2}{Get\+Consumers}} (const FString \&Message\+Name, const FString \&Producer) const
 \item 
 void \mbox{\hyperlink{classUIoTwinSchematicSubsystem_ae7355f2f9e649ef09870a29d907fbf2b}{Record\+Frame}} (const \mbox{\hyperlink{structFCanFrame}{FCan\+Frame}} \&Frame, bool b\+Sent\+By\+This\+Node, double Now)
@@ -156,7 +158,13 @@ const TArray$<$ \mbox{\hyperlink{structFSchematicLogEntry}{FSchematic\+Log\+Entr
 {\footnotesize\ttfamily \label{classUIoTwinSchematicSubsystem_a41b5afdcf09124861aa7f7d8c25ad464} 
 const TArray$<$ \mbox{\hyperlink{structFSchematicPulse}{FSchematic\+Pulse}} $>$ \& UIo\+Twin\+Schematic\+Subsystem\+::\+Get\+Pulses (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classUIoTwinSchematicSubsystem_abb860dee7abbbcb764dcf122555b024a}\index{UIoTwinSchematicSubsystem@{UIoTwinSchematicSubsystem}!GetSystem@{GetSystem}}
+\Hypertarget{classUIoTwinSchematicSubsystem_a8cbf3f9e813d7716090bde74ebc2f263}\index{UIoTwinSchematicSubsystem@{UIoTwinSchematicSubsystem}!GetSensorState@{GetSensorState}}
+\index{GetSensorState@{GetSensorState}!UIoTwinSchematicSubsystem@{UIoTwinSchematicSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetSensorState()}{GetSensorState()}}
+{\footnotesize\ttfamily \label{classUIoTwinSchematicSubsystem_a8cbf3f9e813d7716090bde74ebc2f263} 
+const \mbox{\hyperlink{structFSchematicSensorState}{FSchematic\+Sensor\+State}} \& UIo\+Twin\+Schematic\+Subsystem\+::\+Get\+Sensor\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Last SENSOR\+\_\+\+DATA values for the HUD; b\+Valid is false until the first sensor frame. \Hypertarget{classUIoTwinSchematicSubsystem_abb860dee7abbbcb764dcf122555b024a}\index{UIoTwinSchematicSubsystem@{UIoTwinSchematicSubsystem}!GetSystem@{GetSystem}}
 \index{GetSystem@{GetSystem}!UIoTwinSchematicSubsystem@{UIoTwinSchematicSubsystem}}
 \doxysubsubsection{\texorpdfstring{GetSystem()}{GetSystem()}}
 {\footnotesize\ttfamily \label{classUIoTwinSchematicSubsystem_abb860dee7abbbcb764dcf122555b024a} 

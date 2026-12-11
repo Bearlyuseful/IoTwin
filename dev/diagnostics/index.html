@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -774,6 +774,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#securityaccess-27-and-routinecontrol-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SecurityAccess (27) and RoutineControl (31)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firmware-download-343637" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware download (34/36/37)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -909,6 +937,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors and Automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../origin-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origin Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../electrical/" class="md-nav__link">
         
   
@@ -917,6 +1001,34 @@
     
   
     Electrical Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -1336,6 +1448,7 @@ uds_client<span class="w"> </span>scan<span class="w">                       </s
 uds_client<span class="w"> </span>dtc<span class="w">                        </span><span class="c1"># trouble codes (failed or confirmed)</span>
 uds_client<span class="w"> </span>session<span class="w"> </span>extended<span class="w"> </span>+<span class="w"> </span>write<span class="w"> </span><span class="m">0103</span><span class="w"> </span>012C<span class="w"> </span>+<span class="w"> </span><span class="nb">read</span><span class="w"> </span><span class="m">0103</span><span class="w">   </span><span class="c1"># blink every 300 ms</span>
 uds_client<span class="w"> </span>--target<span class="w"> </span>gateway<span class="w"> </span><span class="nb">read</span><span class="w"> </span><span class="m">0200</span><span class="w"> </span><span class="m">0201</span><span class="w"> </span><span class="m">0202</span><span class="w">             </span><span class="c1"># NUCLEO live data</span>
+uds_client<span class="w"> </span>download<span class="w"> </span>fw.bin<span class="w"> </span><span class="m">08000000</span><span class="w">     </span><span class="c1"># firmware download (programming session)</span>
 uds_client<span class="w">                            </span><span class="c1"># interactive, keeps the session alive</span>
 </code></pre></div>
 <p><code>uds_client --log-level debug ...</code> shows every CAN frame. In the visualizer's
@@ -1356,7 +1469,7 @@ runs in <code>can_sim</code> and on the STM32.</p>
 <tr>
 <td>10</td>
 <td>DiagnosticSessionControl</td>
-<td>01 default, 03 extended (P2 50 ms, P2* 5 s)</td>
+<td>01 default, 02 programming, 03 extended (P2 50 ms, P2* 5 s)</td>
 </tr>
 <tr>
 <td>11</td>
@@ -1379,9 +1492,34 @@ runs in <code>can_sim</code> and on the STM32.</p>
 <td>up to 8 identifiers per request</td>
 </tr>
 <tr>
+<td>27</td>
+<td>SecurityAccess</td>
+<td>extended session only, see below</td>
+</tr>
+<tr>
 <td>2E</td>
 <td>WriteDataByIdentifier</td>
 <td>extended session only</td>
+</tr>
+<tr>
+<td>31</td>
+<td>RoutineControl</td>
+<td>01 start, 02 stop, 03 requestResults; extended only</td>
+</tr>
+<tr>
+<td>34</td>
+<td>RequestDownload</td>
+<td>programming session only, see below</td>
+</tr>
+<tr>
+<td>36</td>
+<td>TransferData</td>
+<td>one block per request, sequence counter 0x00..0xFF</td>
+</tr>
+<tr>
+<td>37</td>
+<td>RequestTransferExit</td>
+<td>finishes the download</td>
 </tr>
 <tr>
 <td>3E</td>
@@ -1399,6 +1537,58 @@ runs in <code>can_sim</code> and on the STM32.</p>
 <li>Negative responses: <code>7F &lt;SID&gt; &lt;NRC&gt;</code>, e.g. <code>7F 2E 7F</code> (write in the
   default session), <code>7F 22 31</code> (unknown identifier).</li>
 </ul>
+<h3 id="securityaccess-27-and-routinecontrol-31">SecurityAccess (27) and RoutineControl (31)<a class="headerlink" href="#securityaccess-27-and-routinecontrol-31" title="Permanent link">&para;</a></h3>
+<p>Both are extended-session-only services in <code>libs/can/uds.c</code>.</p>
+<p>SecurityAccess pairs odd seed sub-functions with even key sub-functions
+(ISO 14229-1): <code>27 01</code> requests the seed for level 1, <code>27 02 &lt;key&gt;</code> sends
+the key for that same level. The positive response echoes the received
+sub-function (<code>67 02</code>), and the unlocked level is reported as the odd seed
+level. Without <code>security_seed</code>/<code>security_key</code> handlers the server uses a
+built-in placeholder algorithm (xorshift32 seed from <code>security_secret</code>, key
+derivation documented in uds.h) - a learning ECU, not a security product.
+A wrong key counts up (NRC 35 invalidKey); after <code>security_max_attempts</code>
+(default 3) failures the server locks out for <code>security_delay_ms</code> (default
+10 s: NRC 36 exceededNumberOfAttempts, then NRC 37 while locked). Leaving
+the extended session re-locks.</p>
+<p>RoutineControl runs application routines by two-byte id: <code>31 01 rr rr
+[optionRecord]</code> starts, <code>31 02 rr rr</code> stops, <code>31 03 rr rr</code> reads the
+statusRecord of the last start (NRC 22 conditionsNotCorrect when nothing
+ran). The light ECU offers routine <code>FF01</code>, a passive output self-test whose
+4 status bytes report lamp fuse, supply voltage, failed-DTC count and fan
+fuse. <code>uds_client</code> has the commands <code>security &lt;level&gt;</code>, <code>key &lt;level&gt;
+&lt;bytes&gt;</code> (the client sends the even key sub-function automatically) and
+<code>routine start|stop|results &lt;RID&gt;</code>.</p>
+<h3 id="firmware-download-343637">Firmware download (34/36/37)<a class="headerlink" href="#firmware-download-343637" title="Permanent link">&para;</a></h3>
+<p>Programming-session services (ISO 14229-1 clause 9.4), implemented in
+<code>libs/can/uds.c</code> for every node that sets <code>download_max_size</code>:</p>
+<ol>
+<li><code>10 02</code> enters the programming session.</li>
+<li><code>34 &lt;dataFormatIdentifier&gt; &lt;address&gt; &lt;size&gt;</code> declares the target. The
+   low nibble of the format selects the field widths (0x01: 2+2 bytes,
+   0x02: 3+3, 0x03: 4+4, 0x04..0x06: 2/3/4-byte address with 4-byte size).
+   The positive response <code>74 &lt;maxNumberOfBlockLength&gt;</code> names the largest
+   TransferData <strong>message</strong> the node accepts - SID, sequence counter and
+   data together - so one block carries <code>maxNumberOfBlockLength - 2</code> data
+   bytes (default 64 -&gt; 62).</li>
+<li><code>36 &lt;seq&gt; &lt;data...&gt;</code> sends the blocks. The counter starts at <code>0x00</code> and
+   wraps <code>0xFF -&gt; 0x00</code>; a wrong counter is refused with NRC <code>73</code>
+   wrongBlockSequenceCounter, an overlong block or no data with <code>13</code>, more
+   data than declared with <code>72</code> generalProgrammingFailure. The server
+   counts the bytes itself and echoes the counter in <code>76 &lt;seq&gt;</code>.</li>
+<li><code>37</code> finishes; it only succeeds when every declared byte arrived
+   (otherwise NRC <code>24</code> requestSequenceError) and answers <code>77</code>.</li>
+</ol>
+<p>The application stores the data through the <code>download_begin</code> /
+<code>download_write</code> / <code>download_exit</code> handlers (all optional; NULL = accept
+and discard). Leaving the programming session aborts an in-progress
+download, and a fresh <code>34</code> restarts it. <code>download_max_size = 0</code> (the
+default) answers NRC <code>11</code> serviceNotSupported for all three services.</p>
+<p>The light ECU (<code>can_sim</code>) accepts up to 2048 bytes at <code>0x08000000</code> into a
+RAM image and reports the byte count of the last completed download via
+DID <code>0x0110</code>. A real ECU would require SecurityAccess first and write to
+flash; the demo keeps the flow short. <code>uds_client download &lt;file&gt;
+[address]</code> runs the whole sequence (programming session, 34, blocks, 37,
+back to the default session).</p>
 <h2 id="light-ecu-can_sim-0x7e0-0x7e8">Light ECU (<code>can_sim</code>, 0x7E0 -&gt; 0x7E8)<a class="headerlink" href="#light-ecu-can_sim-0x7e0-0x7e8" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1488,6 +1678,18 @@ runs in <code>can_sim</code> and on the STM32.</p>
 <td>2 bytes</td>
 <td>read</td>
 </tr>
+<tr>
+<td>0108</td>
+<td>fan output flags</td>
+<td>1 byte</td>
+<td>read</td>
+</tr>
+<tr>
+<td>0110</td>
+<td>bytes of the last download</td>
+<td>uint32</td>
+<td>read</td>
+</tr>
 </tbody>
 </table>
 <h3 id="faults-and-trouble-codes">Faults and trouble codes<a class="headerlink" href="#faults-and-trouble-codes" title="Permanent link">&para;</a></h3>
@@ -1526,6 +1728,12 @@ the way a real ECU does:</p>
 <td>3x current; the 3 A fuse blows after about 2 s</td>
 <td><code>B1001-19</code>, <code>B1003-13</code></td>
 <td>while the lamp is on</td>
+</tr>
+<tr>
+<td><code>fault fan-stall on</code></td>
+<td>fan rotor blocked; the fan fuse blows after about 0.93 s</td>
+<td><code>B1005-11</code>, <code>B1006-13</code></td>
+<td>while the fan is on</td>
 </tr>
 </tbody>
 </table>
@@ -1607,9 +1815,9 @@ signals). In <code>data/systems/light-demo.json</code> these messages carry
 <code>"protocol": "uds"</code>, which tells tools such as the visualizer to decode
 ISO-TP and UDS instead of signals.</p>
 <h2 id="not-implemented-yet">Not implemented (yet)<a class="headerlink" href="#not-implemented-yet" title="Permanent link">&para;</a></h2>
-<p>SecurityAccess (27), RoutineControl (31), communication control (28),
-download (34/36/37), DTC snapshots and extended data, response pending (78)
-on the server side. ISO-TP with CAN FD and extended addressing.</p>
+<p>Communication control (28), DTC snapshots and extended data, response
+pending (78) on the server side. ISO-TP with CAN FD and extended
+addressing.</p>
 
 
 

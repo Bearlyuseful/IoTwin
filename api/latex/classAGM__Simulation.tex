@@ -37,6 +37,8 @@ static const FName \mbox{\hyperlink{classAGM__Simulation_a947a2d078317f1614db9e4
 \begin{DoxyCompactItemize}
 \item 
 virtual void \mbox{\hyperlink{classAGM__Simulation_a63c096f576a552986cab9913b73a964d}{Handle\+Starting\+New\+Player\+\_\+\+Implementation}} (APlayer\+Controller \texorpdfstring{$\ast$}{*}New\+Player) override
+\item 
+virtual void \mbox{\hyperlink{classAGM__Simulation_a5f8af5b51729ffa2ad7d658ff5ab38f7}{Tick}} (float Delta\+Time) override
 \end{DoxyCompactItemize}
 
 
@@ -73,7 +75,13 @@ void AGM\+\_\+\+Simulation\+::\+Handle\+Starting\+New\+Player\+\_\+\+Implementat
 {\footnotesize\ttfamily \label{classAGM__Simulation_a829db21849456c7e13f88f1adf826627} 
 void AGM\+\_\+\+Simulation\+::\+Start\+Play (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
+\Hypertarget{classAGM__Simulation_a5f8af5b51729ffa2ad7d658ff5ab38f7}\index{AGM\_Simulation@{AGM\_Simulation}!Tick@{Tick}}
+\index{Tick@{Tick}!AGM\_Simulation@{AGM\_Simulation}}
+\doxysubsubsection{\texorpdfstring{Tick()}{Tick()}}
+{\footnotesize\ttfamily \label{classAGM__Simulation_a5f8af5b51729ffa2ad7d658ff5ab38f7} 
+void AGM\+\_\+\+Simulation\+::\+Tick (\begin{DoxyParamCaption}\item[{float}]{Delta\+Time}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
 
+Logs average FPS and actor count every 5 s (Io\+Twin\+Stats), for scene-\/scale benchmarks. 
 
 \label{doc-variable-members}
 \Hypertarget{classAGM__Simulation_doc-variable-members}

@@ -5,94 +5,133 @@
 \DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_LIGHT\_ECU\_DIAG\_H}}
 \DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_LIGHT\_ECU\_DIAG\_H}}
 \DoxyCodeLine{00003\ }
-\DoxyCodeLine{00023\ }
-\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00026\ }
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{can__frame_8h}{can\_frame.h}}"{}}}
-\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{light__ecu_8h}{light\_ecu.h}}"{}}}
-\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{power__path_8h}{power\_path.h}}"{}}}
-\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uds_8h}{uds.h}}"{}}}
-\DoxyCodeLine{00031\ }
-\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00033\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
-\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00035\ }
-\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DIAG\_REQUEST\_ID\ 0x7E0u}}
-\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DIAG\_RESPONSE\_ID\ 0x7E8u}}
-\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_ID\_LAMP\_STATUS\ 0x101u}}
-\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_PERIOD\_MS\ 200u}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00040\ }
-\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_LAMP\_SHORT\ 0x900111u\ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_LAMP\_OPEN\ 0x900113u\ \ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_OVERCURRENT\ 0x900119u\ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_SUPPLY\_LOW\ 0x900216u\ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_FUSE\_BLOWN\ 0x900313u\ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_COUNT\ 5u}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00050\ }
-\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_LAMP\_OUTPUT\ 0x0100u\ \ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_SWITCH\_INPUT\ 0x0101u\ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_CYCLE\_TIME\ 0x0102u\ \ \ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_BLINK\_PERIOD\ 0x0103u\ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_SUPPLY\_VOLTAGE\ 0x0104u\ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_LEVEL\ 0x0105u\ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_CURRENT\ 0x0106u\ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_FUSE\ 0x0107u\ \ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00062\ }
-\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_NORMAL\_MV\ 12600u}}
-\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_LOW\_MV\ 9800u}}
-\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_THRESHOLD\_V\ 10.5}}
-\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERCURRENT\_FACTOR\ 1.5}}
-\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERCURRENT\_MS\ 200u}}
-\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERLOAD\_FACTOR\ 3.0}}
-\DoxyCodeLine{00069\ }
-\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_FUSE\_BLOWN\ 0x01u}}
-\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_OVERCURRENT\ 0x02u}}
-\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_SHORT\_SHUTDOWN\ 0x04u}\textcolor{preprocessor}{}}
-\DoxyCodeLine{00076\ }
-\DoxyCodeLine{00078\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
-\DoxyCodeLine{00079\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af}{LIGHT\_FAULT\_LAMP\_SHORT}}\ =\ 0x01,}
-\DoxyCodeLine{00080\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8}{LIGHT\_FAULT\_LAMP\_OPEN}}\ =\ 0x02,}
-\DoxyCodeLine{00081\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f}{LIGHT\_FAULT\_SUPPLY\_LOW}}\ =\ 0x04,}
-\DoxyCodeLine{00082\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157}{LIGHT\_FAULT\_OVERLOAD}}\ =\ 0x08}
-\DoxyCodeLine{00083\ \}\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}};}
-\DoxyCodeLine{00084\ }
-\DoxyCodeLine{00085\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00086\ \ \ \mbox{\hyperlink{structLightEcu}{LightEcu}}*\ \mbox{\hyperlink{structLightEcuDiag_aa8396abc1905a2aa797884f736724168}{ecu}};}
-\DoxyCodeLine{00087\ \ \ \mbox{\hyperlink{structUdsServer}{UdsServer}}\ \mbox{\hyperlink{structLightEcuDiag_ac8df1499493ce0505f2b46f81af7f510}{uds}};}
-\DoxyCodeLine{00088\ \ \ \mbox{\hyperlink{structUdsDtc}{UdsDtc}}\ \mbox{\hyperlink{structLightEcuDiag_adb9d2e5625de28ed4c88543ab5c549ee}{dtcs}}[\mbox{\hyperlink{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}{LIGHT\_ECU\_DTC\_COUNT}}];}
-\DoxyCodeLine{00089\ \ \ \mbox{\hyperlink{structPowerPath}{PowerPath}}\ \mbox{\hyperlink{structLightEcuDiag_a917067fc04fa7b790377a30acf48a20a}{power}};}
-\DoxyCodeLine{00090\ \ \ \mbox{\hyperlink{structPowerReading}{PowerReading}}\ \mbox{\hyperlink{structLightEcuDiag_af7eca108d7de4382fc743cbf34e00803}{reading}};\ \ \ \ \ }
-\DoxyCodeLine{00091\ \ \ uint8\_t\ \mbox{\hyperlink{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56}{faults}};\ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00092\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_a5c3d8cb270a1375b6fdd8a90021c7134}{resets}};\ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00093\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_ac02b53ca62ca0e07bb03c6edf32f7ea5}{overcurrent\_ms}};\ \ }
-\DoxyCodeLine{00094\ \ \ uint64\_t\ \mbox{\hyperlink{structLightEcuDiag_a05c3375d853b9632945b6e5db0957d07}{last\_step\_ms}};}
-\DoxyCodeLine{00095\ \ \ uint64\_t\ \mbox{\hyperlink{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1}{last\_status\_ms}};}
-\DoxyCodeLine{00096\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structLightEcuDiag_aee9b402b74e179a1df408323ded79f4f}{stepped}};}
-\DoxyCodeLine{00097\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4}{software\_version}};}
-\DoxyCodeLine{00098\ \}\ \mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}};}
-\DoxyCodeLine{00099\ }
-\DoxyCodeLine{00105\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_a81273acaebc69d616c3ec4a9b3e3c581}{light\_ecu\_diag\_init}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \mbox{\hyperlink{structLightEcu}{LightEcu}}*\ ecu,\ \textcolor{keywordtype}{bool}\ (*send)(\textcolor{keywordtype}{void}*\ context,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ frame),}
-\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ send\_context,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ software\_version);}
-\DoxyCodeLine{00107\ }
-\DoxyCodeLine{00109\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_a159894dac8f27a22e9976c89c8334d45}{light\_ecu\_diag\_on\_frame}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ frame,\ uint64\_t\ now\_ms);}
-\DoxyCodeLine{00110\ }
-\DoxyCodeLine{00115\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_ab09c523c51fe78fbf3e486c7908e07d8}{light\_ecu\_diag\_step}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ uint64\_t\ now\_ms);}
-\DoxyCodeLine{00116\ }
-\DoxyCodeLine{00118\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_ae37888c1f43a56c472e0ad6104ee0def}{light\_ecu\_diag\_status}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ uint64\_t\ now\_ms,\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ out);}
-\DoxyCodeLine{00119\ }
-\DoxyCodeLine{00121\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_a8d1e567e049a58bead09b10a3c521679}{light\_ecu\_diag\_set\_fault}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}\ fault,\ \textcolor{keywordtype}{bool}\ active);}
-\DoxyCodeLine{00122\ }
-\DoxyCodeLine{00124\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_aa2620f6d0982a8431d441d8a8fd6ccfc}{light\_ecu\_diag\_replace\_fuse}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag);}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{can__frame_8h}{can\_frame.h}}"{}}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{light__ecu_8h}{light\_ecu.h}}"{}}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{power__path_8h}{power\_path.h}}"{}}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{uds_8h}{uds.h}}"{}}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00047\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DIAG\_REQUEST\_ID\ 0x7E0u}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DIAG\_RESPONSE\_ID\ 0x7E8u}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_ID\_LAMP\_STATUS\ 0x101u}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_ID\_FAN\_STATUS\ 0x111u}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_ID\_SWITCH\_FAN\ 0x203u}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_PERIOD\_MS\ 200u}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_ROUTINE\_SELF\_TEST\ 0xFF01u}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DOWNLOAD\_BASE\ 0x08000000u}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DOWNLOAD\_SIZE\ 2048u}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SECURITY\_SECRET\ 0x496F7477u}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_FAN\_STALL\_MS\ 200u}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_FAN\_STALL\_SPEED\ 0.05}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_LAMP\_SHORT\ 0x900111u\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_LAMP\_OPEN\ 0x900113u\ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_OVERCURRENT\ 0x900119u\ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_SUPPLY\_LOW\ 0x900216u\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_FUSE\_BLOWN\ 0x900313u\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL\ 0x900411u\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_FAN\_STALL\ 0x900511u\ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_FAN\_FUSE\ 0x900613u\ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DTC\_COUNT\ 8u}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_LAMP\_OUTPUT\ 0x0100u\ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_SWITCH\_INPUT\ 0x0101u\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_CYCLE\_TIME\ 0x0102u\ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_BLINK\_PERIOD\ 0x0103u\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_SUPPLY\_VOLTAGE\ 0x0104u\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_LEVEL\ 0x0105u\ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_CURRENT\ 0x0106u\ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_FUSE\ 0x0107u\ \ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_FAN\_OUTPUT\ 0x0108u\ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_DID\_DOWNLOADED\ 0x0110u\ \ \ \ \ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_NORMAL\_MV\ 12600u}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_LOW\_MV\ 9800u}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_SUPPLY\_THRESHOLD\_V\ 10.5}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERCURRENT\_FACTOR\ 1.5}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERCURRENT\_MS\ 200u}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_OVERLOAD\_FACTOR\ 3.0}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_FUSE\_BLOWN\ 0x01u}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_OVERCURRENT\ 0x02u}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_STATUS\_SHORT\_SHUTDOWN\ 0x04u}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00125\ }
-\DoxyCodeLine{00127\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_add9b0003c398d0a18c0f77108b304b61}{light\_ecu\_fault\_from\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}*\ fault);}
-\DoxyCodeLine{00128\ }
-\DoxyCodeLine{00129\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{light__ecu__diag_8h_a5ee115823122f152e1ba4b19669938b2}{light\_ecu\_fault\_name}}(\mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}\ fault);}
-\DoxyCodeLine{00130\ }
-\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00132\ \}}
-\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00134\ }
-\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_LIGHT\_ECU\_DIAG\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_FAN\_STATUS\_STALLED\ 0x01u}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN\ 0x02u}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ LIGHT\_ECU\_FAN\_STATUS\_PROTECTED\ 0x04u}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00134\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00135\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af}{LIGHT\_FAULT\_LAMP\_SHORT}}\ =\ 0x01,}
+\DoxyCodeLine{00136\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8}{LIGHT\_FAULT\_LAMP\_OPEN}}\ =\ 0x02,}
+\DoxyCodeLine{00137\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f}{LIGHT\_FAULT\_SUPPLY\_LOW}}\ =\ 0x04,}
+\DoxyCodeLine{00138\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157}{LIGHT\_FAULT\_OVERLOAD}}\ =\ 0x08,}
+\DoxyCodeLine{00139\ \ \ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de}{LIGHT\_FAULT\_FAN\_STALL}}\ =\ 0x10}
+\DoxyCodeLine{00140\ \}\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00143\ \ \ \mbox{\hyperlink{structLightEcu}{LightEcu}}*\ \mbox{\hyperlink{structLightEcuDiag_aa8396abc1905a2aa797884f736724168}{ecu}};}
+\DoxyCodeLine{00144\ \ \ \mbox{\hyperlink{structUdsServer}{UdsServer}}\ \mbox{\hyperlink{structLightEcuDiag_ac8df1499493ce0505f2b46f81af7f510}{uds}};}
+\DoxyCodeLine{00145\ \ \ \mbox{\hyperlink{structUdsDtc}{UdsDtc}}\ \mbox{\hyperlink{structLightEcuDiag_adb9d2e5625de28ed4c88543ab5c549ee}{dtcs}}[\mbox{\hyperlink{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}{LIGHT\_ECU\_DTC\_COUNT}}];}
+\DoxyCodeLine{00146\ \ \ \mbox{\hyperlink{structPowerPath}{PowerPath}}\ \mbox{\hyperlink{structLightEcuDiag_a917067fc04fa7b790377a30acf48a20a}{power}};}
+\DoxyCodeLine{00147\ \ \ \mbox{\hyperlink{structPowerReading}{PowerReading}}\ \mbox{\hyperlink{structLightEcuDiag_af7eca108d7de4382fc743cbf34e00803}{reading}};\ \ \ \ \ }
+\DoxyCodeLine{00148\ \ \ \mbox{\hyperlink{structPowerPath}{PowerPath}}\ \mbox{\hyperlink{structLightEcuDiag_aeeaa0bfa7414bc7217937f71b932d331}{fan}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00149\ \ \ \mbox{\hyperlink{structPowerReading}{PowerReading}}\ \mbox{\hyperlink{structLightEcuDiag_a6d56fa5b2e1be5537c215f52252d6d48}{fan\_reading}};\ }
+\DoxyCodeLine{00150\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structLightEcuDiag_a8876db052467b7170655c10e4239c81f}{fan\_on}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00151\ \ \ uint8\_t\ \mbox{\hyperlink{structLightEcuDiag_a170ef980d33f2c2c33eef0de92215f56}{faults}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00152\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_a5c3d8cb270a1375b6fdd8a90021c7134}{resets}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00153\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_ac02b53ca62ca0e07bb03c6edf32f7ea5}{overcurrent\_ms}};\ \ }
+\DoxyCodeLine{00154\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_a37c90688f00371d2610807d48d3ce48c}{fan\_stall\_ms}};\ \ \ \ }
+\DoxyCodeLine{00155\ \ \ uint64\_t\ \mbox{\hyperlink{structLightEcuDiag_a05c3375d853b9632945b6e5db0957d07}{last\_step\_ms}};}
+\DoxyCodeLine{00156\ \ \ uint64\_t\ \mbox{\hyperlink{structLightEcuDiag_a633e956ddb0b3f71cea14d411e747ac1}{last\_status\_ms}};}
+\DoxyCodeLine{00157\ \ \ uint64\_t\ \mbox{\hyperlink{structLightEcuDiag_a6100ebac506b25d0e8f6584a8d721982}{last\_fan\_status\_ms}};}
+\DoxyCodeLine{00158\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structLightEcuDiag_aee9b402b74e179a1df408323ded79f4f}{stepped}};}
+\DoxyCodeLine{00159\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structLightEcuDiag_a7f2efd7b6c943d2db6e1f6104af4e3f4}{software\_version}};}
+\DoxyCodeLine{00160\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structLightEcuDiag_a73ad3e6463bd9d9a603b94e22075c60c}{selftest\_run}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00161\ \ \ uint8\_t\ \mbox{\hyperlink{structLightEcuDiag_ad643e5989f1b264306a8eb3d5b8277b4}{selftest\_status}}[4];\ }
+\DoxyCodeLine{00162\ \ \ uint8\_t\ \mbox{\hyperlink{structLightEcuDiag_a9af884cfd01cd34084639c7c7591a4c1}{download\_image}}[\mbox{\hyperlink{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b}{LIGHT\_ECU\_DOWNLOAD\_SIZE}}];\ }
+\DoxyCodeLine{00163\ \ \ uint32\_t\ \mbox{\hyperlink{structLightEcuDiag_abd7ad80f991257aa443c1e91f3235e8e}{downloaded\_bytes}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00164\ \}\ \mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}};}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00171\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_a81273acaebc69d616c3ec4a9b3e3c581}{light\_ecu\_diag\_init}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \mbox{\hyperlink{structLightEcu}{LightEcu}}*\ ecu,\ \textcolor{keywordtype}{bool}\ (*send)(\textcolor{keywordtype}{void}*\ context,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ frame),}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}*\ send\_context,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ software\_version);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_a159894dac8f27a22e9976c89c8334d45}{light\_ecu\_diag\_on\_frame}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ frame,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00181\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_ab09c523c51fe78fbf3e486c7908e07d8}{light\_ecu\_diag\_step}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ uint64\_t\ now\_ms);}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00184\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_ae37888c1f43a56c472e0ad6104ee0def}{light\_ecu\_diag\_status}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ uint64\_t\ now\_ms,\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ out);}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00187\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_a1a1f1b1f33a2186812a47601cf6fba58}{light\_ecu\_diag\_set\_fan}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \textcolor{keywordtype}{bool}\ on);}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00190\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_a41b96da7d203837840db2352d5695ec4}{light\_ecu\_diag\_fan\_status}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ uint64\_t\ now\_ms,\ \mbox{\hyperlink{structCanFrame}{CanFrame}}*\ out);}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00193\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_ada1aeb7bcdceeb5213705fe6ba47dfcb}{light\_ecu\_diag\_replace\_fan\_fuse}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag);}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00196\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_a567fc3fe26966bfca7ed7a836c73017d}{light\_ecu\_diag\_fan\_stalled}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag);}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00199\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_a8d1e567e049a58bead09b10a3c521679}{light\_ecu\_diag\_set\_fault}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag,\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}\ fault,\ \textcolor{keywordtype}{bool}\ active);}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00202\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{light__ecu__diag_8h_aa2620f6d0982a8431d441d8a8fd6ccfc}{light\_ecu\_diag\_replace\_fuse}}(\mbox{\hyperlink{structLightEcuDiag}{LightEcuDiag}}*\ diag);}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00205\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{light__ecu__diag_8h_add9b0003c398d0a18c0f77108b304b61}{light\_ecu\_fault\_from\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}*\ fault);}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00207\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{light__ecu__diag_8h_a5ee115823122f152e1ba4b19669938b2}{light\_ecu\_fault\_name}}(\mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{LightEcuFault}}\ fault);}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00210\ \}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_LIGHT\_ECU\_DIAG\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

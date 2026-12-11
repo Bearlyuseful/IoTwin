@@ -110,6 +110,10 @@ Macros</h2></td></tr>
 <tr class="memitem:a55699f2a4c8c60f6814fa4bdde60e764" id="r_a55699f2a4c8c60f6814fa4bdde60e764"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55699f2a4c8c60f6814fa4bdde60e764">LIGHT_ECU_ID_LAMP_CMD</a>&#160;&#160;&#160;0x100u</td></tr>
 <tr class="memitem:aea742e162f722145b33dfd4c75581d49" id="r_aea742e162f722145b33dfd4c75581d49"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea742e162f722145b33dfd4c75581d49">LIGHT_ECU_ID_SWITCH_STATE</a>&#160;&#160;&#160;0x200u</td></tr>
 <tr class="memitem:ad9d1d1e899437c8766f05c3e196758ad" id="r_ad9d1d1e899437c8766f05c3e196758ad"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9d1d1e899437c8766f05c3e196758ad">LIGHT_ECU_ID_DIMMER_CMD</a>&#160;&#160;&#160;0x201u</td></tr>
+<tr class="memitem:ab6e4f4a81817c8e46f88852c962a0497" id="r_ab6e4f4a81817c8e46f88852c962a0497"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6e4f4a81817c8e46f88852c962a0497">LIGHT_ECU_ID_SENSOR_DATA</a>&#160;&#160;&#160;0x202u</td></tr>
+<tr class="memitem:adf08997b849a088387e2bfd21b6cdc20" id="r_adf08997b849a088387e2bfd21b6cdc20"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf08997b849a088387e2bfd21b6cdc20">LIGHT_ECU_LUX_TURN_ON</a>&#160;&#160;&#160;30u</td></tr>
+<tr class="memitem:aee7ccfc059a56021f8939902f8a1a844" id="r_aee7ccfc059a56021f8939902f8a1a844"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee7ccfc059a56021f8939902f8a1a844">LIGHT_ECU_LUX_TURN_OFF</a>&#160;&#160;&#160;50u</td></tr>
+<tr class="memitem:a1b62b57498659c7de7f4a35c17821380" id="r_a1b62b57498659c7de7f4a35c17821380"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b62b57498659c7de7f4a35c17821380">LIGHT_ECU_SENSOR_TIMEOUT_MS</a>&#160;&#160;&#160;5000u</td></tr>
 <tr class="memitem:abb5ee0d4f5b5ac811c2998c0d4711e92" id="r_abb5ee0d4f5b5ac811c2998c0d4711e92"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb5ee0d4f5b5ac811c2998c0d4711e92">LIGHT_ECU_DEFAULT_CYCLE_MS</a>&#160;&#160;&#160;500u</td></tr>
 <tr class="memitem:a0b573c1784a6f757ee9b5d654805e79a" id="r_a0b573c1784a6f757ee9b5d654805e79a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b573c1784a6f757ee9b5d654805e79a">LIGHT_ECU_DEFAULT_LEVEL</a>&#160;&#160;&#160;100u</td></tr>
 </table><table class="memberdecls">
@@ -127,6 +131,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a87747d99d86faf11f561793a602efe9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts blinking with the given toggle period; 0 stops blinking.  <br /></td></tr>
 <tr class="memitem:a960ee4c117db171fed12d742e4ce9591" id="r_a960ee4c117db171fed12d742e4ce9591"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a960ee4c117db171fed12d742e4ce9591">light_ecu_set_output_inhibit</a> (<a class="el" href="structLightEcu.html">LightEcu</a> *ecu, bool inhibit)</td></tr>
 <tr class="memdesc:a960ee4c117db171fed12d742e4ce9591"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switches the output off regardless of the command (protection), or releases it.  <br /></td></tr>
+<tr class="memitem:a36446141ef2dd25c2aaf87b9f3d516f7" id="r_a36446141ef2dd25c2aaf87b9f3d516f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36446141ef2dd25c2aaf87b9f3d516f7">light_ecu_set_auto_mode</a> (<a class="el" href="structLightEcu.html">LightEcu</a> *ecu, bool on)</td></tr>
+<tr class="memdesc:a36446141ef2dd25c2aaf87b9f3d516f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables the automatic mode.  <br /></td></tr>
+<tr class="memitem:abf0f5e7838eaef4a4f182a45f01dbf42" id="r_abf0f5e7838eaef4a4f182a45f01dbf42"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf0f5e7838eaef4a4f182a45f01dbf42">light_ecu_auto_level</a> (uint16_t lux)</td></tr>
+<tr class="memdesc:abf0f5e7838eaef4a4f182a45f01dbf42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Brightness of the automatic mode: 100 % at 0 lx, linear down, clamped to 20 % from 80 lx.  <br /></td></tr>
 <tr class="memitem:afa5413786f818389645994e5c9acd1c7" id="r_afa5413786f818389645994e5c9acd1c7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa5413786f818389645994e5c9acd1c7">light_ecu_output</a> (const <a class="el" href="structLightEcu.html">LightEcu</a> *ecu)</td></tr>
 <tr class="memdesc:afa5413786f818389645994e5c9acd1c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">State of the lamp output: commanded and not inhibited.  <br /></td></tr>
 <tr class="memitem:ab8cb4fd55e4b2ba439a0c73e0a5575bc" id="r_ab8cb4fd55e4b2ba439a0c73e0a5575bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8cb4fd55e4b2ba439a0c73e0a5575bc">light_ecu_request_send</a> (<a class="el" href="structLightEcu.html">LightEcu</a> *ecu)</td></tr>
@@ -139,8 +147,10 @@ Functions</h2></td></tr>
 <p>Signals (see docs/dev/protocol.md):</p><ul>
 <li>0x200 SWITCH_STATE (input): data[0] bit 0 = position of the wall switch</li>
 <li>0x201 DIMMER_CMD (input): data[0] = brightness 0..100 %</li>
+<li>0x202 SENSOR_DATA (input): data[0..1] = AmbientLux (little endian, 1 lx/bit), data[2] bit 0 = SensorOk (0 = faulty sensor)</li>
 <li>0x100 LAMP_CMD (output): data[0] bit 0 = lamp on, data[1] = brightness 0..100 %</li>
 </ul>
+<p>Automatic mode (E2): while auto_mode is on and the sensor is valid the ECU switches the lamp with hysteresis (on below 30 lx, off above 50 lx) and dims it inversely to the ambient light. Any manual SWITCH_STATE or DIMMER_CMD leaves the automatic mode; a sensor timeout (no valid frame for LIGHT_ECU_SENSOR_TIMEOUT_MS) disables it until valid frames return.</p>
 <p>The ECU sets the lamp to the switch position, can blink the lamp on its own, and sends LAMP_CMD on every change plus cyclically, so a node that joins the bus later learns the current state within one cycle.</p>
 <p>The logic is free of I/O and time sources so it can be unit tested. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -200,6 +210,20 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ab6e4f4a81817c8e46f88852c962a0497" name="ab6e4f4a81817c8e46f88852c962a0497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6e4f4a81817c8e46f88852c962a0497">&#9670;&#160;</a></span>LIGHT_ECU_ID_SENSOR_DATA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_ID_SENSOR_DATA&#160;&#160;&#160;0x202u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aea742e162f722145b33dfd4c75581d49" name="aea742e162f722145b33dfd4c75581d49"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea742e162f722145b33dfd4c75581d49">&#9670;&#160;</a></span>LIGHT_ECU_ID_SWITCH_STATE</h2>
 
@@ -214,7 +238,70 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aee7ccfc059a56021f8939902f8a1a844" name="aee7ccfc059a56021f8939902f8a1a844"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7ccfc059a56021f8939902f8a1a844">&#9670;&#160;</a></span>LIGHT_ECU_LUX_TURN_OFF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_LUX_TURN_OFF&#160;&#160;&#160;50u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf08997b849a088387e2bfd21b6cdc20" name="adf08997b849a088387e2bfd21b6cdc20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf08997b849a088387e2bfd21b6cdc20">&#9670;&#160;</a></span>LIGHT_ECU_LUX_TURN_ON</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_LUX_TURN_ON&#160;&#160;&#160;30u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Hysteresis thresholds of the automatic mode: the lamp switches on when the ambient light drops below LIGHT_ECU_LUX_TURN_ON and off again above LIGHT_ECU_LUX_TURN_OFF lux. </p>
+
+</div>
+</div>
+<a id="a1b62b57498659c7de7f4a35c17821380" name="a1b62b57498659c7de7f4a35c17821380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b62b57498659c7de7f4a35c17821380">&#9670;&#160;</a></span>LIGHT_ECU_SENSOR_TIMEOUT_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_SENSOR_TIMEOUT_MS&#160;&#160;&#160;5000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time without a valid SENSOR_DATA frame after which the automatic mode (E2) must fall back; the ECU ignores SENSOR_DATA for now, so missing or faulty sensor frames never affect lamp control (backwards compatible). </p>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="abf0f5e7838eaef4a4f182a45f01dbf42" name="abf0f5e7838eaef4a4f182a45f01dbf42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf0f5e7838eaef4a4f182a45f01dbf42">&#9670;&#160;</a></span>light_ecu_auto_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t light_ecu_auto_level </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>lux</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Brightness of the automatic mode: 100 % at 0 lx, linear down, clamped to 20 % from 80 lx. </p>
+
+</div>
+</div>
 <a id="a2cae1fbb1accbf1ed00f65a1815306fd" name="a2cae1fbb1accbf1ed00f65a1815306fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2cae1fbb1accbf1ed00f65a1815306fd">&#9670;&#160;</a></span>light_ecu_init()</h2>
 
@@ -297,6 +384,30 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Forces LAMP_CMD to be sent in the next step (e.g. after reconnecting). </p>
+
+</div>
+</div>
+<a id="a36446141ef2dd25c2aaf87b9f3d516f7" name="a36446141ef2dd25c2aaf87b9f3d516f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36446141ef2dd25c2aaf87b9f3d516f7">&#9670;&#160;</a></span>light_ecu_set_auto_mode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void light_ecu_set_auto_mode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLightEcu.html">LightEcu</a> *</td>          <td class="paramname"><span class="paramname"><em>ecu</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enables or disables the automatic mode. </p>
+<p>While on (and the sensor is valid) every step applies the hysteresis rule and the inverse brightness curve; manual SWITCH_STATE/DIMMER_CMD frames switch the mode off again. </p>
 
 </div>
 </div>

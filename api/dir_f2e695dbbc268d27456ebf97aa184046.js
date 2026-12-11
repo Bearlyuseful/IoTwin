@@ -4,6 +4,8 @@ var dir_f2e695dbbc268d27456ebf97aa184046 =
     [ "can_bit_timing.h", "can__bit__timing_8h.html", "can__bit__timing_8h" ],
     [ "can_bus.c", "can__bus_8c.html", "can__bus_8c" ],
     [ "can_bus.h", "can__bus_8h.html", "can__bus_8h" ],
+    [ "can_error.c", "can__error_8c.html", "can__error_8c" ],
+    [ "can_error.h", "can__error_8h.html", "can__error_8h" ],
     [ "can_frame.c", "can__frame_8c.html", "can__frame_8c" ],
     [ "can_frame.h", "can__frame_8h.html", "can__frame_8h" ],
     [ "can_signal.c", "can__signal_8c.html", "can__signal_8c" ],

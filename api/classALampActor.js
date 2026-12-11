@@ -10,6 +10,9 @@ var classALampActor =
     [ "BulbOnColor", "classALampActor.html#ab0793e809c489c1fdb5143864a28f3c0", null ],
     [ "Device", "classALampActor.html#a483de8992df3799767c441417aae482c", null ],
     [ "Light", "classALampActor.html#ad71ff753af4e93ac58eb25c1404a3e1c", null ],
+    [ "NucleoOnColor", "classALampActor.html#adf59649fcc039eacf22236478cede4ac", null ],
+    [ "OriginSignal", "classALampActor.html#a191fc54da30a290aa62bd936c20284e9", null ],
     [ "Port", "classALampActor.html#aea9c1c4062507d4488f3c3e09e2ca4ec", null ],
-    [ "Root", "classALampActor.html#a77c3bb4be2c18e12d16a75eae0866fea", null ]
+    [ "Root", "classALampActor.html#a77c3bb4be2c18e12d16a75eae0866fea", null ],
+    [ "ShortcutOnColor", "classALampActor.html#aaddffcce198ed27cd659cd2bae9bb7e0", null ]
 ];

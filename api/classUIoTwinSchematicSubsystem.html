@@ -116,6 +116,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aec89fb46faa7ed794a2c385c6b5d9f40" id="r_aec89fb46faa7ed794a2c385c6b5d9f40"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structFSystemBus.html">FSystemBus</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec89fb46faa7ed794a2c385c6b5d9f40">GetLiveBus</a> () const</td></tr>
 <tr class="memitem:a180dc3f13a6548d64d0492d08069df8b" id="r_a180dc3f13a6548d64d0492d08069df8b"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a180dc3f13a6548d64d0492d08069df8b">Describe</a> (const <a class="el" href="structFCanFrame.html">FCanFrame</a> &amp;Frame, FString *OutMessageName=nullptr) const</td></tr>
 <tr class="memitem:a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8" id="r_a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8">GuessProducer</a> (const FString &amp;MessageName, bool bSentByThisNode) const</td></tr>
+<tr class="memitem:a8cbf3f9e813d7716090bde74ebc2f263" id="r_a8cbf3f9e813d7716090bde74ebc2f263"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structFSchematicSensorState.html">FSchematicSensorState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cbf3f9e813d7716090bde74ebc2f263">GetSensorState</a> () const</td></tr>
 <tr class="memitem:a797fe1205691b7e4f6cb0e117e6e5ef2" id="r_a797fe1205691b7e4f6cb0e117e6e5ef2"><td class="memItemLeft" align="right" valign="top">TArray&lt; FString &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a797fe1205691b7e4f6cb0e117e6e5ef2">GetConsumers</a> (const FString &amp;MessageName, const FString &amp;Producer) const</td></tr>
 <tr class="memitem:ae7355f2f9e649ef09870a29d907fbf2b" id="r_ae7355f2f9e649ef09870a29d907fbf2b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7355f2f9e649ef09870a29d907fbf2b">RecordFrame</a> (const <a class="el" href="structFCanFrame.html">FCanFrame</a> &amp;Frame, bool bSentByThisNode, double Now)</td></tr>
 <tr class="memitem:a00c5289f669dad949f7956c1f088cb30" id="r_a00c5289f669dad949f7956c1f088cb30"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structFSchematicNodeActivity.html">FSchematicNodeActivity</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00c5289f669dad949f7956c1f088cb30">FindActivity</a> (const FString &amp;NodeId) const</td></tr>
@@ -397,6 +398,32 @@ Static Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8cbf3f9e813d7716090bde74ebc2f263" name="a8cbf3f9e813d7716090bde74ebc2f263"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cbf3f9e813d7716090bde74ebc2f263">&#9670;&#160;</a></span>GetSensorState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structFSchematicSensorState.html">FSchematicSensorState</a> &amp; UIoTwinSchematicSubsystem::GetSensorState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Last SENSOR_DATA values for the HUD; bValid is false until the first sensor frame. </p>
 
 </div>
 </div>

@@ -135,8 +135,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:a4f3d2c6573d5b378fd3bbb06768efb6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the local port a socket is bound to (0 on error).  <br /></td></tr>
 <tr class="memitem:af639b53af266e50cfdcc203224c2f905" id="r_af639b53af266e50cfdcc203224c2f905"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af639b53af266e50cfdcc203224c2f905">net_set_nonblocking</a> (<a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> socket, bool nonblocking)</td></tr>
 <tr class="memdesc:af639b53af266e50cfdcc203224c2f905"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switches a socket between blocking and non-blocking mode.  <br /></td></tr>
+<tr class="memitem:a437f6c732189364bd421c3169887ebd5" id="r_a437f6c732189364bd421c3169887ebd5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a437f6c732189364bd421c3169887ebd5">net_set_receive_buffer</a> (<a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> socket, int bytes)</td></tr>
+<tr class="memdesc:a437f6c732189364bd421c3169887ebd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixes the TCP receive buffer size, which disables auto-tuning for this socket (useful for tests that need bounded socket buffers).  <br /></td></tr>
 <tr class="memitem:aec6ff90c6613781c56b1f5877bf43691" id="r_aec6ff90c6613781c56b1f5877bf43691"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec6ff90c6613781c56b1f5877bf43691">net_send_all</a> (<a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> socket, const void *data, size_t length, int timeout_ms)</td></tr>
 <tr class="memdesc:aec6ff90c6613781c56b1f5877bf43691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends all bytes, waiting up to <code class="param">timeout_ms</code> whenever the send buffer is full.  <br /></td></tr>
+<tr class="memitem:a014285527953edea6de242abf40425b3" id="r_a014285527953edea6de242abf40425b3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a014285527953edea6de242abf40425b3">net_send</a> (<a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> socket, const void *data, size_t length)</td></tr>
+<tr class="memdesc:a014285527953edea6de242abf40425b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends up to <code class="param">length</code> bytes without ever waiting.  <br /></td></tr>
 <tr class="memitem:ad3fc9c7449f5fb4e158856cecff1161f" id="r_ad3fc9c7449f5fb4e158856cecff1161f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3fc9c7449f5fb4e158856cecff1161f">net_recv</a> (<a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> socket, void *buffer, size_t length)</td></tr>
 <tr class="memdesc:ad3fc9c7449f5fb4e158856cecff1161f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives up to <code class="param">length</code> bytes.  <br /></td></tr>
 <tr class="memitem:a2b9beae339774515025e2613a5937cca" id="r_a2b9beae339774515025e2613a5937cca"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b9beae339774515025e2613a5937cca">net_poll</a> (<a class="el" href="structNetPollFd.html">NetPollFd</a> *fds, size_t count, int timeout_ms)</td></tr>
@@ -452,6 +456,36 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a014285527953edea6de242abf40425b3" name="a014285527953edea6de242abf40425b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a014285527953edea6de242abf40425b3">&#9670;&#160;</a></span>net_send()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int net_send </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a></td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sends up to <code class="param">length</code> bytes without ever waiting. </p>
+<p>The socket must be non-blocking; the rest is sent by calling <a class="el" href="net_8h.html#a014285527953edea6de242abf40425b3" title="Sends up to length bytes without ever waiting.">net_send()</a> again once <a class="el" href="net_8h.html#a2b9beae339774515025e2613a5937cca" title="Waits for socket events (poll() / WSAPoll()).">net_poll()</a> reports NET_POLL_OUT. Unlike <a class="el" href="net_8h.html#aec6ff90c6613781c56b1f5877bf43691" title="Sends all bytes, waiting up to timeout_ms whenever the send buffer is full.">net_send_all()</a> no bytes are lost when the buffer is full: the caller learns exactly how many were accepted.</p>
+<dl class="section return"><dt>Returns</dt><dd>Number of bytes sent (&gt; 0), NET_SEND_WOULD_BLOCK or NET_SEND_ERROR. </dd></dl>
+
+</div>
+</div>
 <a id="aec6ff90c6613781c56b1f5877bf43691" name="aec6ff90c6613781c56b1f5877bf43691"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aec6ff90c6613781c56b1f5877bf43691">&#9670;&#160;</a></span>net_send_all()</h2>
 
@@ -506,6 +540,30 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Switches a socket between blocking and non-blocking mode. </p>
+
+</div>
+</div>
+<a id="a437f6c732189364bd421c3169887ebd5" name="a437f6c732189364bd421c3169887ebd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a437f6c732189364bd421c3169887ebd5">&#9670;&#160;</a></span>net_set_receive_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool net_set_receive_buffer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a></td>          <td class="paramname"><span class="paramname"><em>socket</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fixes the TCP receive buffer size, which disables auto-tuning for this socket (useful for tests that need bounded socket buffers). </p>
+<dl class="section return"><dt>Returns</dt><dd>true on success. </dd></dl>
 
 </div>
 </div>

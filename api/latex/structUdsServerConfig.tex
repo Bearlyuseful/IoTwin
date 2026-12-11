@@ -30,6 +30,18 @@ bool(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerConfig_aa84a0259
 \item 
 void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerConfig_ac95a095385699f200fedcd75ebd76ad7}{send\+\_\+context}}
 \item 
+bool \mbox{\hyperlink{structUdsServerConfig_a923de01642fc2d971193c6c0b0422435}{security\+\_\+enabled}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServerConfig_a3ca23cf6373ea00dbbc427f3d635d30c}{security\+\_\+secret}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServerConfig_a9725e338984ca9160596d328bdb4f815}{security\+\_\+max\+\_\+attempts}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServerConfig_aed1ff7ab0407e035e1972488ca25c718}{security\+\_\+delay\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structUdsServerConfig_a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7}{download\+\_\+max\+\_\+size}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structUdsServerConfig_a6d5262e63f29e91b0d4bd93064183697}{download\+\_\+max\+\_\+block}}
+\item 
 \mbox{\hyperlink{structUdsServerHandlers}{Uds\+Server\+Handlers}} \mbox{\hyperlink{structUdsServerConfig_a8629e68902b22d18a16aa8f5b9e225e9}{handlers}}
 \item 
 \mbox{\hyperlink{structUdsDtc}{Uds\+Dtc}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerConfig_a5cbe904b2b14f0477222716c62c9ccef}{dtcs}}
@@ -44,7 +56,19 @@ Server configuration.
 \label{doc-variable-members}
 \Hypertarget{structUdsServerConfig_doc-variable-members}
 \doxysubsection{Member Data Documentation}
-\Hypertarget{structUdsServerConfig_add0f97a300963fd3c7fbd287b5b5d4c2}\index{UdsServerConfig@{UdsServerConfig}!dtc\_count@{dtc\_count}}
+\Hypertarget{structUdsServerConfig_a6d5262e63f29e91b0d4bd93064183697}\index{UdsServerConfig@{UdsServerConfig}!download\_max\_block@{download\_max\_block}}
+\index{download\_max\_block@{download\_max\_block}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{download\_max\_block}{download\_max\_block}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_a6d5262e63f29e91b0d4bd93064183697} 
+uint8\+\_\+t Uds\+Server\+Config\+::download\+\_\+max\+\_\+block}
+
+max\+Number\+Of\+Block\+Length in the 74 response (SID + sequence counter + data bytes), 0 = UDS\+\_\+\+DOWNLOAD\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+BLOCK. \Hypertarget{structUdsServerConfig_a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7}\index{UdsServerConfig@{UdsServerConfig}!download\_max\_size@{download\_max\_size}}
+\index{download\_max\_size@{download\_max\_size}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{download\_max\_size}{download\_max\_size}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7} 
+uint32\+\_\+t Uds\+Server\+Config\+::download\+\_\+max\+\_\+size}
+
+Largest download in bytes, 0 = 34/36/37 not supported. \Hypertarget{structUdsServerConfig_add0f97a300963fd3c7fbd287b5b5d4c2}\index{UdsServerConfig@{UdsServerConfig}!dtc\_count@{dtc\_count}}
 \index{dtc\_count@{dtc\_count}!UdsServerConfig@{UdsServerConfig}}
 \doxysubsubsection{\texorpdfstring{dtc\_count}{dtc\_count}}
 {\footnotesize\ttfamily \label{structUdsServerConfig_add0f97a300963fd3c7fbd287b5b5d4c2} 
@@ -104,7 +128,31 @@ Response id (server -\/\texorpdfstring{$>$}{>} tester). \Hypertarget{structUdsSe
 {\footnotesize\ttfamily \label{structUdsServerConfig_acaab6c85fec144f0557ff2510a818ec9} 
 uint32\+\_\+t Uds\+Server\+Config\+::s3\+\_\+ms}
 
-Session timeout without requests. \Hypertarget{structUdsServerConfig_aa84a02599eb2789ae59c6b6a5e3084d7}\index{UdsServerConfig@{UdsServerConfig}!send@{send}}
+Session timeout without requests. \Hypertarget{structUdsServerConfig_aed1ff7ab0407e035e1972488ca25c718}\index{UdsServerConfig@{UdsServerConfig}!security\_delay\_ms@{security\_delay\_ms}}
+\index{security\_delay\_ms@{security\_delay\_ms}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{security\_delay\_ms}{security\_delay\_ms}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_aed1ff7ab0407e035e1972488ca25c718} 
+uint32\+\_\+t Uds\+Server\+Config\+::security\+\_\+delay\+\_\+ms}
+
+Lockout duration in ms, 0 = UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+DELAY\+\_\+\+MS. \Hypertarget{structUdsServerConfig_a923de01642fc2d971193c6c0b0422435}\index{UdsServerConfig@{UdsServerConfig}!security\_enabled@{security\_enabled}}
+\index{security\_enabled@{security\_enabled}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{security\_enabled}{security\_enabled}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_a923de01642fc2d971193c6c0b0422435} 
+bool Uds\+Server\+Config\+::security\+\_\+enabled}
+
+0x27 supported at all (false = NRC service\+Not\+Supported). \Hypertarget{structUdsServerConfig_a9725e338984ca9160596d328bdb4f815}\index{UdsServerConfig@{UdsServerConfig}!security\_max\_attempts@{security\_max\_attempts}}
+\index{security\_max\_attempts@{security\_max\_attempts}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{security\_max\_attempts}{security\_max\_attempts}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_a9725e338984ca9160596d328bdb4f815} 
+uint8\+\_\+t Uds\+Server\+Config\+::security\+\_\+max\+\_\+attempts}
+
+Failed keys before lockout, 0 = UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+ATTEMPTS. \Hypertarget{structUdsServerConfig_a3ca23cf6373ea00dbbc427f3d635d30c}\index{UdsServerConfig@{UdsServerConfig}!security\_secret@{security\_secret}}
+\index{security\_secret@{security\_secret}!UdsServerConfig@{UdsServerConfig}}
+\doxysubsubsection{\texorpdfstring{security\_secret}{security\_secret}}
+{\footnotesize\ttfamily \label{structUdsServerConfig_a3ca23cf6373ea00dbbc427f3d635d30c} 
+uint32\+\_\+t Uds\+Server\+Config\+::security\+\_\+secret}
+
+Secret of the built-\/in placeholder seed/key algorithm. \Hypertarget{structUdsServerConfig_aa84a02599eb2789ae59c6b6a5e3084d7}\index{UdsServerConfig@{UdsServerConfig}!send@{send}}
 \index{send@{send}!UdsServerConfig@{UdsServerConfig}}
 \doxysubsubsection{\texorpdfstring{send}{send}}
 {\footnotesize\ttfamily \label{structUdsServerConfig_aa84a02599eb2789ae59c6b6a5e3084d7} 

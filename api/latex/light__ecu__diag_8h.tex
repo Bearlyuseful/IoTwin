@@ -25,7 +25,23 @@ struct \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}}
 \item 
 \#define \mbox{\hyperlink{light__ecu__diag_8h_afc1af4ae2b5ffeab7fe54b3c5744f0f3}{LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+LAMP\+\_\+\+STATUS}}~0x101u
 \item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a658d54a55377dbd518934f36bb9c40a6}{LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+FAN\+\_\+\+STATUS}}~0x111u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_ab02e9934ca856a51c432b273600a94fc}{LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+SWITCH\+\_\+\+FAN}}~0x203u
+\item 
 \#define \mbox{\hyperlink{light__ecu__diag_8h_a8b0c460e3caad90ddfae211b7f7a5c2a}{LIGHT\+\_\+\+ECU\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS}}~200u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_aa9dd9d37ec37fffbd0879aab272e63d6}{LIGHT\+\_\+\+ECU\+\_\+\+ROUTINE\+\_\+\+SELF\+\_\+\+TEST}}~0x\+FF01u
+\begin{DoxyCompactList}\small\item\em Routine\+Control id\+: passive output self-\/test. Status\+Record (4 bytes)\+: \mbox{[}0\mbox{]} lamp fuse intact (1) / blown (0), \mbox{[}1\mbox{]} supply voltage OK (1) / below threshold (0), \mbox{[}2\mbox{]} number of DTCs currently failed, \mbox{[}3\mbox{]} fan fuse intact (1) / blown (0). start (0x01) takes the snapshot, stop (0x02) discards it, request\+Results (0x03) reads it. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_aee947683cb4183d821f880fd8dd85d72}{LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+BASE}}~0x08000000u
+\begin{DoxyCompactList}\small\item\em Fake flash region of the demo firmware download (34/36/37). The image lands in a RAM buffer; DID 0x0110 reports the bytes received. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b}{LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+SIZE}}~2048u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_afa4596e0b096a664e590e8f0ecad3e35}{LIGHT\+\_\+\+ECU\+\_\+\+SECURITY\+\_\+\+SECRET}}~0x496\+F7477u
+\begin{DoxyCompactList}\small\item\em Secret of the public placeholder security algorithm (\doxylink{uds_8h}{uds.\+h}). Learning value only -\/ on a real ECU the secret and the key algorithm stay private. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a8cd4f659cb8de7c34394e774f1d43837}{LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STALL\+\_\+\+MS}}~200u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a268177502f675d2805705186694b61d6}{LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STALL\+\_\+\+SPEED}}~0.\+05
 \item 
 \#define \mbox{\hyperlink{light__ecu__diag_8h_a073b49b5a119d0dbb036844a3f72582f}{LIGHT\+\_\+\+ECU\+\_\+\+SUPPLY\+\_\+\+NORMAL\+\_\+\+MV}}~12600u
 \item 
@@ -52,7 +68,13 @@ struct \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}}
 \item 
 \#define \mbox{\hyperlink{light__ecu__diag_8h_afb2642640a2f866a03e3157459f94ea0}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+FUSE\+\_\+\+BLOWN}}~0x900313u
 \item 
-\#define \mbox{\hyperlink{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+COUNT}}~5u
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a91eae0d4b8dce7a6e8c90b842dc22f20}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+SENSOR\+\_\+\+SIGNAL}}~0x900411u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a1150147dd06499768f4e2371a4c8336f}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+FAN\+\_\+\+STALL}}~0x900511u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_ac2cd655a138581a0d802169aed2fd407}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+FAN\+\_\+\+FUSE}}~0x900613u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}{LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+COUNT}}~8u
 \end{DoxyCompactItemize}
 \end{Indent}
 \begin{Indent}\textbf{ Data identifiers (besides F186, F187, F189, F18C, F190)}\par
@@ -73,6 +95,10 @@ struct \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}}
 \#define \mbox{\hyperlink{light__ecu__diag_8h_a543b7cc9c62f238d8867931c2d6711d0}{LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+CURRENT}}~0x0106u
 \item 
 \#define \mbox{\hyperlink{light__ecu__diag_8h_aab83d79838622bb6d14020556442d8aa}{LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+FUSE}}~0x0107u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a11de4e8cb12a1bce9289e001dc52fab8}{LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+FAN\+\_\+\+OUTPUT}}~0x0108u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a6540ff734316f168d2849228c3f8ef40}{LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+DOWNLOADED}}~0x0110u
 \end{DoxyCompactItemize}
 \end{Indent}
 \begin{Indent}\textbf{ LAMP\+\_\+\+STATUS flags (data\mbox{[}5\mbox{]})}\par
@@ -85,13 +111,26 @@ struct \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}}
 \#define \mbox{\hyperlink{light__ecu__diag_8h_a0ff1b7f858afb9a373579e8325af0f92}{LIGHT\+\_\+\+ECU\+\_\+\+STATUS\+\_\+\+SHORT\+\_\+\+SHUTDOWN}}~0x04u
 \end{DoxyCompactItemize}
 \end{Indent}
+\begin{Indent}\textbf{ FAN\+\_\+\+STATUS flags (data\mbox{[}5\mbox{]})}\par
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a87f566e1c40b86ba896b1170075e5c17}{LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+STALLED}}~0x01u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a513335971347e14be7ebf9f42454bbdd}{LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+FUSE\+\_\+\+BLOWN}}~0x02u
+\item 
+\#define \mbox{\hyperlink{light__ecu__diag_8h_a09da0f779250bb2aed4807106edfe4df}{LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+PROTECTED}}~0x04u
+\end{DoxyCompactItemize}
+\end{Indent}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
-enum \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{Light\+Ecu\+Fault}} \{ \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af}{LIGHT\+\_\+\+FAULT\+\_\+\+LAMP\+\_\+\+SHORT}} = 0x01
+enum \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{Light\+Ecu\+Fault}} \{ \newline
+\mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af}{LIGHT\+\_\+\+FAULT\+\_\+\+LAMP\+\_\+\+SHORT}} = 0x01
 , \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8}{LIGHT\+\_\+\+FAULT\+\_\+\+LAMP\+\_\+\+OPEN}} = 0x02
 , \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f}{LIGHT\+\_\+\+FAULT\+\_\+\+SUPPLY\+\_\+\+LOW}} = 0x04
 , \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157}{LIGHT\+\_\+\+FAULT\+\_\+\+OVERLOAD}} = 0x08
+, \newline
+\mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de}{LIGHT\+\_\+\+FAULT\+\_\+\+FAN\+\_\+\+STALL}} = 0x10
  \}
 \begin{DoxyCompactList}\small\item\em Injectable faults (bit mask). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
@@ -105,6 +144,14 @@ void \mbox{\hyperlink{light__ecu__diag_8h_ab09c523c51fe78fbf3e486c7908e07d8}{lig
 \begin{DoxyCompactList}\small\item\em Runs the electrical model, the fault monitors and the UDS timers. Call every control step before \doxylink{light__ecu_8c_adf2109604c377e8c13357c9b848f18de}{light\+\_\+ecu\+\_\+step()} (it sets the output inhibit). \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{light__ecu__diag_8h_ae37888c1f43a56c472e0ad6104ee0def}{light\+\_\+ecu\+\_\+diag\+\_\+status}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag, uint64\+\_\+t now\+\_\+ms, \mbox{\hyperlink{structCanFrame}{Can\+Frame}} \texorpdfstring{$\ast$}{*}out)
 \begin{DoxyCompactList}\small\item\em LAMP\+\_\+\+STATUS every LIGHT\+\_\+\+ECU\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{light__ecu__diag_8h_a1a1f1b1f33a2186812a47601cf6fba58}{light\+\_\+ecu\+\_\+diag\+\_\+set\+\_\+fan}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag, bool on)
+\begin{DoxyCompactList}\small\item\em Commands the fan output (SWITCH\+\_\+\+FAN 0x203 data\mbox{[}0\mbox{]} bit 0 does the same). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{light__ecu__diag_8h_a41b96da7d203837840db2352d5695ec4}{light\+\_\+ecu\+\_\+diag\+\_\+fan\+\_\+status}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag, uint64\+\_\+t now\+\_\+ms, \mbox{\hyperlink{structCanFrame}{Can\+Frame}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em FAN\+\_\+\+STATUS (0x111) every LIGHT\+\_\+\+ECU\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{light__ecu__diag_8h_ada1aeb7bcdceeb5213705fe6ba47dfcb}{light\+\_\+ecu\+\_\+diag\+\_\+replace\+\_\+fan\+\_\+fuse}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag)
+\begin{DoxyCompactList}\small\item\em Replaces the fan fuse (cold, the rotor stands until the fan switches on). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{light__ecu__diag_8h_a567fc3fe26966bfca7ed7a836c73017d}{light\+\_\+ecu\+\_\+diag\+\_\+fan\+\_\+stalled}} (const \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag)
+\begin{DoxyCompactList}\small\item\em true while the fan stall monitor (B1005-\/11) reports the rotor as blocked. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{light__ecu__diag_8h_a8d1e567e049a58bead09b10a3c521679}{light\+\_\+ecu\+\_\+diag\+\_\+set\+\_\+fault}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag, \mbox{\hyperlink{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715}{Light\+Ecu\+Fault}} fault, bool active)
 \begin{DoxyCompactList}\small\item\em Activates or removes an injected fault. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{light__ecu__diag_8h_aa2620f6d0982a8431d441d8a8fd6ccfc}{light\+\_\+ecu\+\_\+diag\+\_\+replace\+\_\+fuse}} (\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}diag)
@@ -126,7 +173,13 @@ The lamp output is a \doxylink{structPowerPath}{Power\+Path}\+: 12.\+6 V supply 
 \item supply voltage below 10.\+5 V B1002-\/16
 \end{DoxyItemize}
 
-UDS\+: requests on 0x7\+E0 (and functional 0x7\+DF), responses on 0x7\+E8. LAMP\+\_\+\+STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms.
+The fan output (E3) is a second \doxylink{structPowerPath}{Power\+Path} with an inductive motor load (power\+\_\+path\+\_\+init\+\_\+motor)\+: commanded by SWITCH\+\_\+\+FAN (0x203), reported by FAN\+\_\+\+STATUS (0x111) every 200 ms. A stalled rotor (injected fault "{}fan-\/stall"{}) keeps the locked rotor current until the fuse blows\+:
+\begin{DoxyItemize}
+\item rotor stalled\+: speed zero while the output is on B1005-\/11
+\item fan fuse blown B1006-\/13
+\end{DoxyItemize}
+
+UDS\+: requests on 0x7\+E0 (and functional 0x7\+DF), responses on 0x7\+E8. LAMP\+\_\+\+STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms. Security\+Access (0x27) is enabled with a public placeholder algorithm (secret LIGHT\+\_\+\+ECU\+\_\+\+SECURITY\+\_\+\+SECRET, see \doxylink{uds_8h}{uds.\+h}) and Routine\+Control (0x31) offers the output self-\/test LIGHT\+\_\+\+ECU\+\_\+\+ROUTINE\+\_\+\+SELF\+\_\+\+TEST. Firmware download (34/36/37, programming session) stores the image in a RAM buffer at LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+BASE; DID 0x0110 reports the bytes of the last completed download. A real ECU would require Security\+Access here and write to flash; the demo keeps it short (see \doxylink{uds_8h}{uds.\+h}).
 
 Free of I/O and threads, unit tested on the host. 
 
@@ -163,7 +216,19 @@ uint16 mA, lamp current (read) \Hypertarget{light__ecu__diag_8h_a67a17df5ccba49a
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_a67a17df5ccba49a6ec5117b2aa87a236} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+CYCLE\+\_\+\+TIME~0x0102u}
 
-uint16 ms, LAMP\+\_\+\+CMD cycle, 0 = off (read/write) \Hypertarget{light__ecu__diag_8h_aab83d79838622bb6d14020556442d8aa}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DID\_FUSE@{LIGHT\_ECU\_DID\_FUSE}}
+uint16 ms, LAMP\+\_\+\+CMD cycle, 0 = off (read/write) \Hypertarget{light__ecu__diag_8h_a6540ff734316f168d2849228c3f8ef40}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DID\_DOWNLOADED@{LIGHT\_ECU\_DID\_DOWNLOADED}}
+\index{LIGHT\_ECU\_DID\_DOWNLOADED@{LIGHT\_ECU\_DID\_DOWNLOADED}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DID\_DOWNLOADED}{LIGHT\_ECU\_DID\_DOWNLOADED}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a6540ff734316f168d2849228c3f8ef40} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+DOWNLOADED~0x0110u}
+
+uint32 bytes of the last completed download (read) \Hypertarget{light__ecu__diag_8h_a11de4e8cb12a1bce9289e001dc52fab8}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DID\_FAN\_OUTPUT@{LIGHT\_ECU\_DID\_FAN\_OUTPUT}}
+\index{LIGHT\_ECU\_DID\_FAN\_OUTPUT@{LIGHT\_ECU\_DID\_FAN\_OUTPUT}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DID\_FAN\_OUTPUT}{LIGHT\_ECU\_DID\_FAN\_OUTPUT}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a11de4e8cb12a1bce9289e001dc52fab8} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+FAN\+\_\+\+OUTPUT~0x0108u}
+
+1 byte fan output flags (read)\+: bit 0 on, 1 stalled, 2 fuse blown, 3 switch protected \Hypertarget{light__ecu__diag_8h_aab83d79838622bb6d14020556442d8aa}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DID\_FUSE@{LIGHT\_ECU\_DID\_FUSE}}
 \index{LIGHT\_ECU\_DID\_FUSE@{LIGHT\_ECU\_DID\_FUSE}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DID\_FUSE}{LIGHT\_ECU\_DID\_FUSE}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_aab83d79838622bb6d14020556442d8aa} 
@@ -193,13 +258,41 @@ uint16 mV, measured supply (read) \Hypertarget{light__ecu__diag_8h_ad6a77c1d0746
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_ad6a77c1d0746bb3cf60dd367edd7a833} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+DID\+\_\+\+SWITCH\+\_\+\+INPUT~0x0101u}
 
-1 byte, last SWITCH\+\_\+\+STATE (read) \Hypertarget{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_COUNT@{LIGHT\_ECU\_DTC\_COUNT}}
+1 byte, last SWITCH\+\_\+\+STATE (read) \Hypertarget{light__ecu__diag_8h_aee947683cb4183d821f880fd8dd85d72}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DOWNLOAD\_BASE@{LIGHT\_ECU\_DOWNLOAD\_BASE}}
+\index{LIGHT\_ECU\_DOWNLOAD\_BASE@{LIGHT\_ECU\_DOWNLOAD\_BASE}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DOWNLOAD\_BASE}{LIGHT\_ECU\_DOWNLOAD\_BASE}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_aee947683cb4183d821f880fd8dd85d72} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+BASE~0x08000000u}
+
+
+
+Fake flash region of the demo firmware download (34/36/37). The image lands in a RAM buffer; DID 0x0110 reports the bytes received. 
+
+\Hypertarget{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DOWNLOAD\_SIZE@{LIGHT\_ECU\_DOWNLOAD\_SIZE}}
+\index{LIGHT\_ECU\_DOWNLOAD\_SIZE@{LIGHT\_ECU\_DOWNLOAD\_SIZE}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DOWNLOAD\_SIZE}{LIGHT\_ECU\_DOWNLOAD\_SIZE}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_aa9389f9ba7cf31f8a52e9066e8eb5e1b} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DOWNLOAD\+\_\+\+SIZE~2048u}
+
+\Hypertarget{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_COUNT@{LIGHT\_ECU\_DTC\_COUNT}}
 \index{LIGHT\_ECU\_DTC\_COUNT@{LIGHT\_ECU\_DTC\_COUNT}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_COUNT}{LIGHT\_ECU\_DTC\_COUNT}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_a674fc59f7962cd85b1fca4fd208b50cb} 
-\#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+COUNT~5u}
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+COUNT~8u}
 
-\Hypertarget{light__ecu__diag_8h_afb2642640a2f866a03e3157459f94ea0}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_FUSE\_BLOWN@{LIGHT\_ECU\_DTC\_FUSE\_BLOWN}}
+\Hypertarget{light__ecu__diag_8h_ac2cd655a138581a0d802169aed2fd407}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_FAN\_FUSE@{LIGHT\_ECU\_DTC\_FAN\_FUSE}}
+\index{LIGHT\_ECU\_DTC\_FAN\_FUSE@{LIGHT\_ECU\_DTC\_FAN\_FUSE}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_FAN\_FUSE}{LIGHT\_ECU\_DTC\_FAN\_FUSE}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_ac2cd655a138581a0d802169aed2fd407} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+FAN\+\_\+\+FUSE~0x900613u}
+
+B1006-\/13 fan circuit fuse blown \Hypertarget{light__ecu__diag_8h_a1150147dd06499768f4e2371a4c8336f}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_FAN\_STALL@{LIGHT\_ECU\_DTC\_FAN\_STALL}}
+\index{LIGHT\_ECU\_DTC\_FAN\_STALL@{LIGHT\_ECU\_DTC\_FAN\_STALL}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_FAN\_STALL}{LIGHT\_ECU\_DTC\_FAN\_STALL}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a1150147dd06499768f4e2371a4c8336f} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+FAN\+\_\+\+STALL~0x900511u}
+
+B1005-\/11 fan rotor stalled \Hypertarget{light__ecu__diag_8h_afb2642640a2f866a03e3157459f94ea0}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_FUSE\_BLOWN@{LIGHT\_ECU\_DTC\_FUSE\_BLOWN}}
 \index{LIGHT\_ECU\_DTC\_FUSE\_BLOWN@{LIGHT\_ECU\_DTC\_FUSE\_BLOWN}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_FUSE\_BLOWN}{LIGHT\_ECU\_DTC\_FUSE\_BLOWN}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_afb2642640a2f866a03e3157459f94ea0} 
@@ -223,17 +316,65 @@ B1001-\/11 lamp output short to ground \Hypertarget{light__ecu__diag_8h_ad606e38
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_ad606e38cec1872b4484626ef3710398b} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+OVERCURRENT~0x900119u}
 
-B1001-\/19 lamp current above threshold \Hypertarget{light__ecu__diag_8h_a1a9da9b06e1e62e7ccc0b24bc292e1ee}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_SUPPLY\_LOW@{LIGHT\_ECU\_DTC\_SUPPLY\_LOW}}
+B1001-\/19 lamp current above threshold \Hypertarget{light__ecu__diag_8h_a91eae0d4b8dce7a6e8c90b842dc22f20}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL@{LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL}}
+\index{LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL@{LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL}{LIGHT\_ECU\_DTC\_SENSOR\_SIGNAL}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a91eae0d4b8dce7a6e8c90b842dc22f20} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+SENSOR\+\_\+\+SIGNAL~0x900411u}
+
+B1004-\/11 ambient light sensor signal invalid \Hypertarget{light__ecu__diag_8h_a1a9da9b06e1e62e7ccc0b24bc292e1ee}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_DTC\_SUPPLY\_LOW@{LIGHT\_ECU\_DTC\_SUPPLY\_LOW}}
 \index{LIGHT\_ECU\_DTC\_SUPPLY\_LOW@{LIGHT\_ECU\_DTC\_SUPPLY\_LOW}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_DTC\_SUPPLY\_LOW}{LIGHT\_ECU\_DTC\_SUPPLY\_LOW}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_a1a9da9b06e1e62e7ccc0b24bc292e1ee} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+DTC\+\_\+\+SUPPLY\+\_\+\+LOW~0x900216u}
 
-B1002-\/16 supply voltage below threshold \Hypertarget{light__ecu__diag_8h_afc1af4ae2b5ffeab7fe54b3c5744f0f3}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_ID\_LAMP\_STATUS@{LIGHT\_ECU\_ID\_LAMP\_STATUS}}
+B1002-\/16 supply voltage below threshold \Hypertarget{light__ecu__diag_8h_a8cd4f659cb8de7c34394e774f1d43837}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_FAN\_STALL\_MS@{LIGHT\_ECU\_FAN\_STALL\_MS}}
+\index{LIGHT\_ECU\_FAN\_STALL\_MS@{LIGHT\_ECU\_FAN\_STALL\_MS}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_FAN\_STALL\_MS}{LIGHT\_ECU\_FAN\_STALL\_MS}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a8cd4f659cb8de7c34394e774f1d43837} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STALL\+\_\+\+MS~200u}
+
+Debounce of the fan stall monitor\+: the rotor must stand (speed below LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STALL\+\_\+\+SPEED with the locked rotor current) for this long before the DTC is set, so a normal start does not trigger it. \Hypertarget{light__ecu__diag_8h_a268177502f675d2805705186694b61d6}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_FAN\_STALL\_SPEED@{LIGHT\_ECU\_FAN\_STALL\_SPEED}}
+\index{LIGHT\_ECU\_FAN\_STALL\_SPEED@{LIGHT\_ECU\_FAN\_STALL\_SPEED}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_FAN\_STALL\_SPEED}{LIGHT\_ECU\_FAN\_STALL\_SPEED}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a268177502f675d2805705186694b61d6} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STALL\+\_\+\+SPEED~0.\+05}
+
+\Hypertarget{light__ecu__diag_8h_a513335971347e14be7ebf9f42454bbdd}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN@{LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN}}
+\index{LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN@{LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN}{LIGHT\_ECU\_FAN\_STATUS\_FUSE\_BLOWN}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a513335971347e14be7ebf9f42454bbdd} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+FUSE\+\_\+\+BLOWN~0x02u}
+
+\Hypertarget{light__ecu__diag_8h_a09da0f779250bb2aed4807106edfe4df}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_FAN\_STATUS\_PROTECTED@{LIGHT\_ECU\_FAN\_STATUS\_PROTECTED}}
+\index{LIGHT\_ECU\_FAN\_STATUS\_PROTECTED@{LIGHT\_ECU\_FAN\_STATUS\_PROTECTED}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_FAN\_STATUS\_PROTECTED}{LIGHT\_ECU\_FAN\_STATUS\_PROTECTED}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a09da0f779250bb2aed4807106edfe4df} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+PROTECTED~0x04u}
+
+\Hypertarget{light__ecu__diag_8h_a87f566e1c40b86ba896b1170075e5c17}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_FAN\_STATUS\_STALLED@{LIGHT\_ECU\_FAN\_STATUS\_STALLED}}
+\index{LIGHT\_ECU\_FAN\_STATUS\_STALLED@{LIGHT\_ECU\_FAN\_STATUS\_STALLED}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_FAN\_STATUS\_STALLED}{LIGHT\_ECU\_FAN\_STATUS\_STALLED}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a87f566e1c40b86ba896b1170075e5c17} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+FAN\+\_\+\+STATUS\+\_\+\+STALLED~0x01u}
+
+\Hypertarget{light__ecu__diag_8h_a658d54a55377dbd518934f36bb9c40a6}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_ID\_FAN\_STATUS@{LIGHT\_ECU\_ID\_FAN\_STATUS}}
+\index{LIGHT\_ECU\_ID\_FAN\_STATUS@{LIGHT\_ECU\_ID\_FAN\_STATUS}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ID\_FAN\_STATUS}{LIGHT\_ECU\_ID\_FAN\_STATUS}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a658d54a55377dbd518934f36bb9c40a6} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+FAN\+\_\+\+STATUS~0x111u}
+
+\Hypertarget{light__ecu__diag_8h_afc1af4ae2b5ffeab7fe54b3c5744f0f3}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_ID\_LAMP\_STATUS@{LIGHT\_ECU\_ID\_LAMP\_STATUS}}
 \index{LIGHT\_ECU\_ID\_LAMP\_STATUS@{LIGHT\_ECU\_ID\_LAMP\_STATUS}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ID\_LAMP\_STATUS}{LIGHT\_ECU\_ID\_LAMP\_STATUS}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_afc1af4ae2b5ffeab7fe54b3c5744f0f3} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+LAMP\+\_\+\+STATUS~0x101u}
+
+\Hypertarget{light__ecu__diag_8h_ab02e9934ca856a51c432b273600a94fc}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_ID\_SWITCH\_FAN@{LIGHT\_ECU\_ID\_SWITCH\_FAN}}
+\index{LIGHT\_ECU\_ID\_SWITCH\_FAN@{LIGHT\_ECU\_ID\_SWITCH\_FAN}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ID\_SWITCH\_FAN}{LIGHT\_ECU\_ID\_SWITCH\_FAN}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_ab02e9934ca856a51c432b273600a94fc} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+SWITCH\+\_\+\+FAN~0x203u}
 
 \Hypertarget{light__ecu__diag_8h_a1cc25288762de59e6d6518332b2cecf9}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_OVERCURRENT\_FACTOR@{LIGHT\_ECU\_OVERCURRENT\_FACTOR}}
 \index{LIGHT\_ECU\_OVERCURRENT\_FACTOR@{LIGHT\_ECU\_OVERCURRENT\_FACTOR}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
@@ -252,6 +393,26 @@ B1002-\/16 supply voltage below threshold \Hypertarget{light__ecu__diag_8h_afc1a
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_OVERLOAD\_FACTOR}{LIGHT\_ECU\_OVERLOAD\_FACTOR}}
 {\footnotesize\ttfamily \label{light__ecu__diag_8h_ad849f4e21d50ff1c20288924011df756} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+OVERLOAD\+\_\+\+FACTOR~3.\+0}
+
+\Hypertarget{light__ecu__diag_8h_aa9dd9d37ec37fffbd0879aab272e63d6}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_ROUTINE\_SELF\_TEST@{LIGHT\_ECU\_ROUTINE\_SELF\_TEST}}
+\index{LIGHT\_ECU\_ROUTINE\_SELF\_TEST@{LIGHT\_ECU\_ROUTINE\_SELF\_TEST}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ROUTINE\_SELF\_TEST}{LIGHT\_ECU\_ROUTINE\_SELF\_TEST}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_aa9dd9d37ec37fffbd0879aab272e63d6} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+ROUTINE\+\_\+\+SELF\+\_\+\+TEST~0x\+FF01u}
+
+
+
+Routine\+Control id\+: passive output self-\/test. Status\+Record (4 bytes)\+: \mbox{[}0\mbox{]} lamp fuse intact (1) / blown (0), \mbox{[}1\mbox{]} supply voltage OK (1) / below threshold (0), \mbox{[}2\mbox{]} number of DTCs currently failed, \mbox{[}3\mbox{]} fan fuse intact (1) / blown (0). start (0x01) takes the snapshot, stop (0x02) discards it, request\+Results (0x03) reads it. 
+
+\Hypertarget{light__ecu__diag_8h_afa4596e0b096a664e590e8f0ecad3e35}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_SECURITY\_SECRET@{LIGHT\_ECU\_SECURITY\_SECRET}}
+\index{LIGHT\_ECU\_SECURITY\_SECRET@{LIGHT\_ECU\_SECURITY\_SECRET}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_SECURITY\_SECRET}{LIGHT\_ECU\_SECURITY\_SECRET}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_afa4596e0b096a664e590e8f0ecad3e35} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+SECURITY\+\_\+\+SECRET~0x496\+F7477u}
+
+
+
+Secret of the public placeholder security algorithm (\doxylink{uds_8h}{uds.\+h}). Learning value only -\/ on a real ECU the secret and the key algorithm stay private. 
 
 \Hypertarget{light__ecu__diag_8h_af34fef1616bf61c9830aae25bf1d9a60}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_ECU\_STATUS\_FUSE\_BLOWN@{LIGHT\_ECU\_STATUS\_FUSE\_BLOWN}}
 \index{LIGHT\_ECU\_STATUS\_FUSE\_BLOWN@{LIGHT\_ECU\_STATUS\_FUSE\_BLOWN}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
@@ -327,12 +488,39 @@ LIGHT\+\_\+\+FAULT\+\_\+\+SUPPLY\+\_\+\+LOW&\\
 LIGHT\+\_\+\+FAULT\+\_\+\+OVERLOAD&\\
 \hline
 
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LIGHT\_FAULT\_FAN\_STALL@{LIGHT\_FAULT\_FAN\_STALL}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!LIGHT\_FAULT\_FAN\_STALL@{LIGHT\_FAULT\_FAN\_STALL}}}\Hypertarget{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de}\label{light__ecu__diag_8h_ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de} 
+LIGHT\+\_\+\+FAULT\+\_\+\+FAN\+\_\+\+STALL&\\
+\hline
+
 \end{DoxyEnumFields}
 
 
 \label{doc-func-members}
 \Hypertarget{light__ecu__diag_8h_doc-func-members}
 \doxysubsection{Function Documentation}
+\Hypertarget{light__ecu__diag_8h_a567fc3fe26966bfca7ed7a836c73017d}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_fan\_stalled@{light\_ecu\_diag\_fan\_stalled}}
+\index{light\_ecu\_diag\_fan\_stalled@{light\_ecu\_diag\_fan\_stalled}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_fan\_stalled()}{light\_ecu\_diag\_fan\_stalled()}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a567fc3fe26966bfca7ed7a836c73017d} 
+bool light\+\_\+ecu\+\_\+diag\+\_\+fan\+\_\+stalled (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}}]{diag}{}\end{DoxyParamCaption})}
+
+
+
+true while the fan stall monitor (B1005-\/11) reports the rotor as blocked. 
+
+\Hypertarget{light__ecu__diag_8h_a41b96da7d203837840db2352d5695ec4}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_fan\_status@{light\_ecu\_diag\_fan\_status}}
+\index{light\_ecu\_diag\_fan\_status@{light\_ecu\_diag\_fan\_status}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_fan\_status()}{light\_ecu\_diag\_fan\_status()}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a41b96da7d203837840db2352d5695ec4} 
+bool light\+\_\+ecu\+\_\+diag\+\_\+fan\+\_\+status (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}}]{diag}{, }\item[{uint64\+\_\+t}]{now\+\_\+ms}{, }\item[{\mbox{\hyperlink{structCanFrame}{Can\+Frame}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+
+
+FAN\+\_\+\+STATUS (0x111) every LIGHT\+\_\+\+ECU\+\_\+\+STATUS\+\_\+\+PERIOD\+\_\+\+MS. 
+
+\begin{DoxyReturn}{Returns}
+true if {\ttfamily out} has to be sent. 
+\end{DoxyReturn}
 \Hypertarget{light__ecu__diag_8h_a81273acaebc69d616c3ec4a9b3e3c581}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_init@{light\_ecu\_diag\_init}}
 \index{light\_ecu\_diag\_init@{light\_ecu\_diag\_init}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_init()}{light\_ecu\_diag\_init()}}
@@ -363,6 +551,16 @@ Hands a received frame to the UDS server.
 \begin{DoxyReturn}{Returns}
 true if it was a diagnostic request. 
 \end{DoxyReturn}
+\Hypertarget{light__ecu__diag_8h_ada1aeb7bcdceeb5213705fe6ba47dfcb}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_replace\_fan\_fuse@{light\_ecu\_diag\_replace\_fan\_fuse}}
+\index{light\_ecu\_diag\_replace\_fan\_fuse@{light\_ecu\_diag\_replace\_fan\_fuse}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_replace\_fan\_fuse()}{light\_ecu\_diag\_replace\_fan\_fuse()}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_ada1aeb7bcdceeb5213705fe6ba47dfcb} 
+void light\+\_\+ecu\+\_\+diag\+\_\+replace\+\_\+fan\+\_\+fuse (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}}]{diag}{}\end{DoxyParamCaption})}
+
+
+
+Replaces the fan fuse (cold, the rotor stands until the fan switches on). 
+
 \Hypertarget{light__ecu__diag_8h_aa2620f6d0982a8431d441d8a8fd6ccfc}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_replace\_fuse@{light\_ecu\_diag\_replace\_fuse}}
 \index{light\_ecu\_diag\_replace\_fuse@{light\_ecu\_diag\_replace\_fuse}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
 \doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_replace\_fuse()}{light\_ecu\_diag\_replace\_fuse()}}
@@ -372,6 +570,16 @@ void light\+\_\+ecu\+\_\+diag\+\_\+replace\+\_\+fuse (\begin{DoxyParamCaption}\i
 
 
 Puts in a new fuse. 
+
+\Hypertarget{light__ecu__diag_8h_a1a1f1b1f33a2186812a47601cf6fba58}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_set\_fan@{light\_ecu\_diag\_set\_fan}}
+\index{light\_ecu\_diag\_set\_fan@{light\_ecu\_diag\_set\_fan}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_diag\_set\_fan()}{light\_ecu\_diag\_set\_fan()}}
+{\footnotesize\ttfamily \label{light__ecu__diag_8h_a1a1f1b1f33a2186812a47601cf6fba58} 
+void light\+\_\+ecu\+\_\+diag\+\_\+set\+\_\+fan (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLightEcuDiag}{Light\+Ecu\+Diag}} \texorpdfstring{$\ast$}{*}}]{diag}{, }\item[{bool}]{on}{}\end{DoxyParamCaption})}
+
+
+
+Commands the fan output (SWITCH\+\_\+\+FAN 0x203 data\mbox{[}0\mbox{]} bit 0 does the same). 
 
 \Hypertarget{light__ecu__diag_8h_a8d1e567e049a58bead09b10a3c521679}\index{light\_ecu\_diag.h@{light\_ecu\_diag.h}!light\_ecu\_diag\_set\_fault@{light\_ecu\_diag\_set\_fault}}
 \index{light\_ecu\_diag\_set\_fault@{light\_ecu\_diag\_set\_fault}!light\_ecu\_diag.h@{light\_ecu\_diag.h}}

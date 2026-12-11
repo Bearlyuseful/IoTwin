@@ -1,0 +1,59 @@
+\doxysection{apps/bus\+\_\+stress/main\+\_\+bus\+\_\+stress.c File Reference}
+\hypertarget{main__bus__stress_8c}{}\label{main__bus__stress_8c}\index{apps/bus\_stress/main\_bus\_stress.c@{apps/bus\_stress/main\_bus\_stress.c}}
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}bus\+\_\+link.\+h"{}}\newline
+{\ttfamily \#include "{}can\+\_\+frame.\+h"{}}\newline
+{\ttfamily \#include "{}pal\+\_\+time.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structStressClient}{Stress\+Client}}
+\item 
+struct \mbox{\hyperlink{structLatencyStats}{Latency\+Stats}}
+\item 
+struct \mbox{\hyperlink{structStressConfig}{Stress\+Config}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{main__bus__stress_8c_a82a39ebfbcfc6450c3e67c60b2b966f4}{MAX\+\_\+\+STRESS\+\_\+\+CLIENTS}}~64
+\item 
+\#define \mbox{\hyperlink{main__bus__stress_8c_a78ab0834289775d00c4589fc69e34986}{LATENCY\+\_\+\+BUCKET\+\_\+\+MAX}}~8192u /\texorpdfstring{$\ast$}{*} us; anything above lands in the last bucket \texorpdfstring{$\ast$}{*}/
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main__bus__stress_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{main__bus__stress_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main__bus__stress_8c_a78ab0834289775d00c4589fc69e34986}\index{main\_bus\_stress.c@{main\_bus\_stress.c}!LATENCY\_BUCKET\_MAX@{LATENCY\_BUCKET\_MAX}}
+\index{LATENCY\_BUCKET\_MAX@{LATENCY\_BUCKET\_MAX}!main\_bus\_stress.c@{main\_bus\_stress.c}}
+\doxysubsubsection{\texorpdfstring{LATENCY\_BUCKET\_MAX}{LATENCY\_BUCKET\_MAX}}
+{\footnotesize\ttfamily \label{main__bus__stress_8c_a78ab0834289775d00c4589fc69e34986} 
+\#define LATENCY\+\_\+\+BUCKET\+\_\+\+MAX~8192u /\texorpdfstring{$\ast$}{*} us; anything above lands in the last bucket \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{main__bus__stress_8c_a82a39ebfbcfc6450c3e67c60b2b966f4}\index{main\_bus\_stress.c@{main\_bus\_stress.c}!MAX\_STRESS\_CLIENTS@{MAX\_STRESS\_CLIENTS}}
+\index{MAX\_STRESS\_CLIENTS@{MAX\_STRESS\_CLIENTS}!main\_bus\_stress.c@{main\_bus\_stress.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_STRESS\_CLIENTS}{MAX\_STRESS\_CLIENTS}}
+{\footnotesize\ttfamily \label{main__bus__stress_8c_a82a39ebfbcfc6450c3e67c60b2b966f4} 
+\#define MAX\+\_\+\+STRESS\+\_\+\+CLIENTS~64}
+
+
+
+\label{doc-func-members}
+\Hypertarget{main__bus__stress_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main__bus__stress_8c_a3c04138a5bfe5d72780bb7e82a18e627}\index{main\_bus\_stress.c@{main\_bus\_stress.c}!main@{main}}
+\index{main@{main}!main\_bus\_stress.c@{main\_bus\_stress.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main__bus__stress_8c_a3c04138a5bfe5d72780bb7e82a18e627} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv}{}\end{DoxyParamCaption})}
+

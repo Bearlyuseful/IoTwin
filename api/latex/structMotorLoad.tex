@@ -1,0 +1,67 @@
+\doxysection{Motor\+Load Struct Reference}
+\hypertarget{structMotorLoad}{}\label{structMotorLoad}\index{MotorLoad@{MotorLoad}}
+
+
+{\ttfamily \#include $<$power\+\_\+path.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structMotorLoad_ac1c93d388875d8c49f1af532ea1e80eb}{enabled}}
+\item 
+bool \mbox{\hyperlink{structMotorLoad_a0e5eb724b9286fbc8404ce61f621e5a2}{stalled}}
+\item 
+double \mbox{\hyperlink{structMotorLoad_a7410768afb5da29a0d52e17778d7ebae}{winding\+\_\+ohm}}
+\item 
+double \mbox{\hyperlink{structMotorLoad_aaef009d1fcedf4ed47c70f61739f7176}{back\+\_\+emf\+\_\+v}}
+\item 
+double \mbox{\hyperlink{structMotorLoad_a196ab44051058c727098f4d1bdbc1e51}{mech\+\_\+time\+\_\+s}}
+\item 
+double \mbox{\hyperlink{structMotorLoad_a8378bcb871a58b46a244cff5afb61de5}{speed\+\_\+pu}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structMotorLoad_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structMotorLoad_aaef009d1fcedf4ed47c70f61739f7176}\index{MotorLoad@{MotorLoad}!back\_emf\_v@{back\_emf\_v}}
+\index{back\_emf\_v@{back\_emf\_v}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{back\_emf\_v}{back\_emf\_v}}
+{\footnotesize\ttfamily \label{structMotorLoad_aaef009d1fcedf4ed47c70f61739f7176} 
+double Motor\+Load\+::back\+\_\+emf\+\_\+v}
+
+Back-\/\+EMF at nominal speed (V). \Hypertarget{structMotorLoad_ac1c93d388875d8c49f1af532ea1e80eb}\index{MotorLoad@{MotorLoad}!enabled@{enabled}}
+\index{enabled@{enabled}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{enabled}{enabled}}
+{\footnotesize\ttfamily \label{structMotorLoad_ac1c93d388875d8c49f1af532ea1e80eb} 
+bool Motor\+Load\+::enabled}
+
+true\+: inductive motor load, false\+: resistive load. \Hypertarget{structMotorLoad_a196ab44051058c727098f4d1bdbc1e51}\index{MotorLoad@{MotorLoad}!mech\_time\_s@{mech\_time\_s}}
+\index{mech\_time\_s@{mech\_time\_s}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{mech\_time\_s}{mech\_time\_s}}
+{\footnotesize\ttfamily \label{structMotorLoad_a196ab44051058c727098f4d1bdbc1e51} 
+double Motor\+Load\+::mech\+\_\+time\+\_\+s}
+
+Mechanical time constant of the speed (s). \Hypertarget{structMotorLoad_a8378bcb871a58b46a244cff5afb61de5}\index{MotorLoad@{MotorLoad}!speed\_pu@{speed\_pu}}
+\index{speed\_pu@{speed\_pu}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{speed\_pu}{speed\_pu}}
+{\footnotesize\ttfamily \label{structMotorLoad_a8378bcb871a58b46a244cff5afb61de5} 
+double Motor\+Load\+::speed\+\_\+pu}
+
+State\+: speed, 1.\+0 = nominal speed, 0 = standstill. \Hypertarget{structMotorLoad_a0e5eb724b9286fbc8404ce61f621e5a2}\index{MotorLoad@{MotorLoad}!stalled@{stalled}}
+\index{stalled@{stalled}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{stalled}{stalled}}
+{\footnotesize\ttfamily \label{structMotorLoad_a0e5eb724b9286fbc8404ce61f621e5a2} 
+bool Motor\+Load\+::stalled}
+
+Fault\+: rotor blocked, the locked rotor current flows. \Hypertarget{structMotorLoad_a7410768afb5da29a0d52e17778d7ebae}\index{MotorLoad@{MotorLoad}!winding\_ohm@{winding\_ohm}}
+\index{winding\_ohm@{winding\_ohm}!MotorLoad@{MotorLoad}}
+\doxysubsubsection{\texorpdfstring{winding\_ohm}{winding\_ohm}}
+{\footnotesize\ttfamily \label{structMotorLoad_a7410768afb5da29a0d52e17778d7ebae} 
+double Motor\+Load\+::winding\+\_\+ohm}
+
+Armature resistance (without supply and wire). 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+libs/power/\mbox{\hyperlink{power__path_8h}{power\+\_\+path.\+h}}\end{DoxyCompactItemize}

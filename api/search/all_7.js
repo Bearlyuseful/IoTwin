@@ -63,13 +63,14 @@ var searchData=
   ['getpulses_60',['GetPulses',['../classUIoTwinSchematicSubsystem.html#a41b5afdcf09124861aa7f7d8c25ad464',1,'UIoTwinSchematicSubsystem']]],
   ['getrecentevents_61',['GetRecentEvents',['../classUIoTwinElectricalSubsystem.html#a8e971060f75228ce932fee5b78b07d2d',1,'UIoTwinElectricalSubsystem']]],
   ['getrecenttraffic_62',['GetRecentTraffic',['../classUIoTwinBusSubsystem.html#ac03153ea778e165fc8ddc99d721b1cd0',1,'UIoTwinBusSubsystem']]],
-  ['getsimulatedtime_63',['GetSimulatedTime',['../classUIoTwinElectricalSubsystem.html#af53623d642f3e547f1445e3efa666e0e',1,'UIoTwinElectricalSubsystem']]],
-  ['getstatid_64',['GetStatId',['../classUIoTwinElectricalSubsystem.html#a83c09af05dbc588787fcf9e7017833fb',1,'UIoTwinElectricalSubsystem']]],
-  ['getsystem_65',['GetSystem',['../classUIoTwinSchematicSubsystem.html#abb860dee7abbbcb764dcf122555b024a',1,'UIoTwinSchematicSubsystem']]],
-  ['getsystempath_66',['GetSystemPath',['../classUIoTwinSchematicSubsystem.html#ac83a702d8c6208d52799dd37f3261998',1,'UIoTwinSchematicSubsystem']]],
-  ['gettotalframes_67',['GetTotalFrames',['../classUIoTwinSchematicSubsystem.html#acbde610cd7e58e111c1eb70b04fb37f9',1,'UIoTwinSchematicSubsystem']]],
-  ['gm_5fsimulation_2ecpp_68',['GM_Simulation.cpp',['../GM__Simulation_8cpp.html',1,'']]],
-  ['gm_5fsimulation_2eh_69',['GM_Simulation.h',['../GM__Simulation_8h.html',1,'']]],
-  ['gmin_70',['gmin',['../structSparseEntry.html#a4b7229c1b6e18e2600150ea2bb87ed77',1,'SparseEntry']]],
-  ['guessproducer_71',['GuessProducer',['../classUIoTwinSchematicSubsystem.html#a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8',1,'UIoTwinSchematicSubsystem']]]
+  ['getsensorstate_63',['GetSensorState',['../classUIoTwinSchematicSubsystem.html#a8cbf3f9e813d7716090bde74ebc2f263',1,'UIoTwinSchematicSubsystem']]],
+  ['getsimulatedtime_64',['GetSimulatedTime',['../classUIoTwinElectricalSubsystem.html#af53623d642f3e547f1445e3efa666e0e',1,'UIoTwinElectricalSubsystem']]],
+  ['getstatid_65',['GetStatId',['../classUIoTwinElectricalSubsystem.html#a83c09af05dbc588787fcf9e7017833fb',1,'UIoTwinElectricalSubsystem']]],
+  ['getsystem_66',['GetSystem',['../classUIoTwinSchematicSubsystem.html#abb860dee7abbbcb764dcf122555b024a',1,'UIoTwinSchematicSubsystem']]],
+  ['getsystempath_67',['GetSystemPath',['../classUIoTwinSchematicSubsystem.html#ac83a702d8c6208d52799dd37f3261998',1,'UIoTwinSchematicSubsystem']]],
+  ['gettotalframes_68',['GetTotalFrames',['../classUIoTwinSchematicSubsystem.html#acbde610cd7e58e111c1eb70b04fb37f9',1,'UIoTwinSchematicSubsystem']]],
+  ['gm_5fsimulation_2ecpp_69',['GM_Simulation.cpp',['../GM__Simulation_8cpp.html',1,'']]],
+  ['gm_5fsimulation_2eh_70',['GM_Simulation.h',['../GM__Simulation_8h.html',1,'']]],
+  ['gmin_71',['gmin',['../structSparseEntry.html#a4b7229c1b6e18e2600150ea2bb87ed77',1,'SparseEntry']]],
+  ['guessproducer_72',['GuessProducer',['../classUIoTwinSchematicSubsystem.html#a3eb8042a7bc9fb5e0db1d0ebd7b6a0f8',1,'UIoTwinSchematicSubsystem']]]
 ];

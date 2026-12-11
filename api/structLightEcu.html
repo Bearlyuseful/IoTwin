@@ -109,10 +109,32 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a20c6979600f3bcb2eb7f0faafbd85dd5" id="r_a20c6979600f3bcb2eb7f0faafbd85dd5"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20c6979600f3bcb2eb7f0faafbd85dd5">last_toggle_ms</a></td></tr>
 <tr class="memitem:a7712dea6d676285b53546cce940e143f" id="r_a7712dea6d676285b53546cce940e143f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7712dea6d676285b53546cce940e143f">dirty</a></td></tr>
 <tr class="memitem:a2daad4c84d5329da21825b09a8b86ec0" id="r_a2daad4c84d5329da21825b09a8b86ec0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2daad4c84d5329da21825b09a8b86ec0">started</a></td></tr>
+<tr class="memitem:a5ecdeb124ce1e0b8fc9af24ada703609" id="r_a5ecdeb124ce1e0b8fc9af24ada703609"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ecdeb124ce1e0b8fc9af24ada703609">auto_mode</a></td></tr>
+<tr class="memitem:ad8256c172814bbb0e158a666294d4691" id="r_ad8256c172814bbb0e158a666294d4691"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8256c172814bbb0e158a666294d4691">sensor_ok</a></td></tr>
+<tr class="memitem:a10c225d83e7f566919d6340973c9e509" id="r_a10c225d83e7f566919d6340973c9e509"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10c225d83e7f566919d6340973c9e509">sensor_rx_pending</a></td></tr>
+<tr class="memitem:a1521982a750a9b66464f488568029ff3" id="r_a1521982a750a9b66464f488568029ff3"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1521982a750a9b66464f488568029ff3">lux</a></td></tr>
+<tr class="memitem:a158a640c59a8018bc6b2fa1132f59ef5" id="r_a158a640c59a8018bc6b2fa1132f59ef5"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a158a640c59a8018bc6b2fa1132f59ef5">last_sensor_rx_ms</a></td></tr>
+<tr class="memitem:a0163121008dc2d9d88b84ca7b51797c1" id="r_a0163121008dc2d9d88b84ca7b51797c1"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0163121008dc2d9d88b84ca7b51797c1">lux_on_threshold</a></td></tr>
+<tr class="memitem:a711b271891bb052605f9303d82524540" id="r_a711b271891bb052605f9303d82524540"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a711b271891bb052605f9303d82524540">lux_off_threshold</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ECU state. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a5ecdeb124ce1e0b8fc9af24ada703609" name="a5ecdeb124ce1e0b8fc9af24ada703609"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ecdeb124ce1e0b8fc9af24ada703609">&#9670;&#160;</a></span>auto_mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LightEcu::auto_mode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Automatic light control (E2). </p>
+
+</div>
+</div>
 <a id="a03303065311638e2df54c46092d30864" name="a03303065311638e2df54c46092d30864"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a03303065311638e2df54c46092d30864">&#9670;&#160;</a></span>blink_period_ms</h2>
 
@@ -188,6 +210,21 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a158a640c59a8018bc6b2fa1132f59ef5" name="a158a640c59a8018bc6b2fa1132f59ef5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a158a640c59a8018bc6b2fa1132f59ef5">&#9670;&#160;</a></span>last_sensor_rx_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t LightEcu::last_sensor_rx_ms</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time the last valid SENSOR_DATA frame was applied. </p>
+
+</div>
+</div>
 <a id="a20c6979600f3bcb2eb7f0faafbd85dd5" name="a20c6979600f3bcb2eb7f0faafbd85dd5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20c6979600f3bcb2eb7f0faafbd85dd5">&#9670;&#160;</a></span>last_toggle_ms</h2>
 
@@ -218,6 +255,51 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a1521982a750a9b66464f488568029ff3" name="a1521982a750a9b66464f488568029ff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1521982a750a9b66464f488568029ff3">&#9670;&#160;</a></span>lux</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t LightEcu::lux</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Last valid ambient light in lx. </p>
+
+</div>
+</div>
+<a id="a711b271891bb052605f9303d82524540" name="a711b271891bb052605f9303d82524540"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a711b271891bb052605f9303d82524540">&#9670;&#160;</a></span>lux_off_threshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t LightEcu::lux_off_threshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lamp off above this lux (auto mode). </p>
+
+</div>
+</div>
+<a id="a0163121008dc2d9d88b84ca7b51797c1" name="a0163121008dc2d9d88b84ca7b51797c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0163121008dc2d9d88b84ca7b51797c1">&#9670;&#160;</a></span>lux_on_threshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t LightEcu::lux_on_threshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lamp on below this lux (auto mode). </p>
+
+</div>
+</div>
 <a id="a5de29a874ebf7f6f7ed198f13df44be6" name="a5de29a874ebf7f6f7ed198f13df44be6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5de29a874ebf7f6f7ed198f13df44be6">&#9670;&#160;</a></span>output_inhibit</h2>
 
@@ -230,6 +312,36 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Output switched off by a protection (e.g. short circuit). </p>
+
+</div>
+</div>
+<a id="ad8256c172814bbb0e158a666294d4691" name="ad8256c172814bbb0e158a666294d4691"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8256c172814bbb0e158a666294d4691">&#9670;&#160;</a></span>sensor_ok</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LightEcu::sensor_ok</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Last SENSOR_DATA frame was valid and not timed out. </p>
+
+</div>
+</div>
+<a id="a10c225d83e7f566919d6340973c9e509" name="a10c225d83e7f566919d6340973c9e509"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c225d83e7f566919d6340973c9e509">&#9670;&#160;</a></span>sensor_rx_pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool LightEcu::sensor_rx_pending</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A SENSOR_DATA frame arrived since the last step. </p>
 
 </div>
 </div>

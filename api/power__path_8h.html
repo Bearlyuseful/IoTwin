@@ -105,6 +105,7 @@ Classes</h2></td></tr>
 <tr class="memitem:Fuse" id="r_Fuse"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFuse.html">Fuse</a></td></tr>
 <tr class="memitem:SmartSwitch" id="r_SmartSwitch"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSmartSwitch.html">SmartSwitch</a></td></tr>
 <tr class="memitem:ResistiveLoad" id="r_ResistiveLoad"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structResistiveLoad.html">ResistiveLoad</a></td></tr>
+<tr class="memitem:MotorLoad" id="r_MotorLoad"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structMotorLoad.html">MotorLoad</a></td></tr>
 <tr class="memitem:PowerPath" id="r_PowerPath"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPowerPath.html">PowerPath</a></td></tr>
 <tr class="memitem:PowerReading" id="r_PowerReading"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPowerReading.html">PowerReading</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of one step.  <a href="structPowerReading.html#details">More...</a><br /></td></tr>
@@ -113,8 +114,10 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ae79e748e17a4dce850888ef4cdf73604" id="r_ae79e748e17a4dce850888ef4cdf73604"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae79e748e17a4dce850888ef4cdf73604">power_path_init</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
 <tr class="memdesc:ae79e748e17a4dce850888ef4cdf73604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defaults of the light demo: 12.6 V battery with 50 mOhm, 3 A slow fuse (melting 40 A^2 s), 15 A current limit with 100 ms restart, 20 mOhm wire, 21 W / 12 V bulb.  <br /></td></tr>
+<tr class="memitem:a198946036acd1e6c49cb3e1e3c99ffc6" id="r_a198946036acd1e6c49cb3e1e3c99ffc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a198946036acd1e6c49cb3e1e3c99ffc6">power_path_init_motor</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
+<tr class="memdesc:a198946036acd1e6c49cb3e1e3c99ffc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defaults of the fan demo (E3): same supply, fuse and switch as the light demo, but an inductive 12 V fan as the load (winding 1.68 Ohm, back-EMF 10.08 V at nominal speed, mechanical time constant 1 s). Locked rotor about 7.2 A (5 x the running current of 1.44 A), the fuse survives a normal start and blows after about 1 s of stall.  <br /></td></tr>
 <tr class="memitem:a8c6fd7bd38a466f64a20287187fefe55" id="r_a8c6fd7bd38a466f64a20287187fefe55"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c6fd7bd38a466f64a20287187fefe55">power_path_nominal_current</a> (const <a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
-<tr class="memdesc:a8c6fd7bd38a466f64a20287187fefe55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nominal on-current of the load at the rated voltage (P / U).  <br /></td></tr>
+<tr class="memdesc:a8c6fd7bd38a466f64a20287187fefe55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nominal on-current of the load: P / U for the resistive load, the running current at the present supply voltage for the motor.  <br /></td></tr>
 <tr class="memitem:a81be6b784de6a6a4e1acd1813772b553" id="r_a81be6b784de6a6a4e1acd1813772b553"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81be6b784de6a6a4e1acd1813772b553">power_path_step</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path, bool on, double duty, uint32_t dt_ms, <a class="el" href="structPowerReading.html">PowerReading</a> *reading)</td></tr>
 <tr class="memdesc:a81be6b784de6a6a4e1acd1813772b553"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the model by <code class="param">dt_ms</code>.  <br /></td></tr>
 <tr class="memitem:a0baf3d5fc81e1ba24e010370178ae8f8" id="r_a0baf3d5fc81e1ba24e010370178ae8f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0baf3d5fc81e1ba24e010370178ae8f8">power_path_replace_fuse</a> (<a class="el" href="structPowerPath.html">PowerPath</a> *path)</td></tr>
@@ -122,14 +125,18 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Electrical model of one switched output of an ECU (quasi-static, per time step). </p>
-<p>supply (U0, Ri) &ndash; fuse &ndash; smart high-side switch (PWM) &ndash; wire &ndash; resistive load &ndash; GND</p>
-<ul>
-<li>Supply: open circuit voltage and internal resistance; the terminal voltage drops with the load current.</li>
+<p>supply (U0, Ri) &ndash; fuse &ndash; smart high-side switch (PWM) &ndash; wire &ndash; load &ndash; GND</p>
+<p>The load is either resistive (bulb) or an inductive motor (fan, E3):</p><ul>
+<li>resistive: R = Un^2 / Pn, the current follows the duty immediately.</li>
+<li>motor: the rotor accelerates, the back-EMF grows with the speed, so the start current (locked rotor) decays to the running current (inrush). The fan load torque grows with the square of the speed. Faults: short, open and stalled rotor (locked rotor current until the fuse blows).</li>
+</ul>
+<p>Supply: open circuit voltage and internal resistance; the terminal voltage drops with the load current.</p><ul>
 <li><a class="el" href="structFuse.html">Fuse</a>: slow blow, I2t model. While the RMS current is above the rating the excess (I^2 - In^2) * t heats it up; it blows when the melting integral is reached and cools down otherwise.</li>
 <li>Smart switch (e.g. PROFET type): PWM with duty 0..1, current limit with shutdown, automatic restart after restart_ms (thermal retry), current sense.</li>
 <li>Load: resistive, R = Un^2 / Pn; faults: short (R = 0), open (no current), overload factor (power factor &gt; 1 = lower resistance, e.g. wrong bulb).</li>
+<li>Motor load (<a class="el" href="structMotorLoad.html">MotorLoad</a>): quasi-static DC motor, speed as a per-unit value (1.0 = nominal speed). Current = (duty * U - back-EMF) / winding resistance; the speed integrates the torque balance (motor torque proportional to current, fan torque proportional to speed squared). The current is continuous over the PWM period (winding inductance), the fuse sees the square of it. Fault: stalled rotor (speed forced to 0).</li>
 </ul>
-<p>Currents are averaged over the PWM period, the fuse uses the RMS value. Portable C without I/O, unit tested on the host. </p>
+<p>Resistive currents are averaged over the PWM period, the fuse uses the RMS value; the motor current is continuous and the speed integration substeps internally (stable up to any dt). Portable C without I/O, unit tested on the host. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ae79e748e17a4dce850888ef4cdf73604" name="ae79e748e17a4dce850888ef4cdf73604"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae79e748e17a4dce850888ef4cdf73604">&#9670;&#160;</a></span>power_path_init()</h2>
@@ -150,6 +157,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a198946036acd1e6c49cb3e1e3c99ffc6" name="a198946036acd1e6c49cb3e1e3c99ffc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a198946036acd1e6c49cb3e1e3c99ffc6">&#9670;&#160;</a></span>power_path_init_motor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void power_path_init_motor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structPowerPath.html">PowerPath</a> *</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Defaults of the fan demo (E3): same supply, fuse and switch as the light demo, but an inductive 12 V fan as the load (winding 1.68 Ohm, back-EMF 10.08 V at nominal speed, mechanical time constant 1 s). Locked rotor about 7.2 A (5 x the running current of 1.44 A), the fuse survives a normal start and blows after about 1 s of stall. </p>
+
+</div>
+</div>
 <a id="a8c6fd7bd38a466f64a20287187fefe55" name="a8c6fd7bd38a466f64a20287187fefe55"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8c6fd7bd38a466f64a20287187fefe55">&#9670;&#160;</a></span>power_path_nominal_current()</h2>
 
@@ -165,7 +191,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Nominal on-current of the load at the rated voltage (P / U). </p>
+<p>Nominal on-current of the load: P / U for the resistive load, the running current at the present supply voltage for the motor. </p>
 
 </div>
 </div>

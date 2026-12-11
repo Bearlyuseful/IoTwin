@@ -1,0 +1,81 @@
+\doxysection{apps/can\+\_\+sim/component\+\_\+params.c File Reference}
+\hypertarget{component__params_8c}{}\label{component__params_8c}\index{apps/can\_sim/component\_params.c@{apps/can\_sim/component\_params.c}}
+{\ttfamily \#include "{}component\+\_\+params.\+h"{}}\newline
+{\ttfamily \#include "{}json.\+h"{}}\newline
+{\ttfamily \#include $<$dirent.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{component__params_8c_a33af7ca579a472c03a6982c7fd2e8d1d}{component\+\_\+params\+\_\+find\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}dir, const char \texorpdfstring{$\ast$}{*}component\+\_\+id, char \texorpdfstring{$\ast$}{*}path\+\_\+out, size\+\_\+t path\+\_\+size, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Searches the component file of {\ttfamily component\+\_\+id} under {\ttfamily dir}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8c_aeb35345b78d592301f0af70f0f9a4f4a}{component\+\_\+params\+\_\+apply\+\_\+fan}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies the motor parameters of a fan component to a \doxylink{structPowerPath}{Power\+Path} that was initialised with power\+\_\+path\+\_\+init\+\_\+motor. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8c_aa3866dc271ebe17151c9d9ce51c32dd2}{component\+\_\+params\+\_\+apply\+\_\+fuse}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies fuse parameters (melting\+\_\+i2t required, rated\+\_\+a and cooling\+\_\+i2t optional). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8c_a0e0877065df6a438dcf98f6503414184}{component\+\_\+params\+\_\+apply\+\_\+lamp}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies lamp parameters (rated\+\_\+power and rated\+\_\+voltage required, power\+\_\+factor optional). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8c_acd329bced1534ce7c68439c160473f64}{component\+\_\+params\+\_\+apply\+\_\+switch}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies smart switch parameters (at least one of current\+\_\+limit\+\_\+a, restart\+\_\+time). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{component__params_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{component__params_8c_aeb35345b78d592301f0af70f0f9a4f4a}\index{component\_params.c@{component\_params.c}!component\_params\_apply\_fan@{component\_params\_apply\_fan}}
+\index{component\_params\_apply\_fan@{component\_params\_apply\_fan}!component\_params.c@{component\_params.c}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_fan()}{component\_params\_apply\_fan()}}
+{\footnotesize\ttfamily \label{component__params_8c_aeb35345b78d592301f0af70f0f9a4f4a} 
+bool component\+\_\+params\+\_\+apply\+\_\+fan (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies the motor parameters of a fan component to a \doxylink{structPowerPath}{Power\+Path} that was initialised with power\+\_\+path\+\_\+init\+\_\+motor. 
+
+Required parameters\+: winding\+\_\+ohm, spin\+\_\+up\+\_\+time\+\_\+s and the running current (running\+\_\+current, or rated\+\_\+power/rated\+\_\+voltage). The back-\/\+EMF follows from the supply and the loop resistance so that the running current matches. \Hypertarget{component__params_8c_aa3866dc271ebe17151c9d9ce51c32dd2}\index{component\_params.c@{component\_params.c}!component\_params\_apply\_fuse@{component\_params\_apply\_fuse}}
+\index{component\_params\_apply\_fuse@{component\_params\_apply\_fuse}!component\_params.c@{component\_params.c}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_fuse()}{component\_params\_apply\_fuse()}}
+{\footnotesize\ttfamily \label{component__params_8c_aa3866dc271ebe17151c9d9ce51c32dd2} 
+bool component\+\_\+params\+\_\+apply\+\_\+fuse (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies fuse parameters (melting\+\_\+i2t required, rated\+\_\+a and cooling\+\_\+i2t optional). 
+
+\Hypertarget{component__params_8c_a0e0877065df6a438dcf98f6503414184}\index{component\_params.c@{component\_params.c}!component\_params\_apply\_lamp@{component\_params\_apply\_lamp}}
+\index{component\_params\_apply\_lamp@{component\_params\_apply\_lamp}!component\_params.c@{component\_params.c}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_lamp()}{component\_params\_apply\_lamp()}}
+{\footnotesize\ttfamily \label{component__params_8c_a0e0877065df6a438dcf98f6503414184} 
+bool component\+\_\+params\+\_\+apply\+\_\+lamp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies lamp parameters (rated\+\_\+power and rated\+\_\+voltage required, power\+\_\+factor optional). 
+
+\Hypertarget{component__params_8c_acd329bced1534ce7c68439c160473f64}\index{component\_params.c@{component\_params.c}!component\_params\_apply\_switch@{component\_params\_apply\_switch}}
+\index{component\_params\_apply\_switch@{component\_params\_apply\_switch}!component\_params.c@{component\_params.c}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_switch()}{component\_params\_apply\_switch()}}
+{\footnotesize\ttfamily \label{component__params_8c_acd329bced1534ce7c68439c160473f64} 
+bool component\+\_\+params\+\_\+apply\+\_\+switch (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies smart switch parameters (at least one of current\+\_\+limit\+\_\+a, restart\+\_\+time). 
+
+\Hypertarget{component__params_8c_a33af7ca579a472c03a6982c7fd2e8d1d}\index{component\_params.c@{component\_params.c}!component\_params\_find\_file@{component\_params\_find\_file}}
+\index{component\_params\_find\_file@{component\_params\_find\_file}!component\_params.c@{component\_params.c}}
+\doxysubsubsection{\texorpdfstring{component\_params\_find\_file()}{component\_params\_find\_file()}}
+{\footnotesize\ttfamily \label{component__params_8c_a33af7ca579a472c03a6982c7fd2e8d1d} 
+bool component\+\_\+params\+\_\+find\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{dir}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{component\+\_\+id}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{path\+\_\+out}{, }\item[{size\+\_\+t}]{path\+\_\+size}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Searches the component file of {\ttfamily component\+\_\+id} under {\ttfamily dir}. 
+
+The id is turned into a file name (dots become dashes, "{}.\+json"{} appended) and looked up directly under {\ttfamily dir} and in its subdirectories (category folders such as "{}protection"{} or "{}actuators"{}).
+
+\begin{DoxyReturn}{Returns}
+true and the path in {\ttfamily path\+\_\+out}, or false and a message in {\ttfamily err}. 
+\end{DoxyReturn}

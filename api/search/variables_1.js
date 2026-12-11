@@ -6,5 +6,6 @@ var searchData=
   ['answer_3',['answer',['../structBusLink.html#a2482511c5819119379bca56dcc78761b',1,'BusLink']]],
   ['answer_5fsize_4',['answer_size',['../structBusLink.html#ad62a5aab8c80449ac46c60425fd1c00f',1,'BusLink']]],
   ['answered_5',['answered',['../structBusLink.html#a1b5c66438934c464aba622d5b4e0ff82',1,'BusLink']]],
-  ['any_5fpayload_6',['any_payload',['../structFramePattern.html#a0f6a22b11f2fd701827c16667a9b3593',1,'FramePattern']]]
+  ['any_5fpayload_6',['any_payload',['../structFramePattern.html#a0f6a22b11f2fd701827c16667a9b3593',1,'FramePattern']]],
+  ['auto_5fmode_7',['auto_mode',['../structLightEcu.html#a5ecdeb124ce1e0b8fc9af24ada703609',1,'LightEcu']]]
 ];

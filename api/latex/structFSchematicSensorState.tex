@@ -1,0 +1,54 @@
+\doxysection{FSchematic\+Sensor\+State Struct Reference}
+\hypertarget{structFSchematicSensorState}{}\label{structFSchematicSensorState}\index{FSchematicSensorState@{FSchematicSensorState}}
+
+
+{\ttfamily \#include $<$Io\+Twin\+Schematic\+Subsystem.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{structFSchematicSensorState_a06906049fd6869d814b68ddd901b9a02}{b\+Valid}} = false
+\item 
+double \mbox{\hyperlink{structFSchematicSensorState_ae9e71a49ca9b7d1d86383ef8c4564f9f}{Lux}} = 0.\+0
+\item 
+bool \mbox{\hyperlink{structFSchematicSensorState_ac4e61304c852eae378ebadf65234004e}{b\+Ok}} = false
+\item 
+double \mbox{\hyperlink{structFSchematicSensorState_a134a036ed42220e81e8303fd9b74a072}{Last\+Seen}} = -\/1.\+0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Last decoded SENSOR\+\_\+\+DATA values (ambient light), shared by HUD and schematic view. 
+
+\label{doc-variable-members}
+\Hypertarget{structFSchematicSensorState_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structFSchematicSensorState_ac4e61304c852eae378ebadf65234004e}\index{FSchematicSensorState@{FSchematicSensorState}!bOk@{bOk}}
+\index{bOk@{bOk}!FSchematicSensorState@{FSchematicSensorState}}
+\doxysubsubsection{\texorpdfstring{bOk}{bOk}}
+{\footnotesize\ttfamily \label{structFSchematicSensorState_ac4e61304c852eae378ebadf65234004e} 
+bool FSchematic\+Sensor\+State\+::b\+Ok = false}
+
+Sensor\+Ok signal\+: false while the sensor reports a fault. \Hypertarget{structFSchematicSensorState_a06906049fd6869d814b68ddd901b9a02}\index{FSchematicSensorState@{FSchematicSensorState}!bValid@{bValid}}
+\index{bValid@{bValid}!FSchematicSensorState@{FSchematicSensorState}}
+\doxysubsubsection{\texorpdfstring{bValid}{bValid}}
+{\footnotesize\ttfamily \label{structFSchematicSensorState_a06906049fd6869d814b68ddd901b9a02} 
+bool FSchematic\+Sensor\+State\+::b\+Valid = false}
+
+true once at least one SENSOR\+\_\+\+DATA frame with a valid payload has been seen. \Hypertarget{structFSchematicSensorState_a134a036ed42220e81e8303fd9b74a072}\index{FSchematicSensorState@{FSchematicSensorState}!LastSeen@{LastSeen}}
+\index{LastSeen@{LastSeen}!FSchematicSensorState@{FSchematicSensorState}}
+\doxysubsubsection{\texorpdfstring{LastSeen}{LastSeen}}
+{\footnotesize\ttfamily \label{structFSchematicSensorState_a134a036ed42220e81e8303fd9b74a072} 
+double FSchematic\+Sensor\+State\+::\+Last\+Seen = -\/1.\+0}
+
+FPlatform\+Time of the last SENSOR\+\_\+\+DATA frame. \Hypertarget{structFSchematicSensorState_ae9e71a49ca9b7d1d86383ef8c4564f9f}\index{FSchematicSensorState@{FSchematicSensorState}!Lux@{Lux}}
+\index{Lux@{Lux}!FSchematicSensorState@{FSchematicSensorState}}
+\doxysubsubsection{\texorpdfstring{Lux}{Lux}}
+{\footnotesize\ttfamily \label{structFSchematicSensorState_ae9e71a49ca9b7d1d86383ef8c4564f9f} 
+double FSchematic\+Sensor\+State\+::\+Lux = 0.\+0}
+
+Ambient light in lux (Ambient\+Lux signal, 1 lx per bit). 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Schematic/\mbox{\hyperlink{IoTwinSchematicSubsystem_8h}{Io\+Twin\+Schematic\+Subsystem.\+h}}\end{DoxyCompactItemize}

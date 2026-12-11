@@ -35,6 +35,12 @@ TObject\+Ptr$<$ UMaterial\+Interface $>$ \mbox{\hyperlink{classALampActor_a3dbea
 FLinear\+Color \mbox{\hyperlink{classALampActor_ab0793e809c489c1fdb5143864a28f3c0}{Bulb\+On\+Color}} = FLinear\+Color(1.\+0f, 0.\+85f, 0.\+35f)
 \item 
 FLinear\+Color \mbox{\hyperlink{classALampActor_a1f3664e1aef8eb8451acc570742a46e5}{Bulb\+Off\+Color}} = FLinear\+Color(0.\+08f, 0.\+08f, 0.\+08f)
+\item 
+UCan\+Byte\+Signal\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classALampActor_a191fc54da30a290aa62bd936c20284e9}{Origin\+Signal}}
+\item 
+FLinear\+Color \mbox{\hyperlink{classALampActor_adf59649fcc039eacf22236478cede4ac}{Nucleo\+On\+Color}} = FLinear\+Color(0.\+2f, 1.\+0f, 0.\+2f)
+\item 
+FLinear\+Color \mbox{\hyperlink{classALampActor_aaddffcce198ed27cd659cd2bae9bb7e0}{Shortcut\+On\+Color}} = FLinear\+Color(0.\+2f, 0.\+2f, 1.\+0f)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Protected Member Functions}
 \begin{DoxyCompactItemize}
@@ -118,7 +124,19 @@ UElectrical\+Device\+Component\texorpdfstring{$\ast$}{*} ALamp\+Actor\+::\+Devic
 {\footnotesize\ttfamily \label{classALampActor_ad71ff753af4e93ac58eb25c1404a3e1c} 
 ULight\+Emitter\+Component\texorpdfstring{$\ast$}{*} ALamp\+Actor\+::\+Light}
 
-\Hypertarget{classALampActor_aea9c1c4062507d4488f3c3e09e2ca4ec}\index{ALampActor@{ALampActor}!Port@{Port}}
+\Hypertarget{classALampActor_adf59649fcc039eacf22236478cede4ac}\index{ALampActor@{ALampActor}!NucleoOnColor@{NucleoOnColor}}
+\index{NucleoOnColor@{NucleoOnColor}!ALampActor@{ALampActor}}
+\doxysubsubsection{\texorpdfstring{NucleoOnColor}{NucleoOnColor}}
+{\footnotesize\ttfamily \label{classALampActor_adf59649fcc039eacf22236478cede4ac} 
+FLinear\+Color ALamp\+Actor\+::\+Nucleo\+On\+Color = FLinear\+Color(0.\+2f, 1.\+0f, 0.\+2f)}
+
+Color for Nucleo-\/triggered ON state (green). \Hypertarget{classALampActor_a191fc54da30a290aa62bd936c20284e9}\index{ALampActor@{ALampActor}!OriginSignal@{OriginSignal}}
+\index{OriginSignal@{OriginSignal}!ALampActor@{ALampActor}}
+\doxysubsubsection{\texorpdfstring{OriginSignal}{OriginSignal}}
+{\footnotesize\ttfamily \label{classALampActor_a191fc54da30a290aa62bd936c20284e9} 
+UCan\+Byte\+Signal\+Component\texorpdfstring{$\ast$}{*} ALamp\+Actor\+::\+Origin\+Signal}
+
+The CAN signal that receives the switch event origin. \Hypertarget{classALampActor_aea9c1c4062507d4488f3c3e09e2ca4ec}\index{ALampActor@{ALampActor}!Port@{Port}}
 \index{Port@{Port}!ALampActor@{ALampActor}}
 \doxysubsubsection{\texorpdfstring{Port}{Port}}
 {\footnotesize\ttfamily \label{classALampActor_aea9c1c4062507d4488f3c3e09e2ca4ec} 
@@ -130,7 +148,13 @@ UElectrical\+Port\+Component\texorpdfstring{$\ast$}{*} ALamp\+Actor\+::\+Port}
 {\footnotesize\ttfamily \label{classALampActor_a77c3bb4be2c18e12d16a75eae0866fea} 
 UScene\+Component\texorpdfstring{$\ast$}{*} ALamp\+Actor\+::\+Root}
 
+\Hypertarget{classALampActor_aaddffcce198ed27cd659cd2bae9bb7e0}\index{ALampActor@{ALampActor}!ShortcutOnColor@{ShortcutOnColor}}
+\index{ShortcutOnColor@{ShortcutOnColor}!ALampActor@{ALampActor}}
+\doxysubsubsection{\texorpdfstring{ShortcutOnColor}{ShortcutOnColor}}
+{\footnotesize\ttfamily \label{classALampActor_aaddffcce198ed27cd659cd2bae9bb7e0} 
+FLinear\+Color ALamp\+Actor\+::\+Shortcut\+On\+Color = FLinear\+Color(0.\+2f, 0.\+2f, 1.\+0f)}
 
+Color for shortcut-\/triggered ON state (blue). 
 
 The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 

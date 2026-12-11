@@ -1,0 +1,171 @@
+\doxysection{libs/can/can\+\_\+error.c File Reference}
+\hypertarget{can__error_8c}{}\label{can__error_8c}\index{libs/can/can\_error.c@{libs/can/can\_error.c}}
+{\ttfamily \#include "{}can\+\_\+error.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{can__error_8c_aaecfbc1ebb050e8d20d637d9115e3d6b}{CAN\+\_\+\+ERROR\+\_\+\+TEC\+\_\+\+BUS\+\_\+\+OFF}}~256u
+\item 
+\#define \mbox{\hyperlink{can__error_8c_aa841a064b58057cb0a027ed718766908}{CAN\+\_\+\+ERROR\+\_\+\+TEC\+\_\+\+PASSIVE}}~128u
+\item 
+\#define \mbox{\hyperlink{can__error_8c_a18e3ac8889e861139963952b804b2b71}{CAN\+\_\+\+ERROR\+\_\+\+REC\+\_\+\+PASSIVE}}~128u
+\item 
+\#define \mbox{\hyperlink{can__error_8c_ae1dd9a8fe87b398521a9b0fc47688177}{CAN\+\_\+\+ERROR\+\_\+\+REC\+\_\+\+MAX}}~255u
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{can__error_8c_a60c7630b68ea79ccf46c528d77b6ce88}{can\+\_\+error\+\_\+init}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters, uint32\+\_\+t recovery\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Initialises the counters error active; recovery\+\_\+ms 0 uses the default. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{can__error_8c_a0d132be6733365c24bc3d3d232e32926}{can\+\_\+error\+\_\+tx\+\_\+success}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters)
+\begin{DoxyCompactList}\small\item\em Successful transmission\+: TEC decreases by 1, not below 0. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{can__error_8c_a864a9adedc3a35091fc2c7e78f657cfa}{can\+\_\+error\+\_\+tx\+\_\+error}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters, uint64\+\_\+t now\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em A transmission ended in an error frame\+: TEC += 8; TEC \texorpdfstring{$>$}{>}= 256 -\/\texorpdfstring{$>$}{>} bus-\/off. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{can__error_8c_a8951047862860e2b8a5b14b56e86f5fb}{can\+\_\+error\+\_\+rx\+\_\+error}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters)
+\begin{DoxyCompactList}\small\item\em Reception error\+: REC += 8, saturates at 255. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{can__error_8c_a4967cd5cd6639ce6da2505ffcf524656}{can\+\_\+error\+\_\+rx\+\_\+success}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters)
+\begin{DoxyCompactList}\small\item\em Successful reception\+: REC decreases by 1, not below 0. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}} \mbox{\hyperlink{can__error_8c_af84c3ac4073990043e7eaf618c6c94ce}{can\+\_\+error\+\_\+state}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters, uint64\+\_\+t now\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Current state. Leaving bus-\/off (now\+\_\+ms \texorpdfstring{$>$}{>}= deadline) resets the TEC to 0 and keeps the REC (ISO 11898-\/1 recovery sequence). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{can__error_8c_a527bd2e5c55b0349c6c80ea0a5c58f0c}{can\+\_\+error\+\_\+is\+\_\+bus\+\_\+off}} (const \mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters, uint64\+\_\+t now\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em True while the node is in bus-\/off (pure check, no recovery). \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{can__error_8c_aa0d967b8566b07396941134f3282374b}{can\+\_\+error\+\_\+state\+\_\+name}} (\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}} state)
+\begin{DoxyCompactList}\small\item\em "{}error-\/active"{}, "{}error-\/passive"{} or "{}bus-\/off"{}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}} \mbox{\hyperlink{can__error_8c_a0dea44ae697b60b6436e994a7e73cdb5}{can\+\_\+error\+\_\+force\+\_\+bus\+\_\+off}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters, uint64\+\_\+t now\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Forces bus-\/off now (injected fault); returns the previous state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{can__error_8c_a0b2d9c10c0e1921332ea9cdc409cd1a0}{can\+\_\+error\+\_\+force\+\_\+recovery}} (\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}counters)
+\begin{DoxyCompactList}\small\item\em Leaves bus-\/off immediately (test bench cleared the fault). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{can__error_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{can__error_8c_ae1dd9a8fe87b398521a9b0fc47688177}\index{can\_error.c@{can\_error.c}!CAN\_ERROR\_REC\_MAX@{CAN\_ERROR\_REC\_MAX}}
+\index{CAN\_ERROR\_REC\_MAX@{CAN\_ERROR\_REC\_MAX}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{CAN\_ERROR\_REC\_MAX}{CAN\_ERROR\_REC\_MAX}}
+{\footnotesize\ttfamily \label{can__error_8c_ae1dd9a8fe87b398521a9b0fc47688177} 
+\#define CAN\+\_\+\+ERROR\+\_\+\+REC\+\_\+\+MAX~255u}
+
+\Hypertarget{can__error_8c_a18e3ac8889e861139963952b804b2b71}\index{can\_error.c@{can\_error.c}!CAN\_ERROR\_REC\_PASSIVE@{CAN\_ERROR\_REC\_PASSIVE}}
+\index{CAN\_ERROR\_REC\_PASSIVE@{CAN\_ERROR\_REC\_PASSIVE}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{CAN\_ERROR\_REC\_PASSIVE}{CAN\_ERROR\_REC\_PASSIVE}}
+{\footnotesize\ttfamily \label{can__error_8c_a18e3ac8889e861139963952b804b2b71} 
+\#define CAN\+\_\+\+ERROR\+\_\+\+REC\+\_\+\+PASSIVE~128u}
+
+\Hypertarget{can__error_8c_aaecfbc1ebb050e8d20d637d9115e3d6b}\index{can\_error.c@{can\_error.c}!CAN\_ERROR\_TEC\_BUS\_OFF@{CAN\_ERROR\_TEC\_BUS\_OFF}}
+\index{CAN\_ERROR\_TEC\_BUS\_OFF@{CAN\_ERROR\_TEC\_BUS\_OFF}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{CAN\_ERROR\_TEC\_BUS\_OFF}{CAN\_ERROR\_TEC\_BUS\_OFF}}
+{\footnotesize\ttfamily \label{can__error_8c_aaecfbc1ebb050e8d20d637d9115e3d6b} 
+\#define CAN\+\_\+\+ERROR\+\_\+\+TEC\+\_\+\+BUS\+\_\+\+OFF~256u}
+
+\Hypertarget{can__error_8c_aa841a064b58057cb0a027ed718766908}\index{can\_error.c@{can\_error.c}!CAN\_ERROR\_TEC\_PASSIVE@{CAN\_ERROR\_TEC\_PASSIVE}}
+\index{CAN\_ERROR\_TEC\_PASSIVE@{CAN\_ERROR\_TEC\_PASSIVE}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{CAN\_ERROR\_TEC\_PASSIVE}{CAN\_ERROR\_TEC\_PASSIVE}}
+{\footnotesize\ttfamily \label{can__error_8c_aa841a064b58057cb0a027ed718766908} 
+\#define CAN\+\_\+\+ERROR\+\_\+\+TEC\+\_\+\+PASSIVE~128u}
+
+
+
+\label{doc-func-members}
+\Hypertarget{can__error_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{can__error_8c_a0dea44ae697b60b6436e994a7e73cdb5}\index{can\_error.c@{can\_error.c}!can\_error\_force\_bus\_off@{can\_error\_force\_bus\_off}}
+\index{can\_error\_force\_bus\_off@{can\_error\_force\_bus\_off}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_force\_bus\_off()}{can\_error\_force\_bus\_off()}}
+{\footnotesize\ttfamily \label{can__error_8c_a0dea44ae697b60b6436e994a7e73cdb5} 
+\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}} can\+\_\+error\+\_\+force\+\_\+bus\+\_\+off (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{, }\item[{uint64\+\_\+t}]{now\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Forces bus-\/off now (injected fault); returns the previous state. 
+
+\Hypertarget{can__error_8c_a0b2d9c10c0e1921332ea9cdc409cd1a0}\index{can\_error.c@{can\_error.c}!can\_error\_force\_recovery@{can\_error\_force\_recovery}}
+\index{can\_error\_force\_recovery@{can\_error\_force\_recovery}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_force\_recovery()}{can\_error\_force\_recovery()}}
+{\footnotesize\ttfamily \label{can__error_8c_a0b2d9c10c0e1921332ea9cdc409cd1a0} 
+void can\+\_\+error\+\_\+force\+\_\+recovery (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{}\end{DoxyParamCaption})}
+
+
+
+Leaves bus-\/off immediately (test bench cleared the fault). 
+
+\Hypertarget{can__error_8c_a60c7630b68ea79ccf46c528d77b6ce88}\index{can\_error.c@{can\_error.c}!can\_error\_init@{can\_error\_init}}
+\index{can\_error\_init@{can\_error\_init}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_init()}{can\_error\_init()}}
+{\footnotesize\ttfamily \label{can__error_8c_a60c7630b68ea79ccf46c528d77b6ce88} 
+void can\+\_\+error\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{, }\item[{uint32\+\_\+t}]{recovery\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Initialises the counters error active; recovery\+\_\+ms 0 uses the default. 
+
+\Hypertarget{can__error_8c_a527bd2e5c55b0349c6c80ea0a5c58f0c}\index{can\_error.c@{can\_error.c}!can\_error\_is\_bus\_off@{can\_error\_is\_bus\_off}}
+\index{can\_error\_is\_bus\_off@{can\_error\_is\_bus\_off}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_is\_bus\_off()}{can\_error\_is\_bus\_off()}}
+{\footnotesize\ttfamily \label{can__error_8c_a527bd2e5c55b0349c6c80ea0a5c58f0c} 
+bool can\+\_\+error\+\_\+is\+\_\+bus\+\_\+off (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{, }\item[{uint64\+\_\+t}]{now\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+True while the node is in bus-\/off (pure check, no recovery). 
+
+\Hypertarget{can__error_8c_a8951047862860e2b8a5b14b56e86f5fb}\index{can\_error.c@{can\_error.c}!can\_error\_rx\_error@{can\_error\_rx\_error}}
+\index{can\_error\_rx\_error@{can\_error\_rx\_error}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_rx\_error()}{can\_error\_rx\_error()}}
+{\footnotesize\ttfamily \label{can__error_8c_a8951047862860e2b8a5b14b56e86f5fb} 
+void can\+\_\+error\+\_\+rx\+\_\+error (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{}\end{DoxyParamCaption})}
+
+
+
+Reception error\+: REC += 8, saturates at 255. 
+
+\Hypertarget{can__error_8c_a4967cd5cd6639ce6da2505ffcf524656}\index{can\_error.c@{can\_error.c}!can\_error\_rx\_success@{can\_error\_rx\_success}}
+\index{can\_error\_rx\_success@{can\_error\_rx\_success}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_rx\_success()}{can\_error\_rx\_success()}}
+{\footnotesize\ttfamily \label{can__error_8c_a4967cd5cd6639ce6da2505ffcf524656} 
+void can\+\_\+error\+\_\+rx\+\_\+success (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{}\end{DoxyParamCaption})}
+
+
+
+Successful reception\+: REC decreases by 1, not below 0. 
+
+\Hypertarget{can__error_8c_af84c3ac4073990043e7eaf618c6c94ce}\index{can\_error.c@{can\_error.c}!can\_error\_state@{can\_error\_state}}
+\index{can\_error\_state@{can\_error\_state}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_state()}{can\_error\_state()}}
+{\footnotesize\ttfamily \label{can__error_8c_af84c3ac4073990043e7eaf618c6c94ce} 
+\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}} can\+\_\+error\+\_\+state (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{, }\item[{uint64\+\_\+t}]{now\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Current state. Leaving bus-\/off (now\+\_\+ms \texorpdfstring{$>$}{>}= deadline) resets the TEC to 0 and keeps the REC (ISO 11898-\/1 recovery sequence). 
+
+\Hypertarget{can__error_8c_aa0d967b8566b07396941134f3282374b}\index{can\_error.c@{can\_error.c}!can\_error\_state\_name@{can\_error\_state\_name}}
+\index{can\_error\_state\_name@{can\_error\_state\_name}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_state\_name()}{can\_error\_state\_name()}}
+{\footnotesize\ttfamily \label{can__error_8c_aa0d967b8566b07396941134f3282374b} 
+const char \texorpdfstring{$\ast$}{*} can\+\_\+error\+\_\+state\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{can__error_8h_a5c8adf2e1d788db0cc9e533f0292a851}{Can\+Error\+State}}}]{state}{}\end{DoxyParamCaption})}
+
+
+
+"{}error-\/active"{}, "{}error-\/passive"{} or "{}bus-\/off"{}. 
+
+\Hypertarget{can__error_8c_a864a9adedc3a35091fc2c7e78f657cfa}\index{can\_error.c@{can\_error.c}!can\_error\_tx\_error@{can\_error\_tx\_error}}
+\index{can\_error\_tx\_error@{can\_error\_tx\_error}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_tx\_error()}{can\_error\_tx\_error()}}
+{\footnotesize\ttfamily \label{can__error_8c_a864a9adedc3a35091fc2c7e78f657cfa} 
+void can\+\_\+error\+\_\+tx\+\_\+error (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{, }\item[{uint64\+\_\+t}]{now\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+A transmission ended in an error frame\+: TEC += 8; TEC \texorpdfstring{$>$}{>}= 256 -\/\texorpdfstring{$>$}{>} bus-\/off. 
+
+\Hypertarget{can__error_8c_a0d132be6733365c24bc3d3d232e32926}\index{can\_error.c@{can\_error.c}!can\_error\_tx\_success@{can\_error\_tx\_success}}
+\index{can\_error\_tx\_success@{can\_error\_tx\_success}!can\_error.c@{can\_error.c}}
+\doxysubsubsection{\texorpdfstring{can\_error\_tx\_success()}{can\_error\_tx\_success()}}
+{\footnotesize\ttfamily \label{can__error_8c_a0d132be6733365c24bc3d3d232e32926} 
+void can\+\_\+error\+\_\+tx\+\_\+success (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \texorpdfstring{$\ast$}{*}}]{counters}{}\end{DoxyParamCaption})}
+
+
+
+Successful transmission\+: TEC decreases by 1, not below 0. 
+

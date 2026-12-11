@@ -1,0 +1,107 @@
+\doxysection{Sensor\+Sim Struct Reference}
+\hypertarget{structSensorSim}{}\label{structSensorSim}\index{SensorSim@{SensorSim}}
+
+
+{\ttfamily \#include $<$sensor\+\_\+sim.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structSensorSim_aa8f98b610e416d82e6f108422bc75c64}{lux}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structSensorSim_a66cdddfb1bde6c2cce31c652ea74fe59}{start\+\_\+lux}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structSensorSim_a92200348ca87f247854c6cc1571bc54e}{target\+\_\+lux}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structSensorSim_aee0ce5d5acd957050f0d2a3d4bd5a37a}{ramp\+\_\+start\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structSensorSim_a04a199960c59ab262580f7dbbe98692a}{ramp\+\_\+ms}}
+\item 
+bool \mbox{\hyperlink{structSensorSim_a2d71783dfd97007df1135d917650a307}{sensor\+\_\+ok}}
+\item 
+bool \mbox{\hyperlink{structSensorSim_a3fd8a358d86ed161a845525629b55d0a}{dirty}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structSensorSim_a181305b28f40c6f085a61fe8d5a8a8b8}{period\+\_\+ms}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structSensorSim_a8c5d19decb9f0177fbbc9be7279db555}{last\+\_\+send\+\_\+ms}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structSensorSim_afc056f9679045436168af725978f64c6}{last\+\_\+step\+\_\+ms}}
+\item 
+bool \mbox{\hyperlink{structSensorSim_ab47acbe227eb5827c3ac6b80e88e6fae}{started}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structSensorSim_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structSensorSim_a3fd8a358d86ed161a845525629b55d0a}\index{SensorSim@{SensorSim}!dirty@{dirty}}
+\index{dirty@{dirty}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{dirty}{dirty}}
+{\footnotesize\ttfamily \label{structSensorSim_a3fd8a358d86ed161a845525629b55d0a} 
+bool Sensor\+Sim\+::dirty}
+
+Value changed since the last frame. \Hypertarget{structSensorSim_a8c5d19decb9f0177fbbc9be7279db555}\index{SensorSim@{SensorSim}!last\_send\_ms@{last\_send\_ms}}
+\index{last\_send\_ms@{last\_send\_ms}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{last\_send\_ms}{last\_send\_ms}}
+{\footnotesize\ttfamily \label{structSensorSim_a8c5d19decb9f0177fbbc9be7279db555} 
+uint64\+\_\+t Sensor\+Sim\+::last\+\_\+send\+\_\+ms}
+
+Time of the last SENSOR\+\_\+\+DATA. \Hypertarget{structSensorSim_afc056f9679045436168af725978f64c6}\index{SensorSim@{SensorSim}!last\_step\_ms@{last\_step\_ms}}
+\index{last\_step\_ms@{last\_step\_ms}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{last\_step\_ms}{last\_step\_ms}}
+{\footnotesize\ttfamily \label{structSensorSim_afc056f9679045436168af725978f64c6} 
+uint64\+\_\+t Sensor\+Sim\+::last\+\_\+step\+\_\+ms}
+
+Time of the last step (ramp resolution). \Hypertarget{structSensorSim_aa8f98b610e416d82e6f108422bc75c64}\index{SensorSim@{SensorSim}!lux@{lux}}
+\index{lux@{lux}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{lux}{lux}}
+{\footnotesize\ttfamily \label{structSensorSim_aa8f98b610e416d82e6f108422bc75c64} 
+uint16\+\_\+t Sensor\+Sim\+::lux}
+
+Current ambient light in lx. \Hypertarget{structSensorSim_a181305b28f40c6f085a61fe8d5a8a8b8}\index{SensorSim@{SensorSim}!period\_ms@{period\_ms}}
+\index{period\_ms@{period\_ms}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{period\_ms}{period\_ms}}
+{\footnotesize\ttfamily \label{structSensorSim_a181305b28f40c6f085a61fe8d5a8a8b8} 
+uint32\+\_\+t Sensor\+Sim\+::period\+\_\+ms}
+
+Cyclic send period. \Hypertarget{structSensorSim_a04a199960c59ab262580f7dbbe98692a}\index{SensorSim@{SensorSim}!ramp\_ms@{ramp\_ms}}
+\index{ramp\_ms@{ramp\_ms}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{ramp\_ms}{ramp\_ms}}
+{\footnotesize\ttfamily \label{structSensorSim_a04a199960c59ab262580f7dbbe98692a} 
+uint32\+\_\+t Sensor\+Sim\+::ramp\+\_\+ms}
+
+Ramp duration, 0 = no ramp. \Hypertarget{structSensorSim_aee0ce5d5acd957050f0d2a3d4bd5a37a}\index{SensorSim@{SensorSim}!ramp\_start\_ms@{ramp\_start\_ms}}
+\index{ramp\_start\_ms@{ramp\_start\_ms}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{ramp\_start\_ms}{ramp\_start\_ms}}
+{\footnotesize\ttfamily \label{structSensorSim_aee0ce5d5acd957050f0d2a3d4bd5a37a} 
+uint64\+\_\+t Sensor\+Sim\+::ramp\+\_\+start\+\_\+ms}
+
+Time the ramp started. \Hypertarget{structSensorSim_a2d71783dfd97007df1135d917650a307}\index{SensorSim@{SensorSim}!sensor\_ok@{sensor\_ok}}
+\index{sensor\_ok@{sensor\_ok}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{sensor\_ok}{sensor\_ok}}
+{\footnotesize\ttfamily \label{structSensorSim_a2d71783dfd97007df1135d917650a307} 
+bool Sensor\+Sim\+::sensor\+\_\+ok}
+
+Sensor\+Ok bit of the transmitted frame. \Hypertarget{structSensorSim_a66cdddfb1bde6c2cce31c652ea74fe59}\index{SensorSim@{SensorSim}!start\_lux@{start\_lux}}
+\index{start\_lux@{start\_lux}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{start\_lux}{start\_lux}}
+{\footnotesize\ttfamily \label{structSensorSim_a66cdddfb1bde6c2cce31c652ea74fe59} 
+uint16\+\_\+t Sensor\+Sim\+::start\+\_\+lux}
+
+Ramp start value. \Hypertarget{structSensorSim_ab47acbe227eb5827c3ac6b80e88e6fae}\index{SensorSim@{SensorSim}!started@{started}}
+\index{started@{started}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{started}{started}}
+{\footnotesize\ttfamily \label{structSensorSim_ab47acbe227eb5827c3ac6b80e88e6fae} 
+bool Sensor\+Sim\+::started}
+
+First step executed. \Hypertarget{structSensorSim_a92200348ca87f247854c6cc1571bc54e}\index{SensorSim@{SensorSim}!target\_lux@{target\_lux}}
+\index{target\_lux@{target\_lux}!SensorSim@{SensorSim}}
+\doxysubsubsection{\texorpdfstring{target\_lux}{target\_lux}}
+{\footnotesize\ttfamily \label{structSensorSim_a92200348ca87f247854c6cc1571bc54e} 
+uint16\+\_\+t Sensor\+Sim\+::target\+\_\+lux}
+
+Ramp target value. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+apps/can\+\_\+sensor/\mbox{\hyperlink{sensor__sim_8h}{sensor\+\_\+sim.\+h}}\end{DoxyCompactItemize}

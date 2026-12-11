@@ -32,6 +32,16 @@ struct \mbox{\hyperlink{structUdsServer}{Uds\+Server}}
 \item 
 \#define \mbox{\hyperlink{uds_8h_a5c5be1eae9f3bbcce25e26863a03c7c1}{UDS\+\_\+\+MAX\+\_\+\+DIDS\+\_\+\+PER\+\_\+\+REQUEST}}~8u
 \item 
+\#define \mbox{\hyperlink{uds_8h_a2e470ebb502fa0ea45afb0b1ae199a73}{UDS\+\_\+\+MAX\+\_\+\+SEED}}~8u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a93f183fff56c055fe8b412c9381f2553}{UDS\+\_\+\+MAX\+\_\+\+ROUTINE\+\_\+\+STATUS}}~32u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a07e5ba5929fe89deb75eb7ffbf9ef231}{UDS\+\_\+\+DOWNLOAD\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+BLOCK}}~64u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a853594e1a0cc30a9fa09e73645b9b527}{UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+ATTEMPTS}}~3u
+\item 
+\#define \mbox{\hyperlink{uds_8h_aff4a3f811cff34911ea7e958619f3807}{UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+DELAY\+\_\+\+MS}}~10000u
+\item 
 \#define \mbox{\hyperlink{uds_8h_ac24cf71d2e521f53ff6488e195fda60e}{UDS\+\_\+\+DEFAULT\+\_\+\+P2\+\_\+\+MS}}~50u
 \item 
 \#define \mbox{\hyperlink{uds_8h_a98a73257c619d11bf5cfabcad7e09fb7}{UDS\+\_\+\+DEFAULT\+\_\+\+P2\+\_\+\+STAR\+\_\+\+MS}}~5000u
@@ -51,7 +61,17 @@ struct \mbox{\hyperlink{structUdsServer}{Uds\+Server}}
 \item 
 \#define \mbox{\hyperlink{uds_8h_a77d9d847e9a550106f971e5a44f028af}{UDS\+\_\+\+SID\+\_\+\+READ\+\_\+\+DATA\+\_\+\+BY\+\_\+\+IDENTIFIER}}~0x22u
 \item 
+\#define \mbox{\hyperlink{uds_8h_a58f72e26345541bacce4e459882704c8}{UDS\+\_\+\+SID\+\_\+\+SECURITY\+\_\+\+ACCESS}}~0x27u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a0e4a66e5a5c8bd63bbf5216acefe536f}{UDS\+\_\+\+SID\+\_\+\+ROUTINE\+\_\+\+CONTROL}}~0x31u
+\item 
 \#define \mbox{\hyperlink{uds_8h_a2c5a8e1ec10c9e5393aa5cdd9ce9ae2e}{UDS\+\_\+\+SID\+\_\+\+WRITE\+\_\+\+DATA\+\_\+\+BY\+\_\+\+IDENTIFIER}}~0x2\+Eu
+\item 
+\#define \mbox{\hyperlink{uds_8h_a95745db95c6dce6dad7251cb8bc3e748}{UDS\+\_\+\+SID\+\_\+\+REQUEST\+\_\+\+DOWNLOAD}}~0x34u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a34d6be23db2b8b071f7f3ba7d41dd587}{UDS\+\_\+\+SID\+\_\+\+TRANSFER\+\_\+\+DATA}}~0x36u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a4f3b9b9c601f0fa11e9159375017fc20}{UDS\+\_\+\+SID\+\_\+\+REQUEST\+\_\+\+TRANSFER\+\_\+\+EXIT}}~0x37u
 \item 
 \#define \mbox{\hyperlink{uds_8h_a3090ccc7df209a8d54938b9ea6ae5e32}{UDS\+\_\+\+SID\+\_\+\+TESTER\+\_\+\+PRESENT}}~0x3\+Eu
 \item 
@@ -79,9 +99,21 @@ struct \mbox{\hyperlink{structUdsServer}{Uds\+Server}}
 \item 
 \#define \mbox{\hyperlink{uds_8h_af64b8ee5ba3f4d67e829042dbf194fb6}{UDS\+\_\+\+NRC\+\_\+\+CONDITIONS\+\_\+\+NOT\+\_\+\+CORRECT}}~0x22u
 \item 
+\#define \mbox{\hyperlink{uds_8h_a0f1e06896809cd617081a7ea4aec41ee}{UDS\+\_\+\+NRC\+\_\+\+REQUEST\+\_\+\+SEQUENCE\+\_\+\+ERROR}}~0x24u
+\item 
 \#define \mbox{\hyperlink{uds_8h_ac80d0a68815b56e73c6f64cb7b76d322}{UDS\+\_\+\+NRC\+\_\+\+REQUEST\+\_\+\+OUT\+\_\+\+OF\+\_\+\+RANGE}}~0x31u
 \item 
 \#define \mbox{\hyperlink{uds_8h_afa5fdcbde242af6c2c0942b985d28e51}{UDS\+\_\+\+NRC\+\_\+\+SECURITY\+\_\+\+ACCESS\+\_\+\+DENIED}}~0x33u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a46242cd6a8854f77c27641999e7a805a}{UDS\+\_\+\+NRC\+\_\+\+INVALID\+\_\+\+KEY}}~0x35u
+\item 
+\#define \mbox{\hyperlink{uds_8h_ac4e7835e954cf5e82673b564b04e14a3}{UDS\+\_\+\+NRC\+\_\+\+EXCEEDED\+\_\+\+NUMBER\+\_\+\+OF\+\_\+\+ATTEMPTS}}~0x36u
+\item 
+\#define \mbox{\hyperlink{uds_8h_adca82e32f95623978e80ea4ab48c6c6c}{UDS\+\_\+\+NRC\+\_\+\+REQUIRED\+\_\+\+TIME\+\_\+\+DELAY\+\_\+\+NOT\+\_\+\+EXPIRED}}~0x37u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a53303368da53e82b28d981d9cb552533}{UDS\+\_\+\+NRC\+\_\+\+GENERAL\+\_\+\+PROGRAMMING\+\_\+\+FAILURE}}~0x72u
+\item 
+\#define \mbox{\hyperlink{uds_8h_a50666ddff013865998b45b6cb5b23e30}{UDS\+\_\+\+NRC\+\_\+\+WRONG\+\_\+\+BLOCK\+\_\+\+SEQUENCE\+\_\+\+COUNTER}}~0x73u
 \item 
 \#define \mbox{\hyperlink{uds_8h_ade0bda053dea2708815e17e243c7e06d}{UDS\+\_\+\+NRC\+\_\+\+RESPONSE\+\_\+\+PENDING}}~0x78u
 \item 
@@ -159,6 +191,12 @@ size\+\_\+t \mbox{\hyperlink{uds_8h_afa4fd3f7d9d89b7711130fd0bbc990d7}{uds\+\_\+
 \begin{DoxyCompactList}\small\item\em Processes one request without transport (used internally, public for tests). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{uds_8h_a14c292a934c57255f398625b3498b8e5}{Uds\+Session}} \mbox{\hyperlink{uds_8h_a02c4c54121bcf8f056610e21d7682d19}{uds\+\_\+server\+\_\+session}} (const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server)
 \item 
+uint8\+\_\+t \mbox{\hyperlink{uds_8h_a9c0df11e406cebfa0261c16c184fb7cd}{uds\+\_\+server\+\_\+security\+\_\+level}} (const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}server)
+\begin{DoxyCompactList}\small\item\em Unlocked security level -\/ the odd seed sub-\/function of the unlocked seed/key pair (0 = locked). \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{uds_8h_a2a68e6175c11dea2b64b88f54c31ffc9}{uds\+\_\+security\+\_\+default\+\_\+seed}} (uint32\+\_\+t secret, uint8\+\_\+t level, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Built-\/in placeholder seed\+: four bytes from a xorshift32 stream seeded with {\ttfamily secret} mixed with {\ttfamily level}. The algorithm is public on purpose -\/ a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{uds_8h_a6af394e1b22255d823cf8effd1e25991}{uds\+\_\+security\+\_\+default\+\_\+key}} (uint32\+\_\+t secret, uint8\+\_\+t level, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}seed, size\+\_\+t seed\+\_\+length, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Built-\/in placeholder key for {\ttfamily seed} (inverse of uds\+\_\+security\+\_\+default\+\_\+seed). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{uds_8h_aef312b0df8e3b732d3c796a2d8e8b475}{uds\+\_\+dtc\+\_\+init}} (\mbox{\hyperlink{structUdsDtc}{Uds\+Dtc}} \texorpdfstring{$\ast$}{*}dtc, uint32\+\_\+t code)
 \begin{DoxyCompactList}\small\item\em Initial DTC\+: test not completed since clear and this cycle (status 0x50). \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{uds_8h_a548803cfa527f1a81527599814cb83d8}{uds\+\_\+dtc\+\_\+report}} (\mbox{\hyperlink{structUdsDtc}{Uds\+Dtc}} \texorpdfstring{$\ast$}{*}dtc, bool failed)
@@ -188,7 +226,11 @@ Unified Diagnostic Services (ISO 14229-\/1) server on top of ISO-\/\+TP.
 
 Supported services (requests without the transport header)\+:
 
-10 ss Diagnostic\+Session\+Control default (01) and extended (03) session 11 rr ECUReset hard (01) and soft (03) reset via callback 14 gg gg gg Clear\+Diagnostic\+Information all DTCs (FFFFFF) or a single DTC 19 01 mm Read\+DTCInformation number of DTCs matching a status mask 19 02 mm DTCs matching a status mask 19 0A all supported DTCs 22 dd dd .. Read\+Data\+By\+Identifier up to UDS\+\_\+\+MAX\+\_\+\+DIDS\+\_\+\+PER\+\_\+\+REQUEST identifiers 2E dd dd .. Write\+Data\+By\+Identifier extended session only 3E 00 Tester\+Present keeps a non-\/default session alive
+10 ss Diagnostic\+Session\+Control default (01), programming (02) and extended (03) session 11 rr ECUReset hard (01) and soft (03) reset via callback 14 gg gg gg Clear\+Diagnostic\+Information all DTCs (FFFFFF) or a single DTC 19 01 mm Read\+DTCInformation number of DTCs matching a status mask 19 02 mm DTCs matching a status mask 19 0A all supported DTCs 22 dd dd .. Read\+Data\+By\+Identifier up to UDS\+\_\+\+MAX\+\_\+\+DIDS\+\_\+\+PER\+\_\+\+REQUEST identifiers 27 ss .. Security\+Access odd ss = request\+Seed, even ss = send\+Key; extended session only, lockout after too many failed keys (see below) 2E dd dd .. Write\+Data\+By\+Identifier extended session only 31 ss rr rr Routine\+Control start (01), stop (02), request\+Results (03); extended session only 34 ff aa.. ss.. Request\+Download programming session\+: start of a firmware download (data format, address, size) 36 nn dd dd Transfer\+Data one block of the download 37 Request\+Transfer\+Exit finishes the download 3E 00 Tester\+Present keeps a non-\/default session alive
+
+Security\+Access (ISO 14229-\/1 clause 9.\+2.\+4)\+: the application supplies a seed and a key check through the security\+\_\+seed/security\+\_\+key handlers, or the server uses the built-\/in placeholder algorithm (public, documented in \doxylink{uds_8h}{uds.\+h}, driven by \doxylink{structUdsServerConfig_a3ca23cf6373ea00dbbc427f3d635d30c}{Uds\+Server\+Config.\+security\+\_\+secret}) -\/ a learning ECU, not a security product. Seed and key use paired sub-\/functions (request\+Seed odd\+: 27 01/03/05..., send\+Key even\+: 27 02/04/06... = seed + 1). request\+Seed answers 67 ss $<$seed$>$; send\+Key answers 67 ss once the key matched (the positive response echoes the received sub-\/function, and \doxylink{uds_8h_a9c0df11e406cebfa0261c16c184fb7cd}{uds\+\_\+server\+\_\+security\+\_\+level()} reports the odd seed level). A wrong key counts up; after security\+\_\+max\+\_\+attempts failures the server locks out for security\+\_\+delay\+\_\+ms (NRC exceeded\+Number\+Of\+Attempts, then required\+Time\+Delay\+Not\+Expired until the delay passes). The unlocked level is lost when the session leaves the extended one (switch back or S3 timeout). Routine\+Control runs application routines by id (31 01 rr rr -\/\texorpdfstring{$>$}{>} 71 01 rr rr $<$status\+Record$>$); status\+Record is up to UDS\+\_\+\+MAX\+\_\+\+ROUTINE\+\_\+\+STATUS bytes.
+
+Firmware download (ISO 14229-\/1 clause 9.\+4)\+: programming session only (10 02). Request\+Download (34 $<$data\+Format\+Identifier$>$ $<$memory\+Address$>$ $<$memory\+Size$>$) declares the target; its positive response 74 $<$max\+Number\+Of\+Block\+Length$>$ names the largest Transfer\+Data message the server accepts -\/ service id, block sequence counter and data together, so one block carries max\+Number\+Of\+Block\+Length -\/ 2 data bytes. Transfer\+Data (36 $<$seq$>$ \texorpdfstring{$<$}{<}data...\texorpdfstring{$>$}{>}) sends the blocks; the counter starts at 0x00 and wraps 0x\+FF -\/\texorpdfstring{$>$}{>} 0x00, a wrong counter is answered with wrong\+Block\+Sequence\+Counter (0x73) and an overlong block with incorrect\+Length. Request\+Transfer\+Exit (37) finishes; it only succeeds when every declared byte arrived. The server tracks the sequence counter and the byte count itself; the application stores the data through the download\+\_\+begin / download\+\_\+write / download\+\_\+exit handlers (all NULL = accept and discard, a learning ECU). Outside the programming session the three services are answered with 7F (service\+Not\+Supported\+In\+Active\+Session, suppressed on functional requests); download\+\_\+max\+\_\+size = 0 disables them even in the programming session (NRC 11). Leaving the programming session aborts an in-\/progress download. A fresh Request\+Download restarts\+: an interrupted download is overwritten, not continued.
 
 The suppress\+Pos\+Rsp\+Msg\+Indication\+Bit (0x80 in the sub-\/function) is honoured for 10, 11 and 3E. Requests arrive physically (request\+\_\+id, ISO-\/\+TP, up to UDS\+\_\+\+MAX\+\_\+\+REQUEST bytes) or functionally (functional\+\_\+id, single frames only); for functional requests the NRCs 11, 12, 31, 7E and 7F are not sent. Without a request for s3\+\_\+ms the server falls back to the default session.
 
@@ -245,7 +287,13 @@ Data identifiers and resets are handled by the application through callbacks; DT
 {\footnotesize\ttfamily \label{uds_8h_ad05dbe82a0cc80dda439a3dda216891a} 
 \#define UDS\+\_\+\+DID\+\_\+\+VIN~0x\+F190u}
 
-\Hypertarget{uds_8h_a23ecdcd9df1527a310e3f454e4a1107b}\index{uds.h@{uds.h}!UDS\_DTC\_CONFIRMED@{UDS\_DTC\_CONFIRMED}}
+\Hypertarget{uds_8h_a07e5ba5929fe89deb75eb7ffbf9ef231}\index{uds.h@{uds.h}!UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK@{UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK}}
+\index{UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK@{UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK}{UDS\_DOWNLOAD\_DEFAULT\_MAX\_BLOCK}}
+{\footnotesize\ttfamily \label{uds_8h_a07e5ba5929fe89deb75eb7ffbf9ef231} 
+\#define UDS\+\_\+\+DOWNLOAD\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+BLOCK~64u}
+
+Largest Transfer\+Data message (SID + sequence counter + data) reported in the 74 response when config.\+download\+\_\+max\+\_\+block is 0. \Hypertarget{uds_8h_a23ecdcd9df1527a310e3f454e4a1107b}\index{uds.h@{uds.h}!UDS\_DTC\_CONFIRMED@{UDS\_DTC\_CONFIRMED}}
 \index{UDS\_DTC\_CONFIRMED@{UDS\_DTC\_CONFIRMED}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_DTC\_CONFIRMED}{UDS\_DTC\_CONFIRMED}}
 {\footnotesize\ttfamily \label{uds_8h_a23ecdcd9df1527a310e3f454e4a1107b} 
@@ -333,6 +381,18 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 {\footnotesize\ttfamily \label{uds_8h_af340deb274e5a528ed94d4e806ce4cad} 
 \#define UDS\+\_\+\+MAX\+\_\+\+RESPONSE~512u}
 
+\Hypertarget{uds_8h_a93f183fff56c055fe8b412c9381f2553}\index{uds.h@{uds.h}!UDS\_MAX\_ROUTINE\_STATUS@{UDS\_MAX\_ROUTINE\_STATUS}}
+\index{UDS\_MAX\_ROUTINE\_STATUS@{UDS\_MAX\_ROUTINE\_STATUS}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_MAX\_ROUTINE\_STATUS}{UDS\_MAX\_ROUTINE\_STATUS}}
+{\footnotesize\ttfamily \label{uds_8h_a93f183fff56c055fe8b412c9381f2553} 
+\#define UDS\+\_\+\+MAX\+\_\+\+ROUTINE\+\_\+\+STATUS~32u}
+
+\Hypertarget{uds_8h_a2e470ebb502fa0ea45afb0b1ae199a73}\index{uds.h@{uds.h}!UDS\_MAX\_SEED@{UDS\_MAX\_SEED}}
+\index{UDS\_MAX\_SEED@{UDS\_MAX\_SEED}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_MAX\_SEED}{UDS\_MAX\_SEED}}
+{\footnotesize\ttfamily \label{uds_8h_a2e470ebb502fa0ea45afb0b1ae199a73} 
+\#define UDS\+\_\+\+MAX\+\_\+\+SEED~8u}
+
 \Hypertarget{uds_8h_a0e19f76495a557010aa6ac8ed22b594e}\index{uds.h@{uds.h}!UDS\_NRC\_BUSY\_REPEAT\_REQUEST@{UDS\_NRC\_BUSY\_REPEAT\_REQUEST}}
 \index{UDS\_NRC\_BUSY\_REPEAT\_REQUEST@{UDS\_NRC\_BUSY\_REPEAT\_REQUEST}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_NRC\_BUSY\_REPEAT\_REQUEST}{UDS\_NRC\_BUSY\_REPEAT\_REQUEST}}
@@ -344,6 +404,18 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 \doxysubsubsection{\texorpdfstring{UDS\_NRC\_CONDITIONS\_NOT\_CORRECT}{UDS\_NRC\_CONDITIONS\_NOT\_CORRECT}}
 {\footnotesize\ttfamily \label{uds_8h_af64b8ee5ba3f4d67e829042dbf194fb6} 
 \#define UDS\+\_\+\+NRC\+\_\+\+CONDITIONS\+\_\+\+NOT\+\_\+\+CORRECT~0x22u}
+
+\Hypertarget{uds_8h_ac4e7835e954cf5e82673b564b04e14a3}\index{uds.h@{uds.h}!UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS@{UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS}}
+\index{UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS@{UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS}{UDS\_NRC\_EXCEEDED\_NUMBER\_OF\_ATTEMPTS}}
+{\footnotesize\ttfamily \label{uds_8h_ac4e7835e954cf5e82673b564b04e14a3} 
+\#define UDS\+\_\+\+NRC\+\_\+\+EXCEEDED\+\_\+\+NUMBER\+\_\+\+OF\+\_\+\+ATTEMPTS~0x36u}
+
+\Hypertarget{uds_8h_a53303368da53e82b28d981d9cb552533}\index{uds.h@{uds.h}!UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE@{UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE}}
+\index{UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE@{UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE}{UDS\_NRC\_GENERAL\_PROGRAMMING\_FAILURE}}
+{\footnotesize\ttfamily \label{uds_8h_a53303368da53e82b28d981d9cb552533} 
+\#define UDS\+\_\+\+NRC\+\_\+\+GENERAL\+\_\+\+PROGRAMMING\+\_\+\+FAILURE~0x72u}
 
 \Hypertarget{uds_8h_ad92376fad6d94fdcd1ee69ea581549d7}\index{uds.h@{uds.h}!UDS\_NRC\_GENERAL\_REJECT@{UDS\_NRC\_GENERAL\_REJECT}}
 \index{UDS\_NRC\_GENERAL\_REJECT@{UDS\_NRC\_GENERAL\_REJECT}!uds.h@{uds.h}}
@@ -357,11 +429,29 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 {\footnotesize\ttfamily \label{uds_8h_af5e9d4dc5e7a8527befee8191bfb687f} 
 \#define UDS\+\_\+\+NRC\+\_\+\+INCORRECT\+\_\+\+LENGTH~0x13u}
 
+\Hypertarget{uds_8h_a46242cd6a8854f77c27641999e7a805a}\index{uds.h@{uds.h}!UDS\_NRC\_INVALID\_KEY@{UDS\_NRC\_INVALID\_KEY}}
+\index{UDS\_NRC\_INVALID\_KEY@{UDS\_NRC\_INVALID\_KEY}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_INVALID\_KEY}{UDS\_NRC\_INVALID\_KEY}}
+{\footnotesize\ttfamily \label{uds_8h_a46242cd6a8854f77c27641999e7a805a} 
+\#define UDS\+\_\+\+NRC\+\_\+\+INVALID\+\_\+\+KEY~0x35u}
+
 \Hypertarget{uds_8h_ac80d0a68815b56e73c6f64cb7b76d322}\index{uds.h@{uds.h}!UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE@{UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE}}
 \index{UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE@{UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE}{UDS\_NRC\_REQUEST\_OUT\_OF\_RANGE}}
 {\footnotesize\ttfamily \label{uds_8h_ac80d0a68815b56e73c6f64cb7b76d322} 
 \#define UDS\+\_\+\+NRC\+\_\+\+REQUEST\+\_\+\+OUT\+\_\+\+OF\+\_\+\+RANGE~0x31u}
+
+\Hypertarget{uds_8h_a0f1e06896809cd617081a7ea4aec41ee}\index{uds.h@{uds.h}!UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR@{UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR}}
+\index{UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR@{UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR}{UDS\_NRC\_REQUEST\_SEQUENCE\_ERROR}}
+{\footnotesize\ttfamily \label{uds_8h_a0f1e06896809cd617081a7ea4aec41ee} 
+\#define UDS\+\_\+\+NRC\+\_\+\+REQUEST\+\_\+\+SEQUENCE\+\_\+\+ERROR~0x24u}
+
+\Hypertarget{uds_8h_adca82e32f95623978e80ea4ab48c6c6c}\index{uds.h@{uds.h}!UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED@{UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED}}
+\index{UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED@{UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED}{UDS\_NRC\_REQUIRED\_TIME\_DELAY\_NOT\_EXPIRED}}
+{\footnotesize\ttfamily \label{uds_8h_adca82e32f95623978e80ea4ab48c6c6c} 
+\#define UDS\+\_\+\+NRC\+\_\+\+REQUIRED\+\_\+\+TIME\+\_\+\+DELAY\+\_\+\+NOT\+\_\+\+EXPIRED~0x37u}
 
 \Hypertarget{uds_8h_ade0bda053dea2708815e17e243c7e06d}\index{uds.h@{uds.h}!UDS\_NRC\_RESPONSE\_PENDING@{UDS\_NRC\_RESPONSE\_PENDING}}
 \index{UDS\_NRC\_RESPONSE\_PENDING@{UDS\_NRC\_RESPONSE\_PENDING}!uds.h@{uds.h}}
@@ -405,6 +495,12 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 {\footnotesize\ttfamily \label{uds_8h_aedcb06993821f9cff2b92fdca2c73fb9} 
 \#define UDS\+\_\+\+NRC\+\_\+\+SUBFUNCTION\+\_\+\+NOT\+\_\+\+SUPPORTED\+\_\+\+IN\+\_\+\+SESSION~0x7\+Eu}
 
+\Hypertarget{uds_8h_a50666ddff013865998b45b6cb5b23e30}\index{uds.h@{uds.h}!UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER@{UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER}}
+\index{UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER@{UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER}{UDS\_NRC\_WRONG\_BLOCK\_SEQUENCE\_COUNTER}}
+{\footnotesize\ttfamily \label{uds_8h_a50666ddff013865998b45b6cb5b23e30} 
+\#define UDS\+\_\+\+NRC\+\_\+\+WRONG\+\_\+\+BLOCK\+\_\+\+SEQUENCE\+\_\+\+COUNTER~0x73u}
+
 \Hypertarget{uds_8h_a6c57ba03375f1278fd2203640f045b28}\index{uds.h@{uds.h}!UDS\_POSITIVE\_RESPONSE\_OFFSET@{UDS\_POSITIVE\_RESPONSE\_OFFSET}}
 \index{UDS\_POSITIVE\_RESPONSE\_OFFSET@{UDS\_POSITIVE\_RESPONSE\_OFFSET}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_POSITIVE\_RESPONSE\_OFFSET}{UDS\_POSITIVE\_RESPONSE\_OFFSET}}
@@ -423,7 +519,19 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 {\footnotesize\ttfamily \label{uds_8h_ad9ad412f7ae66ff5870e3b7b9b0f4c7d} 
 \#define UDS\+\_\+\+RESET\+\_\+\+SOFT~0x03u}
 
-\Hypertarget{uds_8h_aaa7ee600199f574de254799842ff4cd0}\index{uds.h@{uds.h}!UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION@{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION}}
+\Hypertarget{uds_8h_aff4a3f811cff34911ea7e958619f3807}\index{uds.h@{uds.h}!UDS\_SECURITY\_DEFAULT\_DELAY\_MS@{UDS\_SECURITY\_DEFAULT\_DELAY\_MS}}
+\index{UDS\_SECURITY\_DEFAULT\_DELAY\_MS@{UDS\_SECURITY\_DEFAULT\_DELAY\_MS}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SECURITY\_DEFAULT\_DELAY\_MS}{UDS\_SECURITY\_DEFAULT\_DELAY\_MS}}
+{\footnotesize\ttfamily \label{uds_8h_aff4a3f811cff34911ea7e958619f3807} 
+\#define UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+DELAY\+\_\+\+MS~10000u}
+
+Lockout time after too many failed keys, ms (config override). \Hypertarget{uds_8h_a853594e1a0cc30a9fa09e73645b9b527}\index{uds.h@{uds.h}!UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS@{UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS}}
+\index{UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS@{UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS}{UDS\_SECURITY\_DEFAULT\_MAX\_ATTEMPTS}}
+{\footnotesize\ttfamily \label{uds_8h_a853594e1a0cc30a9fa09e73645b9b527} 
+\#define UDS\+\_\+\+SECURITY\+\_\+\+DEFAULT\+\_\+\+MAX\+\_\+\+ATTEMPTS~3u}
+
+Failed security keys before the lockout kicks in (config override). \Hypertarget{uds_8h_aaa7ee600199f574de254799842ff4cd0}\index{uds.h@{uds.h}!UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION@{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION}}
 \index{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION@{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION}{UDS\_SID\_CLEAR\_DIAGNOSTIC\_INFORMATION}}
 {\footnotesize\ttfamily \label{uds_8h_aaa7ee600199f574de254799842ff4cd0} 
@@ -459,11 +567,41 @@ Functional (broadcast) request id of \doxylink{classIoTwin}{Io\+Twin}, as in OBD
 {\footnotesize\ttfamily \label{uds_8h_a87a2ad209df2a3ff68f90163d1110522} 
 \#define UDS\+\_\+\+SID\+\_\+\+READ\+\_\+\+DTC\+\_\+\+INFORMATION~0x19u}
 
+\Hypertarget{uds_8h_a95745db95c6dce6dad7251cb8bc3e748}\index{uds.h@{uds.h}!UDS\_SID\_REQUEST\_DOWNLOAD@{UDS\_SID\_REQUEST\_DOWNLOAD}}
+\index{UDS\_SID\_REQUEST\_DOWNLOAD@{UDS\_SID\_REQUEST\_DOWNLOAD}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SID\_REQUEST\_DOWNLOAD}{UDS\_SID\_REQUEST\_DOWNLOAD}}
+{\footnotesize\ttfamily \label{uds_8h_a95745db95c6dce6dad7251cb8bc3e748} 
+\#define UDS\+\_\+\+SID\+\_\+\+REQUEST\+\_\+\+DOWNLOAD~0x34u}
+
+\Hypertarget{uds_8h_a4f3b9b9c601f0fa11e9159375017fc20}\index{uds.h@{uds.h}!UDS\_SID\_REQUEST\_TRANSFER\_EXIT@{UDS\_SID\_REQUEST\_TRANSFER\_EXIT}}
+\index{UDS\_SID\_REQUEST\_TRANSFER\_EXIT@{UDS\_SID\_REQUEST\_TRANSFER\_EXIT}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SID\_REQUEST\_TRANSFER\_EXIT}{UDS\_SID\_REQUEST\_TRANSFER\_EXIT}}
+{\footnotesize\ttfamily \label{uds_8h_a4f3b9b9c601f0fa11e9159375017fc20} 
+\#define UDS\+\_\+\+SID\+\_\+\+REQUEST\+\_\+\+TRANSFER\+\_\+\+EXIT~0x37u}
+
+\Hypertarget{uds_8h_a0e4a66e5a5c8bd63bbf5216acefe536f}\index{uds.h@{uds.h}!UDS\_SID\_ROUTINE\_CONTROL@{UDS\_SID\_ROUTINE\_CONTROL}}
+\index{UDS\_SID\_ROUTINE\_CONTROL@{UDS\_SID\_ROUTINE\_CONTROL}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SID\_ROUTINE\_CONTROL}{UDS\_SID\_ROUTINE\_CONTROL}}
+{\footnotesize\ttfamily \label{uds_8h_a0e4a66e5a5c8bd63bbf5216acefe536f} 
+\#define UDS\+\_\+\+SID\+\_\+\+ROUTINE\+\_\+\+CONTROL~0x31u}
+
+\Hypertarget{uds_8h_a58f72e26345541bacce4e459882704c8}\index{uds.h@{uds.h}!UDS\_SID\_SECURITY\_ACCESS@{UDS\_SID\_SECURITY\_ACCESS}}
+\index{UDS\_SID\_SECURITY\_ACCESS@{UDS\_SID\_SECURITY\_ACCESS}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SID\_SECURITY\_ACCESS}{UDS\_SID\_SECURITY\_ACCESS}}
+{\footnotesize\ttfamily \label{uds_8h_a58f72e26345541bacce4e459882704c8} 
+\#define UDS\+\_\+\+SID\+\_\+\+SECURITY\+\_\+\+ACCESS~0x27u}
+
 \Hypertarget{uds_8h_a3090ccc7df209a8d54938b9ea6ae5e32}\index{uds.h@{uds.h}!UDS\_SID\_TESTER\_PRESENT@{UDS\_SID\_TESTER\_PRESENT}}
 \index{UDS\_SID\_TESTER\_PRESENT@{UDS\_SID\_TESTER\_PRESENT}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{UDS\_SID\_TESTER\_PRESENT}{UDS\_SID\_TESTER\_PRESENT}}
 {\footnotesize\ttfamily \label{uds_8h_a3090ccc7df209a8d54938b9ea6ae5e32} 
 \#define UDS\+\_\+\+SID\+\_\+\+TESTER\+\_\+\+PRESENT~0x3\+Eu}
+
+\Hypertarget{uds_8h_a34d6be23db2b8b071f7f3ba7d41dd587}\index{uds.h@{uds.h}!UDS\_SID\_TRANSFER\_DATA@{UDS\_SID\_TRANSFER\_DATA}}
+\index{UDS\_SID\_TRANSFER\_DATA@{UDS\_SID\_TRANSFER\_DATA}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{UDS\_SID\_TRANSFER\_DATA}{UDS\_SID\_TRANSFER\_DATA}}
+{\footnotesize\ttfamily \label{uds_8h_a34d6be23db2b8b071f7f3ba7d41dd587} 
+\#define UDS\+\_\+\+SID\+\_\+\+TRANSFER\+\_\+\+DATA~0x36u}
 
 \Hypertarget{uds_8h_a2c5a8e1ec10c9e5393aa5cdd9ce9ae2e}\index{uds.h@{uds.h}!UDS\_SID\_WRITE\_DATA\_BY\_IDENTIFIER@{UDS\_SID\_WRITE\_DATA\_BY\_IDENTIFIER}}
 \index{UDS\_SID\_WRITE\_DATA\_BY\_IDENTIFIER@{UDS\_SID\_WRITE\_DATA\_BY\_IDENTIFIER}!uds.h@{uds.h}}
@@ -567,6 +705,29 @@ bool uds\+\_\+parse\+\_\+dtc (\begin{DoxyParamCaption}\item[{const char \texorpd
 
 Parses "{}\+B1001-\/11"{}, "{}\+B1001"{} (failure type 00) or 6 hex digits ("{}900111"{}). 
 
+\Hypertarget{uds_8h_a6af394e1b22255d823cf8effd1e25991}\index{uds.h@{uds.h}!uds\_security\_default\_key@{uds\_security\_default\_key}}
+\index{uds\_security\_default\_key@{uds\_security\_default\_key}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{uds\_security\_default\_key()}{uds\_security\_default\_key()}}
+{\footnotesize\ttfamily \label{uds_8h_a6af394e1b22255d823cf8effd1e25991} 
+size\+\_\+t uds\+\_\+security\+\_\+default\+\_\+key (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{secret}{, }\item[{uint8\+\_\+t}]{level}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{seed}{, }\item[{size\+\_\+t}]{seed\+\_\+length}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Built-\/in placeholder key for {\ttfamily seed} (inverse of uds\+\_\+security\+\_\+default\+\_\+seed). 
+
+\Hypertarget{uds_8h_a2a68e6175c11dea2b64b88f54c31ffc9}\index{uds.h@{uds.h}!uds\_security\_default\_seed@{uds\_security\_default\_seed}}
+\index{uds\_security\_default\_seed@{uds\_security\_default\_seed}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{uds\_security\_default\_seed()}{uds\_security\_default\_seed()}}
+{\footnotesize\ttfamily \label{uds_8h_a2a68e6175c11dea2b64b88f54c31ffc9} 
+size\+\_\+t uds\+\_\+security\+\_\+default\+\_\+seed (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{secret}{, }\item[{uint8\+\_\+t}]{level}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
+
+
+
+Built-\/in placeholder seed\+: four bytes from a xorshift32 stream seeded with {\ttfamily secret} mixed with {\ttfamily level}. The algorithm is public on purpose -\/ a real ECU keeps its key algorithm secret, this one exists so the protocol flow can be learned and tested without a private algorithm. 
+
+\begin{DoxyReturn}{Returns}
+4, or 0 if {\ttfamily capacity} \texorpdfstring{$<$}{<} 4. 
+\end{DoxyReturn}
 \Hypertarget{uds_8h_ae720773f124fbc9e4dce8a295868611d}\index{uds.h@{uds.h}!uds\_server\_default\_config@{uds\_server\_default\_config}}
 \index{uds\_server\_default\_config@{uds\_server\_default\_config}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{uds\_server\_default\_config()}{uds\_server\_default\_config()}}
@@ -629,6 +790,16 @@ Processes one request without transport (used internally, public for tests).
 \begin{DoxyReturn}{Returns}
 Length of the response in {\ttfamily response}, 0 = no response (suppressed). 
 \end{DoxyReturn}
+\Hypertarget{uds_8h_a9c0df11e406cebfa0261c16c184fb7cd}\index{uds.h@{uds.h}!uds\_server\_security\_level@{uds\_server\_security\_level}}
+\index{uds\_server\_security\_level@{uds\_server\_security\_level}!uds.h@{uds.h}}
+\doxysubsubsection{\texorpdfstring{uds\_server\_security\_level()}{uds\_server\_security\_level()}}
+{\footnotesize\ttfamily \label{uds_8h_a9c0df11e406cebfa0261c16c184fb7cd} 
+uint8\+\_\+t uds\+\_\+server\+\_\+security\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structUdsServer}{Uds\+Server}} \texorpdfstring{$\ast$}{*}}]{server}{}\end{DoxyParamCaption})}
+
+
+
+Unlocked security level -\/ the odd seed sub-\/function of the unlocked seed/key pair (0 = locked). 
+
 \Hypertarget{uds_8h_a02c4c54121bcf8f056610e21d7682d19}\index{uds.h@{uds.h}!uds\_server\_session@{uds\_server\_session}}
 \index{uds\_server\_session@{uds\_server\_session}!uds.h@{uds.h}}
 \doxysubsubsection{\texorpdfstring{uds\_server\_session()}{uds\_server\_session()}}

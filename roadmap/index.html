@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -959,6 +959,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../dev/sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors and Automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev/origin-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origin Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../dev/electrical/" class="md-nav__link">
         
   
@@ -967,6 +1023,34 @@
     
   
     Electrical Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -1372,8 +1456,9 @@
 
 
 <h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h1>
-<p>Status: November 2026 - v0.4.0: electrical simulation of the installation, running inside the
-visualizer; steps 0-3 implemented and verified on a NUCLEO-G0B1RE</p>
+<p>Status: December 2026 - v0.6.0 released (fan/motor E3, extended UDS
+diagnostics, bus reliability incl. ISO 11898-1 bus-off/error frames); steps
+0-3 implemented and verified on a NUCLEO-G0B1RE</p>
 <p>This roadmap merges the two earlier plans - the MVP plan of October 2025 and the
 post-MVP plan of March 2026 (virtual CAN bus → serial bridge → STM32 CAN
 controller) - with what the MVP actually delivered.</p>
@@ -1393,7 +1478,7 @@ digital-twin features.</p>
 <tr>
 <td>Virtual CAN bus (TCP software bus, <code>iotwin-bus</code>, <code>can_sim</code>)</td>
 <td>Mar 2026, phase 1</td>
-<td>✅ done in v0.1.0</td>
+<td>✅ done in v0.1.0; ✅ backpressure cap + batched writes fix the saturation collapse (v0.6.0)</td>
 </tr>
 <tr>
 <td>Communication layer (gRPC idea)</td>
@@ -1448,12 +1533,12 @@ digital-twin features.</p>
 <tr>
 <td>DBC, ISO-TP, UDS</td>
 <td>step 5</td>
-<td>✅ DBC reader + <code>can_monitor</code>, ISO-TP, UDS server in ECU and gateway, <code>uds_client</code> (<a href="../dev/diagnostics/">Diagnostics</a>)</td>
+<td>✅ DBC reader + <code>can_monitor</code>, ISO-TP, UDS server in ECU and gateway, <code>uds_client</code>, SecurityAccess (27), RoutineControl (31), firmware download (34/36/37) (<a href="../dev/diagnostics/">Diagnostics</a>)</td>
 </tr>
 <tr>
 <td>Scenarios, more devices, extensions</td>
 <td>Oct 2025 outlook</td>
-<td>scenarios ✅ (<a href="../dev/scenarios/">Scenarios and Faults</a>), more devices open</td>
+<td>scenarios ✅ (<a href="../dev/scenarios/">Scenarios and Faults</a>), more devices ✅ (light sensor E2, fan/motor with motor model E3)</td>
 </tr>
 </tbody>
 </table>
@@ -1485,17 +1570,17 @@ bus messages and status, and can switch from there into the <strong>3D</strong> 
 <tr>
 <td>C</td>
 <td><strong>UDS diagnostics</strong> ✅</td>
-<td>on top of ISO-TP: server in ECU and gateway, <code>uds_client</code>, injectable faults as DTCs (<a href="../dev/diagnostics/">Diagnostics</a>); open: SecurityAccess, RoutineControl, flashing</td>
+<td>on top of ISO-TP: server in ECU and gateway, <code>uds_client</code>, injectable faults as DTCs, SecurityAccess (27) with lockout, RoutineControl (31), firmware download (34/36/37) (<a href="../dev/diagnostics/">Diagnostics</a>)</td>
 </tr>
 <tr>
 <td>D</td>
 <td><strong>Scenarios and faults</strong> ✅</td>
-<td>record/replay (candump format), scripted scenarios as tests, bus faults (loss, delay, silence), test bench faults in the ECU (<a href="../dev/scenarios/">Scenarios and Faults</a>); faults shown in the schematic view; open: per-node bus-off and error frames</td>
+<td>record/replay (candump format), scripted scenarios as tests, bus faults (loss, delay, silence), test bench faults in the ECU (<a href="../dev/scenarios/">Scenarios and Faults</a>); faults shown in the schematic view; per-node bus-off and error frames (ISO 11898-1 error confinement)</td>
 </tr>
 <tr>
 <td>E</td>
-<td><strong>More devices and electrical model</strong> ✅ (dimmer, current, fuse)</td>
-<td>dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, <code>LAMP_STATUS</code> (<a href="../dev/power/">Power and Dimming</a>); open: sensors, fan/motor</td>
+<td><strong>More devices and electrical model</strong> ✅ (dimmer, current, fuse, sensors)</td>
+<td>dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, <code>LAMP_STATUS</code> (<a href="../dev/power/">Power and Dimming</a>); simulated light sensor with ECU automatic mode and hysteresis (<a href="../dev/sensors/">Sensors and Automation</a>); fan/motor with inrush current, stall DTC <code>B1005-11</code> and fan fuse <code>B1006-13</code>; power model parameters from the component database (<a href="../dev/power/">Power</a>)</td>
 </tr>
 <tr>
 <td>F</td>
@@ -1506,7 +1591,10 @@ bus messages and status, and can switch from there into the <strong>3D</strong> 
 </table>
 <p>Housekeeping: clearer repository structure, release 0.2.0, Git LFS, branch cleanup (all done).
 Release 0.3.0 contains features A-E. Release 0.4.0 contains the electrical
-simulation core, its integration into the visualizer and the sparse solver.</p>
+simulation core, its integration into the visualizer and the sparse solver.
+Release 0.5.0 contains sensors and automation (E2). Release 0.6.0 contains
+fan/motor (E3), extended UDS diagnostics, bus reliability fixes and ISO
+11898-1 bus-off/error-frame handling.</p>
 <h2 id="product-line-agreed-november-2026">Product line (agreed November 2026)<a class="headerlink" href="#product-line-agreed-november-2026" title="Permanent link">&para;</a></h2>
 <p>One core, three products (<a href="../adr/0006-one-core-three-products/">ADR 0006</a>):</p>
 <ol>
@@ -1521,9 +1609,9 @@ simulation core, its integration into the visualizer and the sparse solver.</p>
 <p>All three need an electrical simulation that owns the results, with Unreal
 only displaying them. Its core is done (<a href="../adr/0007-electrical-simulation-core/">ADR 0007</a>,
 <a href="../dev/electrical/">Electrical Simulation</a>) and runs inside the visualizer
-(<a href="../adr/0008-simulation-interface/">ADR 0008</a>); next are a sparse solver for
-whole houses, the Zenoh adapter, reactive and three-phase loads, and the
-fault generator.</p>
+(<a href="../adr/0008-simulation-interface/">ADR 0008</a>); the sparse solver for whole
+houses is done in v0.4.0; next are the Zenoh adapter, reactive and
+three-phase loads, and the fault generator.</p>
 <h2 id="order-of-the-post-mvp-steps">Order of the post-MVP steps<a class="headerlink" href="#order-of-the-post-mvp-steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

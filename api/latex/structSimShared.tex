@@ -15,6 +15,10 @@ pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{structSimShared_a875c7673214b76e60b13
 \item 
 \mbox{\hyperlink{structCanBus}{Can\+Bus}} \mbox{\hyperlink{structSimShared_a7fbeef5357aaf677d9e90aae7a1e8ce6}{tx\+\_\+queue}}
 \item 
+\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} \mbox{\hyperlink{structSimShared_a386881c04d986da1c88cd0edba663f05}{bus\+\_\+error}}
+\item 
+bool \mbox{\hyperlink{structSimShared_a87cfebc35947d45ea6a8b779df6345de}{buserror\+\_\+active}}
+\item 
 atomic\+\_\+bool \mbox{\hyperlink{structSimShared_a481ba48180eb778f5a3b21a88a0e7a46}{connected}}
 \item 
 atomic\+\_\+uint\+\_\+fast64\+\_\+t \mbox{\hyperlink{structSimShared_ab0bcc8729de458f28bc2e21297114a54}{frames\+\_\+sent}}
@@ -22,12 +26,34 @@ atomic\+\_\+uint\+\_\+fast64\+\_\+t \mbox{\hyperlink{structSimShared_ab0bcc8729d
 atomic\+\_\+uint\+\_\+fast64\+\_\+t \mbox{\hyperlink{structSimShared_aa4cc28f35034cb6b880545d18d89077c}{frames\+\_\+received}}
 \item 
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structSimShared_a617ef3b4dfd8010d16762f01900e3f12}{name}}
+\item 
+char \mbox{\hyperlink{structSimShared_af7eaeaa767abc705f1f239dec9a34ec0}{lamp\+\_\+component}} \mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}
+\item 
+char \mbox{\hyperlink{structSimShared_a31f275549d0649c5ef78ae4f7951ecf8}{lamp\+\_\+fuse\+\_\+component}} \mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}
+\item 
+char \mbox{\hyperlink{structSimShared_adfc92932d70d4a4dce9899d0d65f0938}{switch\+\_\+component}} \mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}
+\item 
+char \mbox{\hyperlink{structSimShared_acd78a6a34ad98ab778b8da453ad5632b}{fan\+\_\+component}} \mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}
+\item 
+char \mbox{\hyperlink{structSimShared_a6c8621559d68d26644275a1165d7105f}{fan\+\_\+fuse\+\_\+component}} \mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}
 \end{DoxyCompactItemize}
 
 
 \label{doc-variable-members}
 \Hypertarget{structSimShared_doc-variable-members}
 \doxysubsection{Member Data Documentation}
+\Hypertarget{structSimShared_a386881c04d986da1c88cd0edba663f05}\index{SimShared@{SimShared}!bus\_error@{bus\_error}}
+\index{bus\_error@{bus\_error}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{bus\_error}{bus\_error}}
+{\footnotesize\ttfamily \label{structSimShared_a386881c04d986da1c88cd0edba663f05} 
+\mbox{\hyperlink{structCanErrorCounters}{Can\+Error\+Counters}} Sim\+Shared\+::bus\+\_\+error}
+
+\Hypertarget{structSimShared_a87cfebc35947d45ea6a8b779df6345de}\index{SimShared@{SimShared}!buserror\_active@{buserror\_active}}
+\index{buserror\_active@{buserror\_active}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{buserror\_active}{buserror\_active}}
+{\footnotesize\ttfamily \label{structSimShared_a87cfebc35947d45ea6a8b779df6345de} 
+bool Sim\+Shared\+::buserror\+\_\+active}
+
 \Hypertarget{structSimShared_a481ba48180eb778f5a3b21a88a0e7a46}\index{SimShared@{SimShared}!connected@{connected}}
 \index{connected@{connected}!SimShared@{SimShared}}
 \doxysubsubsection{\texorpdfstring{connected}{connected}}
@@ -52,6 +78,18 @@ atomic\+\_\+bool Sim\+Shared\+::connected}
 {\footnotesize\ttfamily \label{structSimShared_a2b3ce84f7ad03a76776d8c345e9f6091} 
 \mbox{\hyperlink{structLightEcu}{Light\+Ecu}} Sim\+Shared\+::ecu}
 
+\Hypertarget{structSimShared_acd78a6a34ad98ab778b8da453ad5632b}\index{SimShared@{SimShared}!fan\_component@{fan\_component}}
+\index{fan\_component@{fan\_component}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{fan\_component}{fan\_component}}
+{\footnotesize\ttfamily \label{structSimShared_acd78a6a34ad98ab778b8da453ad5632b} 
+char Sim\+Shared\+::fan\+\_\+component\mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}}
+
+\Hypertarget{structSimShared_a6c8621559d68d26644275a1165d7105f}\index{SimShared@{SimShared}!fan\_fuse\_component@{fan\_fuse\_component}}
+\index{fan\_fuse\_component@{fan\_fuse\_component}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{fan\_fuse\_component}{fan\_fuse\_component}}
+{\footnotesize\ttfamily \label{structSimShared_a6c8621559d68d26644275a1165d7105f} 
+char Sim\+Shared\+::fan\+\_\+fuse\+\_\+component\mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}}
+
 \Hypertarget{structSimShared_aa4cc28f35034cb6b880545d18d89077c}\index{SimShared@{SimShared}!frames\_received@{frames\_received}}
 \index{frames\_received@{frames\_received}!SimShared@{SimShared}}
 \doxysubsubsection{\texorpdfstring{frames\_received}{frames\_received}}
@@ -63,6 +101,18 @@ atomic\+\_\+uint\+\_\+fast64\+\_\+t Sim\+Shared\+::frames\+\_\+received}
 \doxysubsubsection{\texorpdfstring{frames\_sent}{frames\_sent}}
 {\footnotesize\ttfamily \label{structSimShared_ab0bcc8729de458f28bc2e21297114a54} 
 atomic\+\_\+uint\+\_\+fast64\+\_\+t Sim\+Shared\+::frames\+\_\+sent}
+
+\Hypertarget{structSimShared_af7eaeaa767abc705f1f239dec9a34ec0}\index{SimShared@{SimShared}!lamp\_component@{lamp\_component}}
+\index{lamp\_component@{lamp\_component}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{lamp\_component}{lamp\_component}}
+{\footnotesize\ttfamily \label{structSimShared_af7eaeaa767abc705f1f239dec9a34ec0} 
+char Sim\+Shared\+::lamp\+\_\+component\mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}}
+
+\Hypertarget{structSimShared_a31f275549d0649c5ef78ae4f7951ecf8}\index{SimShared@{SimShared}!lamp\_fuse\_component@{lamp\_fuse\_component}}
+\index{lamp\_fuse\_component@{lamp\_fuse\_component}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{lamp\_fuse\_component}{lamp\_fuse\_component}}
+{\footnotesize\ttfamily \label{structSimShared_a31f275549d0649c5ef78ae4f7951ecf8} 
+char Sim\+Shared\+::lamp\+\_\+fuse\+\_\+component\mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}}
 
 \Hypertarget{structSimShared_a875c7673214b76e60b13a1d97311ba26}\index{SimShared@{SimShared}!lock@{lock}}
 \index{lock@{lock}!SimShared@{SimShared}}
@@ -81,6 +131,12 @@ const char\texorpdfstring{$\ast$}{*} Sim\+Shared\+::name}
 \doxysubsubsection{\texorpdfstring{rx\_queue}{rx\_queue}}
 {\footnotesize\ttfamily \label{structSimShared_a6d4bad13a4eb7d28ebc8a9f3f43ef81c} 
 \mbox{\hyperlink{structCanBus}{Can\+Bus}} Sim\+Shared\+::rx\+\_\+queue}
+
+\Hypertarget{structSimShared_adfc92932d70d4a4dce9899d0d65f0938}\index{SimShared@{SimShared}!switch\_component@{switch\_component}}
+\index{switch\_component@{switch\_component}!SimShared@{SimShared}}
+\doxysubsubsection{\texorpdfstring{switch\_component}{switch\_component}}
+{\footnotesize\ttfamily \label{structSimShared_adfc92932d70d4a4dce9899d0d65f0938} 
+char Sim\+Shared\+::switch\+\_\+component\mbox{[}\mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}\mbox{]}}
 
 \Hypertarget{structSimShared_a7fbeef5357aaf677d9e90aae7a1e8ce6}\index{SimShared@{SimShared}!tx\_queue@{tx\_queue}}
 \index{tx\_queue@{tx\_queue}!SimShared@{SimShared}}

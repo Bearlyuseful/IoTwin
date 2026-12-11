@@ -20,6 +20,8 @@ uint64\+\_\+t \mbox{\hyperlink{structBusServerStats_ab0b2819c31bb5e18eeb5aaefefe
 \item 
 uint64\+\_\+t \mbox{\hyperlink{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8}{frames\+\_\+delayed}}
 \item 
+uint64\+\_\+t \mbox{\hyperlink{structBusServerStats_adfdd344fe4fa69ca7e7da8ef7a2f61e1}{frames\+\_\+backpressure\+\_\+dropped}}
+\item 
 uint64\+\_\+t \mbox{\hyperlink{structBusServerStats_a60179e992b6a9a231c2c6e80f72d89f6}{clients\+\_\+accepted}}
 \end{DoxyCompactItemize}
 
@@ -36,7 +38,13 @@ Counters since start.
 {\footnotesize\ttfamily \label{structBusServerStats_a60179e992b6a9a231c2c6e80f72d89f6} 
 uint64\+\_\+t Bus\+Server\+Stats\+::clients\+\_\+accepted}
 
-Connections accepted in total. \Hypertarget{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8}\index{BusServerStats@{BusServerStats}!frames\_delayed@{frames\_delayed}}
+Connections accepted in total. \Hypertarget{structBusServerStats_adfdd344fe4fa69ca7e7da8ef7a2f61e1}\index{BusServerStats@{BusServerStats}!frames\_backpressure\_dropped@{frames\_backpressure\_dropped}}
+\index{frames\_backpressure\_dropped@{frames\_backpressure\_dropped}!BusServerStats@{BusServerStats}}
+\doxysubsubsection{\texorpdfstring{frames\_backpressure\_dropped}{frames\_backpressure\_dropped}}
+{\footnotesize\ttfamily \label{structBusServerStats_adfdd344fe4fa69ca7e7da8ef7a2f61e1} 
+uint64\+\_\+t Bus\+Server\+Stats\+::frames\+\_\+backpressure\+\_\+dropped}
+
+Valid frames dropped because a client stopped reading\+: every client has a bounded send buffer (64 KiB) and the oldest queued frames are discarded when it overflows, so one slow node cannot stall the bus (see docs/dev/performance.\+md). \Hypertarget{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8}\index{BusServerStats@{BusServerStats}!frames\_delayed@{frames\_delayed}}
 \index{frames\_delayed@{frames\_delayed}!BusServerStats@{BusServerStats}}
 \doxysubsubsection{\texorpdfstring{frames\_delayed}{frames\_delayed}}
 {\footnotesize\ttfamily \label{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8} 

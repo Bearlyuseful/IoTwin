@@ -108,6 +108,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:acaab6c85fec144f0557ff2510a818ec9" id="r_acaab6c85fec144f0557ff2510a818ec9"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acaab6c85fec144f0557ff2510a818ec9">s3_ms</a></td></tr>
 <tr class="memitem:aa84a02599eb2789ae59c6b6a5e3084d7" id="r_aa84a02599eb2789ae59c6b6a5e3084d7"><td class="memItemLeft" align="right" valign="top">bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa84a02599eb2789ae59c6b6a5e3084d7">send</a> )(void *context, const <a class="el" href="structCanFrame.html">CanFrame</a> *frame)</td></tr>
 <tr class="memitem:ac95a095385699f200fedcd75ebd76ad7" id="r_ac95a095385699f200fedcd75ebd76ad7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac95a095385699f200fedcd75ebd76ad7">send_context</a></td></tr>
+<tr class="memitem:a923de01642fc2d971193c6c0b0422435" id="r_a923de01642fc2d971193c6c0b0422435"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a923de01642fc2d971193c6c0b0422435">security_enabled</a></td></tr>
+<tr class="memitem:a3ca23cf6373ea00dbbc427f3d635d30c" id="r_a3ca23cf6373ea00dbbc427f3d635d30c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ca23cf6373ea00dbbc427f3d635d30c">security_secret</a></td></tr>
+<tr class="memitem:a9725e338984ca9160596d328bdb4f815" id="r_a9725e338984ca9160596d328bdb4f815"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9725e338984ca9160596d328bdb4f815">security_max_attempts</a></td></tr>
+<tr class="memitem:aed1ff7ab0407e035e1972488ca25c718" id="r_aed1ff7ab0407e035e1972488ca25c718"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed1ff7ab0407e035e1972488ca25c718">security_delay_ms</a></td></tr>
+<tr class="memitem:a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7" id="r_a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7">download_max_size</a></td></tr>
+<tr class="memitem:a6d5262e63f29e91b0d4bd93064183697" id="r_a6d5262e63f29e91b0d4bd93064183697"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5262e63f29e91b0d4bd93064183697">download_max_block</a></td></tr>
 <tr class="memitem:a8629e68902b22d18a16aa8f5b9e225e9" id="r_a8629e68902b22d18a16aa8f5b9e225e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUdsServerHandlers.html">UdsServerHandlers</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8629e68902b22d18a16aa8f5b9e225e9">handlers</a></td></tr>
 <tr class="memitem:a5cbe904b2b14f0477222716c62c9ccef" id="r_a5cbe904b2b14f0477222716c62c9ccef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structUdsDtc.html">UdsDtc</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cbe904b2b14f0477222716c62c9ccef">dtcs</a></td></tr>
 <tr class="memitem:add0f97a300963fd3c7fbd287b5b5d4c2" id="r_add0f97a300963fd3c7fbd287b5b5d4c2"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add0f97a300963fd3c7fbd287b5b5d4c2">dtc_count</a></td></tr>
@@ -115,6 +121,36 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Server configuration. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a6d5262e63f29e91b0d4bd93064183697" name="a6d5262e63f29e91b0d4bd93064183697"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5262e63f29e91b0d4bd93064183697">&#9670;&#160;</a></span>download_max_block</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t UdsServerConfig::download_max_block</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>maxNumberOfBlockLength in the 74 response (SID + sequence counter + data bytes), 0 = UDS_DOWNLOAD_DEFAULT_MAX_BLOCK. </p>
+
+</div>
+</div>
+<a id="a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7" name="a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29ac8ae1d93e9a2e4b7dcc1e1ea31cc7">&#9670;&#160;</a></span>download_max_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t UdsServerConfig::download_max_size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Largest download in bytes, 0 = 34/36/37 not supported. </p>
+
+</div>
+</div>
 <a id="add0f97a300963fd3c7fbd287b5b5d4c2" name="add0f97a300963fd3c7fbd287b5b5d4c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add0f97a300963fd3c7fbd287b5b5d4c2">&#9670;&#160;</a></span>dtc_count</h2>
 
@@ -259,6 +295,66 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Session timeout without requests. </p>
+
+</div>
+</div>
+<a id="aed1ff7ab0407e035e1972488ca25c718" name="aed1ff7ab0407e035e1972488ca25c718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed1ff7ab0407e035e1972488ca25c718">&#9670;&#160;</a></span>security_delay_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t UdsServerConfig::security_delay_ms</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Lockout duration in ms, 0 = UDS_SECURITY_DEFAULT_DELAY_MS. </p>
+
+</div>
+</div>
+<a id="a923de01642fc2d971193c6c0b0422435" name="a923de01642fc2d971193c6c0b0422435"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a923de01642fc2d971193c6c0b0422435">&#9670;&#160;</a></span>security_enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UdsServerConfig::security_enabled</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>0x27 supported at all (false = NRC serviceNotSupported). </p>
+
+</div>
+</div>
+<a id="a9725e338984ca9160596d328bdb4f815" name="a9725e338984ca9160596d328bdb4f815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9725e338984ca9160596d328bdb4f815">&#9670;&#160;</a></span>security_max_attempts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t UdsServerConfig::security_max_attempts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Failed keys before lockout, 0 = UDS_SECURITY_DEFAULT_MAX_ATTEMPTS. </p>
+
+</div>
+</div>
+<a id="a3ca23cf6373ea00dbbc427f3d635d30c" name="a3ca23cf6373ea00dbbc427f3d635d30c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ca23cf6373ea00dbbc427f3d635d30c">&#9670;&#160;</a></span>security_secret</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t UdsServerConfig::security_secret</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Secret of the built-in placeholder seed/key algorithm. </p>
 
 </div>
 </div>

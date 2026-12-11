@@ -1,0 +1,53 @@
+\doxysection{outbuf.\+h}
+\hypertarget{outbuf_8h_source}{}\label{outbuf_8h_source}\index{apps/bus/outbuf.h@{apps/bus/outbuf.h}}
+\mbox{\hyperlink{outbuf_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Per-\/client\ send\ buffer\ with\ drop-\/oldest\ backpressure.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ A\ node\ that\ stops\ reading\ (or\ simply\ cannot\ keep\ up)\ must\ not\ stall\ the}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ whole\ bus:\ frames\ are\ queued\ here\ and\ the\ oldest\ ones\ are\ dropped\ once\ the}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ buffer\ is\ full.\ CAN\ state\ messages\ are\ idempotent\ -\/\ the\ latest\ state}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ matters,\ not\ every\ intermediate\ one\ -\/\ so\ drop-\/oldest\ keeps\ fast\ consumers}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ unaffected\ by\ slow\ ones.}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ The\ ring\ lives\ in\ its\ own\ translation\ unit\ so\ the\ drop\ policy\ can\ be\ unit}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ tested\ without\ sockets\ (see\ tests/test\_outbuf.cpp).}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ BUS\_CLIENT\_OUTBUF\_BYTES\ (64\ *\ 1024)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structOutBuf_a670d8bb402536d824c104615fd909e93}{buf}}[\mbox{\hyperlink{outbuf_8h_accbc077cb4763b6a80c390616c7b1d56}{BUS\_CLIENT\_OUTBUF\_BYTES}}];}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structOutBuf_af2f75138006402eab0f652b21312b069}{head}};\ \ \ \ \textcolor{comment}{/*\ next\ byte\ to\ send\ */}}
+\DoxyCodeLine{00027\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structOutBuf_a4e1462dcd1d6d7709f2966b4edc4b9da}{count}};\ \ \ \textcolor{comment}{/*\ queued\ bytes\ */}}
+\DoxyCodeLine{00028\ \ \ uint64\_t\ \mbox{\hyperlink{structOutBuf_a80af8e3c1f35b6d4d7fdccfedda67dec}{drops}};\ \textcolor{comment}{/*\ frames\ dropped\ because\ the\ buffer\ was\ full\ */}}
+\DoxyCodeLine{00029\ \}\ \mbox{\hyperlink{structOutBuf}{OutBuf}};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ Zero-\/equivalent\ init;\ clients\ are\ memset,\ this\ makes\ the\ contract\ explicit.\ */}}
+\DoxyCodeLine{00032\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{outbuf_8h_abe3887a63e1f245a22623c0479223087}{outbuf\_init}}(\mbox{\hyperlink{structOutBuf}{OutBuf}}*\ out);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ Queue\ one\ line\ (text[0..length),\ no\ NUL\ required).\ Makes\ room\ by\ dropping}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ whole\ oldest\ lines\ ("{}..."{}\ up\ to\ and\ including\ '\(\backslash\)n')\ until\ the\ new\ one\ fits.}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ A\ frame\ larger\ than\ the\ whole\ buffer\ empties\ it\ (and\ counts\ one\ drop).}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{outbuf_8h_a92d894d09bdcc97e5f08b419c6806092}{outbuf\_push}}(\mbox{\hyperlink{structOutBuf}{OutBuf}}*\ out,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ text,\ \textcolor{keywordtype}{size\_t}\ length);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{comment}{/*\ Queued\ bytes\ and\ drop\ counter\ (read-\/only\ access\ for\ tests/monitoring).\ */}}
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{outbuf_8h_ac89560a2fa6ea9d840e0507d0fc16fa6}{outbuf\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structOutBuf}{OutBuf}}*\ out);}
+\DoxyCodeLine{00043\ uint64\_t\ \mbox{\hyperlink{outbuf_8h_acc07af4b4fdd764184b1bbe76309ff14}{outbuf\_drops}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structOutBuf}{OutBuf}}*\ out);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00046\ \}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

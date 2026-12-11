@@ -22,6 +22,14 @@ struct \mbox{\hyperlink{structLightEcu}{Light\+Ecu}}
 \item 
 \#define \mbox{\hyperlink{light__ecu_8h_ad9d1d1e899437c8766f05c3e196758ad}{LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+DIMMER\+\_\+\+CMD}}~0x201u
 \item 
+\#define \mbox{\hyperlink{light__ecu_8h_ab6e4f4a81817c8e46f88852c962a0497}{LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+SENSOR\+\_\+\+DATA}}~0x202u
+\item 
+\#define \mbox{\hyperlink{light__ecu_8h_adf08997b849a088387e2bfd21b6cdc20}{LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+ON}}~30u
+\item 
+\#define \mbox{\hyperlink{light__ecu_8h_aee7ccfc059a56021f8939902f8a1a844}{LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+OFF}}~50u
+\item 
+\#define \mbox{\hyperlink{light__ecu_8h_a1b62b57498659c7de7f4a35c17821380}{LIGHT\+\_\+\+ECU\+\_\+\+SENSOR\+\_\+\+TIMEOUT\+\_\+\+MS}}~5000u
+\item 
 \#define \mbox{\hyperlink{light__ecu_8h_abb5ee0d4f5b5ac811c2998c0d4711e92}{LIGHT\+\_\+\+ECU\+\_\+\+DEFAULT\+\_\+\+CYCLE\+\_\+\+MS}}~500u
 \item 
 \#define \mbox{\hyperlink{light__ecu_8h_a0b573c1784a6f757ee9b5d654805e79a}{LIGHT\+\_\+\+ECU\+\_\+\+DEFAULT\+\_\+\+LEVEL}}~100u
@@ -41,6 +49,10 @@ void \mbox{\hyperlink{light__ecu_8h_a87747d99d86faf11f561793a602efe9e}{light\+\_
 \begin{DoxyCompactList}\small\item\em Starts blinking with the given toggle period; 0 stops blinking. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{light__ecu_8h_a960ee4c117db171fed12d742e4ce9591}{light\+\_\+ecu\+\_\+set\+\_\+output\+\_\+inhibit}} (\mbox{\hyperlink{structLightEcu}{Light\+Ecu}} \texorpdfstring{$\ast$}{*}ecu, bool inhibit)
 \begin{DoxyCompactList}\small\item\em Switches the output off regardless of the command (protection), or releases it. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{light__ecu_8h_a36446141ef2dd25c2aaf87b9f3d516f7}{light\+\_\+ecu\+\_\+set\+\_\+auto\+\_\+mode}} (\mbox{\hyperlink{structLightEcu}{Light\+Ecu}} \texorpdfstring{$\ast$}{*}ecu, bool on)
+\begin{DoxyCompactList}\small\item\em Enables or disables the automatic mode. \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{light__ecu_8h_abf0f5e7838eaef4a4f182a45f01dbf42}{light\+\_\+ecu\+\_\+auto\+\_\+level}} (uint16\+\_\+t lux)
+\begin{DoxyCompactList}\small\item\em Brightness of the automatic mode\+: 100 \% at 0 lx, linear down, clamped to 20 \% from 80 lx. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{light__ecu_8h_afa5413786f818389645994e5c9acd1c7}{light\+\_\+ecu\+\_\+output}} (const \mbox{\hyperlink{structLightEcu}{Light\+Ecu}} \texorpdfstring{$\ast$}{*}ecu)
 \begin{DoxyCompactList}\small\item\em State of the lamp output\+: commanded and not inhibited. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{light__ecu_8h_ab8cb4fd55e4b2ba439a0c73e0a5575bc}{light\+\_\+ecu\+\_\+request\+\_\+send}} (\mbox{\hyperlink{structLightEcu}{Light\+Ecu}} \texorpdfstring{$\ast$}{*}ecu)
@@ -56,8 +68,11 @@ Signals (see docs/dev/protocol.\+md)\+:
 \begin{DoxyItemize}
 \item 0x200 SWITCH\+\_\+\+STATE (input)\+: data\mbox{[}0\mbox{]} bit 0 = position of the wall switch
 \item 0x201 DIMMER\+\_\+\+CMD (input)\+: data\mbox{[}0\mbox{]} = brightness 0..100 \%
+\item 0x202 SENSOR\+\_\+\+DATA (input)\+: data\mbox{[}0..1\mbox{]} = Ambient\+Lux (little endian, 1 lx/bit), data\mbox{[}2\mbox{]} bit 0 = Sensor\+Ok (0 = faulty sensor)
 \item 0x100 LAMP\+\_\+\+CMD (output)\+: data\mbox{[}0\mbox{]} bit 0 = lamp on, data\mbox{[}1\mbox{]} = brightness 0..100 \%
 \end{DoxyItemize}
+
+Automatic mode (E2)\+: while auto\+\_\+mode is on and the sensor is valid the ECU switches the lamp with hysteresis (on below 30 lx, off above 50 lx) and dims it inversely to the ambient light. Any manual SWITCH\+\_\+\+STATE or DIMMER\+\_\+\+CMD leaves the automatic mode; a sensor timeout (no valid frame for LIGHT\+\_\+\+ECU\+\_\+\+SENSOR\+\_\+\+TIMEOUT\+\_\+\+MS) disables it until valid frames return.
 
 The ECU sets the lamp to the switch position, can blink the lamp on its own, and sends LAMP\+\_\+\+CMD on every change plus cyclically, so a node that joins the bus later learns the current state within one cycle.
 
@@ -90,17 +105,51 @@ The logic is free of I/O and time sources so it can be unit tested.
 {\footnotesize\ttfamily \label{light__ecu_8h_a55699f2a4c8c60f6814fa4bdde60e764} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+LAMP\+\_\+\+CMD~0x100u}
 
+\Hypertarget{light__ecu_8h_ab6e4f4a81817c8e46f88852c962a0497}\index{light\_ecu.h@{light\_ecu.h}!LIGHT\_ECU\_ID\_SENSOR\_DATA@{LIGHT\_ECU\_ID\_SENSOR\_DATA}}
+\index{LIGHT\_ECU\_ID\_SENSOR\_DATA@{LIGHT\_ECU\_ID\_SENSOR\_DATA}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ID\_SENSOR\_DATA}{LIGHT\_ECU\_ID\_SENSOR\_DATA}}
+{\footnotesize\ttfamily \label{light__ecu_8h_ab6e4f4a81817c8e46f88852c962a0497} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+SENSOR\+\_\+\+DATA~0x202u}
+
 \Hypertarget{light__ecu_8h_aea742e162f722145b33dfd4c75581d49}\index{light\_ecu.h@{light\_ecu.h}!LIGHT\_ECU\_ID\_SWITCH\_STATE@{LIGHT\_ECU\_ID\_SWITCH\_STATE}}
 \index{LIGHT\_ECU\_ID\_SWITCH\_STATE@{LIGHT\_ECU\_ID\_SWITCH\_STATE}!light\_ecu.h@{light\_ecu.h}}
 \doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_ID\_SWITCH\_STATE}{LIGHT\_ECU\_ID\_SWITCH\_STATE}}
 {\footnotesize\ttfamily \label{light__ecu_8h_aea742e162f722145b33dfd4c75581d49} 
 \#define LIGHT\+\_\+\+ECU\+\_\+\+ID\+\_\+\+SWITCH\+\_\+\+STATE~0x200u}
 
+\Hypertarget{light__ecu_8h_aee7ccfc059a56021f8939902f8a1a844}\index{light\_ecu.h@{light\_ecu.h}!LIGHT\_ECU\_LUX\_TURN\_OFF@{LIGHT\_ECU\_LUX\_TURN\_OFF}}
+\index{LIGHT\_ECU\_LUX\_TURN\_OFF@{LIGHT\_ECU\_LUX\_TURN\_OFF}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_LUX\_TURN\_OFF}{LIGHT\_ECU\_LUX\_TURN\_OFF}}
+{\footnotesize\ttfamily \label{light__ecu_8h_aee7ccfc059a56021f8939902f8a1a844} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+OFF~50u}
 
+\Hypertarget{light__ecu_8h_adf08997b849a088387e2bfd21b6cdc20}\index{light\_ecu.h@{light\_ecu.h}!LIGHT\_ECU\_LUX\_TURN\_ON@{LIGHT\_ECU\_LUX\_TURN\_ON}}
+\index{LIGHT\_ECU\_LUX\_TURN\_ON@{LIGHT\_ECU\_LUX\_TURN\_ON}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_LUX\_TURN\_ON}{LIGHT\_ECU\_LUX\_TURN\_ON}}
+{\footnotesize\ttfamily \label{light__ecu_8h_adf08997b849a088387e2bfd21b6cdc20} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+ON~30u}
+
+Hysteresis thresholds of the automatic mode\+: the lamp switches on when the ambient light drops below LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+ON and off again above LIGHT\+\_\+\+ECU\+\_\+\+LUX\+\_\+\+TURN\+\_\+\+OFF lux. \Hypertarget{light__ecu_8h_a1b62b57498659c7de7f4a35c17821380}\index{light\_ecu.h@{light\_ecu.h}!LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS@{LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS}}
+\index{LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS@{LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS}{LIGHT\_ECU\_SENSOR\_TIMEOUT\_MS}}
+{\footnotesize\ttfamily \label{light__ecu_8h_a1b62b57498659c7de7f4a35c17821380} 
+\#define LIGHT\+\_\+\+ECU\+\_\+\+SENSOR\+\_\+\+TIMEOUT\+\_\+\+MS~5000u}
+
+Time without a valid SENSOR\+\_\+\+DATA frame after which the automatic mode (E2) must fall back; the ECU ignores SENSOR\+\_\+\+DATA for now, so missing or faulty sensor frames never affect lamp control (backwards compatible). 
 
 \label{doc-func-members}
 \Hypertarget{light__ecu_8h_doc-func-members}
 \doxysubsection{Function Documentation}
+\Hypertarget{light__ecu_8h_abf0f5e7838eaef4a4f182a45f01dbf42}\index{light\_ecu.h@{light\_ecu.h}!light\_ecu\_auto\_level@{light\_ecu\_auto\_level}}
+\index{light\_ecu\_auto\_level@{light\_ecu\_auto\_level}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_auto\_level()}{light\_ecu\_auto\_level()}}
+{\footnotesize\ttfamily \label{light__ecu_8h_abf0f5e7838eaef4a4f182a45f01dbf42} 
+uint8\+\_\+t light\+\_\+ecu\+\_\+auto\+\_\+level (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{lux}{}\end{DoxyParamCaption})}
+
+
+
+Brightness of the automatic mode\+: 100 \% at 0 lx, linear down, clamped to 20 \% from 80 lx. 
+
 \Hypertarget{light__ecu_8h_a2cae1fbb1accbf1ed00f65a1815306fd}\index{light\_ecu.h@{light\_ecu.h}!light\_ecu\_init@{light\_ecu\_init}}
 \index{light\_ecu\_init@{light\_ecu\_init}!light\_ecu.h@{light\_ecu.h}}
 \doxysubsubsection{\texorpdfstring{light\_ecu\_init()}{light\_ecu\_init()}}
@@ -144,7 +193,17 @@ void light\+\_\+ecu\+\_\+request\+\_\+send (\begin{DoxyParamCaption}\item[{\mbox
 
 Forces LAMP\+\_\+\+CMD to be sent in the next step (e.\+g. after reconnecting). 
 
-\Hypertarget{light__ecu_8h_a87747d99d86faf11f561793a602efe9e}\index{light\_ecu.h@{light\_ecu.h}!light\_ecu\_set\_blink@{light\_ecu\_set\_blink}}
+\Hypertarget{light__ecu_8h_a36446141ef2dd25c2aaf87b9f3d516f7}\index{light\_ecu.h@{light\_ecu.h}!light\_ecu\_set\_auto\_mode@{light\_ecu\_set\_auto\_mode}}
+\index{light\_ecu\_set\_auto\_mode@{light\_ecu\_set\_auto\_mode}!light\_ecu.h@{light\_ecu.h}}
+\doxysubsubsection{\texorpdfstring{light\_ecu\_set\_auto\_mode()}{light\_ecu\_set\_auto\_mode()}}
+{\footnotesize\ttfamily \label{light__ecu_8h_a36446141ef2dd25c2aaf87b9f3d516f7} 
+void light\+\_\+ecu\+\_\+set\+\_\+auto\+\_\+mode (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLightEcu}{Light\+Ecu}} \texorpdfstring{$\ast$}{*}}]{ecu}{, }\item[{bool}]{on}{}\end{DoxyParamCaption})}
+
+
+
+Enables or disables the automatic mode. 
+
+While on (and the sensor is valid) every step applies the hysteresis rule and the inverse brightness curve; manual SWITCH\+\_\+\+STATE/\+DIMMER\+\_\+\+CMD frames switch the mode off again. \Hypertarget{light__ecu_8h_a87747d99d86faf11f561793a602efe9e}\index{light\_ecu.h@{light\_ecu.h}!light\_ecu\_set\_blink@{light\_ecu\_set\_blink}}
 \index{light\_ecu\_set\_blink@{light\_ecu\_set\_blink}!light\_ecu.h@{light\_ecu.h}}
 \doxysubsubsection{\texorpdfstring{light\_ecu\_set\_blink()}{light\_ecu\_set\_blink()}}
 {\footnotesize\ttfamily \label{light__ecu_8h_a87747d99d86faf11f561793a602efe9e} 

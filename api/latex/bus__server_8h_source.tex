@@ -5,55 +5,56 @@
 \DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_BUS\_SERVER\_H}}
 \DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_BUS\_SERVER\_H}}
 \DoxyCodeLine{00003\ }
-\DoxyCodeLine{00025\ }
-\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
-\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
-\DoxyCodeLine{00029\ }
-\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00031\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
-\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00033\ }
-\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_DEFAULT\_PORT\ 8080}}
-\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_MAX\_CLIENTS\ 64}}
-\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_MAX\_PENDING\ 4096\ }\textcolor{preprocessor}{}}
-\DoxyCodeLine{00037\ }
-\DoxyCodeLine{00039\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structBusServerConfig_a0dac1f838a3d2359881e00e08eb071bc}{bind\_address}};\ }
-\DoxyCodeLine{00041\ \ \ uint16\_t\ \mbox{\hyperlink{structBusServerConfig_ad8c847ff8691a7174b721e76c8a65b6e}{port}};\ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structBusServerConfig_aeafec274535cb89520365e1bb5794beb}{max\_clients}};\ \ \ \ \ \ \ }
-\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBusServerConfig_a6fe5cb73bae4d810cee062f8d391d7c8}{echo}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBusServerConfig_ab9aaa40e0fc060322ec0b1754f6c4a74}{log\_frames}};\ \ \ \ \ \ \ \ \ \ }
-\DoxyCodeLine{00045\ \}\ \mbox{\hyperlink{structBusServerConfig}{BusServerConfig}};}
-\DoxyCodeLine{00046\ }
-\DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00049\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_ae420829dd0f15d492376cf9d17e4c28f}{frames\_routed}};\ \ \ \ \ \ }
-\DoxyCodeLine{00050\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_a81d7f7d7798db00b42afa5884c8610c2}{frames\_rejected}};\ \ \ \ }
-\DoxyCodeLine{00051\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_ab0b2819c31bb5e18eeb5aaefefea4100}{frames\_dropped}};\ \ \ \ \ }
-\DoxyCodeLine{00052\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8}{frames\_delayed}};\ \ \ \ \ }
-\DoxyCodeLine{00053\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_a60179e992b6a9a231c2c6e80f72d89f6}{clients\_accepted}};\ \ \ }
-\DoxyCodeLine{00054\ \}\ \mbox{\hyperlink{structBusServerStats}{BusServerStats}};}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00056\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structBusServer}{BusServer}}\ \mbox{\hyperlink{structBusServer}{BusServer}};}
-\DoxyCodeLine{00057\ }
-\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bus__server_8h_a50ce920559025870425f865499475b90}{bus\_server\_default\_config}}(\mbox{\hyperlink{structBusServerConfig}{BusServerConfig}}*\ \mbox{\hyperlink{structBusServer_ad4906a15a7e4a0e32676bca9bbd25fa9}{config}});}
-\DoxyCodeLine{00060\ }
-\DoxyCodeLine{00062\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ \mbox{\hyperlink{bus__server_8h_ad64505e36af75d92aaf59a1c4fde3b58}{bus\_server\_create}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServerConfig}{BusServerConfig}}*\ \mbox{\hyperlink{structBusServer_ad4906a15a7e4a0e32676bca9bbd25fa9}{config}});}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00034\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_DEFAULT\_PORT\ 8080}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_MAX\_CLIENTS\ 64}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ BUS\_SERVER\_MAX\_PENDING\ 4096\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00042\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00043\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structBusServerConfig_a0dac1f838a3d2359881e00e08eb071bc}{bind\_address}};\ }
+\DoxyCodeLine{00044\ \ \ uint16\_t\ \mbox{\hyperlink{structBusServerConfig_ad8c847ff8691a7174b721e76c8a65b6e}{port}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structBusServerConfig_aeafec274535cb89520365e1bb5794beb}{max\_clients}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBusServerConfig_a6fe5cb73bae4d810cee062f8d391d7c8}{echo}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structBusServerConfig_ab9aaa40e0fc060322ec0b1754f6c4a74}{log\_frames}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00048\ \}\ \mbox{\hyperlink{structBusServerConfig}{BusServerConfig}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00052\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_ae420829dd0f15d492376cf9d17e4c28f}{frames\_routed}};\ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_a81d7f7d7798db00b42afa5884c8610c2}{frames\_rejected}};\ \ \ \ }
+\DoxyCodeLine{00054\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_ab0b2819c31bb5e18eeb5aaefefea4100}{frames\_dropped}};\ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_acadbcdcee7ef46916a3481a0f03b4aa8}{frames\_delayed}};\ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_adfdd344fe4fa69ca7e7da8ef7a2f61e1}{frames\_backpressure\_dropped}};\ }
+\DoxyCodeLine{00061\ \ \ uint64\_t\ \mbox{\hyperlink{structBusServerStats_a60179e992b6a9a231c2c6e80f72d89f6}{clients\_accepted}};\ \ \ }
+\DoxyCodeLine{00062\ \}\ \mbox{\hyperlink{structBusServerStats}{BusServerStats}};}
 \DoxyCodeLine{00063\ }
-\DoxyCodeLine{00065\ uint16\_t\ \mbox{\hyperlink{bus__server_8h_aa3f74a060dbfd568d4019369650e9bbb}{bus\_server\_port}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
-\DoxyCodeLine{00066\ }
-\DoxyCodeLine{00071\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{bus__server_8h_af0c8b52525ef74ebf7f1ff95a6825277}{bus\_server\_poll}}(\mbox{\hyperlink{structBusServer}{BusServer}}*\ server,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
-\DoxyCodeLine{00072\ }
-\DoxyCodeLine{00074\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{bus__server_8h_a27404fa633d7ead7fbb20ed610fa78a5}{bus\_server\_client\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
-\DoxyCodeLine{00075\ }
-\DoxyCodeLine{00077\ \mbox{\hyperlink{structBusServerStats}{BusServerStats}}\ \mbox{\hyperlink{bus__server_8h_a070d80b79cad3620cb1b1819f1106a49}{bus\_server\_get\_stats}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
-\DoxyCodeLine{00078\ }
-\DoxyCodeLine{00080\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bus__server_8h_a846e70f1895f6c60a0e680c8c941636d}{bus\_server\_destroy}}(\mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
-\DoxyCodeLine{00081\ }
-\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00083\ \}}
-\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00085\ }
-\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_BUS\_SERVER\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00064\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structBusServer}{BusServer}}\ \mbox{\hyperlink{structBusServer}{BusServer}};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bus__server_8h_a50ce920559025870425f865499475b90}{bus\_server\_default\_config}}(\mbox{\hyperlink{structBusServerConfig}{BusServerConfig}}*\ \mbox{\hyperlink{structBusServer_ad4906a15a7e4a0e32676bca9bbd25fa9}{config}});}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00070\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ \mbox{\hyperlink{bus__server_8h_ad64505e36af75d92aaf59a1c4fde3b58}{bus\_server\_create}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServerConfig}{BusServerConfig}}*\ \mbox{\hyperlink{structBusServer_ad4906a15a7e4a0e32676bca9bbd25fa9}{config}});}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00073\ uint16\_t\ \mbox{\hyperlink{bus__server_8h_aa3f74a060dbfd568d4019369650e9bbb}{bus\_server\_port}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{bus__server_8h_af0c8b52525ef74ebf7f1ff95a6825277}{bus\_server\_poll}}(\mbox{\hyperlink{structBusServer}{BusServer}}*\ server,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00082\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{bus__server_8h_a27404fa633d7ead7fbb20ed610fa78a5}{bus\_server\_client\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00085\ \mbox{\hyperlink{structBusServerStats}{BusServerStats}}\ \mbox{\hyperlink{bus__server_8h_a070d80b79cad3620cb1b1819f1106a49}{bus\_server\_get\_stats}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00088\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{bus__server_8h_a846e70f1895f6c60a0e680c8c941636d}{bus\_server\_destroy}}(\mbox{\hyperlink{structBusServer}{BusServer}}*\ server);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00091\ \}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_BUS\_SERVER\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

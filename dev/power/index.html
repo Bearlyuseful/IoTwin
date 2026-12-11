@@ -16,14 +16,14 @@
         <link rel="prev" href="../scenarios/">
       
       
-        <link rel="next" href="../electrical/">
+        <link rel="next" href="../sensors/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -833,6 +833,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#fan-motor-load-e3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fan (motor load, E3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters-from-the-component-database-e3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters from the component database (E3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#faults-and-what-the-ecu-sees" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -848,6 +870,17 @@
     <span class="md-ellipsis">
       
         LAMP_STATUS (0x101)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fan_status-0x111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAN_STATUS (0x111)
       
     </span>
   </a>
@@ -892,6 +925,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../sensors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensors and Automation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../origin-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Origin Coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../electrical/" class="md-nav__link">
         
   
@@ -900,6 +989,34 @@
     
   
     Electrical Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -1351,10 +1468,90 @@ that only send byte 0 still work: receivers treat a missing byte as 100 %.</p>
 <li><strong>Smart high-side switch:</strong> PWM, current sense, shutdown above 15 A and a
   retry every 100 ms (thermal restart). Switching the output off resets it.</li>
 <li><strong>Load:</strong> resistive, <code>R = U² / P</code> (21 W at 12 V gives 6.86 Ω, about 1.82 A
-  at 12.6 V).</li>
+  at 12.6 V), or an inductive motor load (E3, see below).</li>
 </ul>
 <p>With PWM the average current is <code>duty * I_on</code>, and the fuse sees the RMS
-value <code>sqrt(duty) * I_on</code>.</p>
+value <code>sqrt(duty) * I_on</code>. The motor current is continuous (winding
+inductance); the fuse sees its mean square, the switch protection its peak.</p>
+<h2 id="fan-motor-load-e3">Fan (motor load, E3)<a class="headerlink" href="#fan-motor-load-e3" title="Permanent link">&para;</a></h2>
+<p>The second output of the ECU drives a 12 V fan (<code>power_path_init_motor</code>):</p>
+<ul>
+<li><strong>Motor:</strong> quasi-static DC motor, <code>I = (duty·U − back-EMF·n) / R_winding</code>
+  with the speed <code>n</code> in per unit (1.0 = nominal). Demo parameters: winding
+  1.68 Ω, back-EMF 10.08 V, mechanical time constant 1 s.</li>
+<li><strong>Inrush:</strong> at standstill the back-EMF is 0, so the locked rotor current
+  flows: about 7.2 A (5× the running current of 1.44 A). The rotor
+  accelerates, the back-EMF grows, the current decays to the running value
+  within about 0.5 s. The 3 A slow fuse survives a normal start.</li>
+<li><strong>Fan load:</strong> the torque grows with the square of the speed; at 50 % duty
+  the equilibrium speed is about 55 %.</li>
+<li><strong>Coast-down:</strong> while the output is off the rotor keeps spinning (no
+  regenerative braking); restarting from a spinning rotor needs no inrush.</li>
+<li><strong>Stall:</strong> a blocked rotor keeps the locked rotor current; the stall
+  monitor (200 ms debounce, so a normal start never triggers it) sets
+  <code>B1005-11</code>, and the fuse blows after about 0.93 s (<code>B1006-13</code>).</li>
+</ul>
+<p>Console: <code>fan on|off</code>, <code>fault fan-stall on|off</code>, <code>fuse replace fan</code>.</p>
+<h2 id="parameters-from-the-component-database-e3">Parameters from the component database (E3)<a class="headerlink" href="#parameters-from-the-component-database-e3" title="Permanent link">&para;</a></h2>
+<p><code>can_sim</code> loads the power model parameters at startup from the component
+database (<code>--components DIR</code>, default <code>data/components</code>) instead of using the
+built-in defaults of <code>libs/power</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Component id</th>
+<th>File</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lamp</td>
+<td><code>generic.lamp-12v-21w</code></td>
+<td><code>appliances/</code></td>
+<td><code>rated_power</code>, <code>rated_voltage</code>, <code>power_factor</code></td>
+</tr>
+<tr>
+<td>lamp fuse</td>
+<td><code>generic.fuse-lamp-3a</code></td>
+<td><code>protection/</code></td>
+<td><code>rated_a</code>, <code>melting_i2t</code>, <code>cooling_i2t</code></td>
+</tr>
+<tr>
+<td>smart switch</td>
+<td><code>generic.hs-switch-12v</code></td>
+<td><code>switches/</code></td>
+<td><code>current_limit_a</code>, <code>restart_time</code></td>
+</tr>
+<tr>
+<td>fan motor</td>
+<td><code>generic.fan-12v</code></td>
+<td><code>actuators/</code></td>
+<td><code>winding_ohm</code>, <code>spin_up_time_s</code>, <code>running_current</code> (or <code>rated_power</code>/<code>rated_voltage</code>)</td>
+</tr>
+<tr>
+<td>fan fuse</td>
+<td><code>generic.fuse-fan-40a2s</code></td>
+<td><code>protection/</code></td>
+<td><code>melting_i2t</code> (plus optionally <code>rated_a</code>, <code>cooling_i2t</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Details:</p>
+<ul>
+<li>The component file is found by id: dots become dashes, the file is searched
+  directly under the directory and in its category subdirectories.</li>
+<li>The fan back-EMF is not a database parameter: it follows from the running
+  current and the loop resistance (<code>U − I_running·(R_winding + R_supply + R_wire)</code>),
+  so changing <code>winding_ohm</code> or <code>running_current</code> keeps the model consistent.</li>
+<li>A missing or invalid component keeps the built-in default and logs a warning;
+  the simulator never fails to start because of data.</li>
+<li>Console <code>params</code> shows the active values and the component file of each part.</li>
+<li>The unit test <code>test_component_params</code> verifies that the demo database
+  reproduces the built-in demo model exactly, so the scenario timings do not
+  change when the parameters come from the database.</li>
+</ul>
 <h2 id="faults-and-what-the-ecu-sees">Faults and what the ECU sees<a class="headerlink" href="#faults-and-what-the-ecu-sees" title="Permanent link">&para;</a></h2>
 <p>Faults change the circuit. The ECU's monitors only use measured values
 (current sense, supply voltage), like real software:</p>
@@ -1392,9 +1589,16 @@ value <code>sqrt(duty) * I_on</code>.</p>
 <td>supply below 10.5 V</td>
 <td><code>B1002-16</code></td>
 </tr>
+<tr>
+<td><code>fan-stall</code></td>
+<td>fan rotor blocked (speed 0)</td>
+<td>locked rotor current 7.2 A; stall DTC after 200 ms, fan fuse blows after about 0.93 s</td>
+<td><code>B1005-11</code>, then <code>B1006-13</code></td>
+</tr>
 </tbody>
 </table>
-<p>A blown fuse stays blown until <code>fuse replace</code> (console or <code>bench ecu fuse replace</code>).
+<p>A blown fuse stays blown until <code>fuse replace</code> (console or <code>bench ecu fuse replace</code>);
+the fan fuse with <code>fuse replace fan</code>.
 Removing the overload alone does not bring the lamp back.</p>
 <h2 id="lamp_status-0x101">LAMP_STATUS (0x101)<a class="headerlink" href="#lamp_status-0x101" title="Permanent link">&para;</a></h2>
 <p>Sent by the ECU every 200 ms, Intel byte order (see <code>data/dbc/iotwin.dbc</code>):</p>
@@ -1441,6 +1645,49 @@ Removing the overload alone does not bring the lamp back.</p>
 </table>
 <p>The visualizer HUD shows current and voltage from it, the schematic view
 decodes it at the ECU node.</p>
+<h2 id="fan_status-0x111">FAN_STATUS (0x111)<a class="headerlink" href="#fan_status-0x111" title="Permanent link">&para;</a></h2>
+<p>Sent by the ECU every 200 ms, same layout as <code>LAMP_STATUS</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Signal</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-1</td>
+<td><code>FanCurrent</code></td>
+<td>mA (factor 0.001 A)</td>
+</tr>
+<tr>
+<td>2-3</td>
+<td><code>FanSupplyVoltage</code></td>
+<td>mV (factor 0.001 V)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>FanSpeed</code></td>
+<td>% of nominal speed (0..150)</td>
+</tr>
+<tr>
+<td>5 bit 0</td>
+<td><code>FanStalled</code> (DTC test failed)</td>
+<td></td>
+</tr>
+<tr>
+<td>5 bit 1</td>
+<td><code>FanFuseBlown</code></td>
+<td></td>
+</tr>
+<tr>
+<td>5 bit 2</td>
+<td><code>FanProtected</code> (switch shutdown)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1467,6 +1714,10 @@ decodes it at the ECU node.</p>
 <td>fuse: blown (0/1), heat in % of the melting integral</td>
 </tr>
 <tr>
+<td><code>0108</code></td>
+<td>fan output flags: bit 0 on, 1 stalled, 2 fuse blown, 3 switch protected</td>
+</tr>
+<tr>
 <td><code>0204</code> (gateway)</td>
 <td>LED brightness: commanded %, measured %</td>
 </tr>
@@ -1477,7 +1728,8 @@ about 5 ms. This checks the real pin and not just the timer registers.
 Verified on the NUCLEO: 100/50/25/10/0 % commanded gave the same values measured.</p>
 <h2 id="scenarios">Scenarios<a class="headerlink" href="#scenarios" title="Permanent link">&para;</a></h2>
 <p><code>data/scenarios/light-demo/dimmer.scn</code> and <code>overload-fuse.scn</code> check brightness,
-current, overcurrent and fuse automatically (CTest <code>scenarios</code>).</p>
+current, overcurrent and fuse automatically; <code>fan-stall.scn</code> checks the motor
+start, the stall DTC, the fan fuse and its replacement (CTest <code>scenarios</code>).</p>
 
 
 

@@ -4,6 +4,7 @@ var bus__server_8c =
     [ "PendingFrame", "structPendingFrame.html", "structPendingFrame" ],
     [ "BusFaults", "structBusFaults.html", "structBusFaults" ],
     [ "BusServer", "structBusServer.html", "structBusServer" ],
+    [ "BUS_BACKLOG_FLUSH_TIMEOUT_MS", "bus__server_8c.html#a210883b41cdcc6c16871a2dff6dc7184", null ],
     [ "MAX_DELAY_MS", "bus__server_8c.html#a42ad198e3e68bcade63e8454f1097575", null ],
     [ "MAX_SILENCE_MS", "bus__server_8c.html#aeaddace79507f3db82a455b774c0a37c", null ],
     [ "NAME_MAX", "bus__server_8c.html#ac64541bdd81c961304b9babef1402640", null ],

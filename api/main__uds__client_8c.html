@@ -141,7 +141,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>uds_client: UDS tester (ISO 14229 over ISO-TP) for nodes on iotwin-bus. </p>
-<p>One-shot: uds_client scan uds_client &ndash;target gateway read 0200 0201 uds_client session extended + write 0103 012C Interactive: uds_client (commands from stdin; TesterPresent keeps a non-default session alive)</p>
+<p>One-shot: uds_client scan uds_client &ndash;target gateway read 0200 0201 uds_client session extended + write 0103 012C uds_client download fw.bin 08000000 Interactive: uds_client (commands from stdin; TesterPresent keeps a non-default session alive)</p>
 <p>Single threaded except for the stdin reader in interactive mode: all bus traffic is handled by the main thread. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="aee636dcee16cce6de674508a781e9d41" name="aee636dcee16cce6de674508a781e9d41"></a>

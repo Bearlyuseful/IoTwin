@@ -11,5 +11,7 @@ var searchData=
   ['net_5frecv_5fclosed_8',['NET_RECV_CLOSED',['../net_8h.html#aecd11948b2d2007153ce7938f4822e16',1,'net.h']]],
   ['net_5frecv_5ferror_9',['NET_RECV_ERROR',['../net_8h.html#a144985aa24b48a6163301b25eebf7cdf',1,'net.h']]],
   ['net_5frecv_5fwould_5fblock_10',['NET_RECV_WOULD_BLOCK',['../net_8h.html#ad0d31dc8ab290a6630fe9f57bd08351c',1,'net.h']]],
-  ['net_5fsend_5fflags_11',['NET_SEND_FLAGS',['../net_8c.html#aff7376acd46777fdb8fed17c0ec4adbe',1,'net.c']]]
+  ['net_5fsend_5ferror_11',['NET_SEND_ERROR',['../net_8h.html#a99467d6c99dc7999fb2e8730c96b56ad',1,'net.h']]],
+  ['net_5fsend_5fflags_12',['NET_SEND_FLAGS',['../net_8c.html#aff7376acd46777fdb8fed17c0ec4adbe',1,'net.c']]],
+  ['net_5fsend_5fwould_5fblock_13',['NET_SEND_WOULD_BLOCK',['../net_8h.html#aed4016798e1d2cc20744398b38e43ac7',1,'net.h']]]
 ];

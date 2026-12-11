@@ -1,6 +1,7 @@
 var IoTwinSchematicSubsystem_8h =
 [
     [ "FSchematicNodeActivity", "structFSchematicNodeActivity.html", "structFSchematicNodeActivity" ],
+    [ "FSchematicSensorState", "structFSchematicSensorState.html", "structFSchematicSensorState" ],
     [ "FSchematicLogEntry", "structFSchematicLogEntry.html", "structFSchematicLogEntry" ],
     [ "FSchematicPulse", "structFSchematicPulse.html", "structFSchematicPulse" ],
     [ "UIoTwinSchematicSubsystem", "classUIoTwinSchematicSubsystem.html", "classUIoTwinSchematicSubsystem" ],

@@ -1,0 +1,164 @@
+\doxysection{apps/can\+\_\+sim/component\+\_\+params.h File Reference}
+\hypertarget{component__params_8h}{}\label{component__params_8h}\index{apps/can\_sim/component\_params.h@{apps/can\_sim/component\_params.h}}
+
+
+Power-\/model parameters from the component database (data/components).  
+
+
+{\ttfamily \#include "{}power\+\_\+path.\+h"{}}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{component__params_8h_a755adb9c41ea473b486550771c10e57a}{COMPONENT\+\_\+\+PATH\+\_\+\+MAX}}~512
+\begin{DoxyCompactList}\small\item\em Maximum length of a component file path. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{component__params_8h_a54b5a7b73252609c7ebfd8342d3f2176}{IOTWIN\+\_\+\+COMPONENT\+\_\+\+LAMP}}~"{}generic.\+lamp-\/12v-\/21w"{}
+\begin{DoxyCompactList}\small\item\em Component ids used by the light demo (data/components). \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{component__params_8h_a79da503ce4477255ad11b93e1bdfaa9a}{IOTWIN\+\_\+\+COMPONENT\+\_\+\+LAMP\+\_\+\+FUSE}}~"{}generic.\+fuse-\/lamp-\/3a"{}
+\item 
+\#define \mbox{\hyperlink{component__params_8h_a62ac30bdf434e932549bf378711b2318}{IOTWIN\+\_\+\+COMPONENT\+\_\+\+SWITCH}}~"{}generic.\+hs-\/switch-\/12v"{}
+\item 
+\#define \mbox{\hyperlink{component__params_8h_a33d67b11962464c235154ed9757fc9a6}{IOTWIN\+\_\+\+COMPONENT\+\_\+\+FAN}}~"{}generic.\+fan-\/12v"{}
+\item 
+\#define \mbox{\hyperlink{component__params_8h_afd8c530d6a369549e48396cf52824e09}{IOTWIN\+\_\+\+COMPONENT\+\_\+\+FAN\+\_\+\+FUSE}}~"{}generic.\+fuse-\/fan-\/40a2s"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{component__params_8h_a33af7ca579a472c03a6982c7fd2e8d1d}{component\+\_\+params\+\_\+find\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}dir, const char \texorpdfstring{$\ast$}{*}component\+\_\+id, char \texorpdfstring{$\ast$}{*}path\+\_\+out, size\+\_\+t path\+\_\+size, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Searches the component file of {\ttfamily component\+\_\+id} under {\ttfamily dir}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8h_aeb35345b78d592301f0af70f0f9a4f4a}{component\+\_\+params\+\_\+apply\+\_\+fan}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies the motor parameters of a fan component to a \doxylink{structPowerPath}{Power\+Path} that was initialised with power\+\_\+path\+\_\+init\+\_\+motor. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8h_aa3866dc271ebe17151c9d9ce51c32dd2}{component\+\_\+params\+\_\+apply\+\_\+fuse}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies fuse parameters (melting\+\_\+i2t required, rated\+\_\+a and cooling\+\_\+i2t optional). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8h_a0e0877065df6a438dcf98f6503414184}{component\+\_\+params\+\_\+apply\+\_\+lamp}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies lamp parameters (rated\+\_\+power and rated\+\_\+voltage required, power\+\_\+factor optional). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{component__params_8h_acd329bced1534ce7c68439c160473f64}{component\+\_\+params\+\_\+apply\+\_\+switch}} (const char \texorpdfstring{$\ast$}{*}json\+\_\+path, \mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies smart switch parameters (at least one of current\+\_\+limit\+\_\+a, restart\+\_\+time). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Power-\/model parameters from the component database (data/components). 
+
+The light ECU simulator (can\+\_\+sim) builds its two power paths (lamp output and fan output) with built-\/in defaults (libs/power). This module replaces those defaults with the parameters of real parts from the component database, so the simulation runs on data with provenance instead of magic numbers\+:
+
+
+\begin{DoxyItemize}
+\item lamp (resistive load)\+: rated\+\_\+power, rated\+\_\+voltage, power\+\_\+factor
+\item fuse\+: rated\+\_\+a, melting\+\_\+i2t, cooling\+\_\+i2t
+\item smart high-\/side switch\+: current\+\_\+limit\+\_\+a, restart\+\_\+time
+\item fan (motor load)\+: winding\+\_\+ohm, spin\+\_\+up\+\_\+time\+\_\+s, running\+\_\+current (or rated\+\_\+power/rated\+\_\+voltage); the back-\/\+EMF is derived from the operating point (U -\/ I\+\_\+running \texorpdfstring{$\ast$}{*} loop resistance).
+\end{DoxyItemize}
+
+Component files are found by id\+: dots in the id become dashes and the file is searched directly under the component directory and in its category subdirectories, e.\+g. data/components/protection/generic-\/fuse-\/fan-\/40a2s.\+json.
+
+Portable C (file reading via libs/json), unit tested on the host. 
+
+\label{doc-define-members}
+\Hypertarget{component__params_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{component__params_8h_a755adb9c41ea473b486550771c10e57a}\index{component\_params.h@{component\_params.h}!COMPONENT\_PATH\_MAX@{COMPONENT\_PATH\_MAX}}
+\index{COMPONENT\_PATH\_MAX@{COMPONENT\_PATH\_MAX}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{COMPONENT\_PATH\_MAX}{COMPONENT\_PATH\_MAX}}
+{\footnotesize\ttfamily \label{component__params_8h_a755adb9c41ea473b486550771c10e57a} 
+\#define COMPONENT\+\_\+\+PATH\+\_\+\+MAX~512}
+
+
+
+Maximum length of a component file path. 
+
+\Hypertarget{component__params_8h_a33d67b11962464c235154ed9757fc9a6}\index{component\_params.h@{component\_params.h}!IOTWIN\_COMPONENT\_FAN@{IOTWIN\_COMPONENT\_FAN}}
+\index{IOTWIN\_COMPONENT\_FAN@{IOTWIN\_COMPONENT\_FAN}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{IOTWIN\_COMPONENT\_FAN}{IOTWIN\_COMPONENT\_FAN}}
+{\footnotesize\ttfamily \label{component__params_8h_a33d67b11962464c235154ed9757fc9a6} 
+\#define IOTWIN\+\_\+\+COMPONENT\+\_\+\+FAN~"{}generic.\+fan-\/12v"{}}
+
+\Hypertarget{component__params_8h_afd8c530d6a369549e48396cf52824e09}\index{component\_params.h@{component\_params.h}!IOTWIN\_COMPONENT\_FAN\_FUSE@{IOTWIN\_COMPONENT\_FAN\_FUSE}}
+\index{IOTWIN\_COMPONENT\_FAN\_FUSE@{IOTWIN\_COMPONENT\_FAN\_FUSE}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{IOTWIN\_COMPONENT\_FAN\_FUSE}{IOTWIN\_COMPONENT\_FAN\_FUSE}}
+{\footnotesize\ttfamily \label{component__params_8h_afd8c530d6a369549e48396cf52824e09} 
+\#define IOTWIN\+\_\+\+COMPONENT\+\_\+\+FAN\+\_\+\+FUSE~"{}generic.\+fuse-\/fan-\/40a2s"{}}
+
+\Hypertarget{component__params_8h_a54b5a7b73252609c7ebfd8342d3f2176}\index{component\_params.h@{component\_params.h}!IOTWIN\_COMPONENT\_LAMP@{IOTWIN\_COMPONENT\_LAMP}}
+\index{IOTWIN\_COMPONENT\_LAMP@{IOTWIN\_COMPONENT\_LAMP}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{IOTWIN\_COMPONENT\_LAMP}{IOTWIN\_COMPONENT\_LAMP}}
+{\footnotesize\ttfamily \label{component__params_8h_a54b5a7b73252609c7ebfd8342d3f2176} 
+\#define IOTWIN\+\_\+\+COMPONENT\+\_\+\+LAMP~"{}generic.\+lamp-\/12v-\/21w"{}}
+
+
+
+Component ids used by the light demo (data/components). 
+
+\Hypertarget{component__params_8h_a79da503ce4477255ad11b93e1bdfaa9a}\index{component\_params.h@{component\_params.h}!IOTWIN\_COMPONENT\_LAMP\_FUSE@{IOTWIN\_COMPONENT\_LAMP\_FUSE}}
+\index{IOTWIN\_COMPONENT\_LAMP\_FUSE@{IOTWIN\_COMPONENT\_LAMP\_FUSE}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{IOTWIN\_COMPONENT\_LAMP\_FUSE}{IOTWIN\_COMPONENT\_LAMP\_FUSE}}
+{\footnotesize\ttfamily \label{component__params_8h_a79da503ce4477255ad11b93e1bdfaa9a} 
+\#define IOTWIN\+\_\+\+COMPONENT\+\_\+\+LAMP\+\_\+\+FUSE~"{}generic.\+fuse-\/lamp-\/3a"{}}
+
+\Hypertarget{component__params_8h_a62ac30bdf434e932549bf378711b2318}\index{component\_params.h@{component\_params.h}!IOTWIN\_COMPONENT\_SWITCH@{IOTWIN\_COMPONENT\_SWITCH}}
+\index{IOTWIN\_COMPONENT\_SWITCH@{IOTWIN\_COMPONENT\_SWITCH}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{IOTWIN\_COMPONENT\_SWITCH}{IOTWIN\_COMPONENT\_SWITCH}}
+{\footnotesize\ttfamily \label{component__params_8h_a62ac30bdf434e932549bf378711b2318} 
+\#define IOTWIN\+\_\+\+COMPONENT\+\_\+\+SWITCH~"{}generic.\+hs-\/switch-\/12v"{}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{component__params_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{component__params_8h_aeb35345b78d592301f0af70f0f9a4f4a}\index{component\_params.h@{component\_params.h}!component\_params\_apply\_fan@{component\_params\_apply\_fan}}
+\index{component\_params\_apply\_fan@{component\_params\_apply\_fan}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_fan()}{component\_params\_apply\_fan()}}
+{\footnotesize\ttfamily \label{component__params_8h_aeb35345b78d592301f0af70f0f9a4f4a} 
+bool component\+\_\+params\+\_\+apply\+\_\+fan (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies the motor parameters of a fan component to a \doxylink{structPowerPath}{Power\+Path} that was initialised with power\+\_\+path\+\_\+init\+\_\+motor. 
+
+Required parameters\+: winding\+\_\+ohm, spin\+\_\+up\+\_\+time\+\_\+s and the running current (running\+\_\+current, or rated\+\_\+power/rated\+\_\+voltage). The back-\/\+EMF follows from the supply and the loop resistance so that the running current matches. \Hypertarget{component__params_8h_aa3866dc271ebe17151c9d9ce51c32dd2}\index{component\_params.h@{component\_params.h}!component\_params\_apply\_fuse@{component\_params\_apply\_fuse}}
+\index{component\_params\_apply\_fuse@{component\_params\_apply\_fuse}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_fuse()}{component\_params\_apply\_fuse()}}
+{\footnotesize\ttfamily \label{component__params_8h_aa3866dc271ebe17151c9d9ce51c32dd2} 
+bool component\+\_\+params\+\_\+apply\+\_\+fuse (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies fuse parameters (melting\+\_\+i2t required, rated\+\_\+a and cooling\+\_\+i2t optional). 
+
+\Hypertarget{component__params_8h_a0e0877065df6a438dcf98f6503414184}\index{component\_params.h@{component\_params.h}!component\_params\_apply\_lamp@{component\_params\_apply\_lamp}}
+\index{component\_params\_apply\_lamp@{component\_params\_apply\_lamp}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_lamp()}{component\_params\_apply\_lamp()}}
+{\footnotesize\ttfamily \label{component__params_8h_a0e0877065df6a438dcf98f6503414184} 
+bool component\+\_\+params\+\_\+apply\+\_\+lamp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies lamp parameters (rated\+\_\+power and rated\+\_\+voltage required, power\+\_\+factor optional). 
+
+\Hypertarget{component__params_8h_acd329bced1534ce7c68439c160473f64}\index{component\_params.h@{component\_params.h}!component\_params\_apply\_switch@{component\_params\_apply\_switch}}
+\index{component\_params\_apply\_switch@{component\_params\_apply\_switch}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{component\_params\_apply\_switch()}{component\_params\_apply\_switch()}}
+{\footnotesize\ttfamily \label{component__params_8h_acd329bced1534ce7c68439c160473f64} 
+bool component\+\_\+params\+\_\+apply\+\_\+switch (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{json\+\_\+path}{, }\item[{\mbox{\hyperlink{structPowerPath}{Power\+Path}} \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies smart switch parameters (at least one of current\+\_\+limit\+\_\+a, restart\+\_\+time). 
+
+\Hypertarget{component__params_8h_a33af7ca579a472c03a6982c7fd2e8d1d}\index{component\_params.h@{component\_params.h}!component\_params\_find\_file@{component\_params\_find\_file}}
+\index{component\_params\_find\_file@{component\_params\_find\_file}!component\_params.h@{component\_params.h}}
+\doxysubsubsection{\texorpdfstring{component\_params\_find\_file()}{component\_params\_find\_file()}}
+{\footnotesize\ttfamily \label{component__params_8h_a33af7ca579a472c03a6982c7fd2e8d1d} 
+bool component\+\_\+params\+\_\+find\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{dir}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{component\+\_\+id}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{path\+\_\+out}{, }\item[{size\+\_\+t}]{path\+\_\+size}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Searches the component file of {\ttfamily component\+\_\+id} under {\ttfamily dir}. 
+
+The id is turned into a file name (dots become dashes, "{}.\+json"{} appended) and looked up directly under {\ttfamily dir} and in its subdirectories (category folders such as "{}protection"{} or "{}actuators"{}).
+
+\begin{DoxyReturn}{Returns}
+true and the path in {\ttfamily path\+\_\+out}, or false and a message in {\ttfamily err}. 
+\end{DoxyReturn}

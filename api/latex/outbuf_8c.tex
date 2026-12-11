@@ -1,0 +1,44 @@
+\doxysection{apps/bus/outbuf.c File Reference}
+\hypertarget{outbuf_8c}{}\label{outbuf_8c}\index{apps/bus/outbuf.c@{apps/bus/outbuf.c}}
+{\ttfamily \#include "{}outbuf.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{outbuf_8c_abe3887a63e1f245a22623c0479223087}{outbuf\+\_\+init}} (\mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}out)
+\item 
+void \mbox{\hyperlink{outbuf_8c_a92d894d09bdcc97e5f08b419c6806092}{outbuf\+\_\+push}} (\mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}out, const char \texorpdfstring{$\ast$}{*}text, size\+\_\+t length)
+\item 
+size\+\_\+t \mbox{\hyperlink{outbuf_8c_ac89560a2fa6ea9d840e0507d0fc16fa6}{outbuf\+\_\+count}} (const \mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}out)
+\item 
+uint64\+\_\+t \mbox{\hyperlink{outbuf_8c_acc07af4b4fdd764184b1bbe76309ff14}{outbuf\+\_\+drops}} (const \mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}out)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{outbuf_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{outbuf_8c_ac89560a2fa6ea9d840e0507d0fc16fa6}\index{outbuf.c@{outbuf.c}!outbuf\_count@{outbuf\_count}}
+\index{outbuf\_count@{outbuf\_count}!outbuf.c@{outbuf.c}}
+\doxysubsubsection{\texorpdfstring{outbuf\_count()}{outbuf\_count()}}
+{\footnotesize\ttfamily \label{outbuf_8c_ac89560a2fa6ea9d840e0507d0fc16fa6} 
+size\+\_\+t outbuf\+\_\+count (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{outbuf_8c_acc07af4b4fdd764184b1bbe76309ff14}\index{outbuf.c@{outbuf.c}!outbuf\_drops@{outbuf\_drops}}
+\index{outbuf\_drops@{outbuf\_drops}!outbuf.c@{outbuf.c}}
+\doxysubsubsection{\texorpdfstring{outbuf\_drops()}{outbuf\_drops()}}
+{\footnotesize\ttfamily \label{outbuf_8c_acc07af4b4fdd764184b1bbe76309ff14} 
+uint64\+\_\+t outbuf\+\_\+drops (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{outbuf_8c_abe3887a63e1f245a22623c0479223087}\index{outbuf.c@{outbuf.c}!outbuf\_init@{outbuf\_init}}
+\index{outbuf\_init@{outbuf\_init}!outbuf.c@{outbuf.c}}
+\doxysubsubsection{\texorpdfstring{outbuf\_init()}{outbuf\_init()}}
+{\footnotesize\ttfamily \label{outbuf_8c_abe3887a63e1f245a22623c0479223087} 
+void outbuf\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{outbuf_8c_a92d894d09bdcc97e5f08b419c6806092}\index{outbuf.c@{outbuf.c}!outbuf\_push@{outbuf\_push}}
+\index{outbuf\_push@{outbuf\_push}!outbuf.c@{outbuf.c}}
+\doxysubsubsection{\texorpdfstring{outbuf\_push()}{outbuf\_push()}}
+{\footnotesize\ttfamily \label{outbuf_8c_a92d894d09bdcc97e5f08b419c6806092} 
+void outbuf\+\_\+push (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOutBuf}{Out\+Buf}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{size\+\_\+t}]{length}{}\end{DoxyParamCaption})}
+

@@ -119,6 +119,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a63c096f576a552986cab9913b73a964d" id="r_a63c096f576a552986cab9913b73a964d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63c096f576a552986cab9913b73a964d">HandleStartingNewPlayer_Implementation</a> (APlayerController *NewPlayer) override</td></tr>
+<tr class="memitem:a5f8af5b51729ffa2ad7d658ff5ab38f7" id="r_a5f8af5b51729ffa2ad7d658ff5ab38f7"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f8af5b51729ffa2ad7d658ff5ab38f7">Tick</a> (float DeltaTime) override</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Game mode of the <a class="el" href="classIoTwin.html">IoTwin</a> visualizer. Optionally builds the light demo at runtime (so it works in any map, no binary assets needed):</p>
@@ -190,6 +191,32 @@ Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f8af5b51729ffa2ad7d658ff5ab38f7" name="a5f8af5b51729ffa2ad7d658ff5ab38f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f8af5b51729ffa2ad7d658ff5ab38f7">&#9670;&#160;</a></span>Tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AGM_Simulation::Tick </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>DeltaTime</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Logs average FPS and actor count every 5 s (IoTwinStats), for scene-scale benchmarks. </p>
 
 </div>
 </div>

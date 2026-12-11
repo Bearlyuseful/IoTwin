@@ -112,7 +112,18 @@ Macros</h2></td></tr>
 <tr class="memitem:a77fd6f9589c4a98790b7ae50b3bd4dca" id="r_a77fd6f9589c4a98790b7ae50b3bd4dca"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77fd6f9589c4a98790b7ae50b3bd4dca">LIGHT_ECU_DIAG_REQUEST_ID</a>&#160;&#160;&#160;0x7E0u</td></tr>
 <tr class="memitem:a54dea7c75b16df5ed535b07e893342c2" id="r_a54dea7c75b16df5ed535b07e893342c2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54dea7c75b16df5ed535b07e893342c2">LIGHT_ECU_DIAG_RESPONSE_ID</a>&#160;&#160;&#160;0x7E8u</td></tr>
 <tr class="memitem:afc1af4ae2b5ffeab7fe54b3c5744f0f3" id="r_afc1af4ae2b5ffeab7fe54b3c5744f0f3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc1af4ae2b5ffeab7fe54b3c5744f0f3">LIGHT_ECU_ID_LAMP_STATUS</a>&#160;&#160;&#160;0x101u</td></tr>
+<tr class="memitem:a658d54a55377dbd518934f36bb9c40a6" id="r_a658d54a55377dbd518934f36bb9c40a6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a658d54a55377dbd518934f36bb9c40a6">LIGHT_ECU_ID_FAN_STATUS</a>&#160;&#160;&#160;0x111u</td></tr>
+<tr class="memitem:ab02e9934ca856a51c432b273600a94fc" id="r_ab02e9934ca856a51c432b273600a94fc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab02e9934ca856a51c432b273600a94fc">LIGHT_ECU_ID_SWITCH_FAN</a>&#160;&#160;&#160;0x203u</td></tr>
 <tr class="memitem:a8b0c460e3caad90ddfae211b7f7a5c2a" id="r_a8b0c460e3caad90ddfae211b7f7a5c2a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b0c460e3caad90ddfae211b7f7a5c2a">LIGHT_ECU_STATUS_PERIOD_MS</a>&#160;&#160;&#160;200u</td></tr>
+<tr class="memitem:aa9dd9d37ec37fffbd0879aab272e63d6" id="r_aa9dd9d37ec37fffbd0879aab272e63d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9dd9d37ec37fffbd0879aab272e63d6">LIGHT_ECU_ROUTINE_SELF_TEST</a>&#160;&#160;&#160;0xFF01u</td></tr>
+<tr class="memdesc:aa9dd9d37ec37fffbd0879aab272e63d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">RoutineControl id: passive output self-test. StatusRecord (4 bytes): [0] lamp fuse intact (1) / blown (0), [1] supply voltage OK (1) / below threshold (0), [2] number of DTCs currently failed, [3] fan fuse intact (1) / blown (0). start (0x01) takes the snapshot, stop (0x02) discards it, requestResults (0x03) reads it.  <br /></td></tr>
+<tr class="memitem:aee947683cb4183d821f880fd8dd85d72" id="r_aee947683cb4183d821f880fd8dd85d72"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee947683cb4183d821f880fd8dd85d72">LIGHT_ECU_DOWNLOAD_BASE</a>&#160;&#160;&#160;0x08000000u</td></tr>
+<tr class="memdesc:aee947683cb4183d821f880fd8dd85d72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fake flash region of the demo firmware download (34/36/37). The image lands in a RAM buffer; DID 0x0110 reports the bytes received.  <br /></td></tr>
+<tr class="memitem:aa9389f9ba7cf31f8a52e9066e8eb5e1b" id="r_aa9389f9ba7cf31f8a52e9066e8eb5e1b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9389f9ba7cf31f8a52e9066e8eb5e1b">LIGHT_ECU_DOWNLOAD_SIZE</a>&#160;&#160;&#160;2048u</td></tr>
+<tr class="memitem:afa4596e0b096a664e590e8f0ecad3e35" id="r_afa4596e0b096a664e590e8f0ecad3e35"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa4596e0b096a664e590e8f0ecad3e35">LIGHT_ECU_SECURITY_SECRET</a>&#160;&#160;&#160;0x496F7477u</td></tr>
+<tr class="memdesc:afa4596e0b096a664e590e8f0ecad3e35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Secret of the public placeholder security algorithm (<a class="el" href="uds_8h.html" title="Unified Diagnostic Services (ISO 14229-1) server on top of ISO-TP.">uds.h</a>). Learning value only - on a real ECU the secret and the key algorithm stay private.  <br /></td></tr>
+<tr class="memitem:a8cd4f659cb8de7c34394e774f1d43837" id="r_a8cd4f659cb8de7c34394e774f1d43837"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cd4f659cb8de7c34394e774f1d43837">LIGHT_ECU_FAN_STALL_MS</a>&#160;&#160;&#160;200u</td></tr>
+<tr class="memitem:a268177502f675d2805705186694b61d6" id="r_a268177502f675d2805705186694b61d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a268177502f675d2805705186694b61d6">LIGHT_ECU_FAN_STALL_SPEED</a>&#160;&#160;&#160;0.05</td></tr>
 <tr class="memitem:a073b49b5a119d0dbb036844a3f72582f" id="r_a073b49b5a119d0dbb036844a3f72582f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a073b49b5a119d0dbb036844a3f72582f">LIGHT_ECU_SUPPLY_NORMAL_MV</a>&#160;&#160;&#160;12600u</td></tr>
 <tr class="memitem:a35efab25a0d66f16f20e4156050d36fa" id="r_a35efab25a0d66f16f20e4156050d36fa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35efab25a0d66f16f20e4156050d36fa">LIGHT_ECU_SUPPLY_LOW_MV</a>&#160;&#160;&#160;9800u</td></tr>
 <tr class="memitem:a7150c8737edbbfa3fd5a823b4575bb68" id="r_a7150c8737edbbfa3fd5a823b4575bb68"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7150c8737edbbfa3fd5a823b4575bb68">LIGHT_ECU_SUPPLY_THRESHOLD_V</a>&#160;&#160;&#160;10.5</td></tr>
@@ -125,7 +136,10 @@ Macros</h2></td></tr>
 <tr class="memitem:ad606e38cec1872b4484626ef3710398b" id="r_ad606e38cec1872b4484626ef3710398b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad606e38cec1872b4484626ef3710398b">LIGHT_ECU_DTC_OVERCURRENT</a>&#160;&#160;&#160;0x900119u</td></tr>
 <tr class="memitem:a1a9da9b06e1e62e7ccc0b24bc292e1ee" id="r_a1a9da9b06e1e62e7ccc0b24bc292e1ee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a9da9b06e1e62e7ccc0b24bc292e1ee">LIGHT_ECU_DTC_SUPPLY_LOW</a>&#160;&#160;&#160;0x900216u</td></tr>
 <tr class="memitem:afb2642640a2f866a03e3157459f94ea0" id="r_afb2642640a2f866a03e3157459f94ea0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb2642640a2f866a03e3157459f94ea0">LIGHT_ECU_DTC_FUSE_BLOWN</a>&#160;&#160;&#160;0x900313u</td></tr>
-<tr class="memitem:a674fc59f7962cd85b1fca4fd208b50cb" id="r_a674fc59f7962cd85b1fca4fd208b50cb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674fc59f7962cd85b1fca4fd208b50cb">LIGHT_ECU_DTC_COUNT</a>&#160;&#160;&#160;5u</td></tr>
+<tr class="memitem:a91eae0d4b8dce7a6e8c90b842dc22f20" id="r_a91eae0d4b8dce7a6e8c90b842dc22f20"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91eae0d4b8dce7a6e8c90b842dc22f20">LIGHT_ECU_DTC_SENSOR_SIGNAL</a>&#160;&#160;&#160;0x900411u</td></tr>
+<tr class="memitem:a1150147dd06499768f4e2371a4c8336f" id="r_a1150147dd06499768f4e2371a4c8336f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1150147dd06499768f4e2371a4c8336f">LIGHT_ECU_DTC_FAN_STALL</a>&#160;&#160;&#160;0x900511u</td></tr>
+<tr class="memitem:ac2cd655a138581a0d802169aed2fd407" id="r_ac2cd655a138581a0d802169aed2fd407"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2cd655a138581a0d802169aed2fd407">LIGHT_ECU_DTC_FAN_FUSE</a>&#160;&#160;&#160;0x900613u</td></tr>
+<tr class="memitem:a674fc59f7962cd85b1fca4fd208b50cb" id="r_a674fc59f7962cd85b1fca4fd208b50cb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a674fc59f7962cd85b1fca4fd208b50cb">LIGHT_ECU_DTC_COUNT</a>&#160;&#160;&#160;8u</td></tr>
 <tr id="define-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Data identifiers (besides F186, F187, F189, F18C, F190)</div></td></tr>
 <tr class="memitem:a1a41ccbd13fabfaee1eaa46d4adb30fa" id="r_a1a41ccbd13fabfaee1eaa46d4adb30fa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a41ccbd13fabfaee1eaa46d4adb30fa">LIGHT_ECU_DID_LAMP_OUTPUT</a>&#160;&#160;&#160;0x0100u</td></tr>
 <tr class="memitem:ad6a77c1d0746bb3cf60dd367edd7a833" id="r_ad6a77c1d0746bb3cf60dd367edd7a833"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6a77c1d0746bb3cf60dd367edd7a833">LIGHT_ECU_DID_SWITCH_INPUT</a>&#160;&#160;&#160;0x0101u</td></tr>
@@ -135,17 +149,27 @@ Macros</h2></td></tr>
 <tr class="memitem:a24a7b0727ce204bec2637d1612c67d6c" id="r_a24a7b0727ce204bec2637d1612c67d6c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24a7b0727ce204bec2637d1612c67d6c">LIGHT_ECU_DID_LEVEL</a>&#160;&#160;&#160;0x0105u</td></tr>
 <tr class="memitem:a543b7cc9c62f238d8867931c2d6711d0" id="r_a543b7cc9c62f238d8867931c2d6711d0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a543b7cc9c62f238d8867931c2d6711d0">LIGHT_ECU_DID_CURRENT</a>&#160;&#160;&#160;0x0106u</td></tr>
 <tr class="memitem:aab83d79838622bb6d14020556442d8aa" id="r_aab83d79838622bb6d14020556442d8aa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab83d79838622bb6d14020556442d8aa">LIGHT_ECU_DID_FUSE</a>&#160;&#160;&#160;0x0107u</td></tr>
+<tr class="memitem:a11de4e8cb12a1bce9289e001dc52fab8" id="r_a11de4e8cb12a1bce9289e001dc52fab8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11de4e8cb12a1bce9289e001dc52fab8">LIGHT_ECU_DID_FAN_OUTPUT</a>&#160;&#160;&#160;0x0108u</td></tr>
+<tr class="memitem:a6540ff734316f168d2849228c3f8ef40" id="r_a6540ff734316f168d2849228c3f8ef40"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6540ff734316f168d2849228c3f8ef40">LIGHT_ECU_DID_DOWNLOADED</a>&#160;&#160;&#160;0x0110u</td></tr>
 <tr id="define-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">LAMP_STATUS flags (data[5])</div></td></tr>
 <tr class="memitem:af34fef1616bf61c9830aae25bf1d9a60" id="r_af34fef1616bf61c9830aae25bf1d9a60"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af34fef1616bf61c9830aae25bf1d9a60">LIGHT_ECU_STATUS_FUSE_BLOWN</a>&#160;&#160;&#160;0x01u</td></tr>
 <tr class="memitem:ae5f72afb8614dfaa851e0c602cdd020f" id="r_ae5f72afb8614dfaa851e0c602cdd020f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5f72afb8614dfaa851e0c602cdd020f">LIGHT_ECU_STATUS_OVERCURRENT</a>&#160;&#160;&#160;0x02u</td></tr>
 <tr class="memitem:a0ff1b7f858afb9a373579e8325af0f92" id="r_a0ff1b7f858afb9a373579e8325af0f92"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ff1b7f858afb9a373579e8325af0f92">LIGHT_ECU_STATUS_SHORT_SHUTDOWN</a>&#160;&#160;&#160;0x04u</td></tr>
+<tr id="define-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">FAN_STATUS flags (data[5])</div></td></tr>
+<tr class="memitem:a87f566e1c40b86ba896b1170075e5c17" id="r_a87f566e1c40b86ba896b1170075e5c17"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87f566e1c40b86ba896b1170075e5c17">LIGHT_ECU_FAN_STATUS_STALLED</a>&#160;&#160;&#160;0x01u</td></tr>
+<tr class="memitem:a513335971347e14be7ebf9f42454bbdd" id="r_a513335971347e14be7ebf9f42454bbdd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a513335971347e14be7ebf9f42454bbdd">LIGHT_ECU_FAN_STATUS_FUSE_BLOWN</a>&#160;&#160;&#160;0x02u</td></tr>
+<tr class="memitem:a09da0f779250bb2aed4807106edfe4df" id="r_a09da0f779250bb2aed4807106edfe4df"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09da0f779250bb2aed4807106edfe4df">LIGHT_ECU_FAN_STATUS_PROTECTED</a>&#160;&#160;&#160;0x04u</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:ac9e924745535c30929e38cd68d28c715" id="r_ac9e924745535c30929e38cd68d28c715"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9e924745535c30929e38cd68d28c715">LightEcuFault</a> { <a class="el" href="#ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af">LIGHT_FAULT_LAMP_SHORT</a> = 0x01
+<tr class="memitem:ac9e924745535c30929e38cd68d28c715" id="r_ac9e924745535c30929e38cd68d28c715"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9e924745535c30929e38cd68d28c715">LightEcuFault</a> { <br />
+&#160;&#160;<a class="el" href="#ac9e924745535c30929e38cd68d28c715a3a9afdf1f10064fae532fc89a29d32af">LIGHT_FAULT_LAMP_SHORT</a> = 0x01
 , <a class="el" href="#ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8">LIGHT_FAULT_LAMP_OPEN</a> = 0x02
 , <a class="el" href="#ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f">LIGHT_FAULT_SUPPLY_LOW</a> = 0x04
 , <a class="el" href="#ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157">LIGHT_FAULT_OVERLOAD</a> = 0x08
+, <br />
+&#160;&#160;<a class="el" href="#ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de">LIGHT_FAULT_FAN_STALL</a> = 0x10
+<br />
  }</td></tr>
 <tr class="memdesc:ac9e924745535c30929e38cd68d28c715"><td class="mdescLeft">&#160;</td><td class="mdescRight">Injectable faults (bit mask).  <a href="#ac9e924745535c30929e38cd68d28c715">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -159,6 +183,14 @@ Functions</h2></td></tr>
 <tr class="memdesc:ab09c523c51fe78fbf3e486c7908e07d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the electrical model, the fault monitors and the UDS timers. Call every control step before <a class="el" href="light__ecu_8c.html#adf2109604c377e8c13357c9b848f18de" title="Runs one control step.">light_ecu_step()</a> (it sets the output inhibit).  <br /></td></tr>
 <tr class="memitem:ae37888c1f43a56c472e0ad6104ee0def" id="r_ae37888c1f43a56c472e0ad6104ee0def"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae37888c1f43a56c472e0ad6104ee0def">light_ecu_diag_status</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag, uint64_t now_ms, <a class="el" href="structCanFrame.html">CanFrame</a> *out)</td></tr>
 <tr class="memdesc:ae37888c1f43a56c472e0ad6104ee0def"><td class="mdescLeft">&#160;</td><td class="mdescRight">LAMP_STATUS every LIGHT_ECU_STATUS_PERIOD_MS.  <br /></td></tr>
+<tr class="memitem:a1a1f1b1f33a2186812a47601cf6fba58" id="r_a1a1f1b1f33a2186812a47601cf6fba58"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a1f1b1f33a2186812a47601cf6fba58">light_ecu_diag_set_fan</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag, bool on)</td></tr>
+<tr class="memdesc:a1a1f1b1f33a2186812a47601cf6fba58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commands the fan output (SWITCH_FAN 0x203 data[0] bit 0 does the same).  <br /></td></tr>
+<tr class="memitem:a41b96da7d203837840db2352d5695ec4" id="r_a41b96da7d203837840db2352d5695ec4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41b96da7d203837840db2352d5695ec4">light_ecu_diag_fan_status</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag, uint64_t now_ms, <a class="el" href="structCanFrame.html">CanFrame</a> *out)</td></tr>
+<tr class="memdesc:a41b96da7d203837840db2352d5695ec4"><td class="mdescLeft">&#160;</td><td class="mdescRight">FAN_STATUS (0x111) every LIGHT_ECU_STATUS_PERIOD_MS.  <br /></td></tr>
+<tr class="memitem:ada1aeb7bcdceeb5213705fe6ba47dfcb" id="r_ada1aeb7bcdceeb5213705fe6ba47dfcb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada1aeb7bcdceeb5213705fe6ba47dfcb">light_ecu_diag_replace_fan_fuse</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag)</td></tr>
+<tr class="memdesc:ada1aeb7bcdceeb5213705fe6ba47dfcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the fan fuse (cold, the rotor stands until the fan switches on).  <br /></td></tr>
+<tr class="memitem:a567fc3fe26966bfca7ed7a836c73017d" id="r_a567fc3fe26966bfca7ed7a836c73017d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a567fc3fe26966bfca7ed7a836c73017d">light_ecu_diag_fan_stalled</a> (const <a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag)</td></tr>
+<tr class="memdesc:a567fc3fe26966bfca7ed7a836c73017d"><td class="mdescLeft">&#160;</td><td class="mdescRight">true while the fan stall monitor (B1005-11) reports the rotor as blocked.  <br /></td></tr>
 <tr class="memitem:a8d1e567e049a58bead09b10a3c521679" id="r_a8d1e567e049a58bead09b10a3c521679"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d1e567e049a58bead09b10a3c521679">light_ecu_diag_set_fault</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag, <a class="el" href="#ac9e924745535c30929e38cd68d28c715">LightEcuFault</a> fault, bool active)</td></tr>
 <tr class="memdesc:a8d1e567e049a58bead09b10a3c521679"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activates or removes an injected fault.  <br /></td></tr>
 <tr class="memitem:aa2620f6d0982a8431d441d8a8fd6ccfc" id="r_aa2620f6d0982a8431d441d8a8fd6ccfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2620f6d0982a8431d441d8a8fd6ccfc">light_ecu_diag_replace_fuse</a> (<a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *diag)</td></tr>
@@ -175,7 +207,11 @@ Functions</h2></td></tr>
 <li>overload (three times the power): current above 1.5 x nominal B1001-19, the fuse blows after about two seconds B1003-13</li>
 <li>supply voltage below 10.5 V B1002-16</li>
 </ul>
-<p>UDS: requests on 0x7E0 (and functional 0x7DF), responses on 0x7E8. LAMP_STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms.</p>
+<p>The fan output (E3) is a second <a class="el" href="structPowerPath.html">PowerPath</a> with an inductive motor load (power_path_init_motor): commanded by SWITCH_FAN (0x203), reported by FAN_STATUS (0x111) every 200 ms. A stalled rotor (injected fault "fan-stall") keeps the locked rotor current until the fuse blows:</p><ul>
+<li>rotor stalled: speed zero while the output is on B1005-11</li>
+<li>fan fuse blown B1006-13</li>
+</ul>
+<p>UDS: requests on 0x7E0 (and functional 0x7DF), responses on 0x7E8. LAMP_STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms. SecurityAccess (0x27) is enabled with a public placeholder algorithm (secret LIGHT_ECU_SECURITY_SECRET, see <a class="el" href="uds_8h.html" title="Unified Diagnostic Services (ISO 14229-1) server on top of ISO-TP.">uds.h</a>) and RoutineControl (0x31) offers the output self-test LIGHT_ECU_ROUTINE_SELF_TEST. Firmware download (34/36/37, programming session) stores the image in a RAM buffer at LIGHT_ECU_DOWNLOAD_BASE; DID 0x0110 reports the bytes of the last completed download. A real ECU would require SecurityAccess here and write to flash; the demo keeps it short (see <a class="el" href="uds_8h.html" title="Unified Diagnostic Services (ISO 14229-1) server on top of ISO-TP.">uds.h</a>).</p>
 <p>Free of I/O and threads, unit tested on the host. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="a77fd6f9589c4a98790b7ae50b3bd4dca" name="a77fd6f9589c4a98790b7ae50b3bd4dca"></a>
@@ -248,6 +284,36 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>uint16 ms, LAMP_CMD cycle, 0 = off (read/write) </p>
+
+</div>
+</div>
+<a id="a6540ff734316f168d2849228c3f8ef40" name="a6540ff734316f168d2849228c3f8ef40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6540ff734316f168d2849228c3f8ef40">&#9670;&#160;</a></span>LIGHT_ECU_DID_DOWNLOADED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DID_DOWNLOADED&#160;&#160;&#160;0x0110u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>uint32 bytes of the last completed download (read) </p>
+
+</div>
+</div>
+<a id="a11de4e8cb12a1bce9289e001dc52fab8" name="a11de4e8cb12a1bce9289e001dc52fab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11de4e8cb12a1bce9289e001dc52fab8">&#9670;&#160;</a></span>LIGHT_ECU_DID_FAN_OUTPUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DID_FAN_OUTPUT&#160;&#160;&#160;0x0108u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>1 byte fan output flags (read): bit 0 on, 1 stalled, 2 fuse blown, 3 switch protected </p>
 
 </div>
 </div>
@@ -326,6 +392,36 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aee947683cb4183d821f880fd8dd85d72" name="aee947683cb4183d821f880fd8dd85d72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee947683cb4183d821f880fd8dd85d72">&#9670;&#160;</a></span>LIGHT_ECU_DOWNLOAD_BASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DOWNLOAD_BASE&#160;&#160;&#160;0x08000000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fake flash region of the demo firmware download (34/36/37). The image lands in a RAM buffer; DID 0x0110 reports the bytes received. </p>
+
+</div>
+</div>
+<a id="aa9389f9ba7cf31f8a52e9066e8eb5e1b" name="aa9389f9ba7cf31f8a52e9066e8eb5e1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9389f9ba7cf31f8a52e9066e8eb5e1b">&#9670;&#160;</a></span>LIGHT_ECU_DOWNLOAD_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DOWNLOAD_SIZE&#160;&#160;&#160;2048u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a674fc59f7962cd85b1fca4fd208b50cb" name="a674fc59f7962cd85b1fca4fd208b50cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a674fc59f7962cd85b1fca4fd208b50cb">&#9670;&#160;</a></span>LIGHT_ECU_DTC_COUNT</h2>
 
@@ -333,10 +429,40 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define LIGHT_ECU_DTC_COUNT&#160;&#160;&#160;5u</td>
+          <td class="memname">#define LIGHT_ECU_DTC_COUNT&#160;&#160;&#160;8u</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac2cd655a138581a0d802169aed2fd407" name="ac2cd655a138581a0d802169aed2fd407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2cd655a138581a0d802169aed2fd407">&#9670;&#160;</a></span>LIGHT_ECU_DTC_FAN_FUSE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DTC_FAN_FUSE&#160;&#160;&#160;0x900613u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>B1006-13 fan circuit fuse blown </p>
+
+</div>
+</div>
+<a id="a1150147dd06499768f4e2371a4c8336f" name="a1150147dd06499768f4e2371a4c8336f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1150147dd06499768f4e2371a4c8336f">&#9670;&#160;</a></span>LIGHT_ECU_DTC_FAN_STALL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DTC_FAN_STALL&#160;&#160;&#160;0x900511u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>B1005-11 fan rotor stalled </p>
 
 </div>
 </div>
@@ -400,6 +526,21 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a91eae0d4b8dce7a6e8c90b842dc22f20" name="a91eae0d4b8dce7a6e8c90b842dc22f20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91eae0d4b8dce7a6e8c90b842dc22f20">&#9670;&#160;</a></span>LIGHT_ECU_DTC_SENSOR_SIGNAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_DTC_SENSOR_SIGNAL&#160;&#160;&#160;0x900411u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>B1004-11 ambient light sensor signal invalid </p>
+
+</div>
+</div>
 <a id="a1a9da9b06e1e62e7ccc0b24bc292e1ee" name="a1a9da9b06e1e62e7ccc0b24bc292e1ee"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a9da9b06e1e62e7ccc0b24bc292e1ee">&#9670;&#160;</a></span>LIGHT_ECU_DTC_SUPPLY_LOW</h2>
 
@@ -415,6 +556,91 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a8cd4f659cb8de7c34394e774f1d43837" name="a8cd4f659cb8de7c34394e774f1d43837"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd4f659cb8de7c34394e774f1d43837">&#9670;&#160;</a></span>LIGHT_ECU_FAN_STALL_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_FAN_STALL_MS&#160;&#160;&#160;200u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Debounce of the fan stall monitor: the rotor must stand (speed below LIGHT_ECU_FAN_STALL_SPEED with the locked rotor current) for this long before the DTC is set, so a normal start does not trigger it. </p>
+
+</div>
+</div>
+<a id="a268177502f675d2805705186694b61d6" name="a268177502f675d2805705186694b61d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a268177502f675d2805705186694b61d6">&#9670;&#160;</a></span>LIGHT_ECU_FAN_STALL_SPEED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_FAN_STALL_SPEED&#160;&#160;&#160;0.05</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a513335971347e14be7ebf9f42454bbdd" name="a513335971347e14be7ebf9f42454bbdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a513335971347e14be7ebf9f42454bbdd">&#9670;&#160;</a></span>LIGHT_ECU_FAN_STATUS_FUSE_BLOWN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_FAN_STATUS_FUSE_BLOWN&#160;&#160;&#160;0x02u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a09da0f779250bb2aed4807106edfe4df" name="a09da0f779250bb2aed4807106edfe4df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09da0f779250bb2aed4807106edfe4df">&#9670;&#160;</a></span>LIGHT_ECU_FAN_STATUS_PROTECTED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_FAN_STATUS_PROTECTED&#160;&#160;&#160;0x04u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87f566e1c40b86ba896b1170075e5c17" name="a87f566e1c40b86ba896b1170075e5c17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f566e1c40b86ba896b1170075e5c17">&#9670;&#160;</a></span>LIGHT_ECU_FAN_STATUS_STALLED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_FAN_STATUS_STALLED&#160;&#160;&#160;0x01u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a658d54a55377dbd518934f36bb9c40a6" name="a658d54a55377dbd518934f36bb9c40a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a658d54a55377dbd518934f36bb9c40a6">&#9670;&#160;</a></span>LIGHT_ECU_ID_FAN_STATUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_ID_FAN_STATUS&#160;&#160;&#160;0x111u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="afc1af4ae2b5ffeab7fe54b3c5744f0f3" name="afc1af4ae2b5ffeab7fe54b3c5744f0f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afc1af4ae2b5ffeab7fe54b3c5744f0f3">&#9670;&#160;</a></span>LIGHT_ECU_ID_LAMP_STATUS</h2>
 
@@ -423,6 +649,20 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define LIGHT_ECU_ID_LAMP_STATUS&#160;&#160;&#160;0x101u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab02e9934ca856a51c432b273600a94fc" name="ab02e9934ca856a51c432b273600a94fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab02e9934ca856a51c432b273600a94fc">&#9670;&#160;</a></span>LIGHT_ECU_ID_SWITCH_FAN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_ID_SWITCH_FAN&#160;&#160;&#160;0x203u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -468,6 +708,38 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa9dd9d37ec37fffbd0879aab272e63d6" name="aa9dd9d37ec37fffbd0879aab272e63d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9dd9d37ec37fffbd0879aab272e63d6">&#9670;&#160;</a></span>LIGHT_ECU_ROUTINE_SELF_TEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_ROUTINE_SELF_TEST&#160;&#160;&#160;0xFF01u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>RoutineControl id: passive output self-test. StatusRecord (4 bytes): [0] lamp fuse intact (1) / blown (0), [1] supply voltage OK (1) / below threshold (0), [2] number of DTCs currently failed, [3] fan fuse intact (1) / blown (0). start (0x01) takes the snapshot, stop (0x02) discards it, requestResults (0x03) reads it. </p>
+
+</div>
+</div>
+<a id="afa4596e0b096a664e590e8f0ecad3e35" name="afa4596e0b096a664e590e8f0ecad3e35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa4596e0b096a664e590e8f0ecad3e35">&#9670;&#160;</a></span>LIGHT_ECU_SECURITY_SECRET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LIGHT_ECU_SECURITY_SECRET&#160;&#160;&#160;0x496F7477u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Secret of the public placeholder security algorithm (<a class="el" href="uds_8h.html" title="Unified Diagnostic Services (ISO 14229-1) server on top of ISO-TP.">uds.h</a>). Learning value only - on a real ECU the secret and the key algorithm stay private. </p>
 
 </div>
 </div>
@@ -588,11 +860,60 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8" name="ac9e924745535c30929e38cd68d28c715a3bad532c9c0af0871233584aa8e74db8"></a>LIGHT_FAULT_LAMP_OPEN&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f" name="ac9e924745535c30929e38cd68d28c715a713e8ad2e23c8370bcc3e8b8ad7d709f"></a>LIGHT_FAULT_SUPPLY_LOW&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157" name="ac9e924745535c30929e38cd68d28c715adcb5e6bc8dd57f3fb4bc9e878f805157"></a>LIGHT_FAULT_OVERLOAD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de" name="ac9e924745535c30929e38cd68d28c715a9e4f60f99be6fe22214495482749f1de"></a>LIGHT_FAULT_FAN_STALL&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a567fc3fe26966bfca7ed7a836c73017d" name="a567fc3fe26966bfca7ed7a836c73017d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a567fc3fe26966bfca7ed7a836c73017d">&#9670;&#160;</a></span>light_ecu_diag_fan_stalled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool light_ecu_diag_fan_stalled </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *</td>          <td class="paramname"><span class="paramname"><em>diag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true while the fan stall monitor (B1005-11) reports the rotor as blocked. </p>
+
+</div>
+</div>
+<a id="a41b96da7d203837840db2352d5695ec4" name="a41b96da7d203837840db2352d5695ec4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b96da7d203837840db2352d5695ec4">&#9670;&#160;</a></span>light_ecu_diag_fan_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool light_ecu_diag_fan_status </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *</td>          <td class="paramname"><span class="paramname"><em>diag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>now_ms</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structCanFrame.html">CanFrame</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>FAN_STATUS (0x111) every LIGHT_ECU_STATUS_PERIOD_MS. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if <code class="param">out</code> has to be sent. </dd></dl>
+
+</div>
+</div>
 <a id="a81273acaebc69d616c3ec4a9b3e3c581" name="a81273acaebc69d616c3ec4a9b3e3c581"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a81273acaebc69d616c3ec4a9b3e3c581">&#9670;&#160;</a></span>light_ecu_diag_init()</h2>
 
@@ -667,6 +988,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ada1aeb7bcdceeb5213705fe6ba47dfcb" name="ada1aeb7bcdceeb5213705fe6ba47dfcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada1aeb7bcdceeb5213705fe6ba47dfcb">&#9670;&#160;</a></span>light_ecu_diag_replace_fan_fuse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void light_ecu_diag_replace_fan_fuse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *</td>          <td class="paramname"><span class="paramname"><em>diag</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces the fan fuse (cold, the rotor stands until the fan switches on). </p>
+
+</div>
+</div>
 <a id="aa2620f6d0982a8431d441d8a8fd6ccfc" name="aa2620f6d0982a8431d441d8a8fd6ccfc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa2620f6d0982a8431d441d8a8fd6ccfc">&#9670;&#160;</a></span>light_ecu_diag_replace_fuse()</h2>
 
@@ -683,6 +1023,29 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Puts in a new fuse. </p>
+
+</div>
+</div>
+<a id="a1a1f1b1f33a2186812a47601cf6fba58" name="a1a1f1b1f33a2186812a47601cf6fba58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a1f1b1f33a2186812a47601cf6fba58">&#9670;&#160;</a></span>light_ecu_diag_set_fan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void light_ecu_diag_set_fan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLightEcuDiag.html">LightEcuDiag</a> *</td>          <td class="paramname"><span class="paramname"><em>diag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Commands the fan output (SWITCH_FAN 0x203 data[0] bit 0 does the same). </p>
 
 </div>
 </div>

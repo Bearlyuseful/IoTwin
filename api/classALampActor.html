@@ -115,6 +115,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a3dbeaa4c1a364df41c2c2b084a1f8b95" id="r_a3dbeaa4c1a364df41c2c2b084a1f8b95"><td class="memItemLeft" align="right" valign="top">TObjectPtr&lt; UMaterialInterface &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dbeaa4c1a364df41c2c2b084a1f8b95">BulbBaseMaterial</a></td></tr>
 <tr class="memitem:ab0793e809c489c1fdb5143864a28f3c0" id="r_ab0793e809c489c1fdb5143864a28f3c0"><td class="memItemLeft" align="right" valign="top">FLinearColor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0793e809c489c1fdb5143864a28f3c0">BulbOnColor</a> = FLinearColor(1.0f, 0.85f, 0.35f)</td></tr>
 <tr class="memitem:a1f3664e1aef8eb8451acc570742a46e5" id="r_a1f3664e1aef8eb8451acc570742a46e5"><td class="memItemLeft" align="right" valign="top">FLinearColor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f3664e1aef8eb8451acc570742a46e5">BulbOffColor</a> = FLinearColor(0.08f, 0.08f, 0.08f)</td></tr>
+<tr class="memitem:a191fc54da30a290aa62bd936c20284e9" id="r_a191fc54da30a290aa62bd936c20284e9"><td class="memItemLeft" align="right" valign="top">UCanByteSignalComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a191fc54da30a290aa62bd936c20284e9">OriginSignal</a></td></tr>
+<tr class="memitem:adf59649fcc039eacf22236478cede4ac" id="r_adf59649fcc039eacf22236478cede4ac"><td class="memItemLeft" align="right" valign="top">FLinearColor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf59649fcc039eacf22236478cede4ac">NucleoOnColor</a> = FLinearColor(0.2f, 1.0f, 0.2f)</td></tr>
+<tr class="memitem:aaddffcce198ed27cd659cd2bae9bb7e0" id="r_aaddffcce198ed27cd659cd2bae9bb7e0"><td class="memItemLeft" align="right" valign="top">FLinearColor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaddffcce198ed27cd659cd2bae9bb7e0">ShortcutOnColor</a> = FLinearColor(0.2f, 0.2f, 1.0f)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -302,6 +305,36 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="adf59649fcc039eacf22236478cede4ac" name="adf59649fcc039eacf22236478cede4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf59649fcc039eacf22236478cede4ac">&#9670;&#160;</a></span>NucleoOnColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FLinearColor ALampActor::NucleoOnColor = FLinearColor(0.2f, 1.0f, 0.2f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Color for Nucleo-triggered ON state (green). </p>
+
+</div>
+</div>
+<a id="a191fc54da30a290aa62bd936c20284e9" name="a191fc54da30a290aa62bd936c20284e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a191fc54da30a290aa62bd936c20284e9">&#9670;&#160;</a></span>OriginSignal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UCanByteSignalComponent* ALampActor::OriginSignal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The CAN signal that receives the switch event origin. </p>
+
+</div>
+</div>
 <a id="aea9c1c4062507d4488f3c3e09e2ca4ec" name="aea9c1c4062507d4488f3c3e09e2ca4ec"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea9c1c4062507d4488f3c3e09e2ca4ec">&#9670;&#160;</a></span>Port</h2>
 
@@ -327,6 +360,21 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaddffcce198ed27cd659cd2bae9bb7e0" name="aaddffcce198ed27cd659cd2bae9bb7e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaddffcce198ed27cd659cd2bae9bb7e0">&#9670;&#160;</a></span>ShortcutOnColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FLinearColor ALampActor::ShortcutOnColor = FLinearColor(0.2f, 0.2f, 1.0f)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Color for shortcut-triggered ON state (blue). </p>
 
 </div>
 </div>

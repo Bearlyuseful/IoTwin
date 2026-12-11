@@ -10,6 +10,7 @@ var classUIoTwinSchematicSubsystem =
     [ "GetLoadError", "classUIoTwinSchematicSubsystem.html#a55c83919f493ba13a83d49f2b7b8fd0f", null ],
     [ "GetLog", "classUIoTwinSchematicSubsystem.html#aa430974d271accac8f9c4531c0529e44", null ],
     [ "GetPulses", "classUIoTwinSchematicSubsystem.html#a41b5afdcf09124861aa7f7d8c25ad464", null ],
+    [ "GetSensorState", "classUIoTwinSchematicSubsystem.html#a8cbf3f9e813d7716090bde74ebc2f263", null ],
     [ "GetSystem", "classUIoTwinSchematicSubsystem.html#abb860dee7abbbcb764dcf122555b024a", null ],
     [ "GetSystemPath", "classUIoTwinSchematicSubsystem.html#ac83a702d8c6208d52799dd37f3261998", null ],
     [ "GetTotalFrames", "classUIoTwinSchematicSubsystem.html#acbde610cd7e58e111c1eb70b04fb37f9", null ],

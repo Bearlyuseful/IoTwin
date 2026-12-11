@@ -53,20 +53,27 @@
 \DoxyCodeLine{00079\ }
 \DoxyCodeLine{00081\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{net_8h_af639b53af266e50cfdcc203224c2f905}{net\_set\_nonblocking}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keywordtype}{bool}\ nonblocking);}
 \DoxyCodeLine{00082\ }
-\DoxyCodeLine{00087\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_aec6ff90c6613781c56b1f5877bf43691}{net\_send\_all}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ length,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
-\DoxyCodeLine{00088\ }
-\DoxyCodeLine{00093\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_ad3fc9c7449f5fb4e158856cecff1161f}{net\_recv}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keywordtype}{void}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ length);}
-\DoxyCodeLine{00094\ }
-\DoxyCodeLine{00100\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_a2b9beae339774515025e2613a5937cca}{net\_poll}}(\mbox{\hyperlink{structNetPollFd}{NetPollFd}}*\ fds,\ \textcolor{keywordtype}{size\_t}\ count,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
+\DoxyCodeLine{00088\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{net_8h_a437f6c732189364bd421c3169887ebd5}{net\_set\_receive\_buffer}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keywordtype}{int}\ bytes);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00094\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_aec6ff90c6613781c56b1f5877bf43691}{net\_send\_all}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ length,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ NET\_SEND\_ERROR\ (-\/1)\ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ NET\_SEND\_WOULD\_BLOCK\ (-\/2)\ \ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00101\ }
-\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{net_8h_ac4db60e011fea57d53bea0f06154add3}{net\_close}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket);}
-\DoxyCodeLine{00104\ }
-\DoxyCodeLine{00106\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{net_8h_a912eab893c5e9a40c94bc55a05eddd40}{net\_last\_error}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00107\ }
-\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00109\ \}}
-\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00111\ }
-\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_NET\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00112\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_a014285527953edea6de242abf40425b3}{net\_send}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ data,\ \textcolor{keywordtype}{size\_t}\ length);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00118\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_ad3fc9c7449f5fb4e158856cecff1161f}{net\_recv}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket,\ \textcolor{keywordtype}{void}*\ buffer,\ \textcolor{keywordtype}{size\_t}\ length);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{net_8h_a2b9beae339774515025e2613a5937cca}{net\_poll}}(\mbox{\hyperlink{structNetPollFd}{NetPollFd}}*\ fds,\ \textcolor{keywordtype}{size\_t}\ count,\ \textcolor{keywordtype}{int}\ timeout\_ms);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00128\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{net_8h_ac4db60e011fea57d53bea0f06154add3}{net\_close}}(\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\_socket\_t}}\ socket);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{net_8h_a912eab893c5e9a40c94bc55a05eddd40}{net\_last\_error}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00134\ \}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_NET\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

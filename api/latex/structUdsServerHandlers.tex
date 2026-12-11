@@ -20,6 +20,18 @@ void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_a04ee09
 \begin{DoxyCompactList}\small\item\em ECUReset, called once the positive response has been transmitted. \end{DoxyCompactList}\item 
 void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_abb2b5e56b38b92ae6fdf397799af93ac}{session\+\_\+changed}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, \mbox{\hyperlink{uds_8h_a14c292a934c57255f398625b3498b8e5}{Uds\+Session}} session)
 \begin{DoxyCompactList}\small\item\em The active session changed (request or S3 timeout). \end{DoxyCompactList}\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_a45a2d33e05b094e51087b3f6d045d624}{security\+\_\+seed}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t level, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Security\+Access request\+Seed\+: writes the seed for {\ttfamily level} into {\ttfamily out}. \end{DoxyCompactList}\item 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_a68df0145db4bf897d5fd61636c0eef13}{security\+\_\+key}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t level, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}key, size\+\_\+t length)
+\begin{DoxyCompactList}\small\item\em Security\+Access send\+Key\+: checks the key for {\ttfamily level} (the received even sub-\/function; the matching request\+Seed used {\ttfamily level} -\/ 1). \end{DoxyCompactList}\item 
+int(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_ac0931745d8684092456d049e50018e67}{routine\+\_\+control}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t subfunction, uint16\+\_\+t routine\+\_\+id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}input, size\+\_\+t input\+\_\+length, uint8\+\_\+t \texorpdfstring{$\ast$}{*}status, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Routine\+Control\+: runs an application routine. \end{DoxyCompactList}\item 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_af4f66e5dc55abc74ea121e92518ce8f0}{download\+\_\+begin}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t address, uint32\+\_\+t size)
+\begin{DoxyCompactList}\small\item\em Request\+Download (0x34) accepted\+: the ECU is ready for a download. \end{DoxyCompactList}\item 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_a1ce70ed0351dc9717cbaf7fcadd6de99}{download\+\_\+write}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t address, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t length)
+\begin{DoxyCompactList}\small\item\em Transfer\+Data (0x36)\+: one data block of the download. \end{DoxyCompactList}\item 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_a94fc5cb02fbbb5933b8f871522d994a6}{download\+\_\+exit}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t total\+\_\+bytes)
+\begin{DoxyCompactList}\small\item\em Request\+Transfer\+Exit (0x37)\+: every declared byte has arrived. \end{DoxyCompactList}\item 
 void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}
 \end{DoxyCompactItemize}
 
@@ -36,6 +48,64 @@ Application callbacks. All are optional.
 {\footnotesize\ttfamily \label{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837} 
 void\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::context}
 
+\Hypertarget{structUdsServerHandlers_af4f66e5dc55abc74ea121e92518ce8f0}\index{UdsServerHandlers@{UdsServerHandlers}!download\_begin@{download\_begin}}
+\index{download\_begin@{download\_begin}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{download\_begin}{download\_begin}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_af4f66e5dc55abc74ea121e92518ce8f0} 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::download\+\_\+begin) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t address, uint32\+\_\+t size)}
+
+
+
+Request\+Download (0x34) accepted\+: the ECU is ready for a download. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & target memory address from the request \\
+\hline
+{\em size} & total number of bytes the tester will send \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 = start the download, otherwise the NRC (e.\+g. UDS\+\_\+\+NRC\+\_\+\+GENERAL\+\_\+\+PROGRAMMING\+\_\+\+FAILURE). NULL = always allowed within download\+\_\+max\+\_\+size. 
+\end{DoxyReturn}
+\Hypertarget{structUdsServerHandlers_a94fc5cb02fbbb5933b8f871522d994a6}\index{UdsServerHandlers@{UdsServerHandlers}!download\_exit@{download\_exit}}
+\index{download\_exit@{download\_exit}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{download\_exit}{download\_exit}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_a94fc5cb02fbbb5933b8f871522d994a6} 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::download\+\_\+exit) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t total\+\_\+bytes)}
+
+
+
+Request\+Transfer\+Exit (0x37)\+: every declared byte has arrived. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em total\+\_\+bytes} & number of bytes received (equals the declared size) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 = download finished, otherwise the NRC. NULL = always finish. 
+\end{DoxyReturn}
+\Hypertarget{structUdsServerHandlers_a1ce70ed0351dc9717cbaf7fcadd6de99}\index{UdsServerHandlers@{UdsServerHandlers}!download\_write@{download\_write}}
+\index{download\_write@{download\_write}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{download\_write}{download\_write}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_a1ce70ed0351dc9717cbaf7fcadd6de99} 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::download\+\_\+write) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint32\+\_\+t address, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t length)}
+
+
+
+Transfer\+Data (0x36)\+: one data block of the download. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & target address of this block (download address + offset) \\
+\hline
+{\em data} & the block\textquotesingle{}s bytes \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 = block accepted, otherwise the NRC (e.\+g. UDS\+\_\+\+NRC\+\_\+\+GENERAL\+\_\+\+PROGRAMMING\+\_\+\+FAILURE for an address outside the allowed region). NULL = accept and discard (learning ECU). 
+\end{DoxyReturn}
 \Hypertarget{structUdsServerHandlers_ac4725be6ef914ba816dfbe409b8ae90f}\index{UdsServerHandlers@{UdsServerHandlers}!read\_did@{read\_did}}
 \index{read\_did@{read\_did}!UdsServerHandlers@{UdsServerHandlers}}
 \doxysubsubsection{\texorpdfstring{read\_did}{read\_did}}
@@ -59,6 +129,56 @@ void(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::reset) (void \texorpdfs
 
 ECUReset, called once the positive response has been transmitted. 
 
+\Hypertarget{structUdsServerHandlers_ac0931745d8684092456d049e50018e67}\index{UdsServerHandlers@{UdsServerHandlers}!routine\_control@{routine\_control}}
+\index{routine\_control@{routine\_control}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{routine\_control}{routine\_control}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_ac0931745d8684092456d049e50018e67} 
+int(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::routine\+\_\+control) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t subfunction, uint16\+\_\+t routine\+\_\+id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}input, size\+\_\+t input\+\_\+length, uint8\+\_\+t \texorpdfstring{$\ast$}{*}status, size\+\_\+t capacity)}
+
+
+
+Routine\+Control\+: runs an application routine. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em subfunction} & 1 = start, 2 = stop, 3 = request\+Results \\
+\hline
+{\em routine\+\_\+id} & two-\/byte identifier from the request \\
+\hline
+{\em input} & option\+Record bytes after the routine id (may be empty) \\
+\hline
+{\em status} & status\+Record bytes written into this buffer \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of status\+Record bytes written (0..UDS\+\_\+\+MAX\+\_\+\+ROUTINE\+\_\+\+STATUS), or the negated NRC (e.\+g. -\/UDS\+\_\+\+NRC\+\_\+\+REQUEST\+\_\+\+OUT\+\_\+\+OF\+\_\+\+RANGE for an unknown id). NULL = Routine\+Control not supported. 
+\end{DoxyReturn}
+\Hypertarget{structUdsServerHandlers_a68df0145db4bf897d5fd61636c0eef13}\index{UdsServerHandlers@{UdsServerHandlers}!security\_key@{security\_key}}
+\index{security\_key@{security\_key}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{security\_key}{security\_key}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_a68df0145db4bf897d5fd61636c0eef13} 
+uint8\+\_\+t(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::security\+\_\+key) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t level, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}key, size\+\_\+t length)}
+
+
+
+Security\+Access send\+Key\+: checks the key for {\ttfamily level} (the received even sub-\/function; the matching request\+Seed used {\ttfamily level} -\/ 1). 
+
+\begin{DoxyReturn}{Returns}
+0 = key accepted (server unlocks the level), otherwise the NRC (usually UDS\+\_\+\+NRC\+\_\+\+INVALID\+\_\+\+KEY). NULL = compare against the built-\/in placeholder key. 
+\end{DoxyReturn}
+\Hypertarget{structUdsServerHandlers_a45a2d33e05b094e51087b3f6d045d624}\index{UdsServerHandlers@{UdsServerHandlers}!security\_seed@{security\_seed}}
+\index{security\_seed@{security\_seed}!UdsServerHandlers@{UdsServerHandlers}}
+\doxysubsubsection{\texorpdfstring{security\_seed}{security\_seed}}
+{\footnotesize\ttfamily \label{structUdsServerHandlers_a45a2d33e05b094e51087b3f6d045d624} 
+int(\texorpdfstring{$\ast$}{*} Uds\+Server\+Handlers\+::security\+\_\+seed) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structUdsServerHandlers_af8c76ffbb43056d0ff534625b9d3c837}{context}}, uint8\+\_\+t level, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t capacity)}
+
+
+
+Security\+Access request\+Seed\+: writes the seed for {\ttfamily level} into {\ttfamily out}. 
+
+\begin{DoxyReturn}{Returns}
+Seed length (1..UDS\+\_\+\+MAX\+\_\+\+SEED), or the negated NRC (e.\+g. -\/UDS\+\_\+\+NRC\+\_\+\+SUBFUNCTION\+\_\+\+NOT\+\_\+\+SUPPORTED for an unknown level). NULL = use the built-\/in placeholder algorithm (config.\+security\+\_\+secret). 
+\end{DoxyReturn}
 \Hypertarget{structUdsServerHandlers_abb2b5e56b38b92ae6fdf397799af93ac}\index{UdsServerHandlers@{UdsServerHandlers}!session\_changed@{session\_changed}}
 \index{session\_changed@{session\_changed}!UdsServerHandlers@{UdsServerHandlers}}
 \doxysubsubsection{\texorpdfstring{session\_changed}{session\_changed}}

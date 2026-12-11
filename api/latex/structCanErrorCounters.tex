@@ -1,0 +1,51 @@
+\doxysection{Can\+Error\+Counters Struct Reference}
+\hypertarget{structCanErrorCounters}{}\label{structCanErrorCounters}\index{CanErrorCounters@{CanErrorCounters}}
+
+
+{\ttfamily \#include $<$can\+\_\+error.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structCanErrorCounters_affe15b264038e9a5b41a4fa6ca88f03e}{tec}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structCanErrorCounters_a72960643460875d374f51dbbcfe56b69}{rec}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{structCanErrorCounters_ab8a53b860591e1cb39273e7a58515c6d}{recovery\+\_\+ms}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{structCanErrorCounters_a6021ce44b94ccb0371027eefb1400ff7}{busoff\+\_\+until\+\_\+ms}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structCanErrorCounters_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structCanErrorCounters_a6021ce44b94ccb0371027eefb1400ff7}\index{CanErrorCounters@{CanErrorCounters}!busoff\_until\_ms@{busoff\_until\_ms}}
+\index{busoff\_until\_ms@{busoff\_until\_ms}!CanErrorCounters@{CanErrorCounters}}
+\doxysubsubsection{\texorpdfstring{busoff\_until\_ms}{busoff\_until\_ms}}
+{\footnotesize\ttfamily \label{structCanErrorCounters_a6021ce44b94ccb0371027eefb1400ff7} 
+uint64\+\_\+t Can\+Error\+Counters\+::busoff\+\_\+until\+\_\+ms}
+
+0 = not in bus-\/off, else the recovery deadline \Hypertarget{structCanErrorCounters_a72960643460875d374f51dbbcfe56b69}\index{CanErrorCounters@{CanErrorCounters}!rec@{rec}}
+\index{rec@{rec}!CanErrorCounters@{CanErrorCounters}}
+\doxysubsubsection{\texorpdfstring{rec}{rec}}
+{\footnotesize\ttfamily \label{structCanErrorCounters_a72960643460875d374f51dbbcfe56b69} 
+uint16\+\_\+t Can\+Error\+Counters\+::rec}
+
+receive error counter (0..255) \Hypertarget{structCanErrorCounters_ab8a53b860591e1cb39273e7a58515c6d}\index{CanErrorCounters@{CanErrorCounters}!recovery\_ms@{recovery\_ms}}
+\index{recovery\_ms@{recovery\_ms}!CanErrorCounters@{CanErrorCounters}}
+\doxysubsubsection{\texorpdfstring{recovery\_ms}{recovery\_ms}}
+{\footnotesize\ttfamily \label{structCanErrorCounters_ab8a53b860591e1cb39273e7a58515c6d} 
+uint32\+\_\+t Can\+Error\+Counters\+::recovery\+\_\+ms}
+
+bus-\/off recovery time in ms \Hypertarget{structCanErrorCounters_affe15b264038e9a5b41a4fa6ca88f03e}\index{CanErrorCounters@{CanErrorCounters}!tec@{tec}}
+\index{tec@{tec}!CanErrorCounters@{CanErrorCounters}}
+\doxysubsubsection{\texorpdfstring{tec}{tec}}
+{\footnotesize\ttfamily \label{structCanErrorCounters_affe15b264038e9a5b41a4fa6ca88f03e} 
+uint16\+\_\+t Can\+Error\+Counters\+::tec}
+
+transmit error counter (0..256) 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+libs/can/\mbox{\hyperlink{can__error_8h}{can\+\_\+error.\+h}}\end{DoxyCompactItemize}

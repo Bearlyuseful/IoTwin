@@ -1,6 +1,12 @@
 var structUdsServer =
 [
     [ "config", "structUdsServer.html#afb53c2c6e657cd1df6329d838bfa2a44", null ],
+    [ "download_active", "structUdsServer.html#a95cf0d66bd9adb5bf5661e192c2db491", null ],
+    [ "download_address", "structUdsServer.html#aa07720bcff540ace646d8f6f9f7aadb4", null ],
+    [ "download_bytes", "structUdsServer.html#ae3217067ea11a037d956969fd700522a", null ],
+    [ "download_max_block", "structUdsServer.html#a48da12f740d3d7a1bf9c1c79f9c3b7b3", null ],
+    [ "download_seq", "structUdsServer.html#acc708f47a0785269c409609eb3a5ca41", null ],
+    [ "download_size", "structUdsServer.html#aa8ee87f6a0988c6fb857d43b11f497e7", null ],
     [ "last_request_us", "structUdsServer.html#a774cedd86067929078977af2fadbcd79", null ],
     [ "link", "structUdsServer.html#a99bf6bf0af3e157e72b78825e01ed26b", null ],
     [ "negative_responses", "structUdsServer.html#aaeaf5a26bf14592e12f139e200a5f8c9", null ],
@@ -9,5 +15,12 @@ var structUdsServer =
     [ "reset_pending", "structUdsServer.html#aaee52ebd8394e9065d34fd2724d9f76d", null ],
     [ "reset_type", "structUdsServer.html#a07bd209b1d0cc684d2986cbefea5e995", null ],
     [ "response", "structUdsServer.html#ad1182067334a58d256963e61b91adecd", null ],
+    [ "security_attempts", "structUdsServer.html#a232bbacc0a17f554ede2e0686981a0c8", null ],
+    [ "security_level", "structUdsServer.html#a7ab11b28449b0c22373098a2e420083a", null ],
+    [ "security_lockout_us", "structUdsServer.html#a26ab956ae052d9c55c3edaed5d60f293", null ],
+    [ "security_seed", "structUdsServer.html#af55162b6140e886e37b479347ad3aade", null ],
+    [ "security_seed_length", "structUdsServer.html#a36a44815833bf1b36a802127628ae8c5", null ],
+    [ "security_seed_level", "structUdsServer.html#ab49576fe33ad564f61a022ceaaeff0a8", null ],
+    [ "security_seed_pending", "structUdsServer.html#a386d6db401dd917d7633d7b131e06ac5", null ],
     [ "session", "structUdsServer.html#a5d2e8012e9d6529aa909b4930a5a843e", null ]
 ];

@@ -32,7 +32,11 @@ UStatic\+Mesh\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAWallS
 \item 
 UCan\+Signal\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAWallSwitchActor_a4720137c5b03e98a8cc5a372d96a5a2d}{Signal}}
 \item 
+UCan\+Byte\+Signal\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAWallSwitchActor_a2581682478b79ea9c00337431c4529b0}{Origin\+Signal}}
+\item 
 TObject\+Ptr$<$ UMaterial\+Interface $>$ \mbox{\hyperlink{classAWallSwitchActor_a5b9173a09e2386223c48f07c742636d2}{Base\+Material}}
+\item 
+uint8 \mbox{\hyperlink{classAWallSwitchActor_a2ddbda52b977ec40795246a7f79164cf}{Origin}} = 0x01
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Protected Member Functions}
 \begin{DoxyCompactItemize}
@@ -93,7 +97,19 @@ void AWall\+Switch\+Actor\+::\+Toggle (\begin{DoxyParamCaption}{}{}\end{DoxyPara
 {\footnotesize\ttfamily \label{classAWallSwitchActor_a5b9173a09e2386223c48f07c742636d2} 
 TObject\+Ptr$<$UMaterial\+Interface$>$ AWall\+Switch\+Actor\+::\+Base\+Material}
 
-Material with a "{}\+Color"{} vector parameter used for plate and rocker. \Hypertarget{classAWallSwitchActor_ab2719744ed2dd21c5bddb714ad1c33ef}\index{AWallSwitchActor@{AWallSwitchActor}!Plate@{Plate}}
+Material with a "{}\+Color"{} vector parameter used for plate and rocker. \Hypertarget{classAWallSwitchActor_a2ddbda52b977ec40795246a7f79164cf}\index{AWallSwitchActor@{AWallSwitchActor}!Origin@{Origin}}
+\index{Origin@{Origin}!AWallSwitchActor@{AWallSwitchActor}}
+\doxysubsubsection{\texorpdfstring{Origin}{Origin}}
+{\footnotesize\ttfamily \label{classAWallSwitchActor_a2ddbda52b977ec40795246a7f79164cf} 
+uint8 AWall\+Switch\+Actor\+::\+Origin = 0x01}
+
+The origin of the switch event\+: 0x01 for Nucleo board, 0x02 for shortcuts. \Hypertarget{classAWallSwitchActor_a2581682478b79ea9c00337431c4529b0}\index{AWallSwitchActor@{AWallSwitchActor}!OriginSignal@{OriginSignal}}
+\index{OriginSignal@{OriginSignal}!AWallSwitchActor@{AWallSwitchActor}}
+\doxysubsubsection{\texorpdfstring{OriginSignal}{OriginSignal}}
+{\footnotesize\ttfamily \label{classAWallSwitchActor_a2581682478b79ea9c00337431c4529b0} 
+UCan\+Byte\+Signal\+Component\texorpdfstring{$\ast$}{*} AWall\+Switch\+Actor\+::\+Origin\+Signal}
+
+The CAN signal that reports the switch event origin. \Hypertarget{classAWallSwitchActor_ab2719744ed2dd21c5bddb714ad1c33ef}\index{AWallSwitchActor@{AWallSwitchActor}!Plate@{Plate}}
 \index{Plate@{Plate}!AWallSwitchActor@{AWallSwitchActor}}
 \doxysubsubsection{\texorpdfstring{Plate}{Plate}}
 {\footnotesize\ttfamily \label{classAWallSwitchActor_ab2719744ed2dd21c5bddb714ad1c33ef} 

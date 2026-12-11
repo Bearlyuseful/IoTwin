@@ -27,6 +27,8 @@ int64 \mbox{\hyperlink{structFIoTwinBusStatus_ac4ad466aa7adbc9753f730a735fa97ce}
 \item 
 int64 \mbox{\hyperlink{structFIoTwinBusStatus_a6ed6b6651506e2f9a5a442353ed88f69}{Frames\+Dropped}} = 0
 \item 
+int64 \mbox{\hyperlink{structFIoTwinBusStatus_a694c2a518425f2c9dca65c5a19c11f94}{Frames\+Backpressure\+Dropped}} = 0
+\item 
 int64 \mbox{\hyperlink{structFIoTwinBusStatus_aad9cb259057fec2198dc25bf71519f1f}{Frames\+Delayed}} = 0
 \item 
 float \mbox{\hyperlink{structFIoTwinBusStatus_aa5d5f0eda642bb322f519f433e8b4d93}{Drop\+Percent}} = 0.\+0f
@@ -65,7 +67,7 @@ bool FIo\+Twin\+Bus\+Status\+::\+Has\+Faults (\begin{DoxyParamCaption}{}{}\end{D
 {\footnotesize\ttfamily \label{structFIoTwinBusStatus_aeb0dba0ae8551d0ec9202ba3fe4babd5} 
 bool FIo\+Twin\+Bus\+Status\+::\+Parse (\begin{DoxyParamCaption}\item[{const FString \&}]{Line}{, }\item[{\mbox{\hyperlink{structFIoTwinBusStatus}{FIo\+Twin\+Bus\+Status}} \&}]{Out\+Status}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-Parses "{}!status nodes=2 routed=10 dropped=0 delayed=0 drop=0.\+0\% delay=0 jitter=0 silence=0"{}. 
+Parses "{}!status nodes=2 routed=10 dropped=0 backpressure=0 delayed=0 drop=0.\+0\% delay=0 jitter=0 silence=0"{}. 
 
 \label{doc-variable-members}
 \Hypertarget{structFIoTwinBusStatus_doc-variable-members}
@@ -94,7 +96,13 @@ int32 FIo\+Twin\+Bus\+Status\+::\+Delay\+Ms = 0}
 {\footnotesize\ttfamily \label{structFIoTwinBusStatus_aa5d5f0eda642bb322f519f433e8b4d93} 
 float FIo\+Twin\+Bus\+Status\+::\+Drop\+Percent = 0.\+0f}
 
-\Hypertarget{structFIoTwinBusStatus_aad9cb259057fec2198dc25bf71519f1f}\index{FIoTwinBusStatus@{FIoTwinBusStatus}!FramesDelayed@{FramesDelayed}}
+\Hypertarget{structFIoTwinBusStatus_a694c2a518425f2c9dca65c5a19c11f94}\index{FIoTwinBusStatus@{FIoTwinBusStatus}!FramesBackpressureDropped@{FramesBackpressureDropped}}
+\index{FramesBackpressureDropped@{FramesBackpressureDropped}!FIoTwinBusStatus@{FIoTwinBusStatus}}
+\doxysubsubsection{\texorpdfstring{FramesBackpressureDropped}{FramesBackpressureDropped}}
+{\footnotesize\ttfamily \label{structFIoTwinBusStatus_a694c2a518425f2c9dca65c5a19c11f94} 
+int64 FIo\+Twin\+Bus\+Status\+::\+Frames\+Backpressure\+Dropped = 0}
+
+Frames dropped because a client stopped reading\+: the bus bounds every client\textquotesingle{}s send buffer (64 KiB, drop-\/oldest) so one slow node cannot stall the others. 0 with an older bus that does not report it. \Hypertarget{structFIoTwinBusStatus_aad9cb259057fec2198dc25bf71519f1f}\index{FIoTwinBusStatus@{FIoTwinBusStatus}!FramesDelayed@{FramesDelayed}}
 \index{FramesDelayed@{FramesDelayed}!FIoTwinBusStatus@{FIoTwinBusStatus}}
 \doxysubsubsection{\texorpdfstring{FramesDelayed}{FramesDelayed}}
 {\footnotesize\ttfamily \label{structFIoTwinBusStatus_aad9cb259057fec2198dc25bf71519f1f} 
