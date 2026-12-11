@@ -135,7 +135,8 @@
             "type": "number"
           },
           "thermal_limit": {
-            "type": "number"
+            "type": "number",
+            "description": "breaker: trip time in s at 1.45 x In from cold (IEC 60898-1 curve, default 3600); fuse: use melting_i2t instead"
           },
           "melting_i2t": {
             "type": "number"

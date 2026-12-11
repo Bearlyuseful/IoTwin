@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+Conductor heating and IEC 60898-1 trip curves in the electrical simulation
+core (`libs/elsim`), on top of the reactive-load/motor work below.
+
+### New
+- **Conductor heating:** every cable is a thermal mass (copper 8960 kg/m³,
+  385 J/(kg·K)) with `I²R(T)` losses over all its conductors and 0.12 W/(m·K)
+  cooling — the steady-state rise is length-independent, as in reality.
+  `R(T) = R20·(1 + 0.00393·ΔT)` feeds back into the loop impedance; above
+  70 °C (PVC) a `cable overheating` event fires (reset at 65 °C).
+  Resistance write-back has a 0.01 K deadband so a stable installation keeps
+  its sparse factorization.
+- **IEC 60898-1 breaker curves:** the thermal unit integrates
+  `(I/In)^8.5` normalised to trip at `heat = 1`, calibrated to the standard's
+  points — 1.13 × In holds ≥ 1 h, 1.45 × In trips within 1 h, 2.55 × In
+  within 60 s; `thermal_limit` is the reference time (default 60 s), cooling
+  below In with τ = 120 s.
+- Snapshots carry `connection_temp_c` per connection (the cable's
+  temperature; ambient for links without a cable) so clients can colour
+  conductors; `iotwin-sim` prints the hottest conductor and marks
+  overheated cables.
+- Components `generic.mcb-b16`/`generic.mcb-b10`: `source: iec-60898-1`,
+  `verified: true`; schema describes the new semantics.
+
+### Changed
+- Tests: trip-curve points (1.13/1.45/2.55 × In), continuous overload,
+  24 A on 2.5 mm² → ~117 °C with an overheating event, short-circuit
+  heating, session snapshot temperatures — full suite green (213 tests).
+
 Reactive loads and a three-phase motor in the electrical simulation core
 (`libs/elsim`).
 

@@ -72,8 +72,8 @@ only displaying them. Its core is done ([ADR 0007](adr/0007-electrical-simulatio
 [Electrical Simulation](dev/electrical.md)) and runs inside the visualizer
 ([ADR 0008](adr/0008-simulation-interface.md)); the sparse solver for whole
 houses is done in v0.4.0; reactive and three-phase loads (motors, power
-factor, 400 V) followed; next are the Zenoh adapter, conductor heating with
-real trip curves, and the fault generator.
+factor, 400 V) followed; conductor heating and IEC 60898-1 trip curves are
+done; next are the Zenoh adapter and the fault generator.
 
 ## Order of the post-MVP steps
 

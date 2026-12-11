@@ -71,6 +71,22 @@ TEST_CASE("Dimmer: power follows the level, current its square root", "[elsim]")
   el_model_free(&m);
 }
 
+TEST_CASE("Session: snapshot exposes conductor temperatures", "[elsim][session]") {
+  ElModel m;
+  build_dimmed_lamp(m);
+  ElSession* s = el_session_create(&m);
+  REQUIRE(s != nullptr);
+  REQUIRE(el_session_step(s, 0.01));
+  const ElSnapshot* snap = el_session_snapshot(s);
+  REQUIRE(snap != nullptr);
+  REQUIRE(snap->connection_temp_c != nullptr);
+  REQUIRE(snap->connection_count > 0);
+  for (size_t i = 0; i < snap->connection_count; i++) {
+    CHECK(snap->connection_temp_c[i] == Approx(EL_AMBIENT_C).margin(0.1));  // 100 W: barely warm
+  }
+  el_session_destroy(s);
+}
+
 TEST_CASE("Session: commands in, snapshot and events out", "[elsim][session]") {
   ElModel m;
   build_dimmed_lamp(m);

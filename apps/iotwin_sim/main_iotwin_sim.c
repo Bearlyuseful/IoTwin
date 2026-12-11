@@ -110,7 +110,9 @@ static void print_state(Sim* sim) {
     if (d->type == EL_RCD) {
       snprintf(note, sizeof(note), "residual %.1f mA", d->residual_a * 1000.0);
     } else if ((d->type == EL_BREAKER || d->type == EL_FUSE) && d->heat > 0.0) {
-      snprintf(note, sizeof(note), "thermal %.0f %%", 100.0 * d->heat / d->thermal_limit);
+      /* breaker: heat is the normalised trip state (1 = trip), fuse: A^2 s of melting integral */
+      snprintf(note, sizeof(note), "thermal %.0f %%",
+               d->type == EL_BREAKER ? 100.0 * d->heat : 100.0 * d->heat / d->thermal_limit);
     } else if (d->type == EL_DIMMER) {
       snprintf(note, sizeof(note), "level %.0f %%", d->level * 100.0);
     } else if (d->type == EL_SUPPLY) {
@@ -126,6 +128,12 @@ static void print_state(Sim* sim) {
   for (size_t i = 0; i < m->connection_count; i++) {
     if (m->connections[i].open) {
       printf("open conductor: %s\n", m->connections[i].id);
+    }
+  }
+  for (size_t i = 0; i < m->cable_count; i++) {
+    if (m->cables[i].overheated) {
+      printf("cable overheating: %s at %.0f C (limit %.0f C)\n", m->cables[i].id, m->cables[i].temperature_c,
+             EL_INSULATION_MAX_C);
     }
   }
 }

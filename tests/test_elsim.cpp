@@ -134,15 +134,130 @@ TEST_CASE("Installation: short circuit trips the breaker magnetically, not the R
   CHECK(el_device_powered(&i.dev("load")));
 }
 
-TEST_CASE("Installation: overload trips thermally after tens of seconds", "[elsim]") {
-  Installation i(false, true, 6000.0);  // 26 A on a 16 A breaker
-  i.run(20.0, 0.1);
+TEST_CASE("Installation: overload trips thermally after seconds", "[elsim]") {
+  Installation i(false, true, 12000.0);  // ~46 A = 2.9 x In on a 16 A breaker
+  i.run(5.0, 0.1);                       // cold trip time is ~10 s at 2.9 x In
   CHECK_FALSE(i.dev("f1").tripped);
-  i.run(30.0, 0.1);
+  i.run(20.0, 0.1);
   CHECK(i.dev("f1").tripped);
   const auto events = i.events();
   REQUIRE_FALSE(events.empty());
   CHECK(events[0].find("overload") != std::string::npos);
+}
+
+TEST_CASE("Breaker: IEC 60898-1 trip curve (1.13 / 1.45 / 2.55 x In)", "[elsim]") {
+  // The load power is chosen so the cold current (including the drop over Ze
+  // and the cable) hits the calibration point exactly.
+  SECTION("no trip at 1.13 x In within one hour") {
+    Installation i(false, true, 4353.0);  // 18.08 A = 1.13 x 16 A
+    i.run(0.1, 0.01);
+    CHECK(i.dev("f1").current_a == Approx(18.08).epsilon(0.01));
+    i.run(3600.0, 5.0);
+    CHECK_FALSE(i.dev("f1").tripped);
+    CHECK(i.dev("f1").heat < 0.2);  // the curve needs ~30000 s at 1.13 x In
+  }
+  SECTION("trip at 1.45 x In within one hour") {
+    Installation i(false, true, 5661.0);  // 23.20 A = 1.45 x 16 A
+    i.run(3000.0, 5.0);
+    CHECK_FALSE(i.dev("f1").tripped);
+    i.run(1500.0, 5.0);  // trips at ~3900 s (warm cable slows it slightly)
+    CHECK(i.dev("f1").tripped);
+    const auto events = i.events();
+    REQUIRE_FALSE(events.empty());
+    CHECK(events.back().find("overload") != std::string::npos);
+  }
+  SECTION("trip at 2.55 x In within 60 s") {
+    Installation i(false, true, 10439.0);  // 40.80 A = 2.55 x 16 A
+    i.run(20.0, 0.1);                      // cold trip time is 29.7 s
+    CHECK_FALSE(i.dev("f1").tripped);
+    i.run(40.0, 0.1);
+    CHECK(i.dev("f1").tripped);
+  }
+}
+
+namespace {
+
+// supply -> breaker -> load, L/N/PE through one cable: conductor-heating tests
+struct HeatedCable {
+  ElModel m{};
+  HeatedCable(double load_w, double breaker_a) {
+    el_model_init(&m);
+    el_model_add_device(&m, "supply", EL_SUPPLY);
+    const int f1 = el_model_add_device(&m, "f1", EL_BREAKER);
+    m.devices[f1].rated_current_a = breaker_a;
+    const int load = el_model_add_device(&m, "load", EL_LOAD);
+    m.devices[load].rated_power_w = load_w;
+    el_model_add_cable(&m, "w1", "NYM-J 3x2.5", 2.5, 15.0);
+    el_model_connect(&m, "c", "supply:L1", "f1:in", "L", nullptr);
+    el_model_connect(&m, "l", "f1:out", "load:L", "L", "w1");
+    el_model_connect(&m, "n", "supply:N", "load:N", "N", "w1");
+    el_model_connect(&m, "pe", "supply:PE", "load:PE", "PE", "w1");
+  }
+  ~HeatedCable() { el_model_free(&m); }
+  const ElDevice& dev(const char* id) { return m.devices[el_model_find_device(&m, id)]; }
+  void run(double seconds, double dt) {
+    for (double t = 0; t < seconds - 1e-9; t += dt) {
+      REQUIRE(el_model_step(&m, dt));
+    }
+  }
+  std::vector<std::string> events() {
+    std::vector<std::string> out;
+    ElEvent e;
+    while (el_model_next_event(&m, &e)) {
+      out.emplace_back(e.text);
+    }
+    return out;
+  }
+};
+
+const double kR20 = 0.0178 * 15.0 / 2.5;  // 15 m of 2.5 mm2 at 20 C
+
+}  // namespace
+
+TEST_CASE("Conductor heating: I2R losses warm the cable, resistance rises, overheating is reported", "[elsim]") {
+  HeatedCable h(6000.0, 32.0);  // ~24.5 A: an overload for 2.5 mm2, breaker stays closed
+  const int l = el_model_find_connection(&h.m, "l");
+  REQUIRE(l >= 0);
+  CHECK(h.m.connections[l].resistance_ohm == Approx(kR20));  // cold: 20 C
+  h.run(0.1, 0.01);
+  const double i_cold = h.m.connections[l].current_a;
+  CHECK(i_cold == Approx(24.5).margin(0.2));
+
+  h.run(2000.0, 5.0);  // steady state: ~117 C (24 A on 2.5 mm2 is overloaded)
+  const ElCable& w = h.m.cables[0];
+  CHECK(w.temperature_c == Approx(116.6).margin(8.0));
+  CHECK(w.overheated);
+  // within the resistance update deadband (0.01 K) of the current temperature
+  CHECK(h.m.connections[l].resistance_ohm ==
+        Approx(kR20 * (1.0 + EL_COPPER_ALPHA * (w.temperature_c - EL_AMBIENT_C))).epsilon(1e-4));
+  CHECK(h.m.connections[l].current_a < i_cold);  // hot cable: more loop resistance, less current
+  bool seen = false;
+  for (const std::string& e : h.events()) {
+    seen = seen || e.find("cable overheating") != std::string::npos;
+  }
+  CHECK(seen);
+}
+
+TEST_CASE("Conductor heating: light load stays near ambient", "[elsim]") {
+  HeatedCable h(300.0, 32.0);  // ~1.3 A
+  h.run(600.0, 5.0);
+  CHECK(h.m.cables[0].temperature_c < 25.0);
+  CHECK_FALSE(h.m.cables[0].overheated);
+  CHECK(h.events().empty());
+}
+
+TEST_CASE("Conductor heating: a short circuit overheats the cable in a fraction of a second", "[elsim]") {
+  HeatedCable h(6000.0, 1000.0);  // 404 A through the fault, the breaker cannot react fast enough
+  REQUIRE(el_model_add_fault(&h.m, "load:L", "load:N", 0.0, "short circuit") >= 0);
+  h.run(0.5, 0.01);
+  CHECK_FALSE(h.dev("f1").tripped);
+  CHECK(h.m.cables[0].temperature_c > 100.0);  // adiabatic: ~155 C after 0.5 s
+  CHECK(h.m.cables[0].overheated);
+  bool seen = false;
+  for (const std::string& e : h.events()) {
+    seen = seen || e.find("cable overheating") != std::string::npos;
+  }
+  CHECK(seen);
 }
 
 TEST_CASE("Installation: insulation fault to PE trips the RCD", "[elsim]") {
