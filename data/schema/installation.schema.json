@@ -81,7 +81,8 @@
               "load",
               "socket",
               "junction",
-              "dimmer"
+              "dimmer",
+              "motor"
             ]
           },
           "component": {
@@ -144,6 +145,12 @@
           },
           "rated_power": {
             "type": "number"
+          },
+          "power_factor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "load, motor: cos phi (1 = resistive, < 1 = inductive)"
           },
           "rated_voltage": {
             "type": "number"

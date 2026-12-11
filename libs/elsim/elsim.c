@@ -18,7 +18,7 @@
 
 static const char* const kTypeNames[EL_DEVICE_TYPES] = {"supply", "breaker", "fuse",     "rcd",
                                                         "switch", "load",    "socket", "junction",
-                                                        "dimmer"};
+                                                        "dimmer", "motor"};
 
 static const char* const kTerminals[EL_DEVICE_TYPES][EL_MAX_TERMINALS] = {
     {"L1", "L2", "L3", "N", "PE"},
@@ -30,13 +30,15 @@ static const char* const kTerminals[EL_DEVICE_TYPES][EL_MAX_TERMINALS] = {
     {"L", "N", "PE"},
     {"L", "N", "PE"},
     {"in", "out"},
+    {"L1", "L2", "L3", "PE"},
 };
-static const int kTerminalCount[EL_DEVICE_TYPES] = {5, 2, 2, 4, 2, 3, 3, 3, 2};
+static const int kTerminalCount[EL_DEVICE_TYPES] = {5, 2, 2, 4, 2, 3, 3, 3, 2, 4};
 
 enum { SUPPLY_L1, SUPPLY_L2, SUPPLY_L3, SUPPLY_N, SUPPLY_PE };
 enum { TWO_IN, TWO_OUT };
 enum { RCD_L_IN, RCD_N_IN, RCD_L_OUT, RCD_N_OUT };
 enum { LOAD_L, LOAD_N, LOAD_PE };
+enum { MOTOR_L1, MOTOR_L2, MOTOR_L3, MOTOR_PE };
 
 const char* el_device_type_name(ElDeviceType type) {
   return (type >= 0 && type < EL_DEVICE_TYPES) ? kTypeNames[type] : "unknown";
@@ -59,8 +61,8 @@ const char* el_terminal_name(ElDeviceType type, int terminal) {
 }
 
 bool el_device_powered(const ElDevice* device) {
-  return device->type == EL_LOAD && device->on && device->rated_power_w > 0.0 &&
-         device->power_w >= 0.01 * device->rated_power_w;
+  return (device->type == EL_LOAD || device->type == EL_MOTOR) && device->on &&
+         device->rated_power_w > 0.0 && device->power_w >= 0.01 * device->rated_power_w;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -164,6 +166,12 @@ static void set_defaults(ElDevice* d) {
     case EL_LOAD:
       d->voltage_v = 230.0;
       d->rated_power_w = 100.0;
+      d->power_factor = 1.0;
+      break;
+    case EL_MOTOR:
+      d->voltage_v = 400.0; /* line-to-line voltage of the star connection */
+      d->rated_power_w = 750.0;
+      d->power_factor = 1.0;
       break;
     case EL_DIMMER:
       d->rated_current_a = 2.0;
@@ -189,9 +197,9 @@ int el_model_add_device(ElModel* model, const char* id, ElDeviceType type) {
   d->first_node = model->node_count;
   model->node_count += kTerminalCount[type];
   d->internal_node = -1;
-  if (type == EL_SUPPLY) {
-    d->internal_node = model->node_count;
-    model->node_count += SUPPLY_INTERNAL_NODES;
+  if (type == EL_SUPPLY || type == EL_MOTOR) {
+    d->internal_node = model->node_count; /* supply: star point of the transformer; motor: star point */
+    model->node_count += type == EL_SUPPLY ? SUPPLY_INTERNAL_NODES : 1;
   }
   set_defaults(d);
   model->revision++;
@@ -436,11 +444,33 @@ static int add_contact(ElCircuit* c, int a, int b, bool closed, double ohm) {
   return closed ? el_circuit_add_resistance(c, a, b, ohm) : el_circuit_add_admittance(c, a, b, el_phasor(0.0, 0.0));
 }
 
+/* Like add_contact but for a complex impedance (open = no admittance). */
+static int add_impedance_contact(ElCircuit* c, int a, int b, bool closed, ElPhasor z) {
+  return closed ? el_circuit_add_impedance(c, a, b, z)
+                : el_circuit_add_admittance(c, a, b, el_phasor(0.0, 0.0));
+}
+
 /* Half of the external loop impedance: in the line and in N (or PE) each. */
 static double supply_half_ohm(const ElDevice* d) { return fmax(d->loop_impedance_ohm / 2.0, 1e-6); }
 
-static double load_ohm(const ElDevice* d) {
-  return d->rated_power_w > 0.0 ? d->voltage_v * d->voltage_v / d->rated_power_w : 1e12;
+/*
+ * Impedance of a load or motor that draws its rated real power P at its
+ * rated voltage V with power factor cos(phi): |Z| = V^2 cos(phi) / P,
+ * R = |Z| cos(phi), X = |Z| sin(phi) (inductive, current lags).
+ * For the motor the rated voltage is the line-to-line voltage of its
+ * star connection, so the same formula gives the phase impedance.
+ */
+static ElPhasor rated_impedance(const ElDevice* d, double rated_voltage) {
+  if (d->rated_power_w <= 0.0 || rated_voltage <= 0.0) {
+    return el_phasor(1e12, 0.0);
+  }
+  double cos_phi = d->power_factor;
+  if (!(cos_phi > 0.0) || cos_phi > 1.0) {
+    cos_phi = 1.0; /* unset or nonsensical: resistive */
+  }
+  const double z = rated_voltage * rated_voltage * cos_phi / d->rated_power_w;
+  const double sin_phi = sqrt(fmax(0.0, 1.0 - cos_phi * cos_phi));
+  return el_phasor(z * cos_phi, z * sin_phi);
 }
 
 /*
@@ -520,8 +550,18 @@ static bool build_and_solve(ElModel* model, bool zero_sources, int inject_a, int
             el_circuit_add_resistance(c, t + k, s + k, PLUG_CONTACT_OHM);
           }
         }
-        d->element[0] = add_contact(c, t + LOAD_L, t + LOAD_N, d->on && (int)i != exclude, load_ohm(d));
+        d->element[0] = add_impedance_contact(c, t + LOAD_L, t + LOAD_N, d->on && (int)i != exclude,
+                                              rated_impedance(d, d->voltage_v));
         break;
+      case EL_MOTOR: {
+        /* Balanced star: one impedance per phase between a line and the internal star point. */
+        const ElPhasor z = rated_impedance(d, d->voltage_v);
+        const bool closed = d->on && (int)i != exclude;
+        for (int k = 0; k < 3; k++) {
+          d->element[k] = add_impedance_contact(c, t + k, d->internal_node, closed, z);
+        }
+        break;
+      }
       case EL_DIMMER:
         if (closed && d->level > DIMMER_OFF_LEVEL) {
           const double x = d->level >= DIMMER_FULL_LEVEL ? 0.0 : d->reactance_ohm;
@@ -557,6 +597,7 @@ static void read_results(ElModel* model) {
     d->current_a = d->element[0] >= 0 ? el_abs(el_circuit_current(c, d->element[0])) : 0.0;
     d->residual_a = 0.0;
     d->power_w = 0.0;
+    d->power_var = 0.0;
     d->voltage_v_measured = 0.0;
     if (d->type == EL_SUPPLY && d->element[0] >= 0) {
       /* L1 current delivered to the installation: source current minus the Norton shunt */
@@ -564,12 +605,28 @@ static void read_results(ElModel* model) {
       d->current_a = el_abs(el_sub(source, el_circuit_current(c, d->element[0])));
     } else if (d->type == EL_RCD && d->element[0] >= 0) {
       d->residual_a = el_abs(el_add(el_circuit_current(c, d->element[0]), el_circuit_current(c, d->element[1])));
-    } else if (d->type == EL_LOAD || d->type == EL_SOCKET || d->type == EL_JUNCTION) {
+    } else if (d->type == EL_LOAD || d->type == EL_SOCKET || d->type == EL_JUNCTION || d->type == EL_MOTOR) {
       const ElPhasor u = el_sub(el_circuit_voltage(c, d->first_node + LOAD_L), el_circuit_voltage(c, d->first_node + LOAD_N));
       d->voltage_v_measured = el_abs(u);
       if (d->type == EL_LOAD && d->element[0] >= 0) {
-        const ElPhasor current = el_circuit_current(c, d->element[0]);
-        d->power_w = el_real(el_mul(u, el_conj(current)));
+        const ElPhasor s = el_mul(u, el_conj(el_circuit_current(c, d->element[0])));
+        d->power_w = el_real(s);
+        d->power_var = el_imag(s);
+      } else if (d->type == EL_MOTOR) {
+        /* Balanced star: sum the complex power of all three windings. */
+        for (int k = 0; k < 3; k++) {
+          if (d->element[k] < 0) {
+            continue;
+          }
+          const ElPhasor uk = el_sub(el_circuit_voltage(c, d->first_node + k),
+                                     el_circuit_voltage(c, d->internal_node));
+          const ElPhasor s = el_mul(uk, el_conj(el_circuit_current(c, d->element[k])));
+          d->power_w += el_real(s);
+          d->power_var += el_imag(s);
+          if (k == 0) {
+            d->voltage_v_measured = el_abs(uk); /* winding voltage (line-to-star) */
+          }
+        }
       }
     }
   }

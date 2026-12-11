@@ -58,10 +58,11 @@ written `device:terminal`:
 | `fuse` | `in out` | `rated_current`, `melting_i2t` |
 | `rcd` | `L_in N_in L_out N_out` | `rated_current`, `rated_residual_current` |
 | `switch` | `in out` | `contact_resistance`; starts **off** unless `"on": true` |
-| `load` | `L N PE` | `rated_power`, `rated_voltage`; `plugged_into` a socket |
+| `load` | `L N PE` | `rated_power`, `rated_voltage`, `power_factor` (cos φ, default 1); `plugged_into` a socket |
 | `socket` | `L N PE` | – |
 | `junction` | `L N PE` | – (junction box, terminal block; a port in Unreal) |
 | `dimmer` | `in out` | `level` 0..1, `contact_resistance`; starts **off** unless `"on": true` |
+| `motor` | `L1 L2 L3 PE` | `rated_power` (total active power), `rated_voltage` (line-to-line, 400), `power_factor` (cos φ, default 1); star-connected, internal star point |
 
 Parameters are taken from the type defaults, then from the referenced
 component in `data/components` (e.g. `generic.mcb-b16`), then from the device
@@ -89,6 +90,15 @@ components and sockets (CTest `data_validation`).
   Z = A + jB the dimmer sees: |Z + jX| = |Z| / √level. It is recomputed only
   when the network changes (`ElModel.revision`). The supply sees reactive
   power instead of the distortion power of a real dimmer.
+- **Loads are complex impedances.** `power_factor` (cos φ) splits the rated
+  impedance |Z| = U²·cos φ / P into R = |Z|·cos φ and X = |Z|·sin φ; the
+  current lags the voltage, and the device reports `power_w`, `power_var`
+  (reactive power, inductive positive) and `current_a` (RMS).
+- **Three-phase motor** (type `motor`): three equal impedances in star
+  between the three phases and an internal star point, fed with 400 V
+  line-to-line. `power_w`/`power_var` sum the three windings, `current_a` is
+  the L1 line current; in a balanced system all three line currents have the
+  same magnitude and are 120° apart.
 - A load counts as **powered** when it gets at least 1 % of its rated power.
 - Contacts that can open (switches, breakers, fuses, RCD poles, dimmers,
   loads, interrupted conductors) stay in the network as zero admittances when
@@ -210,9 +220,10 @@ come back as events ("command rejected: ...").
 
 ## Limits and next steps
 
-- Resistive loads only; reactive loads (motors, power factor) and three-phase
-  devices need only new element types, the solver already uses complex numbers.
-- Simplified trip curves and no conductor heating.
+- Simplified trip curves (no real I²t bands) and no conductor heating.
+- The motor is a static impedance: no slip, start-up behaviour or mechanical
+  load (the inrush-current power model in `libs/power` covers that for the
+  ECU side separately).
 - A new fault or plugging in changes the topology (a new ordering, under
   1 ms for a house); a fault generator could reserve elements to avoid that.
 - Out-of-process adapter (Zenoh, shared memory) with a FlatBuffers schema for

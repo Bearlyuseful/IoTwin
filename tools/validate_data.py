@@ -173,6 +173,7 @@ TERMINALS = {
     "socket": {"L", "N", "PE"},
     "junction": {"L", "N", "PE"},
     "dimmer": {"in", "out"},
+    "motor": {"L1", "L2", "L3", "PE"},
 }
 # Component categories that fit a device type.
 TYPE_CATEGORIES = {
@@ -181,6 +182,7 @@ TYPE_CATEGORIES = {
     "rcd": {"protection"},
     "switch": {"switch"},
     "load": {"lamp", "appliance", "actuator", "other"},
+    "motor": {"appliance", "actuator", "other"},
     "socket": {"connector", "other"},
     "supply": {"power-supply", "other"},
     "junction": {"connector", "other"},
