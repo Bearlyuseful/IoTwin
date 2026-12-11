@@ -36,6 +36,7 @@ add_executable(iotwin_tests
     test_elsim_sparse.cpp
     test_cycle_timer.cpp
     test_bus_server.cpp
+    test_outbuf.cpp
     test_gateway.cpp
     test_bridge_core.cpp
     test_serial_port.cpp

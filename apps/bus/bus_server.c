@@ -10,28 +10,14 @@
 #include "line_reader.h"
 #include "log.h"
 #include "net.h"
+#include "outbuf.h"
 #include "pal_time.h"
 
 #define SEND_TIMEOUT_MS 200
 #define NAME_MAX 32
 #define MAX_DELAY_MS 10000u
 #define MAX_SILENCE_MS 600000u
-#define BUS_CLIENT_OUTBUF_BYTES (64 * 1024)     /**< Per-client send buffer cap (backpressure). */
 #define BUS_BACKLOG_FLUSH_TIMEOUT_MS 10         /**< Poll timeout while a client buffer is not empty. */
-
-/*
- * Per-client send buffer. A node that stops reading (or simply cannot keep
- * up) must not stall the whole bus: frames are queued here and the oldest
- * ones are dropped once the buffer is full. CAN state messages are
- * idempotent - the latest state matters, not every intermediate one - so
- * drop-oldest keeps fast consumers unaffected by slow ones.
- */
-typedef struct {
-  char buf[BUS_CLIENT_OUTBUF_BYTES];
-  size_t head;     /* next byte to send */
-  size_t count;    /* queued bytes */
-  uint64_t drops;  /* frames dropped because the buffer was full */
-} OutBuf;
 
 typedef struct {
   net_socket_t socket;
@@ -191,6 +177,7 @@ static void accept_client(BusServer* server) {
   }
   BusClient* client = &server->clients[server->client_count++];
   memset(client, 0, sizeof(*client));
+  outbuf_init(&client->out);
   net_set_nonblocking(socket, true); /* flushing is non-blocking, see outbuf_flush() */
   client->socket = socket;
   client->id = server->next_client_id++;
@@ -199,43 +186,6 @@ static void accept_client(BusServer* server) {
   atomic_fetch_add(&server->clients_accepted, 1);
   log_info("bus: node #%u connected from %s (%u connected)", client->id, client->peer,
            (unsigned)server->client_count);
-}
-
-/* Drops the oldest complete line of the buffer ("..." up to and including '\n'). */
-static void outbuf_drop_oldest(OutBuf* out) {
-  size_t i = 0;
-  while (i < out->count && out->buf[(out->head + i) % BUS_CLIENT_OUTBUF_BYTES] != '\n') {
-    i++;
-  }
-  if (i < out->count) {
-    i++; /* include the '\n' */
-  }
-  out->head = (out->head + i) % BUS_CLIENT_OUTBUF_BYTES;
-  out->count -= i;
-  out->drops++;
-}
-
-static void outbuf_push(OutBuf* out, const char* text, size_t length) {
-  if (length > BUS_CLIENT_OUTBUF_BYTES) {
-    out->head = 0;
-    out->count = 0;
-    out->drops++;
-    return;
-  }
-  /* Make room by dropping the oldest frames until the new one fits. */
-  while (out->count > 0 && BUS_CLIENT_OUTBUF_BYTES - out->count < length) {
-    outbuf_drop_oldest(out);
-  }
-  if (BUS_CLIENT_OUTBUF_BYTES - out->count < length) {
-    return; /* buffer empty but the frame does not fit - cannot happen */
-  }
-  const size_t pos = (out->head + out->count) % BUS_CLIENT_OUTBUF_BYTES;
-  const size_t first = length < BUS_CLIENT_OUTBUF_BYTES - pos ? length : BUS_CLIENT_OUTBUF_BYTES - pos;
-  memcpy(out->buf + pos, text, first);
-  if (length > first) {
-    memcpy(out->buf, text + first, length - first);
-  }
-  out->count += length;
 }
 
 static void outbuf_flush(BusClient* client) {

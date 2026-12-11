@@ -45,7 +45,7 @@ existing nodes (visualizer, `serial_bridge`) are not affected.
 | `100` | `LAMP_CMD`     | `can_sim` (light ECU)| `data[0]` bit 0: 1 = lamp on; `data[1]`: brightness 0..100 % |
 | `101` | `LAMP_STATUS`  | `can_sim` (light ECU)| current, supply voltage, duty, flags ([Power](power.md#lamp_status-0x101)) |
 | `111` | `FAN_STATUS`   | `can_sim` (light ECU)| motor current, supply voltage, speed %, flags ([Power](power.md#fan_status-0x111)) |
-| `200` | `SWITCH_STATE` | Visualizer wall switch | `data[0]` bit 0: 1 = switch on       |
+| `200` | `SWITCH_STATE` | Visualizer wall switch, NUCLEO gateway | `data[0]` bit 0: 1 = switch on; `data[2]`: event origin (0 = none, 1 = NUCLEO button, 2 = visualizer shortcut) |
 | `201` | `DIMMER_CMD`   | Visualizer (mouse wheel) | `data[0]`: brightness 0..100 %    |
 | `202` | `SENSOR_DATA`  | Sensor node (`can_sensor`) | `data[0..1]`: ambient light 0..65535 lx (1 lx/bit); `data[2]` bit 0: sensor ok |
 | `203` | `SWITCH_FAN`   | console `fan on\|off` (`can_sim`) | `data[0]` bit 0: 1 = fan on |

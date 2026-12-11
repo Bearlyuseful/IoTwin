@@ -159,7 +159,9 @@ TEST_CASE("serial_bridge connects an SLCAN adapter to the bus", "[bridge][integr
   gateway_on_button(&adapter.gateway);
   adapter.pump(10);
   REQUIRE(ecu.wait_lines(1));
-  CHECK(ecu.lines[0] == "200#01");
+  // 3-byte SWITCH_STATE since E2: byte 0 = switch on, byte 2 = event origin
+  // (0x01 = NUCLEO gateway button; see data/dbc/iotwin.dbc SwitchOrigin).
+  CHECK(ecu.lines[0] == "200#010001");
 
   // Loopback echoes were recognised, nothing was reported twice.
   adapter.pump(50);
