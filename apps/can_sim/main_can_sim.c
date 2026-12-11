@@ -200,8 +200,15 @@ static void handle_command(SimShared* shared, char* line) {
     can_frame_set(&frame, LIGHT_ECU_ID_SENSOR_DATA, false, payload, sizeof(payload));
     light_ecu_on_frame(&shared->ecu, &frame);
     pthread_mutex_unlock(&shared->lock);
-  } else if (strcmp(command, "fuse") == 0 && argument != NULL && strcmp(argument, "replace") == 0) {
-    const bool fan = strchr(argument, ' ') != NULL || strcmp(argument, "fan") == 0;
+  } else if (strcmp(command, "fuse") == 0 && argument != NULL) {
+    /* "fuse replace" (lamp) and "fuse replace fan": the argument is the rest
+     * of the line, so it must be matched as a whole here. */
+    const bool fan = strcmp(argument, "replace fan") == 0;
+    if (!fan && strcmp(argument, "replace") != 0) {
+      printf("usage: fuse replace [fan]\n");
+      fflush(stdout);
+      return;
+    }
     pthread_mutex_lock(&shared->lock);
     if (fan) {
       light_ecu_diag_replace_fan_fuse(&shared->diag);

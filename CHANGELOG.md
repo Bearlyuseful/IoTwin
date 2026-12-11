@@ -21,6 +21,13 @@ load with an inrush-current power model, a stall DTC and its own fuse.
   fuse blow -> replace -> restart).
 - Docs: [Power](docs/dev/power.md) "Fan (motor load)" section,
   [Protocol](docs/dev/protocol.md) signal tables, [Diagnostics](docs/dev/diagnostics.md).
+- Component database: `generic.fan-12v` (actuator, motor parameters with
+  sources) and `generic.fuse-fan-40a2s` (protection), light demo system
+  extended with `FAN_STATUS`/`SWITCH_FAN`.
+- Scenario `fan-stall.scn` (23 steps): inrush -> stall DTC B1005-11 -> fuse
+  blow -> B1006-13 -> fuse replacement -> clean restart -> DTC memory clear.
+- Fix: `can_sim` console command `fuse replace fan` parsed the wrong token
+  and replaced the lamp fuse instead (scenario test caught it).
 
 ### Compatibility
 - DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and

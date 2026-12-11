@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.fan-12v",
+  "name": "Cooling fan 12 V",
+  "category": "actuator",
+  "description": "Generic 12 V DC cooling fan with an inductive motor load: the rotor accelerates (back-EMF), so the start current is much higher than the running current and a blocked rotor stalls at the locked rotor current.",
+  "parameters": {
+    "rated_voltage": {
+      "value": 12,
+      "unit": "V",
+      "source": "nameplate",
+      "verified": true
+    },
+    "rated_power": {
+      "value": 18,
+      "unit": "W",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "about 1.44 A at 12.6 V in the IoTwin model"
+    },
+    "winding_ohm": {
+      "value": 1.68,
+      "unit": "\u03a9",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "DC resistance of the motor winding (libs/power, power_path_init_motor)"
+    },
+    "running_current": {
+      "value": 1.44,
+      "unit": "A",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "current at nominal speed and 12.6 V supply"
+    },
+    "locked_rotor_current": {
+      "value": 7.2,
+      "unit": "A",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "inrush/stall current at 12.6 V, rotor not turning"
+    },
+    "spin_up_time_s": {
+      "value": 1.0,
+      "unit": "s",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "mechanical time constant of the speed integration (mech_time_s)"
+    }
+  },
+  "sources": [
+    {
+      "id": "nameplate",
+      "title": "Typical rating of a 12 V automotive cooling fan (generic part)"
+    },
+    {
+      "id": "iotwin-model",
+      "title": "IoTwin simulation parameters of the motor load model (docs/dev/power.md)",
+      "url": "../../../docs/dev/power.md"
+    }
+  ]
+}

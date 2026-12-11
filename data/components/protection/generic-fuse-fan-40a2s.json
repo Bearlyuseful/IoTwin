@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.fuse-fan-40a2s",
+  "name": "Fan circuit fuse (40 A\u00b2s)",
+  "category": "protection",
+  "description": "Fuse protecting the 12 V fan output of the light ECU; sized so the inrush of a normal start survives but a stalled rotor (7.2 A) melts it after about one second.",
+  "parameters": {
+    "melting_i2t": {
+      "value": 40,
+      "unit": "A\u00b2s",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "integral of (I^2 - I_nom^2) dt until the element melts; libs/power motor model"
+    }
+  },
+  "sources": [
+    {
+      "id": "iotwin-model",
+      "title": "IoTwin simulation parameter of the fan output stage (docs/dev/power.md)",
+      "url": "../../../docs/dev/power.md"
+    }
+  ]
+}

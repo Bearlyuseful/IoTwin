@@ -9,7 +9,7 @@
       "kind": "virtual",
       "label": "Light ECU",
       "program": "can_sim",
-      "description": "Simulated control unit with a dimmable 21 W output (PWM, 3 A fuse, smart switch); follows SWITCH_STATE and DIMMER_CMD, commands LAMP_CMD, reports LAMP_STATUS"
+      "description": "Simulated control unit with a dimmable 21 W output (PWM, 3 A fuse, smart switch) and a 12 V fan output (inductive motor load, own fuse); follows SWITCH_STATE, DIMMER_CMD and SWITCH_FAN, commands LAMP_CMD, reports LAMP_STATUS and FAN_STATUS"
     },
     {
       "id": "visualizer",
@@ -70,6 +70,8 @@
   "messages": [
     { "name": "LAMP_CMD", "producers": ["ecu"], "consumers": ["visualizer", "gateway"] },
     { "name": "LAMP_STATUS", "producers": ["ecu"], "consumers": ["visualizer", "tester"] },
+    { "name": "FAN_STATUS", "producers": ["ecu"], "consumers": ["tester"] },
+    { "name": "SWITCH_FAN", "producers": ["tester"], "consumers": ["ecu"] },
     { "name": "SENSOR_DATA", "producers": ["sensor"], "consumers": ["ecu"] },
     { "name": "DIMMER_CMD", "producers": ["visualizer"], "consumers": ["ecu"] },
     { "name": "SWITCH_STATE", "producers": ["visualizer", "gateway"], "consumers": ["ecu"] },
