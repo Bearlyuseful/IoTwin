@@ -387,6 +387,9 @@ static void print_command_help(void) {
          "  session default|extended  DiagnosticSessionControl\n"
          "  tester-present            TesterPresent\n"
          "  reset hard|soft           ECUReset\n"
+         "  security <level>          SecurityAccess requestSeed (odd level), e.g. security 01\n"
+         "  key <level> <hex bytes>   send the key for the seed of that level, e.g. key 01 A5 3C 09 2F\n"
+         "  routine start|stop|results <RID>  RoutineControl, e.g. routine start FF01\n"
          "  dtc [all|<mask>]          DTCs matching a status mask (default 09 = failed or confirmed)\n"
          "  dtc-supported             all DTCs the node knows, with status\n"
          "  clear [<DTC>]             ClearDiagnosticInformation, all or one (e.g. B1001-11)\n"
@@ -493,6 +496,89 @@ static int run_command(Client* client, int argc, char** argv) {
     }
     client->session = UDS_SESSION_DEFAULT;
     printf("%s reset accepted\n", argv[1]);
+    return 0;
+  }
+  if (strcmp(command, "security") == 0 && argc == 2) {
+    uint32_t level = 0;
+    if (!parse_hex_value(argv[1], 2, &level) && !parse_hex_value(argv[1], 1, &level)) {
+      printf("usage: security <odd level, hex digits>, e.g. security 01\n");
+      return 2;
+    }
+    if (level == 0 || (level & 1u) == 0) {
+      printf("level %lu is not an odd requestSeed level\n", (unsigned long)level);
+      return 2;
+    }
+    const uint8_t request[] = {UDS_SID_SECURITY_ACCESS, (uint8_t)level};
+    const int received = request_positive(client, request, sizeof(request));
+    if (received < 0) {
+      return 1;
+    }
+    if (received < 3) {
+      printf("unexpected security response\n");
+      return 1;
+    }
+    printf("seed:");
+    for (int i = 2; i < received; i++) {
+      printf(" %02X", client->rx_buffer[i]);
+    }
+    if (client->rx_buffer[2] == 0 && client->rx_buffer[received - 1] == 0) {
+      printf("  (all zero: the level is already unlocked)\n");
+      return 0;
+    }
+    printf("\ncalculate the key, then: key %02lX <hex bytes>\n", (unsigned long)(level + 1u));
+    return 0;
+  }
+  if (strcmp(command, "key") == 0 && argc >= 3) {
+    uint32_t level = 0;
+    uint8_t request[UDS_MAX_REQUEST];
+    size_t key_length = 0;
+    if ((!parse_hex_value(argv[1], 2, &level) && !parse_hex_value(argv[1], 1, &level)) || level == 0 ||
+        (level & 1u) == 0) {
+      printf("usage: key <odd level> <hex key bytes>, e.g. key 01 A5 3C 09 2F\n");
+      return 2;
+    }
+    if (!parse_hex_bytes(argc - 2, &argv[2], &request[3], sizeof(request) - 3u, &key_length)) {
+      printf("usage: key <odd level> <hex key bytes>\n");
+      return 2;
+    }
+    request[0] = UDS_SID_SECURITY_ACCESS;
+    request[1] = (uint8_t)(level + 1u); /* sendKey uses the even level after the seed */
+    if (request_positive(client, request, key_length + 3u) < 0) {
+      return 1;
+    }
+    printf("security level %lu unlocked\n", (unsigned long)level);
+    return 0;
+  }
+  if (strcmp(command, "routine") == 0 && argc == 3) {
+    uint8_t subfunction;
+    if (strcmp(argv[1], "start") == 0) {
+      subfunction = 0x01;
+    } else if (strcmp(argv[1], "stop") == 0) {
+      subfunction = 0x02;
+    } else if (strcmp(argv[1], "results") == 0) {
+      subfunction = 0x03;
+    } else {
+      printf("usage: routine start|stop|results <RID, 2-4 hex digits>\n");
+      return 2;
+    }
+    uint32_t rid = 0;
+    if (!parse_hex_value(argv[2], 4, &rid) && !parse_hex_value(argv[2], 2, &rid)) {
+      printf("usage: routine start|stop|results <RID, 2-4 hex digits>, e.g. routine start FF01\n");
+      return 2;
+    }
+    const uint8_t request[] = {UDS_SID_ROUTINE_CONTROL, subfunction, (uint8_t)(rid >> 8), (uint8_t)rid};
+    const int received = request_positive(client, request, sizeof(request));
+    if (received < 0) {
+      return 1;
+    }
+    printf("%s routine %04lX", argv[1], (unsigned long)rid);
+    if (received > 4) {
+      printf("  status:");
+      for (int i = 4; i < received; i++) {
+        printf(" %02X", client->rx_buffer[i]);
+      }
+    }
+    printf("\n");
     return 0;
   }
   if (strcmp(command, "dtc") == 0 && argc <= 2) {

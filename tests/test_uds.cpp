@@ -72,6 +72,58 @@ struct Server {
     static_cast<Server*>(context)->sessions.push_back(session);
   }
 
+  /* SecurityAccess / RoutineControl test handlers. */
+  static int security_seed(void* context, uint8_t level, uint8_t* out, size_t capacity) {
+    (void)context;
+    if (level == 0x05u && capacity >= 2u) {
+      out[0] = 0xAA;
+      out[1] = 0x55;
+      return 2;
+    }
+    return -static_cast<int>(UDS_NRC_SUBFUNCTION_NOT_SUPPORTED);
+  }
+
+  static uint8_t security_key(void* context, uint8_t level, const uint8_t* key, size_t length) {
+    (void)context;
+    if (level == 0x06u && length == 2u && key[0] == 0x55 && key[1] == 0xAA) {
+      return 0;
+    }
+    return UDS_NRC_INVALID_KEY;
+  }
+
+  static int routine_control(void* context, uint8_t subfunction, uint16_t routine_id, const uint8_t* input,
+                             size_t length, uint8_t* status, size_t capacity) {
+    (void)context;
+    (void)input;
+    (void)length;
+    if (routine_id != 0x1234) {
+      return -static_cast<int>(UDS_NRC_REQUEST_OUT_OF_RANGE);
+    }
+    if (capacity < 2) {
+      return -static_cast<int>(UDS_NRC_RESPONSE_TOO_LONG);
+    }
+    status[0] = subfunction;
+    status[1] = static_cast<uint8_t>(routine_id);
+    return 2;
+  }
+
+  void enable_security(uint32_t secret, bool custom = false, uint8_t max_attempts = 0, uint32_t delay_ms = 0) {
+    server.config.security_enabled = true;
+    server.config.security_secret = secret;
+    if (custom) {
+      server.config.handlers.security_seed = &Server::security_seed;
+      server.config.handlers.security_key = &Server::security_key;
+    }
+    if (max_attempts != 0) {
+      server.config.security_max_attempts = max_attempts;
+    }
+    if (delay_ms != 0) {
+      server.config.security_delay_ms = delay_ms;
+    }
+  }
+
+  void enable_routine() { server.config.handlers.routine_control = &Server::routine_control; }
+
   explicit Server(bool reset_handler = true, bool write_handler = true) {
     uds_dtc_init(&dtcs[0], kDtcLampShort);
     uds_dtc_init(&dtcs[1], kDtcLampOpen);
@@ -235,6 +287,99 @@ TEST_CASE("UDS falls back to the default session after S3", "[uds]") {
   CHECK(s.sessions == std::vector<UdsSession>{UDS_SESSION_EXTENDED, UDS_SESSION_DEFAULT});
 }
 
+TEST_CASE("UDS SecurityAccess: built-in placeholder algorithm", "[uds]") {
+  Server s;
+  s.enable_security(0xC001BEEFu);
+  CHECK(s.request({0x27, 0x01}) == Bytes{0x7F, 0x27, 0x7F});  // extended session required
+  CHECK(s.request({0x10, 0x03}).size() == 6u);
+  CHECK(uds_server_security_level(&s.server) == 0);
+
+  uint8_t seed[4];
+  REQUIRE(uds_security_default_seed(0xC001BEEFu, 1, seed, sizeof(seed)) == 4u);
+  CHECK(s.request({0x27, 0x01}) == Bytes{0x67, 0x01, seed[0], seed[1], seed[2], seed[3]});
+
+  uint8_t wrong[4];
+  REQUIRE(uds_security_default_key(0xC001BEEFu, 1, seed, sizeof(seed), wrong, sizeof(wrong)) == 4u);
+  wrong[0] = static_cast<uint8_t>(wrong[0] ^ 0xFF);
+  CHECK(s.request({0x27, 0x02, wrong[0], wrong[1], wrong[2], wrong[3]}) == Bytes{0x7F, 0x27, 0x35});
+
+  uint8_t key[4];
+  REQUIRE(uds_security_default_key(0xC001BEEFu, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  CHECK(s.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x67, 0x02});
+  CHECK(uds_server_security_level(&s.server) == 1);
+
+  // sendKey without a pending seed: sequence error.
+  CHECK(s.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x7F, 0x27, 0x24});
+  // Level 0 is not a sub-function.
+  CHECK(s.request({0x27, 0x00}) == Bytes{0x7F, 0x27, 0x12});
+  // Leaving the extended session re-locks.
+  CHECK(s.request({0x10, 0x01}).size() == 6u);
+  CHECK(uds_server_security_level(&s.server) == 0);
+  CHECK(s.request({0x27, 0x01}) == Bytes{0x7F, 0x27, 0x7F});
+
+  // A server without security support rejects the service outright.
+  Server plain;
+  CHECK(plain.request({0x27, 0x01}) == Bytes{0x7F, 0x27, 0x11});
+}
+
+TEST_CASE("UDS SecurityAccess: lockout after failed keys", "[uds]") {
+  Server s;
+  s.enable_security(0x0001, false, 2, 10000);  // two attempts, ten second delay
+  CHECK(s.request({0x10, 0x03}).size() == 6u);
+
+  uint8_t seed[4];
+  REQUIRE(uds_security_default_seed(0x0001, 1, seed, sizeof(seed)) == 4u);
+  uint8_t wrong[4];
+  REQUIRE(uds_security_default_key(0x0001, 1, seed, sizeof(seed), wrong, sizeof(wrong)) == 4u);
+  wrong[0] = static_cast<uint8_t>(wrong[0] ^ 0xFF);
+  CHECK(s.request({0x27, 0x01}).size() == 6u);
+  CHECK(s.request({0x27, 0x02, wrong[0], wrong[1], wrong[2], wrong[3]}) == Bytes{0x7F, 0x27, 0x35});
+  CHECK(s.request({0x27, 0x02, wrong[0], wrong[1], wrong[2], wrong[3]}) == Bytes{0x7F, 0x27, 0x36});
+
+  // Locked out until the delay passes.
+  CHECK(s.request({0x27, 0x01}, false, 9'999'999) == Bytes{0x7F, 0x27, 0x37});
+  CHECK(s.request({0x27, 0x02, wrong[0], wrong[1], wrong[2], wrong[3]}, false, 9'999'999) ==
+        Bytes{0x7F, 0x27, 0x37});
+  CHECK(s.request({0x27, 0x01}, false, 10'000'000).size() == 6u);  // the delay expired
+
+  // The attempts start over: one more wrong key, then the right one unlocks.
+  CHECK(s.request({0x27, 0x02, wrong[0], wrong[1], wrong[2], wrong[3]}) == Bytes{0x7F, 0x27, 0x35});
+  uint8_t key[4];
+  REQUIRE(uds_security_default_key(0x0001, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  CHECK(s.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x67, 0x02});
+  CHECK(uds_server_security_level(&s.server) == 1);
+}
+
+TEST_CASE("UDS SecurityAccess: application handlers", "[uds]") {
+  Server s;
+  s.enable_security(0, true);
+  CHECK(s.request({0x10, 0x03}).size() == 6u);
+  CHECK(s.request({0x27, 0x03}) == Bytes{0x7F, 0x27, 0x12});  // unknown level
+  CHECK(s.request({0x27, 0x05}) == Bytes{0x67, 0x05, 0xAA, 0x55});
+  CHECK(s.request({0x27, 0x06, 0x00, 0x00}) == Bytes{0x7F, 0x27, 0x35});  // wrong key, seed stays
+  CHECK(s.request({0x27, 0x06, 0x55, 0xAA}) == Bytes{0x67, 0x06});
+  CHECK(uds_server_security_level(&s.server) == 5);  // the odd seed level of the 05/06 pair
+  // sendKey for a level whose seed was never requested.
+  CHECK(s.request({0x27, 0x04, 0x55, 0xAA}) == Bytes{0x7F, 0x27, 0x24});
+}
+
+TEST_CASE("UDS RoutineControl", "[uds]") {
+  Server s;
+  s.enable_routine();
+  CHECK(s.request({0x31, 0x01, 0x12, 0x34}) == Bytes{0x7F, 0x31, 0x7F});  // extended session required
+  CHECK(s.request({0x10, 0x03}).size() == 6u);
+  /* The test handler echoes the sub-function and the low byte of the routine
+   * id into the statusRecord: {subfunction, 0x34} for routine 0x1234. */
+  CHECK(s.request({0x31, 0x01, 0x12, 0x34}) == Bytes{0x71, 0x01, 0x12, 0x34, 0x01, 0x34});
+  CHECK(s.request({0x31, 0x02, 0x12, 0x34}) == Bytes{0x71, 0x02, 0x12, 0x34, 0x02, 0x34});
+  CHECK(s.request({0x31, 0x03, 0x12, 0x34}) == Bytes{0x71, 0x03, 0x12, 0x34, 0x03, 0x34});
+  // Option records go to the handler.
+  CHECK(s.request({0x31, 0x01, 0x12, 0x34, 0xFF}) == Bytes{0x71, 0x01, 0x12, 0x34, 0x01, 0x34});
+  CHECK(s.request({0x31, 0x01, 0x12}) == Bytes{0x7F, 0x31, 0x13});        // too short
+  CHECK(s.request({0x31, 0x04, 0x12, 0x34}) == Bytes{0x7F, 0x31, 0x12});  // bad sub-function
+  CHECK(s.request({0x31, 0x01, 0x99, 0x99}) == Bytes{0x7F, 0x31, 0x31});  // unknown routine
+}
+
 TEST_CASE("UDS over ISO-TP: multi-frame response and functional addressing", "[uds]") {
   Server s;
   std::vector<uint8_t> tester_rx(4095);
@@ -324,5 +469,11 @@ TEST_CASE("UDS text helpers", "[uds]") {
   CHECK(std::string(uds_service_name(0xC5)) == "ControlDTCSetting");
   CHECK(std::string(uds_service_name(0x7F)) == "NegativeResponse");
   CHECK(std::string(uds_nrc_name(0x31)) == "requestOutOfRange");
+  CHECK(std::string(uds_nrc_name(0x24)) == "requestSequenceError");
+  CHECK(std::string(uds_nrc_name(0x35)) == "invalidKey");
+  CHECK(std::string(uds_nrc_name(0x36)) == "exceededNumberOfAttempts");
+  CHECK(std::string(uds_nrc_name(0x37)) == "requiredTimeDelayNotExpired");
+  CHECK(std::string(uds_service_name(0x27)) == "SecurityAccess");
+  CHECK(std::string(uds_service_name(0x31)) == "RoutineControl");
   CHECK(std::string(uds_session_name(0x03)) == "extended");
 }

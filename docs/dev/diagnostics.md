@@ -38,7 +38,9 @@ runs in `can_sim` and on the STM32.
 | 14  | ClearDiagnosticInformation | FFFFFF (all) or a single DTC                           |
 | 19  | ReadDTCInformation         | 01 count by status mask, 02 by status mask, 0A all     |
 | 22  | ReadDataByIdentifier       | up to 8 identifiers per request                        |
+| 27  | SecurityAccess             | extended session only, see below                       |
 | 2E  | WriteDataByIdentifier      | extended session only                                  |
+| 31  | RoutineControl             | 01 start, 02 stop, 03 requestResults; extended only    |
 | 3E  | TesterPresent              | 00                                                     |
 
 - `suppressPosRspMsgIndicationBit` (sub-function | 0x80) for 10, 11 and 3E.
@@ -48,6 +50,31 @@ runs in `can_sim` and on the STM32.
   session. The interactive tester sends `3E 80` every 2 s.
 - Negative responses: `7F <SID> <NRC>`, e.g. `7F 2E 7F` (write in the
   default session), `7F 22 31` (unknown identifier).
+
+### SecurityAccess (27) and RoutineControl (31)
+
+Both are extended-session-only services in `libs/can/uds.c`.
+
+SecurityAccess pairs odd seed sub-functions with even key sub-functions
+(ISO 14229-1): `27 01` requests the seed for level 1, `27 02 <key>` sends
+the key for that same level. The positive response echoes the received
+sub-function (`67 02`), and the unlocked level is reported as the odd seed
+level. Without `security_seed`/`security_key` handlers the server uses a
+built-in placeholder algorithm (xorshift32 seed from `security_secret`, key
+derivation documented in uds.h) - a learning ECU, not a security product.
+A wrong key counts up (NRC 35 invalidKey); after `security_max_attempts`
+(default 3) failures the server locks out for `security_delay_ms` (default
+10 s: NRC 36 exceededNumberOfAttempts, then NRC 37 while locked). Leaving
+the extended session re-locks.
+
+RoutineControl runs application routines by two-byte id: `31 01 rr rr
+[optionRecord]` starts, `31 02 rr rr` stops, `31 03 rr rr` reads the
+statusRecord of the last start (NRC 22 conditionsNotCorrect when nothing
+ran). The light ECU offers routine `FF01`, a passive output self-test whose
+4 status bytes report lamp fuse, supply voltage, failed-DTC count and fan
+fuse. `uds_client` has the commands `security <level>`, `key <level>
+<bytes>` (the client sends the even key sub-function automatically) and
+`routine start|stop|results <RID>`.
 
 ## Light ECU (`can_sim`, 0x7E0 -> 0x7E8)
 
@@ -133,6 +160,6 @@ ISO-TP and UDS instead of signals.
 
 ## Not implemented (yet)
 
-SecurityAccess (27), RoutineControl (31), communication control (28),
-download (34/36/37), DTC snapshots and extended data, response pending (78)
-on the server side. ISO-TP with CAN FD and extended addressing.
+Communication control (28), download (34/36/37), DTC snapshots and extended
+data, response pending (78) on the server side. ISO-TP with CAN FD and
+extended addressing.

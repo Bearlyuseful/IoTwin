@@ -37,6 +37,27 @@ load with an inrush-current power model, a stall DTC and its own fuse.
   Tests: 8 cases in `test_component_params` including a round trip that
   verifies the demo database reproduces the built-in model.
 
+### UDS SecurityAccess and RoutineControl
+- `libs/can/uds`: SecurityAccess (27) - odd seed / even key sub-function
+  pairing (`27 01` seed, `27 02` key for the same level), built-in
+  placeholder seed/key algorithm driven by `security_secret` or the
+  `security_seed`/`security_key` application handlers, lockout after
+  `security_max_attempts` (default 3) failed keys for `security_delay_ms`
+  (default 10 s, NRC 35/36/37), re-lock when the session leaves extended.
+- `libs/can/uds`: RoutineControl (31) start (01) / stop (02) /
+  requestResults (03) with statusRecord, extended session only.
+- Light ECU: routine `FF01` output self-test (lamp fuse, supply voltage,
+  failed-DTC count, fan fuse as 4 status bytes) and security secret
+  `LIGHT_ECU_SECURITY_SECRET`.
+- `uds_client`: commands `security <level>`, `key <level> <hex bytes>`
+  (sends the even key sub-function automatically) and
+  `routine start|stop|results <RID>`.
+- Tests: 4 cases in `test_uds` (built-in algorithm, lockout, application
+  handlers, RoutineControl) and 1 light ECU case (security access +
+  output self-test).
+- Docs: [Diagnostics](docs/dev/diagnostics.md) section "SecurityAccess
+  (27) and RoutineControl (31)".
+
 ### Bus scaling and reliability
 - **Batch write per client**: the bus now flushes each client's send queue once
   per poll cycle instead of one `send()` per frame. The saturation collapse at

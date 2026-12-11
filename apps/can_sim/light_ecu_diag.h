@@ -24,6 +24,9 @@
  *
  * UDS: requests on 0x7E0 (and functional 0x7DF), responses on 0x7E8.
  * LAMP_STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms.
+ * SecurityAccess (0x27) is enabled with a public placeholder algorithm (secret
+ * LIGHT_ECU_SECURITY_SECRET, see uds.h) and RoutineControl (0x31) offers the
+ * output self-test LIGHT_ECU_ROUTINE_SELF_TEST.
  *
  * Free of I/O and threads, unit tested on the host.
  */
@@ -46,6 +49,20 @@ extern "C" {
 #define LIGHT_ECU_ID_FAN_STATUS 0x111u
 #define LIGHT_ECU_ID_SWITCH_FAN 0x203u
 #define LIGHT_ECU_STATUS_PERIOD_MS 200u
+
+/**
+ * @brief RoutineControl id: passive output self-test.
+ * StatusRecord (4 bytes): [0] lamp fuse intact (1) / blown (0), [1] supply voltage OK
+ * (1) / below threshold (0), [2] number of DTCs currently failed, [3] fan fuse intact (1) / blown (0).
+ * start (0x01) takes the snapshot, stop (0x02) discards it, requestResults (0x03) reads it.
+ */
+#define LIGHT_ECU_ROUTINE_SELF_TEST 0xFF01u
+
+/**
+ * @brief Secret of the public placeholder security algorithm (uds.h).
+ * Learning value only - on a real ECU the secret and the key algorithm stay private.
+ */
+#define LIGHT_ECU_SECURITY_SECRET 0x496F7477u
 
 /** Debounce of the fan stall monitor: the rotor must stand (speed below
  *  LIGHT_ECU_FAN_STALL_SPEED with the locked rotor current) for this long
@@ -128,6 +145,8 @@ typedef struct {
   uint64_t last_fan_status_ms;
   bool stepped;
   const char* software_version;
+  bool selftest_run;        /**< LIGHT_ECU_ROUTINE_SELF_TEST was started and not stopped. */
+  uint8_t selftest_status[4]; /**< Saved statusRecord of the last self-test start. */
 } LightEcuDiag;
 
 /**

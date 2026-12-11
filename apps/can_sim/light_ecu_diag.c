@@ -132,7 +132,49 @@ static void reset(void* context, uint8_t type) {
   diag->overcurrent_ms = 0;
   diag->fan_on = false;
   diag->fan_stall_ms = 0;
+  diag->selftest_run = false;
   diag->resets++;
+}
+
+static int routine_control(void* context, uint8_t subfunction, uint16_t routine_id, const uint8_t* input,
+                           size_t input_length, uint8_t* status, size_t capacity) {
+  (void)input;
+  (void)input_length; /* the self-test takes no option record */
+  LightEcuDiag* diag = (LightEcuDiag*)context;
+  if (routine_id != LIGHT_ECU_ROUTINE_SELF_TEST) {
+    return -(int)UDS_NRC_REQUEST_OUT_OF_RANGE;
+  }
+  if (subfunction == 0x02u) { /* stop: nothing runs, the test is a passive snapshot */
+    diag->selftest_run = false;
+    return 0;
+  }
+  if (subfunction == 0x03u) { /* requestResults: the last snapshot, if there is one */
+    if (!diag->selftest_run) {
+      return -(int)UDS_NRC_CONDITIONS_NOT_CORRECT;
+    }
+    if (capacity < sizeof(diag->selftest_status)) {
+      return -(int)UDS_NRC_RESPONSE_TOO_LONG;
+    }
+    memcpy(status, diag->selftest_status, sizeof(diag->selftest_status));
+    return (int)sizeof(diag->selftest_status);
+  }
+  /* start (0x01): take the snapshot now */
+  uint8_t failed = 0;
+  for (size_t i = 0; i < LIGHT_ECU_DTC_COUNT; i++) {
+    if (diag->dtcs[i].status & UDS_DTC_TEST_FAILED) {
+      failed++;
+    }
+  }
+  diag->selftest_status[0] = diag->power.fuse.blown ? 0u : 1u;
+  diag->selftest_status[1] = diag->reading.supply_v >= LIGHT_ECU_SUPPLY_THRESHOLD_V ? 1u : 0u;
+  diag->selftest_status[2] = failed;
+  diag->selftest_status[3] = diag->fan.fuse.blown ? 0u : 1u;
+  diag->selftest_run = true;
+  if (capacity < sizeof(diag->selftest_status)) {
+    return -(int)UDS_NRC_RESPONSE_TOO_LONG;
+  }
+  memcpy(status, diag->selftest_status, sizeof(diag->selftest_status));
+  return (int)sizeof(diag->selftest_status);
 }
 
 void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* context, const CanFrame* frame),
@@ -157,9 +199,12 @@ void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* c
   uds_server_default_config(&config, LIGHT_ECU_DIAG_REQUEST_ID, LIGHT_ECU_DIAG_RESPONSE_ID);
   config.send = send;
   config.send_context = send_context;
+  config.security_enabled = true;
+  config.security_secret = LIGHT_ECU_SECURITY_SECRET;
   config.handlers.read_did = read_did;
   config.handlers.write_did = write_did;
   config.handlers.reset = reset;
+  config.handlers.routine_control = routine_control;
   config.handlers.context = diag;
   config.dtcs = diag->dtcs;
   config.dtc_count = LIGHT_ECU_DTC_COUNT;

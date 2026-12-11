@@ -14,8 +14,28 @@
  *   19 02 mm                                DTCs matching a status mask
  *   19 0A                                   all supported DTCs
  *   22 dd dd ..  ReadDataByIdentifier       up to UDS_MAX_DIDS_PER_REQUEST identifiers
+ *   27 ss ..     SecurityAccess             odd ss = requestSeed, even ss = sendKey;
+ *                                           extended session only, lockout after too
+ *                                           many failed keys (see below)
  *   2E dd dd ..  WriteDataByIdentifier      extended session only
+ *   31 ss rr rr  RoutineControl             start (01), stop (02), requestResults (03);
+ *                                           extended session only
  *   3E 00        TesterPresent              keeps a non-default session alive
+ *
+ * SecurityAccess (ISO 14229-1 clause 9.2.4): the application supplies a seed and a
+ * key check through the security_seed/security_key handlers, or the server uses the
+ * built-in placeholder algorithm (public, documented in uds.h, driven by
+ * UdsServerConfig.security_secret) - a learning ECU, not a security product.
+ * Seed and key use paired sub-functions (requestSeed odd: 27 01/03/05..., sendKey
+ * even: 27 02/04/06... = seed + 1). requestSeed answers 67 ss <seed>; sendKey
+ * answers 67 ss once the key matched (the positive response echoes the received
+ * sub-function, and uds_server_security_level() reports the odd seed level).
+ * A wrong key counts up; after security_max_attempts failures the server locks out
+ * for security_delay_ms (NRC exceededNumberOfAttempts, then requiredTimeDelayNotExpired
+ * until the delay passes). The unlocked level is lost when the session leaves the
+ * extended one (switch back or S3 timeout). RoutineControl runs application routines
+ * by id (31 01 rr rr -> 71 01 rr rr <statusRecord>); statusRecord is up to
+ * UDS_MAX_ROUTINE_STATUS bytes.
  *
  * The suppressPosRspMsgIndicationBit (0x80 in the sub-function) is honoured
  * for 10, 11 and 3E. Requests arrive physically (request_id, ISO-TP, up to
@@ -46,6 +66,8 @@ extern "C" {
 #define UDS_SID_CLEAR_DIAGNOSTIC_INFORMATION 0x14u
 #define UDS_SID_READ_DTC_INFORMATION 0x19u
 #define UDS_SID_READ_DATA_BY_IDENTIFIER 0x22u
+#define UDS_SID_SECURITY_ACCESS 0x27u
+#define UDS_SID_ROUTINE_CONTROL 0x31u
 #define UDS_SID_WRITE_DATA_BY_IDENTIFIER 0x2Eu
 #define UDS_SID_TESTER_PRESENT 0x3Eu
 #define UDS_SID_NEGATIVE_RESPONSE 0x7Fu
@@ -62,8 +84,12 @@ extern "C" {
 #define UDS_NRC_RESPONSE_TOO_LONG 0x14u
 #define UDS_NRC_BUSY_REPEAT_REQUEST 0x21u
 #define UDS_NRC_CONDITIONS_NOT_CORRECT 0x22u
+#define UDS_NRC_REQUEST_SEQUENCE_ERROR 0x24u
 #define UDS_NRC_REQUEST_OUT_OF_RANGE 0x31u
 #define UDS_NRC_SECURITY_ACCESS_DENIED 0x33u
+#define UDS_NRC_INVALID_KEY 0x35u
+#define UDS_NRC_EXCEEDED_NUMBER_OF_ATTEMPTS 0x36u
+#define UDS_NRC_REQUIRED_TIME_DELAY_NOT_EXPIRED 0x37u
 #define UDS_NRC_RESPONSE_PENDING 0x78u
 #define UDS_NRC_SUBFUNCTION_NOT_SUPPORTED_IN_SESSION 0x7Eu
 #define UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION 0x7Fu
@@ -113,6 +139,12 @@ typedef enum {
 #define UDS_MAX_REQUEST 256u
 #define UDS_MAX_RESPONSE 512u
 #define UDS_MAX_DIDS_PER_REQUEST 8u
+#define UDS_MAX_SEED 8u
+#define UDS_MAX_ROUTINE_STATUS 32u
+/** Failed security keys before the lockout kicks in (config override). */
+#define UDS_SECURITY_DEFAULT_MAX_ATTEMPTS 3u
+/** Lockout time after too many failed keys, ms (config override). */
+#define UDS_SECURITY_DEFAULT_DELAY_MS 10000u
 #define UDS_DEFAULT_P2_MS 50u
 #define UDS_DEFAULT_P2_STAR_MS 5000u
 #define UDS_DEFAULT_S3_MS 5000u
@@ -140,6 +172,33 @@ typedef struct {
   void (*reset)(void* context, uint8_t reset_type);
   /** @brief The active session changed (request or S3 timeout). */
   void (*session_changed)(void* context, UdsSession session);
+  /**
+   * @brief SecurityAccess requestSeed: writes the seed for @p level into @p out.
+   * @return Seed length (1..UDS_MAX_SEED), or the negated NRC (e.g.
+   *         -UDS_NRC_SUBFUNCTION_NOT_SUPPORTED for an unknown level).
+   * NULL = use the built-in placeholder algorithm (config.security_secret).
+   */
+  int (*security_seed)(void* context, uint8_t level, uint8_t* out, size_t capacity);
+  /**
+   * @brief SecurityAccess sendKey: checks the key for @p level (the received
+   *        even sub-function; the matching requestSeed used @p level - 1).
+   * @return 0 = key accepted (server unlocks the level), otherwise the NRC
+   *         (usually UDS_NRC_INVALID_KEY).
+   * NULL = compare against the built-in placeholder key.
+   */
+  uint8_t (*security_key)(void* context, uint8_t level, const uint8_t* key, size_t length);
+  /**
+   * @brief RoutineControl: runs an application routine.
+   * @param subfunction 1 = start, 2 = stop, 3 = requestResults
+   * @param routine_id  two-byte identifier from the request
+   * @param input       optionRecord bytes after the routine id (may be empty)
+   * @param status      statusRecord bytes written into this buffer
+   * @return Number of statusRecord bytes written (0..UDS_MAX_ROUTINE_STATUS), or the
+   *         negated NRC (e.g. -UDS_NRC_REQUEST_OUT_OF_RANGE for an unknown id).
+   * NULL = RoutineControl not supported.
+   */
+  int (*routine_control)(void* context, uint8_t subfunction, uint16_t routine_id, const uint8_t* input,
+                         size_t input_length, uint8_t* status, size_t capacity);
   void* context;
 } UdsServerHandlers;
 
@@ -154,6 +213,10 @@ typedef struct {
   uint32_t s3_ms;         /**< Session timeout without requests. */
   bool (*send)(void* context, const CanFrame* frame); /**< CAN driver, false = queue full. */
   void* send_context;
+  bool security_enabled;      /**< 0x27 supported at all (false = NRC serviceNotSupported). */
+  uint32_t security_secret;   /**< Secret of the built-in placeholder seed/key algorithm. */
+  uint8_t security_max_attempts; /**< Failed keys before lockout, 0 = UDS_SECURITY_DEFAULT_MAX_ATTEMPTS. */
+  uint32_t security_delay_ms;    /**< Lockout duration in ms, 0 = UDS_SECURITY_DEFAULT_DELAY_MS. */
   UdsServerHandlers handlers;
   UdsDtc* dtcs;           /**< Application owned DTC table (may be NULL). */
   size_t dtc_count;
@@ -171,6 +234,13 @@ typedef struct {
   uint8_t reset_type;
   uint32_t requests;           /**< Requests processed. */
   uint32_t negative_responses; /**< Negative responses sent. */
+  uint8_t security_level;      /**< Unlocked security level (odd seed sub-function), 0 = locked. */
+  uint8_t security_seed_level; /**< Odd level the pending seed was issued for (sendKey uses level + 1). */
+  uint8_t security_seed[UDS_MAX_SEED];
+  uint8_t security_seed_length;
+  bool security_seed_pending; /**< A requestSeed waits for its sendKey. */
+  uint8_t security_attempts;  /**< Failed keys since the last seed request or unlock. */
+  uint64_t security_lockout_us; /**< Until when failed keys are blocked, 0 = not locked. */
 } UdsServer;
 
 /** @brief Defaults: functional id 0x7DF, P2 50 ms, P2* 5 s, S3 5 s, standard ids. */
@@ -195,6 +265,23 @@ size_t uds_server_process(UdsServer* server, const uint8_t* request, size_t leng
                           uint8_t* response, size_t capacity, uint64_t now_us);
 
 UdsSession uds_server_session(const UdsServer* server);
+
+/** @brief Unlocked security level - the odd seed sub-function of the unlocked
+ *  seed/key pair (0 = locked). */
+uint8_t uds_server_security_level(const UdsServer* server);
+
+/**
+ * @brief Built-in placeholder seed: four bytes from a xorshift32 stream seeded with
+ * @p secret mixed with @p level. The algorithm is public on purpose - a real ECU
+ * keeps its key algorithm secret, this one exists so the protocol flow can be
+ * learned and tested without a private algorithm.
+ * @return 4, or 0 if @p capacity < 4.
+ */
+size_t uds_security_default_seed(uint32_t secret, uint8_t level, uint8_t* out, size_t capacity);
+
+/** @brief Built-in placeholder key for @p seed (inverse of uds_security_default_seed). */
+size_t uds_security_default_key(uint32_t secret, uint8_t level, const uint8_t* seed, size_t seed_length,
+                                uint8_t* out, size_t capacity);
 
 /** @brief Initial DTC: test not completed since clear and this cycle (status 0x50). */
 void uds_dtc_init(UdsDtc* dtc, uint32_t code);

@@ -347,3 +347,37 @@ TEST_CASE("Light ECU diagnostics: fan stall sets B1005-11 and blows the fan fuse
   CHECK(f.diag.fan_reading.current_a == Catch::Approx(1.44).margin(0.02));
   CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));
 }
+
+TEST_CASE("Light ECU diagnostics: security access and output self-test", "[light_ecu_diag][uds]") {
+  Fixture f;
+  // Security requires the extended session.
+  CHECK(f.request({0x27, 0x01}) == Bytes{0x7F, 0x27, 0x7F});
+  CHECK(f.request({0x10, 0x03}).size() == 6u);
+
+  // The placeholder algorithm with the ECU secret (public, see light_ecu_diag.h).
+  uint8_t seed[4];
+  REQUIRE(uds_security_default_seed(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed)) == 4u);
+  CHECK(f.request({0x27, 0x01}) == Bytes{0x67, 0x01, seed[0], seed[1], seed[2], seed[3]});
+  uint8_t key[4];
+  REQUIRE(uds_security_default_key(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  key[0] = static_cast<uint8_t>(key[0] ^ 0xFF);
+  CHECK(f.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x7F, 0x27, 0x35});
+  REQUIRE(uds_security_default_key(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  CHECK(f.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x67, 0x02});
+  CHECK(uds_server_security_level(&f.diag.uds) == 1);
+
+  // Routine 0xFF01: results before the start answer "conditions not correct".
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x7F, 0x31, 0x22});
+  // Start takes the snapshot: lamp fuse intact, supply OK, no failed DTCs, fan fuse intact.
+  CHECK(f.request({0x31, 0x01, 0xFF, 0x01}) == Bytes{0x71, 0x01, 0xFF, 0x01, 1, 1, 0, 1});
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x71, 0x03, 0xFF, 0x01, 1, 1, 0, 1});
+  CHECK(f.request({0x31, 0x02, 0xFF, 0x01}) == Bytes{0x71, 0x02, 0xFF, 0x01});
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x7F, 0x31, 0x22});
+  // An unknown routine id is rejected by the application.
+  CHECK(f.request({0x31, 0x01, 0x12, 0x34}) == Bytes{0x7F, 0x31, 0x31});
+
+  // Low supply fault: the next step drops the measured voltage and sets B1002-16.
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_SUPPLY_LOW, true);
+  f.step();
+  CHECK(f.request({0x31, 0x01, 0xFF, 0x01}) == Bytes{0x71, 0x01, 0xFF, 0x01, 1, 0, 1, 1});
+}

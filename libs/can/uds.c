@@ -49,6 +49,8 @@ void uds_server_default_config(UdsServerConfig* config, uint32_t request_id, uin
   config->p2_ms = UDS_DEFAULT_P2_MS;
   config->p2_star_ms = UDS_DEFAULT_P2_STAR_MS;
   config->s3_ms = UDS_DEFAULT_S3_MS;
+  config->security_max_attempts = UDS_SECURITY_DEFAULT_MAX_ATTEMPTS;
+  config->security_delay_ms = UDS_SECURITY_DEFAULT_DELAY_MS;
 }
 
 void uds_server_init(UdsServer* server, const UdsServerConfig* config) {
@@ -68,14 +70,54 @@ UdsSession uds_server_session(const UdsServer* server) {
   return server->session;
 }
 
+uint8_t uds_server_security_level(const UdsServer* server) {
+  return server->security_level;
+}
+
 static void set_session(UdsServer* server, UdsSession session) {
   if (server->session == session) {
     return;
   }
   server->session = session;
+  if (session != UDS_SESSION_EXTENDED) {
+    /* ISO 14229-1: security access is lost with the session (switch back, S3 timeout). */
+    server->security_level = 0;
+    server->security_seed_pending = false;
+    server->security_seed_length = 0;
+  }
   if (server->config.handlers.session_changed != NULL) {
     server->config.handlers.session_changed(server->config.handlers.context, session);
   }
+}
+
+size_t uds_security_default_seed(uint32_t secret, uint8_t level, uint8_t* out, size_t capacity) {
+  if (capacity < 4u) {
+    return 0;
+  }
+  uint32_t state = secret ^ (uint32_t)level * 0x9E3779B9u;
+  if (state == 0u) {
+    state = 0x12345678u; /* xorshift32 must never sit in the zero state */
+  }
+  state ^= state << 13;
+  state ^= state >> 17;
+  state ^= state << 5;
+  out[0] = (uint8_t)(state >> 24);
+  out[1] = (uint8_t)(state >> 16);
+  out[2] = (uint8_t)(state >> 8);
+  out[3] = (uint8_t)state;
+  return 4;
+}
+
+size_t uds_security_default_key(uint32_t secret, uint8_t level, const uint8_t* seed, size_t seed_length,
+                                uint8_t* out, size_t capacity) {
+  (void)secret; /* the key only depends on the seed and the level */
+  if (seed_length == 0 || seed_length > UDS_MAX_SEED || capacity < seed_length) {
+    return 0;
+  }
+  for (size_t i = 0; i < seed_length; i++) {
+    out[i] = (uint8_t)(((uint16_t)seed[i] << 3 | (uint16_t)seed[i] >> 5) ^ 0x5Cu ^ level);
+  }
+  return seed_length;
 }
 
 static void put_u16(uint8_t* out, uint32_t value) {
@@ -287,6 +329,166 @@ static size_t read_dtcs(UdsServer* server, const uint8_t* request, size_t length
   return position;
 }
 
+static size_t security_access(UdsServer* server, const uint8_t* request, size_t length, uint8_t* response,
+                              size_t capacity, uint8_t* nrc, uint64_t now_us) {
+  if (!server->config.security_enabled) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED;
+    return 0;
+  }
+  if (length < 2) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  if (server->session != UDS_SESSION_EXTENDED) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION;
+    return 0;
+  }
+  if (server->security_lockout_us != 0) {
+    if (now_us < server->security_lockout_us) {
+      *nrc = UDS_NRC_REQUIRED_TIME_DELAY_NOT_EXPIRED;
+      return 0;
+    }
+    /* the delay expired, the attempts start over */
+    server->security_lockout_us = 0;
+    server->security_attempts = 0;
+  }
+
+  const uint8_t level = request[1];
+  if (level == 0u) {
+    *nrc = UDS_NRC_SUBFUNCTION_NOT_SUPPORTED;
+    return 0;
+  }
+  if ((level & 1u) != 0u) {
+    /* requestSeed: odd sub-function, no option records */
+    if (length != 2) {
+      *nrc = UDS_NRC_INCORRECT_LENGTH;
+      return 0;
+    }
+    uint8_t seed[UDS_MAX_SEED];
+    int written;
+    if (server->config.handlers.security_seed != NULL) {
+      written = server->config.handlers.security_seed(server->config.handlers.context, level, seed,
+                                                      sizeof(seed));
+    } else {
+      written = (int)uds_security_default_seed(server->config.security_secret, level, seed, sizeof(seed));
+    }
+    if (written < 0) {
+      *nrc = (uint8_t)(-written);
+      return 0;
+    }
+    if (written == 0) {
+      *nrc = UDS_NRC_SUBFUNCTION_NOT_SUPPORTED;
+      return 0;
+    }
+    if ((size_t)written + 2u > capacity) {
+      *nrc = UDS_NRC_RESPONSE_TOO_LONG;
+      return 0;
+    }
+    memcpy(server->security_seed, seed, (size_t)written);
+    server->security_seed_length = (uint8_t)written;
+    server->security_seed_level = level;
+    server->security_seed_pending = true;
+    /* NOTE: a fresh seed does NOT reset the failed-key count (ISO 14229-1:
+     * only a successful unlock or an expired delay resets it), otherwise the
+     * lockout could be bypassed by re-seeding after every wrong key. */
+    response[1] = level;
+    memcpy(&response[2], seed, (size_t)written);
+    return (size_t)written + 2u;
+  }
+
+  /* sendKey: even sub-function, must follow the requestSeed of the paired level
+   * (ISO 14229-1: seed 27 01/03/05..., key 27 02/04/06... - the key sub-function
+   * is the seed sub-function + 1). A wrong key does not consume the seed - the
+   * tester may retry until the attempt limit locks the server out (ISO 14229-1
+   * exceededNumberOfAttempts). */
+  if (length < 3) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  if (!server->security_seed_pending || server->security_seed_level != (uint8_t)(level - 1u)) {
+    *nrc = UDS_NRC_REQUEST_SEQUENCE_ERROR;
+    return 0;
+  }
+  uint8_t result;
+  if (server->config.handlers.security_key != NULL) {
+    result = server->config.handlers.security_key(server->config.handlers.context, level, &request[2],
+                                                  length - 2u);
+  } else {
+    uint8_t expected[UDS_MAX_SEED];
+    /* The built-in key is derived from the odd seed level (27 01/03/05...),
+     * not from the received even sendKey sub-function. */
+    const size_t expected_length = uds_security_default_key(server->config.security_secret,
+                                                            server->security_seed_level,
+                                                            server->security_seed, server->security_seed_length,
+                                                            expected, sizeof(expected));
+    result = length - 2u == expected_length && memcmp(&request[2], expected, expected_length) == 0
+                 ? 0u
+                 : UDS_NRC_INVALID_KEY;
+  }
+  if (result != 0u) {
+    server->security_attempts++;
+    const uint8_t max_attempts =
+        server->config.security_max_attempts != 0 ? server->config.security_max_attempts
+                                                  : UDS_SECURITY_DEFAULT_MAX_ATTEMPTS;
+    if (server->security_attempts >= max_attempts) {
+      const uint32_t delay_ms =
+          server->config.security_delay_ms != 0 ? server->config.security_delay_ms : UDS_SECURITY_DEFAULT_DELAY_MS;
+      server->security_attempts = 0;
+      server->security_lockout_us = now_us + (uint64_t)delay_ms * 1000u;
+      *nrc = UDS_NRC_EXCEEDED_NUMBER_OF_ATTEMPTS;
+    } else {
+      *nrc = result;
+    }
+    return 0;
+  }
+  server->security_attempts = 0;
+  server->security_seed_pending = false;
+  /* Unlock reports the odd seed level (the "level number"); the positive
+   * response echoes the received even sendKey sub-function (67 02 -> 27 02). */
+  server->security_level = server->security_seed_level;
+  response[1] = level;
+  return 2;
+}
+
+static size_t routine_control(UdsServer* server, const uint8_t* request, size_t length, uint8_t* response,
+                              size_t capacity, uint8_t* nrc) {
+  if (server->config.handlers.routine_control == NULL) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED;
+    return 0;
+  }
+  if (length < 4) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  if (server->session != UDS_SESSION_EXTENDED) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION;
+    return 0;
+  }
+  const uint8_t subfunction = request[1] & 0x7Fu;
+  if (subfunction < 0x01u || subfunction > 0x03u) {
+    *nrc = UDS_NRC_SUBFUNCTION_NOT_SUPPORTED;
+    return 0;
+  }
+  const uint16_t routine_id = (uint16_t)((request[2] << 8) | request[3]);
+  uint8_t status[UDS_MAX_ROUTINE_STATUS];
+  const int written = server->config.handlers.routine_control(server->config.handlers.context, subfunction,
+                                                              routine_id, &request[4], length - 4u, status,
+                                                              sizeof(status));
+  if (written < 0) {
+    *nrc = (uint8_t)(-written);
+    return 0;
+  }
+  if (4u + (size_t)written > capacity) {
+    *nrc = UDS_NRC_RESPONSE_TOO_LONG;
+    return 0;
+  }
+  response[1] = request[1]; /* echo the sub-function, suppression bit included */
+  response[2] = (uint8_t)(routine_id >> 8);
+  response[3] = (uint8_t)routine_id;
+  memcpy(&response[4], status, (size_t)written);
+  return 4u + (size_t)written;
+}
+
 static bool suppressible(uint8_t sid) {
   return sid == UDS_SID_DIAGNOSTIC_SESSION_CONTROL || sid == UDS_SID_ECU_RESET ||
          sid == UDS_SID_TESTER_PRESENT;
@@ -316,6 +518,12 @@ size_t uds_server_process(UdsServer* server, const uint8_t* request, size_t leng
       break;
     case UDS_SID_READ_DATA_BY_IDENTIFIER:
       written = read_data(server, request, length, response, capacity, &nrc);
+      break;
+    case UDS_SID_SECURITY_ACCESS:
+      written = security_access(server, request, length, response, capacity, &nrc, now_us);
+      break;
+    case UDS_SID_ROUTINE_CONTROL:
+      written = routine_control(server, request, length, response, capacity, &nrc);
       break;
     case UDS_SID_WRITE_DATA_BY_IDENTIFIER:
       written = write_data(server, request, length, response, &nrc);
@@ -446,8 +654,12 @@ const char* uds_nrc_name(uint8_t nrc) {
     case UDS_NRC_RESPONSE_TOO_LONG: return "responseTooLong";
     case UDS_NRC_BUSY_REPEAT_REQUEST: return "busyRepeatRequest";
     case UDS_NRC_CONDITIONS_NOT_CORRECT: return "conditionsNotCorrect";
+    case UDS_NRC_REQUEST_SEQUENCE_ERROR: return "requestSequenceError";
     case UDS_NRC_REQUEST_OUT_OF_RANGE: return "requestOutOfRange";
     case UDS_NRC_SECURITY_ACCESS_DENIED: return "securityAccessDenied";
+    case UDS_NRC_INVALID_KEY: return "invalidKey";
+    case UDS_NRC_EXCEEDED_NUMBER_OF_ATTEMPTS: return "exceededNumberOfAttempts";
+    case UDS_NRC_REQUIRED_TIME_DELAY_NOT_EXPIRED: return "requiredTimeDelayNotExpired";
     case UDS_NRC_RESPONSE_PENDING: return "requestCorrectlyReceived-ResponsePending";
     case UDS_NRC_SUBFUNCTION_NOT_SUPPORTED_IN_SESSION: return "subFunctionNotSupportedInActiveSession";
     case UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION: return "serviceNotSupportedInActiveSession";
