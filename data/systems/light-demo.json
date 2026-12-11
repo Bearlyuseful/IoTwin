@@ -27,6 +27,14 @@
       "description": "Real CAN controller (FDCAN1, internal loopback without transceiver), B1 = wall switch, LD4 = lamp"
     },
     {
+      "id": "sensor",
+      "kind": "virtual",
+      "label": "Ambient light sensor",
+      "program": "can_sensor",
+      "component": "generic.lux-sensor",
+      "description": "Simulated light sensor: sends SENSOR_DATA (0x202) cyclically; test bench commands via '@sensor lux|dusk|dawn|sensor fail|ok'"
+    },
+    {
       "id": "tester",
       "kind": "virtual",
       "label": "Diagnostic tester",
@@ -47,7 +55,7 @@
       "bitrate": 500000,
       "dbc": "../dbc/iotwin.dbc",
       "transport": "iotwin-bus tcp://127.0.0.1:8080",
-      "members": ["ecu", "visualizer", "tester", "gateway"]
+      "members": ["ecu", "visualizer", "sensor", "tester", "gateway"]
     }
   ],
   "links": [
@@ -62,6 +70,7 @@
   "messages": [
     { "name": "LAMP_CMD", "producers": ["ecu"], "consumers": ["visualizer", "gateway"] },
     { "name": "LAMP_STATUS", "producers": ["ecu"], "consumers": ["visualizer", "tester"] },
+    { "name": "SENSOR_DATA", "producers": ["sensor"], "consumers": ["ecu"] },
     { "name": "DIMMER_CMD", "producers": ["visualizer"], "consumers": ["ecu"] },
     { "name": "SWITCH_STATE", "producers": ["visualizer", "gateway"], "consumers": ["ecu"] },
     { "name": "DIAG_FUNCTIONAL_REQ", "protocol": "uds", "producers": ["tester"], "consumers": ["ecu", "gateway"] },

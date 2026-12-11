@@ -103,7 +103,7 @@
         "min": { "type": ["number", "null"] },
         "typ": { "type": ["number", "null"] },
         "max": { "type": ["number", "null"] },
-        "unit": { "type": "string", "enum": ["V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "%", "1", "A²s"] },
+        "unit": { "type": "string", "enum": ["V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "lx", "%", "1", "A²s"] },
         "source": { "type": "string", "description": "id of an entry in sources" },
         "verified": { "type": "boolean", "description": "false = to be confirmed or still to be filled in" },
         "note": { "type": "string" }
