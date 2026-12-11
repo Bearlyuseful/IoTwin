@@ -172,8 +172,9 @@ terminals, so "downstream of this RCD" works for any installation shape);
 a deterministic PRNG — **the same seed always produces the same faults**, so
 generated scenarios repeat exactly. CLI: `iotwin-sim faultgen <kind>|random [seed]`.
 
-The generator injects the fault; finding and fixing it (rule engine, the
-training flow) is the next step in the electrician-training product line.
+The generator injects the fault; the rule engine below is how a trainee (or
+an automated assessment) finds it — the guided training flow (isolation,
+measuring, fixing) is the next step in the electrician-training product line.
 
 The tests (`tests/test_elsim.cpp`, `tests/elsim/demo-flat.sim`) check exactly
 the lessons a trainee should learn, for example:
@@ -183,6 +184,32 @@ the lessons a trainee should learn, for example:
 - in a **TT** system an earth fault draws only about 7 A: the breaker holds,
   the housing is at a deadly touch voltage, only the RCD protects;
 - an interrupted neutral leaves the load dead but puts line potential on N.
+
+### Rule engine (`el_rules`)
+
+`libs/elsim/el_rules.h` checks an installation against wiring rules — the
+inspection side of the electrician-training product line. The table is data
+(`el_rules_table()`), every check emits structured results (`ElRuleResult`:
+id, verdict, target, value, message):
+
+| id | verdicts | what it checks |
+|---|---|---|
+| `protection-ratio` | fail | every breaker/fuse is rated at or below the ampacity of its downstream cable (conservative in-house table: 1.5 mm² → 13 A, 2.5 → 20, 4 → 25, …) |
+| `rcd-coverage` | warn | every socket circuit has an RCD upstream |
+| `pe-continuity` | fail | PE runs unbroken from the supply to every socket |
+| `n-continuity` | fail | N runs unbroken from the supply to every socket |
+| `cable-overheat` | fail | no cable above its insulation temperature limit (from the conductor-heating model) |
+| `protection-tripped` | warn | no breaker/RCD is tripped (after a step) |
+
+The rules and the fault generator are deliberately consistent: `wrong-breaker`
+puts a 16 A breaker on 1.5 mm² lighting cable, which `protection-ratio` then
+fails (1.5 mm² caps at 13 A — lighting-circuit practice). Static rules see
+wiring errors; dynamic faults (trip, residual current, heat) are found by
+stepping the model and re-running the rules. CLI: `iotwin-sim rules [rule_id]`.
+
+The tests (`tests/test_rules.cpp`, 10 cases) cover the healthy installation,
+each fault kind's expected rule, per-conductor breaks, the fail-message
+numbers, and the shipped `demo-flat.json`.
 
 ## iotwin-sim
 
@@ -196,6 +223,8 @@ iotwin-sim [--data DIR] [--script FILE] [installation.json]
 | `on/off <id>`, `reset <id>`, `test <rcd>` | operate switches, breakers, RCDs, appliances |
 | `level <dimmer> <percent>` | dimmer level |
 | `fault <a> <b> [ohm]`, `open/close <conn>`, `clear` | faults |
+| `faultgen <kind>\|random [seed]` | training fault (see `el_faultgen`) |
+| `rules [rule_id]` | run the installation checks (all, or one by id) |
 | `plug <load> <socket>`, `unplug <load>` | appliances |
 | `u`, `z`, `riso <a> <b>` | measurements |
 | `wait <ms>` | let time pass (every change already lets 200 ms pass) |

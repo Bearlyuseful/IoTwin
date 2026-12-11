@@ -5,6 +5,7 @@ add_library(iotwin_elsim STATIC
     el_install.c el_install.h
     el_session.c el_session.h el_atomic.h
     el_faultgen.c el_faultgen.h
+    el_rules.c el_rules.h
     el_sparse.c el_sparse.h
     el_generate.c el_generate.h
 )

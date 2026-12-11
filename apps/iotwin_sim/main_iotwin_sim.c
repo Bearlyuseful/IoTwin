@@ -15,6 +15,7 @@
 #include <string.h>
 
 #include "el_faultgen.h"
+#include "el_rules.h"
 #include "el_install.h"
 #include "elsim.h"
 
@@ -39,6 +40,7 @@ static void print_help(void) {
          "  fault <a> <b> [ohm]         impedance between two terminals (default 0 = short circuit)\n"
          "  faultgen <kind>|random [seed]  training fault: insulation short open-l open-n open-pe\n"
          "                                wrong-breaker swap-n-pe overload (random: 1-3 faults)\n"
+         "  rules [rule_id]                run the installation checks (all, or one by id)\n"
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
@@ -263,6 +265,14 @@ static bool handle(Sim* sim, char* line) {
     if (ok) {
       run(sim, SETTLE_S);
     }
+  } else if (strcmp(cmd, "rules") == 0 && (argc == 1 || argc == 2)) {
+    ElRuleResult results[64];
+    const size_t count = el_rules_run(m, argc == 2 ? argv[1] : NULL, results, 64);
+    for (size_t i = 0; i < count; i++) {
+      printf("  %-4s %-18s %-16s %s\n", el_rule_verdict_name(results[i].verdict), results[i].id,
+             results[i].target[0] != '\0' ? results[i].target : "-", results[i].message);
+    }
+    ok = argc == 2 || count > 0; /* unknown rule id: nothing ran */
   } else if ((strcmp(cmd, "open") == 0 || strcmp(cmd, "close") == 0) && argc == 2) {
     ok = el_model_set_connection_open(m, argv[1], cmd[0] == 'o');
     if (ok) {
