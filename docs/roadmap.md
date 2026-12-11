@@ -1,7 +1,7 @@
 # Roadmap
 
-Status: December 2026 - v0.5.0 released (sensors and automation, E2); v0.6.0
-unreleased (fan/motor E3, extended UDS diagnostics, bus reliability); steps
+Status: December 2026 - v0.6.0 released (fan/motor E3, extended UDS
+diagnostics, bus reliability incl. ISO 11898-1 bus-off/error frames); steps
 0-3 implemented and verified on a NUCLEO-G0B1RE
 
 This roadmap merges the two earlier plans - the MVP plan of October 2025 and the
@@ -51,8 +51,9 @@ Order of work:
 Housekeeping: clearer repository structure, release 0.2.0, Git LFS, branch cleanup (all done).
 Release 0.3.0 contains features A-E. Release 0.4.0 contains the electrical
 simulation core, its integration into the visualizer and the sparse solver.
-Release 0.5.0 contains sensors and automation (E2). Release 0.6.0 (unreleased)
-contains fan/motor (E3), extended UDS diagnostics and bus reliability fixes.
+Release 0.5.0 contains sensors and automation (E2). Release 0.6.0 contains
+fan/motor (E3), extended UDS diagnostics, bus reliability fixes and ISO
+11898-1 bus-off/error-frame handling.
 
 ## Product line (agreed November 2026)
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 - unreleased
+## 0.6.0 - 2026-12-11
 
 Fan and motor load (E3, part 1): the light ECU drives a second, inductive
 load with an inrush-current power model, a stall DTC and its own fuse.
