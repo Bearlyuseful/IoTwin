@@ -525,7 +525,8 @@ static int run_command(Client* client, int argc, char** argv) {
       printf("  (all zero: the level is already unlocked)\n");
       return 0;
     }
-    printf("\ncalculate the key, then: key %02lX <hex bytes>\n", (unsigned long)(level + 1u));
+    /* key takes the odd seed level and sends the even sub-function (level + 1) */
+    printf("\ncalculate the key, then: key %02lX <hex bytes>\n", (unsigned long)level);
     return 0;
   }
   if (strcmp(command, "key") == 0 && argc >= 3) {
@@ -537,13 +538,13 @@ static int run_command(Client* client, int argc, char** argv) {
       printf("usage: key <odd level> <hex key bytes>, e.g. key 01 A5 3C 09 2F\n");
       return 2;
     }
-    if (!parse_hex_bytes(argc - 2, &argv[2], &request[3], sizeof(request) - 3u, &key_length)) {
+    if (!parse_hex_bytes(argc - 2, &argv[2], &request[2], sizeof(request) - 2u, &key_length)) {
       printf("usage: key <odd level> <hex key bytes>\n");
       return 2;
     }
     request[0] = UDS_SID_SECURITY_ACCESS;
     request[1] = (uint8_t)(level + 1u); /* sendKey uses the even level after the seed */
-    if (request_positive(client, request, key_length + 3u) < 0) {
+    if (request_positive(client, request, key_length + 2u) < 0) {
       return 1;
     }
     printf("security level %lu unlocked\n", (unsigned long)level);
