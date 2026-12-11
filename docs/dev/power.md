@@ -60,6 +60,34 @@ The second output of the ECU drives a 12 V fan (`power_path_init_motor`):
 
 Console: `fan on|off`, `fault fan-stall on|off`, `fuse replace fan`.
 
+## Parameters from the component database (E3)
+
+`can_sim` loads the power model parameters at startup from the component
+database (`--components DIR`, default `data/components`) instead of using the
+built-in defaults of `libs/power`:
+
+| Part | Component id | File | Parameters |
+|------|--------------|------|------------|
+| lamp | `generic.lamp-12v-21w` | `appliances/` | `rated_power`, `rated_voltage`, `power_factor` |
+| lamp fuse | `generic.fuse-lamp-3a` | `protection/` | `rated_a`, `melting_i2t`, `cooling_i2t` |
+| smart switch | `generic.hs-switch-12v` | `switches/` | `current_limit_a`, `restart_time` |
+| fan motor | `generic.fan-12v` | `actuators/` | `winding_ohm`, `spin_up_time_s`, `running_current` (or `rated_power`/`rated_voltage`) |
+| fan fuse | `generic.fuse-fan-40a2s` | `protection/` | `melting_i2t` (plus optionally `rated_a`, `cooling_i2t`) |
+
+Details:
+
+- The component file is found by id: dots become dashes, the file is searched
+  directly under the directory and in its category subdirectories.
+- The fan back-EMF is not a database parameter: it follows from the running
+  current and the loop resistance (`U − I_running·(R_winding + R_supply + R_wire)`),
+  so changing `winding_ohm` or `running_current` keeps the model consistent.
+- A missing or invalid component keeps the built-in default and logs a warning;
+  the simulator never fails to start because of data.
+- Console `params` shows the active values and the component file of each part.
+- The unit test `test_component_params` verifies that the demo database
+  reproduces the built-in demo model exactly, so the scenario timings do not
+  change when the parameters come from the database.
+
 ## Faults and what the ECU sees
 
 Faults change the circuit. The ECU's monitors only use measured values
@@ -124,4 +152,5 @@ Verified on the NUCLEO: 100/50/25/10/0 % commanded gave the same values measured
 ## Scenarios
 
 `data/scenarios/light-demo/dimmer.scn` and `overload-fuse.scn` check brightness,
-current, overcurrent and fuse automatically (CTest `scenarios`).
+current, overcurrent and fuse automatically; `fan-stall.scn` checks the motor
+start, the stall DTC, the fan fuse and its replacement (CTest `scenarios`).

@@ -18,6 +18,7 @@
  * (see docs/dev/scenarios.md).
  */
 
+#include <dirent.h>
 #include <pthread.h>
 #include <signal.h>
 #include <stdatomic.h>
@@ -28,6 +29,7 @@
 #include "can_bus.h"
 #include "can_frame.h"
 #include "cli.h"
+#include "component_params.h"
 #include "cycle_timer.h"
 #include "light_ecu.h"
 #include "light_ecu_diag.h"
@@ -53,6 +55,7 @@ typedef struct {
   uint32_t stats_interval_s;
   bool interactive;
   const char* name;
+  const char* components_dir; /**< Component database for the power model parameters. */
   PalRtConfig rt;
 } SimOptions;
 
@@ -67,6 +70,12 @@ typedef struct {
   atomic_uint_fast64_t frames_sent;
   atomic_uint_fast64_t frames_received;
   const char* name; /* node name on the bus, target of test bench lines */
+  /* Power model parameters from the component database ("" = built-in defaults). */
+  char lamp_component[COMPONENT_PATH_MAX];
+  char lamp_fuse_component[COMPONENT_PATH_MAX];
+  char switch_component[COMPONENT_PATH_MAX];
+  char fan_component[COMPONENT_PATH_MAX];
+  char fan_fuse_component[COMPONENT_PATH_MAX];
 } SimShared;
 
 static volatile sig_atomic_t g_stop = 0;
@@ -96,6 +105,7 @@ static void print_console_help(void) {
          "  fuse replace fan     put in a new fan fuse\n"
          "  dtc                  show the trouble codes of the ECU\n"
          "  status               show the current state\n"
+         "  params               show the power model parameters and their component sources\n"
          "  help                 show this help\n"
          "  quit                 stop the simulator\n");
   fflush(stdout);
@@ -270,6 +280,28 @@ static void handle_command(SimShared* shared, char* line) {
            (faults & LIGHT_FAULT_LAMP_SHORT) ? "short " : "", (faults & LIGHT_FAULT_LAMP_OPEN) ? "open " : "",
            (faults & LIGHT_FAULT_SUPPLY_LOW) ? "supply " : "", (faults & LIGHT_FAULT_OVERLOAD) ? "overload " : "",
            (faults & LIGHT_FAULT_FAN_STALL) ? "fan-stall" : "");
+  } else if (strcmp(command, "params") == 0) {
+    pthread_mutex_lock(&shared->lock);
+    const PowerPath* lamp = &shared->diag.power;
+    const PowerPath* fan = &shared->diag.fan;
+    printf("power (lamp): supply %.2f V / %.3f Ohm | fuse %.1f A (melt %.0f A2s, cool %.0f A2s) | "
+           "switch %.1f A limit, %u ms restart | load %.1f W / %.1f V (pf %.2f) | wire %.3f Ohm\n",
+           lamp->supply.open_circuit_v, lamp->supply.internal_ohm, lamp->fuse.rated_a, lamp->fuse.melting_i2t,
+           lamp->fuse.cooling_i2t, lamp->output.current_limit_a, lamp->output.restart_ms, lamp->load.rated_power_w,
+           lamp->load.rated_voltage_v, lamp->load.power_factor, lamp->wire_ohm);
+    printf("power (fan):  supply %.2f V / %.3f Ohm | fuse %.1f A (melt %.0f A2s) | "
+           "switch %.1f A limit, %u ms restart | motor %.2f Ohm, back-EMF %.2f V, spin-up %.2f s | wire %.3f Ohm\n",
+           fan->supply.open_circuit_v, fan->supply.internal_ohm, fan->fuse.rated_a, fan->fuse.melting_i2t,
+           fan->output.current_limit_a, fan->output.restart_ms, fan->motor.winding_ohm, fan->motor.back_emf_v,
+           fan->motor.mech_time_s, fan->wire_ohm);
+    printf("components:   lamp=%s\n", shared->lamp_component[0] ? shared->lamp_component : "(built-in defaults)");
+    printf("              lamp fuse=%s\n",
+           shared->lamp_fuse_component[0] ? shared->lamp_fuse_component : "(built-in defaults)");
+    printf("              switch=%s\n", shared->switch_component[0] ? shared->switch_component : "(built-in defaults)");
+    printf("              fan=%s\n", shared->fan_component[0] ? shared->fan_component : "(built-in defaults)");
+    printf("              fan fuse=%s\n",
+           shared->fan_fuse_component[0] ? shared->fan_fuse_component : "(built-in defaults)");
+    pthread_mutex_unlock(&shared->lock);
   } else if (strcmp(command, "status") == 0) {
     pthread_mutex_lock(&shared->lock);
     bool lamp = shared->ecu.lamp_on;
@@ -376,6 +408,46 @@ static bool send_frame(net_socket_t socket, SimShared* shared, const CanFrame* f
 /* Main                                                                       */
 /* ------------------------------------------------------------------------- */
 
+/* Loads one component's parameters into a PowerPath; keeps the built-in
+ * defaults when the component is missing or invalid. */
+static void load_component(const char* dir, const char* id, const char* what,
+                           bool (*apply)(const char*, PowerPath*, char*, size_t), PowerPath* path,
+                           char* dest, size_t dest_size) {
+  char file[COMPONENT_PATH_MAX];
+  char err[256];
+  if (!component_params_find_file(dir, id, file, sizeof(file), err, sizeof(err))) {
+    log_warn("%s parameters: %s (using built-in defaults)", what, err);
+    return;
+  }
+  if (!apply(file, path, err, sizeof(err))) {
+    log_warn("%s parameters not applied: %s (using built-in defaults)", what, err);
+    return;
+  }
+  snprintf(dest, dest_size, "%s", file);
+  log_info("%s parameters from %s", what, file);
+}
+
+/* Power model parameters of both outputs from the component database (E3). */
+static void load_power_components(SimShared* shared, const char* dir) {
+  DIR* probe = opendir(dir);
+  if (probe == NULL) {
+    log_warn("component directory '%s' not found, power model uses built-in defaults", dir);
+    return;
+  }
+  closedir(probe);
+
+  load_component(dir, IOTWIN_COMPONENT_LAMP, "lamp", component_params_apply_lamp, &shared->diag.power,
+                 shared->lamp_component, sizeof(shared->lamp_component));
+  load_component(dir, IOTWIN_COMPONENT_LAMP_FUSE, "lamp fuse", component_params_apply_fuse,
+                 &shared->diag.power, shared->lamp_fuse_component, sizeof(shared->lamp_fuse_component));
+  load_component(dir, IOTWIN_COMPONENT_SWITCH, "smart switch", component_params_apply_switch,
+                 &shared->diag.power, shared->switch_component, sizeof(shared->switch_component));
+  load_component(dir, IOTWIN_COMPONENT_FAN, "fan motor", component_params_apply_fan, &shared->diag.fan,
+                 shared->fan_component, sizeof(shared->fan_component));
+  load_component(dir, IOTWIN_COMPONENT_FAN_FUSE, "fan fuse", component_params_apply_fuse, &shared->diag.fan,
+                 shared->fan_fuse_component, sizeof(shared->fan_fuse_component));
+}
+
 static void print_usage(const char* program) {
   printf("Usage: %s [options]\n\n"
          "Simulated light control ECU. Connects to iotwin-bus, sends LAMP_CMD (0x100)\n"
@@ -390,6 +462,8 @@ static void print_usage(const char* program) {
          "  --stats N             log loop timing statistics every N seconds\n"
          "  --no-console          do not read commands from stdin\n"
          "  --name NAME           node name on the bus for test bench commands (default ecu)\n"
+         "  --components DIR      component database for the power model parameters\n"
+         "                        (default data/components; falls back to built-in defaults)\n"
          "%s"
          "  --help                show this help\n",
          program, LIGHT_ECU_DEFAULT_CYCLE_MS, cli_common_usage());
@@ -404,6 +478,7 @@ static int parse_options(int argc, char** argv, SimOptions* options) {
   options->stats_interval_s = 0;
   options->interactive = true;
   options->name = "ecu";
+  options->components_dir = "data/components";
   pal_rt_default_config(&options->rt);
 
   for (int i = 1; i < argc; i++) {
@@ -445,6 +520,10 @@ static int parse_options(int argc, char** argv, SimOptions* options) {
     } else if (strcmp(option, "--name") == 0 && value_text && value_text[0] != '\0' &&
                strchr(value_text, ' ') == NULL) {
       options->name = value_text;
+      i++;
+    } else if (strcmp(option, "--components") == 0 && value_text && value_text[0] != '\0' &&
+               strchr(value_text, ' ') == NULL) {
+      options->components_dir = value_text;
       i++;
     } else {
       fprintf(stderr, "Unknown or incomplete option '%s' (see --help)\n", option);
@@ -493,6 +572,12 @@ int main(int argc, char** argv) {
   light_ecu_diag_init(&shared.diag, &shared.ecu, queue_diag_frame, &shared.diag_queue, IOTWIN_VERSION);
   atomic_init(&shared.connected, false);
   atomic_init(&shared.frames_sent, 0);
+  shared.lamp_component[0] = '\0';
+  shared.lamp_fuse_component[0] = '\0';
+  shared.switch_component[0] = '\0';
+  shared.fan_component[0] = '\0';
+  shared.fan_fuse_component[0] = '\0';
+  load_power_components(&shared, options.components_dir);
   atomic_init(&shared.frames_received, 0);
   shared.name = options.name;
 

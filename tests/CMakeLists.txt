@@ -28,6 +28,7 @@ add_executable(iotwin_tests
     test_light_ecu_diag.cpp
     test_sensor_sim.cpp
     test_power_path.cpp
+    test_component_params.cpp
     test_json.cpp
     test_elsim.cpp
     test_elsim_session.cpp
@@ -44,6 +45,7 @@ add_executable(iotwin_tests
 target_link_libraries(iotwin_tests PRIVATE
     iotwin_bus_server
     iotwin_light_ecu
+    iotwin_component_params
     iotwin_sensor_sim
     iotwin_scenario
     iotwin_json

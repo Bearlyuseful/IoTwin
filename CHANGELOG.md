@@ -28,6 +28,14 @@ load with an inrush-current power model, a stall DTC and its own fuse.
   blow -> B1006-13 -> fuse replacement -> clean restart -> DTC memory clear.
 - Fix: `can_sim` console command `fuse replace fan` parsed the wrong token
   and replaced the lamp fuse instead (scenario test caught it).
+- Power model parameters from the component database: `can_sim --components`
+  (default `data/components`) loads lamp, both fuses, the smart switch and the
+  fan motor; the fan back-EMF is derived from the running current. Missing or
+  invalid components fall back to the built-in defaults with a warning.
+  New components: `generic.lamp-12v-21w`, `generic.fuse-lamp-3a`,
+  `generic.hs-switch-12v`. Console command `params` shows the active values.
+  Tests: 8 cases in `test_component_params` including a round trip that
+  verifies the demo database reproduces the built-in model.
 
 ### Compatibility
 - DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and
