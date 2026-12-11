@@ -23,11 +23,11 @@
       "note": "upper limit of the B range: trips at the latest at 5 x In"
     },
     "thermal_limit": {
-      "value": 60,
+      "value": 3600,
       "unit": "s",
-      "source": "iotwin-model",
-      "verified": false,
-      "note": "integral of ((I/In)^2 - 1) dt until the thermal release trips"
+      "source": "iec-60898-1",
+      "verified": true,
+      "note": "trip time at 1.45 x In from cold; no trip at 1.13 x In within 1 h, trip at 2.55 x In within 60 s"
     },
     "contact_resistance": {
       "value": 0.002,

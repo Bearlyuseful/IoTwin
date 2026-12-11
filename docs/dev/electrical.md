@@ -68,8 +68,9 @@ Parameters are taken from the type defaults, then from the referenced
 component in `data/components` (e.g. `generic.mcb-b16`), then from the device
 entry itself. Connections without a cable are short internal links (1 mΩ);
 with a cable their resistance is `0.0178 Ω·mm²/m × length / cross-section`
-(copper, 20 °C). `tools/validate_data.py` checks types, terminals, cables,
-components and sockets (CTest `data_validation`).
+(copper, 20 °C) and rises with the conductor temperature (see
+[Conductor heating](#conductor-heating)). `tools/validate_data.py` checks
+types, terminals, cables, components and sockets (CTest `data_validation`).
 
 ## Physics
 
@@ -114,9 +115,30 @@ again in the same step (cascades, e.g. RCD and breaker together).
 
 | Device | Model |
 |--------|-------|
-| Circuit breaker | **magnetic:** trips at once at `magnetic_trip_multiple` × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); **thermal:** integrates `((I/In)² − 1) dt` above In, trips at `thermal_limit` (60 s: about 45 s at 1.5 × In), cools down below In |
-| Fuse | integrates `(I² − In²) dt`, blows at `melting_i2t`; must be replaced (`reset`) |
+| Circuit breaker | **magnetic:** trips at once at `magnetic_trip_multiple` × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); **thermal:** an IEC 60898-1 time–current curve, `heat += (I/In)^8.5 · dt / k` normalised so that 1 = trip: 1.13 × In holds for ≥ 1 h, 1.45 × In trips within 1 h, 2.55 × In within 60 s; `thermal_limit` is the reference time in seconds (60 s), cooling below In with τ = 120 s |
+| Fuse | integrates `(I² − In²) dt`, blows at `melting_i2t`; must be replaced (`reset`) (a gG band is still to come) |
 | RCD | trips when `|I_L + I_N| ≥ 0.8 × IΔn` (IEC 61008-1: between 0.5 and 1.0 × IΔn); test button draws about 2 × IΔn |
+
+## Conductor heating
+
+Every cable is one thermal mass (copper: 8960 kg/m³, 385 J/(kg·K)). Its
+losses are the sum of `I²·R(T)` over all its conductors (L, N, PE carry the
+same current in a single-phase loop), it cools to ambient with 0.12 W/(m·K)
+per metre of cable — so the steady-state temperature rise is independent of
+the length, as in the real world.
+
+- The conductor resistance follows the temperature, `R(T) = R20 · (1 +
+  0.00393 · (T − 20 °C))`; a hot cable raises the loop impedance and lowers
+  the current (feedback into the solver). Values are written back only when
+  the temperature moved by ≥ 0.01 K, so a warm-but-stable installation keeps
+  its sparse factorization.
+- Above 70 °C (PVC) the cable reports a `cable overheating` event (reset
+  below 65 °C); `iotwin-sim` marks it, and the snapshot carries
+  `connection_temp_c` per connection so a visualizer can colour the
+  conductors.
+- This is training physics, not IEC 60364-4-434 sizing: a cable that is
+  undersized for its load overheats visibly instead of being rejected at
+  planning time.
 
 ## Faults and measurements
 
@@ -220,7 +242,10 @@ come back as events ("command rejected: ...").
 
 ## Limits and next steps
 
-- Simplified trip curves (no real I²t bands) and no conductor heating.
+- Fuses still use a plain I²t integral (no gG I²t bands); breaker curves are
+  the IEC 60898-1 cold/hot boundary simplified to one curve.
+- Cable cooling is a single ambient value; no bundling/insulation derating
+  (IEC 60364-5-52 reference methods).
 - The motor is a static impedance: no slip, start-up behaviour or mechanical
   load (the inrush-current power model in `libs/power` covers that for the
   ECU side separately).

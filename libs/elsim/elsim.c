@@ -10,7 +10,12 @@
 #define RCD_TRIP_FRACTION 0.8   /* trips between 0.5 and 1.0 x I delta n, here at 0.8 */
 #define RCD_TEST_MULTIPLE 2.0   /* test button draws about twice I delta n */
 #define PLUG_CONTACT_OHM 0.005
-#define BREAKER_COOLING 1.0     /* normalised heat units per second below In */
+#define BREAKER_TRIP_EXPONENT 8.5    /* inverse-time exponent: t_trip = k / (I/In)^p */
+#define BREAKER_TRIP_CALIBRATION 1.45 /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */
+#define BREAKER_COOLING_TAU_S 120.0   /* cooling time constant of the thermal release below In */
+#define COPPER_DENSITY_KG_M3 8960.0
+#define COPPER_SPECIFIC_HEAT_J_KG_K 385.0
+#define RESISTANCE_UPDATE_STEP_C 0.01 /* temperature change that refreshes the resistance */
 #define MAX_TRIP_ITERATIONS 8
 #define DIMMER_OFF_LEVEL 0.001  /* below: open */
 #define DIMMER_FULL_LEVEL 0.999 /* above: fully on, contact only */
@@ -146,7 +151,7 @@ static void set_defaults(ElDevice* d) {
     case EL_BREAKER:
       d->rated_current_a = 16.0;
       d->magnetic_multiple = 5.0; /* characteristic B: 3..5 In */
-      d->thermal_limit = 60.0;
+      d->thermal_limit = 3600.0;  /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */
       d->contact_ohm = 0.002;
       break;
     case EL_FUSE:
@@ -218,6 +223,10 @@ int el_model_add_cable(ElModel* model, const char* id, const char* type, double 
   copy_id(c->type, sizeof(c->type), type);
   c->cross_section_mm2 = cross_section_mm2;
   c->length_m = length_m;
+  c->temperature_c = EL_AMBIENT_C;
+  c->overheated = false;
+  c->resistance_at_c = EL_AMBIENT_C;
+  c->resistance_dirty = true;
   return (int)model->cable_count - 1;
 }
 
@@ -640,12 +649,84 @@ static void update_heat(ElModel* model, double dt) {
       continue;
     }
     if (d->type == EL_BREAKER) {
+      /* IEC 60898-1 inverse-time curve: from cold the breaker trips at this
+       * current after t = k / (I/In)^p, with k calibrated so that 1.45 x In
+       * takes thermal_limit seconds (1 h). Consequences: no trip at
+       * 1.13 x In within 1 h, trip at 2.55 x In within 60 s. */
       const double ratio = d->current_a / d->rated_current_a;
-      d->heat = ratio > 1.0 ? d->heat + (ratio * ratio - 1.0) * dt : fmax(0.0, d->heat - BREAKER_COOLING * dt);
+      if (ratio > 1.0 && d->thermal_limit > 0.0) {
+        const double k = d->thermal_limit * pow(BREAKER_TRIP_CALIBRATION, BREAKER_TRIP_EXPONENT);
+        d->heat += dt * pow(ratio, BREAKER_TRIP_EXPONENT) / k;
+      } else {
+        d->heat = fmax(0.0, d->heat - d->heat / BREAKER_COOLING_TAU_S * dt);
+      }
     } else if (d->type == EL_FUSE) {
       const double excess = d->current_a * d->current_a - d->rated_current_a * d->rated_current_a;
       d->heat = excess > 0.0 ? d->heat + excess * dt
                              : fmax(0.0, d->heat - 0.1 * d->rated_current_a * d->rated_current_a * dt);
+    }
+  }
+}
+
+/*
+ * Conductor heating: every cable is one thermal mass. The losses are the sum
+ * of I^2 R over all connections that use the cable (carrying current), the
+ * cooling is proportional to (T - ambient) and the cable length. Copper's
+ * resistance rises with temperature, so a hot cable raises the loop
+ * impedance and lowers the current of constant-impedance loads. Above the
+ * insulation limit an event is reported (with hysteresis). Called once per
+ * step with the currents of the solution before any trip.
+ */
+static void update_cable_temperatures(ElModel* model, double dt) {
+  for (size_t i = 0; i < model->cable_count; i++) {
+    ElCable* c = &model->cables[i];
+    if (c->length_m <= 0.0) {
+      continue; /* nothing to heat */
+    }
+    double loss_w = 0.0;
+    for (size_t k = 0; k < model->connection_count; k++) {
+      const ElConnection* con = &model->connections[k];
+      if (con->cable == (int)i && !con->open) {
+        loss_w += con->current_a * con->current_a * con->resistance_ohm;
+      }
+    }
+    const double heat_capacity_j_per_k =
+        COPPER_DENSITY_KG_M3 * COPPER_SPECIFIC_HEAT_J_KG_K * c->cross_section_mm2 * c->length_m * 1e-6;
+    c->temperature_c +=
+        dt * (loss_w - EL_CABLE_COOLING_W_PER_M * c->length_m * (c->temperature_c - EL_AMBIENT_C)) /
+        heat_capacity_j_per_k;
+    if (c->temperature_c < EL_AMBIENT_C && loss_w == 0.0) {
+      c->temperature_c = EL_AMBIENT_C;
+    }
+    if (fabs(c->temperature_c - c->resistance_at_c) >= RESISTANCE_UPDATE_STEP_C) {
+      c->resistance_at_c = c->temperature_c;
+      c->resistance_dirty = true;
+    }
+    if (!c->overheated && c->temperature_c >= EL_INSULATION_MAX_C) {
+      c->overheated = true;
+      push_event(model, "cable overheating: '%s' at %.0f C (insulation limit %.0f C)", c->id, c->temperature_c,
+                 EL_INSULATION_MAX_C);
+    } else if (c->overheated && c->temperature_c < EL_INSULATION_RESET_C) {
+      c->overheated = false;
+    }
+  }
+  /* The resistance follows the temperature: R(T) = R(20 C) * (1 + alpha * (T - 20)).
+   * Only cables whose temperature moved by RESISTANCE_UPDATE_STEP_C are written
+   * back, so a warm-but-stable installation keeps its factorization. All
+   * connections of a cable share its temperature (L, N and PE of one cable). */
+  for (size_t i = 0; i < model->cable_count; i++) {
+    ElCable* c = &model->cables[i];
+    if (!c->resistance_dirty) {
+      continue;
+    }
+    c->resistance_dirty = false;
+    const double r20 = EL_COPPER_RESISTIVITY * c->length_m / c->cross_section_mm2;
+    const double r_t = r20 * (1.0 + EL_COPPER_ALPHA * (c->temperature_c - EL_AMBIENT_C));
+    for (size_t k = 0; k < model->connection_count; k++) {
+      ElConnection* con = &model->connections[k];
+      if (con->cable >= 0 && con->cable == (int)i) {
+        con->resistance_ohm = r_t;
+      }
     }
   }
 }
@@ -663,7 +744,7 @@ static bool check_protection(ElModel* model) {
       if (ratio >= d->magnetic_multiple) {
         d->tripped = true;
         push_event(model, "%s tripped (short circuit, %.0f A = %.1f x In)", d->id, d->current_a, ratio);
-      } else if (d->heat >= d->thermal_limit) {
+      } else if (d->heat >= 1.0) { /* the thermal state is normalised: 1 = trip */
         d->tripped = true;
         push_event(model, "%s tripped (overload, %.1f A = %.2f x In)", d->id, d->current_a, ratio);
       }
@@ -727,6 +808,7 @@ bool el_model_step(ElModel* model, double dt_s) {
     read_results(model);
     if (iteration == 0) {
       update_heat(model, dt_s);
+      update_cable_temperatures(model, dt_s);
     }
     if (!check_protection(model)) {
       break;
