@@ -21,6 +21,19 @@ struct FSchematicNodeActivity
 	int32 FrameCount = 0;
 };
 
+/** Last decoded SENSOR_DATA values (ambient light), shared by HUD and schematic view. */
+struct FSchematicSensorState
+{
+	/** true once at least one SENSOR_DATA frame with a valid payload has been seen. */
+	bool bValid = false;
+	/** Ambient light in lux (AmbientLux signal, 1 lx per bit). */
+	double Lux = 0.0;
+	/** SensorOk signal: false while the sensor reports a fault. */
+	bool bOk = false;
+	/** FPlatformTime of the last SENSOR_DATA frame. */
+	double LastSeen = -1.0;
+};
+
 /** One line of the message log in the schematic view. */
 struct FSchematicLogEntry
 {
@@ -89,6 +102,9 @@ public:
 	/** Node that most likely produced a message ("" if unknown). */
 	FString GuessProducer(const FString& MessageName, bool bSentByThisNode) const;
 
+	/** Last SENSOR_DATA values for the HUD; bValid is false until the first sensor frame. */
+	const FSchematicSensorState& GetSensorState() const { return SensorState; }
+
 	/** Nodes that consume a message; all other bus members if the system does not say. */
 	TArray<FString> GetConsumers(const FString& MessageName, const FString& Producer) const;
 
@@ -134,6 +150,7 @@ private:
 	bool bSchematicVisible = false;
 
 	TMap<FString, FSchematicNodeActivity> Activity;
+	FSchematicSensorState SensorState;
 	TArray<FSchematicLogEntry> Log;
 	TArray<FSchematicPulse> Pulses;
 	int32 TotalFrames = 0;

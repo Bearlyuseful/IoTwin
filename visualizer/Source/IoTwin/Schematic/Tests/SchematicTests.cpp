@@ -205,6 +205,20 @@ bool FIoTwinSchematicRepositoryDataTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("log is bounded"), Schematic->GetLog().Num(), UIoTwinSchematicSubsystem::MaxLogEntries);
 	TestTrue(TEXT("pulses are bounded"), Schematic->GetPulses().Num() <= UIoTwinSchematicSubsystem::MaxPulses);
+
+	// Sensor node comes from the system description; SENSOR_DATA is decoded and shown on the HUD.
+	TestNotNull(TEXT("sensor node"), Schematic->GetSystem().FindNode(TEXT("sensor")));
+	TestEqual(TEXT("SENSOR_DATA decode"), Schematic->Describe(FCanFrame::MakeData(0x202, {0xF4, 0x01, 0x01})),
+		FString(TEXT("SENSOR_DATA AmbientLux=500 lx SensorOk=1 (Ok)")));
+	TestEqual(TEXT("sensor producer"), Schematic->GuessProducer(TEXT("SENSOR_DATA"), false), FString(TEXT("sensor")));
+	TestFalse(TEXT("no sensor state yet"), Schematic->GetSensorState().bValid);
+	Schematic->RecordFrame(FCanFrame::MakeData(0x202, {0xF4, 0x01, 0x01}), false, 200.0);
+	const FSchematicSensorState& Sensor = Schematic->GetSensorState();
+	TestTrue(TEXT("sensor state"), Sensor.bValid && Sensor.Lux == 500.0 && Sensor.bOk && Sensor.LastSeen == 200.0);
+	TestEqual(TEXT("sensor activity"), Schematic->FindActivity(TEXT("sensor"))->LastMessage,
+		FString(TEXT("SENSOR_DATA AmbientLux=500 lx SensorOk=1 (Ok)")));
+	Schematic->RecordFrame(FCanFrame::MakeData(0x202, {0x3C, 0x00, 0x00}), false, 201.0);
+	TestTrue(TEXT("sensor faulty"), Schematic->GetSensorState().Lux == 60.0 && !Schematic->GetSensorState().bOk);
 	return true;
 }
 
