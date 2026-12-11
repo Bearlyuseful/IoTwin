@@ -8,7 +8,7 @@
 #define MAX_PERIOD_MS 60000u
 #define MIN_PERIOD_MS 50u
 
-enum { DTC_SHORT, DTC_OPEN, DTC_OVERCURRENT, DTC_SUPPLY, DTC_FUSE };
+enum { DTC_SHORT, DTC_OPEN, DTC_OVERCURRENT, DTC_SUPPLY, DTC_FUSE, DTC_SENSOR };
 
 static uint32_t round_milli(double value) {
   return value <= 0.0 ? 0u : (uint32_t)(value * 1000.0 + 0.5);
@@ -129,6 +129,7 @@ void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* c
   uds_dtc_init(&diag->dtcs[DTC_OVERCURRENT], LIGHT_ECU_DTC_OVERCURRENT);
   uds_dtc_init(&diag->dtcs[DTC_SUPPLY], LIGHT_ECU_DTC_SUPPLY_LOW);
   uds_dtc_init(&diag->dtcs[DTC_FUSE], LIGHT_ECU_DTC_FUSE_BLOWN);
+  uds_dtc_init(&diag->dtcs[DTC_SENSOR], LIGHT_ECU_DTC_SENSOR_SIGNAL);
   power_path_init(&diag->power);
   diag->reading.supply_v = diag->power.supply.open_circuit_v;
 
@@ -194,6 +195,10 @@ static void run_monitors(LightEcuDiag* diag, uint32_t dt_ms) {
     uds_dtc_report(&diag->dtcs[DTC_FUSE], r->fuse_blown);
   }
   uds_dtc_report(&diag->dtcs[DTC_SUPPLY], r->supply_v < LIGHT_ECU_SUPPLY_THRESHOLD_V);
+
+  /* Sensor supervision: only relevant while the automatic mode consumes the
+   * sensor (otherwise no SENSOR_DATA is expected on the bus). */
+  uds_dtc_report(&diag->dtcs[DTC_SENSOR], diag->ecu->auto_mode && !diag->ecu->sensor_ok);
 }
 
 void light_ecu_diag_step(LightEcuDiag* diag, uint64_t now_ms) {

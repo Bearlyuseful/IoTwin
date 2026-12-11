@@ -106,6 +106,7 @@ static const DtcInfo kDtcs[] = {
     {0x900111, "lamp output short to ground"},
     {0x900113, "lamp output open circuit"},
     {0x900216, "supply voltage low"},
+    {0x900411, "ambient light sensor signal invalid"},
     {0xC07388, "CAN bus off"},
 };
 

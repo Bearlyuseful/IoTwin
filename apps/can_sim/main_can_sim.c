@@ -85,6 +85,9 @@ static void print_console_help(void) {
          "  lamp on|off|toggle   set the lamp command\n"
          "  blink <ms>|off       let the ECU blink the lamp\n"
          "  dim <0..100>         brightness in percent (PWM of the output)\n"
+         "  mode auto|manual     light control: follow the sensor or manual only\n"
+         "  sensor <0..65535>    inject a valid SENSOR_DATA frame (ambient light in lx)\n"
+         "  sensor fail          inject a SENSOR_DATA frame with SensorOk = 0\n"
          "  send <frame>         put any frame on the bus, e.g. send 123#DEADBEEF\n"
          "  fault <f> on|off     inject a fault: short | open | supply | overload (fault clear: all off)\n"
          "  fuse replace         put in a new lamp fuse after it blew\n"
@@ -162,6 +165,38 @@ static void handle_command(SimShared* shared, char* line) {
       light_ecu_set_level(&shared->ecu, (uint32_t)level);
       pthread_mutex_unlock(&shared->lock);
     }
+  } else if (strcmp(command, "mode") == 0 && argument != NULL) {
+    pthread_mutex_lock(&shared->lock);
+    if (strcmp(argument, "auto") == 0) {
+      light_ecu_set_auto_mode(&shared->ecu, true);
+      printf("light control: automatic (hysteresis %u/%u lx)\n", (unsigned)LIGHT_ECU_LUX_TURN_ON,
+             (unsigned)LIGHT_ECU_LUX_TURN_OFF);
+    } else if (strcmp(argument, "manual") == 0) {
+      light_ecu_set_auto_mode(&shared->ecu, false);
+      printf("light control: manual\n");
+    } else {
+      printf("usage: mode auto|manual\n");
+    }
+    pthread_mutex_unlock(&shared->lock);
+  } else if (strcmp(command, "sensor") == 0 && argument != NULL) {
+    CanFrame frame;
+    uint8_t payload[3] = {0, 0, 0x01u};
+    if (strcmp(argument, "fail") == 0) {
+      payload[2] = 0x00u; /* SensorOk = 0: faulty sensor */
+    } else {
+      long lux = 0;
+      if (!cli_parse_long(argument, 0, 65535, &lux)) {
+        printf("usage: sensor <0..65535 lx>|fail\n");
+        fflush(stdout);
+        return;
+      }
+      payload[0] = (uint8_t)(lux & 0xFFu);
+      payload[1] = (uint8_t)((lux >> 8) & 0xFFu);
+    }
+    pthread_mutex_lock(&shared->lock);
+    can_frame_set(&frame, LIGHT_ECU_ID_SENSOR_DATA, false, payload, sizeof(payload));
+    light_ecu_on_frame(&shared->ecu, &frame);
+    pthread_mutex_unlock(&shared->lock);
   } else if (strcmp(command, "fuse") == 0 && argument != NULL && strcmp(argument, "replace") == 0) {
     pthread_mutex_lock(&shared->lock);
     light_ecu_diag_replace_fuse(&shared->diag);
@@ -524,6 +559,13 @@ int main(int argc, char** argv) {
       } else if (light_ecu_on_frame(&shared.ecu, &frame)) {
         if (frame.id == LIGHT_ECU_ID_DIMMER_CMD) {
           log_info("RX %-12s dimmer -> %u %%", text, (unsigned)shared.ecu.level);
+        } else if (frame.id == LIGHT_ECU_ID_SENSOR_DATA) {
+          if (frame.dlc >= 3 && (frame.data[2] & 1u)) {
+            const unsigned value = (unsigned)frame.data[0] | ((unsigned)frame.data[1] << 8);
+            log_info("RX %-12s ambient -> %u lx", text, value);
+          } else {
+            log_warn("RX %-12s sensor faulty", text);
+          }
         } else {
           log_info("RX %-12s switch -> %s", text, (frame.data[0] & 1u) ? "ON" : "OFF");
         }

@@ -45,7 +45,8 @@ extern "C" {
 #define LIGHT_ECU_DTC_OVERCURRENT 0x900119u  /**< B1001-19 lamp current above threshold */
 #define LIGHT_ECU_DTC_SUPPLY_LOW 0x900216u   /**< B1002-16 supply voltage below threshold */
 #define LIGHT_ECU_DTC_FUSE_BLOWN 0x900313u   /**< B1003-13 lamp fuse blown (circuit open) */
-#define LIGHT_ECU_DTC_COUNT 5u
+#define LIGHT_ECU_DTC_SENSOR_SIGNAL 0x900411u /**< B1004-11 ambient light sensor signal invalid */
+#define LIGHT_ECU_DTC_COUNT 6u
 /**@}*/
 
 /** @name Data identifiers (besides F186, F187, F189, F18C, F190) */
