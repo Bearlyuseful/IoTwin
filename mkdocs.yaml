@@ -45,6 +45,7 @@ nav:
       - Diagnostics (UDS): dev/diagnostics.md
       - Scenarios and Faults: dev/scenarios.md
       - Power and Dimming: dev/power.md
+      - Sensors and Automation: dev/sensors.md
       - Origin Coloring: dev/origin-coloring.md
       - Electrical Simulation: dev/electrical.md
       - Performance: dev/performance.md

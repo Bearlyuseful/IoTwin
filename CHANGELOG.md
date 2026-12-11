@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.5.0 - 2026-12-11
+
+Sensors and automation (feature E2): a simulated ambient light sensor feeds
+the light ECU, which switches and dims the lamp automatically; plus a bus
+fix, a bus stress tool and the origin-colored visualizer parts.
+
+### Compatibility
+- `SWITCH_STATE` (0x200) grew a third byte with the origin of the command
+  (0x01 NUCLEO, 0x02 visualizer); senders that only send byte 0 still work
+  (receivers treat a missing byte as no origin). `LAMP_CMD` unchanged.
+- New message `SENSOR_DATA` (0x202, 3 bytes): `AmbientLux` (0..65535 lx,
+  1 lx/bit) + `SensorOk`. DBC version 0.3 -> 0.4.
+- The visualizer HUD shows an "Ambient" line while a sensor is on the bus.
+
+### Sensors and automation (E2)
+- `apps/can_sensor`: bus node that sends `SENSOR_DATA` cyclically (300 ms);
+  test-bench commands `lux`, `dusk`/`dawn` (ramps), `sensor fail|ok`,
+  `status`; `@*` broadcasts supported. Catch2 tests for ramp and frames.
+- Light ECU automatic mode (`apps/can_sim`): lamp on below 30 lx, off above
+  50 lx (hysteresis), brightness `100 - lux` clamped to 20 % at 80 lx;
+  `DIMMER_CMD`/`SWITCH_STATE` override the automatic mode (`@ecu mode auto`
+  re-enables); missing/malformed sensor frames or a 5 s timeout disable it
+  and set DTC `B1004-11` via the existing UDS path. Covered by Catch2
+  (hysteresis edges, timeout, override).
+- Data: component `generic.lux-sensor` (category `sensor`), light-demo
+  system with node `sensor` and `SENSOR_DATA` wiring, new `lx` unit in
+  `tools/validate_data.py` and the component schema.
+- Scenarios: `dusk-auto.scn` (hysteresis edges, dimming curve) and
+  `sensor-fail.scn` (DTC set/clear, recovery broadcast, timeout path); the
+  CTest scenario suite now runs 11 scenarios.
+
+### Bus and visualizer
+- Fix: `bus_server` drains the accept queue, so late-joining nodes never
+  miss frames anymore (before, the first frame of a new client was dropped).
+- New `apps/bus_stress`: N clients at R Hz with per-frame latency
+  p50/p90/p99 and `!status` cross-check (CTest `bus_stress_smoke`).
+- Visualizer: `CanByteSignalComponent` transmits only its own byte of an
+  existing frame (fixes the overwritten switch byte on 0x200); origin-based
+  lamp coloring (NUCLEO vs. visualizer); scene-scale and fps benchmark hooks
+  (`-IoTwinSceneScale`, `IoTwinStats`, `-IoTwinQuitAfter`); live lux in the
+  3D HUD and DBC decoding of sensor frames in the schematic view.
+
+### Documentation
+- New `docs/dev/sensors.md` (nav: "Sensors and Automation"),
+  `docs/dev/performance.md` (bus saturation at ~16k frames/s is the dominant
+  bottleneck, ranked solutions; elsim scales linearly; visualizer keeps
+  >100 fps at 825 actors) and `docs/dev/origin-coloring.md`.
+- `docs/roadmap.md` feature E extended (sensors done, open: fan/motor);
+  `PLAN.md` E2 checked off.
+
 ## 0.4.0 - 2026-11-14
 
 The electrical simulation of the installation: a core shared by the three

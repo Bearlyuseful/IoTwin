@@ -1,7 +1,9 @@
 # Plan für den nächsten Schritt: E2 – Sensoren und Automation
 
-Status: in Arbeit — Schritte 0–4 und 6 erledigt (2026-12-11),
-offen: Schritt 5 (Visualizer) und Schritt 7 (Doku).
+Status: erledigt (2026-12-11) — alle Schritte 0–7 abgeschlossen.
+Offen bleibt nur der bewusst nicht enthaltene optionale Schritt
+"echter LDR am NUCLEO". Changelog v0.5.0 angelegt, Version auf 0.5.0
+gezogen (CMake + ProjectVersion).
 Erstellt 2026-12-09 nach v0.4.0.
 Begründung: `PLAN.md` markiert E2 als "Next"; E1 (Power/Dimming) ist fertig;
 kein neues Fundament nötig, keine neue Hardware nötig. Deckt die gesamte
@@ -75,7 +77,17 @@ Zeitquellen → Catch2-testbar):
   Bus-Member, `SENSOR_DATA` als producer/consumer
 - `tools/validate_data.py` (CTest) muss über beide Dateien bestehen
 
-## Schritt 5: Visualizer (M)
+## Schritt 5: Visualizer (M) ✅ erledigt 2026-12-11 (`9683abd`)
+
+- `FSchematicSensorState`: `SENSOR_DATA` wird mit der Live-DBC dekodiert
+  (AmbientLux, SensorOk) und vom Subsystem getrackt.
+- HUD 3D-Ansicht: Zeile "Ambient: N lx  sensor ok|FAULTY".
+- Schaltplan: Sensor-Knoten erscheint datengetrieben automatisch; die
+  Activity-Zeile dekodiert die Frames bereits.
+- Automation-Test in `SchematicTests.cpp` erweitert (Knoten, Dekodierung,
+  State-Tracking, Fehlerpfad). UE-Build/-Test läuft beim Anwender.
+- "Tageslicht einstellbar" = `@sensor lux|dusk|dawn` bzw. Szenarien;
+  der Smoke-Test ist automatisiert durch `dusk-auto.scn` abgedeckt.
 
 - Schaltplan: Sensor erscheint automatisch als Node (Renderer ist datengetrieben),
   Live-Lux-Dekodierung über die bestehende `CanDatabase`
@@ -99,7 +111,11 @@ Zeitquellen → Catch2-testbar):
 - Läuft wie die bestehenden 9 via `run_scenarios.py` in CTest (Linux + Windows)
 - Catch2: Hysterese-Grenzfälle (exakt 30/50 lx), Timeout-Logik, Prioritäts-Override
 
-## Schritt 7: Doku & Release-Vorbereitung (S)
+## Schritt 7: Doku & Release-Vorbereitung (S) ✅ erledigt 2026-12-11
+
+- `docs/dev/sensors.md` neu, mkdocs-Navi ergänzt.
+- `docs/roadmap.md` Feature-E-Zeile aktualisiert, `PLAN.md` E2 abgehakt.
+- CHANGELOG v0.5.0; `CMakeLists.txt` + `DefaultGame.ini` auf 0.5.0.
 
 - `docs/dev/sensors.md` (neu oder Abschnitt in `docs/dev/power.md`), mkdocs-nav
 - Roadmap-Statuszeile mitziehen, `PLAN.md` abhaken, CHANGELOG für v0.5.0
@@ -121,9 +137,9 @@ Zeitquellen → Catch2-testbar):
 | 2 | ECU-Auto-Logik + Unit-Tests | M ✅ |
 | 3 | `can_sensor` | S–M ✅ |
 | 4 | Komponenten + Systembeschreibung | S ✅ |
-| 5 | Visualizer (Schematic + HUD) | M |
+| 5 | Visualizer (Schematic + HUD) | M ✅ |
 | 6 | Szenarien | S–M ✅ |
-| 7 | Doku | S |
+| 7 | Doku | S ✅ |
 
 Gesamt ca. M–L, teilbar in 2–3 PRs (z. B. PR1: Schritte 1–4 + Tests;
 PR2: Schritte 5–7).
