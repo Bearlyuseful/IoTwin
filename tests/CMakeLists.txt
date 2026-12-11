@@ -85,6 +85,11 @@ if(Python3_Interpreter_FOUND)
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_scenarios.py
                      --bin $<TARGET_FILE_DIR:iotwin-bus> ${PROJECT_SOURCE_DIR}/data/scenarios/light-demo)
     set_tests_properties(scenarios PROPERTIES TIMEOUT 180)
+    # Bus load generator smoke test (throughput + latency path).
+    add_test(NAME bus_stress_smoke
+             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/bus_stress_smoke.py
+                     --bin $<TARGET_FILE_DIR:iotwin-bus>)
+    set_tests_properties(bus_stress_smoke PROPERTIES TIMEOUT 60)
 else()
     message(STATUS "Python 3 not found - data validation test disabled")
 endif()

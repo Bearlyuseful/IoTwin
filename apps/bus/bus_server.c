@@ -546,8 +546,20 @@ int bus_server_poll(BusServer* server, int timeout_ms) {
   }
   deliver_due(server, pal_time_monotonic_ms());
   remove_closed_clients(server);
-  if (ready > 0 && (fds[0].revents & NET_POLL_IN)) {
+  /* Drain the accept queue: a burst of connections (e.g. a stress test with
+   * many nodes) must not need one poll cycle per client, because frames
+   * routed before a node is accepted never reach it. */
+  while (ready > 0 && (fds[0].revents & NET_POLL_IN) &&
+         server->client_count < server->config.max_clients) {
+    const size_t before = server->client_count;
     accept_client(server);
+    if (server->client_count == before) {
+      break; /* accept failed or was rejected */
+    }
+    NetPollFd listener_fd = {server->listener, NET_POLL_IN, 0};
+    if (net_poll(&listener_fd, 1, 0) <= 0) {
+      break; /* no further pending connection */
+    }
   }
   atomic_store(&server->published_client_count, server->client_count);
   return 0;
