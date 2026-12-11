@@ -85,6 +85,12 @@ static void set_session(UdsServer* server, UdsSession session) {
     server->security_seed_pending = false;
     server->security_seed_length = 0;
   }
+  if (session != UDS_SESSION_PROGRAMMING) {
+    /* A download belongs to the programming session; leaving it aborts the download. */
+    server->download_active = false;
+    server->download_bytes = 0;
+    server->download_seq = 0;
+  }
   if (server->config.handlers.session_changed != NULL) {
     server->config.handlers.session_changed(server->config.handlers.context, session);
   }
@@ -140,7 +146,7 @@ static size_t session_control(UdsServer* server, const uint8_t* request, size_t 
     return 0;
   }
   const uint8_t session = request[1] & 0x7Fu;
-  if (session != UDS_SESSION_DEFAULT && session != UDS_SESSION_EXTENDED) {
+  if (session != UDS_SESSION_DEFAULT && session != UDS_SESSION_PROGRAMMING && session != UDS_SESSION_EXTENDED) {
     *nrc = UDS_NRC_SUBFUNCTION_NOT_SUPPORTED;
     return 0;
   }
@@ -489,6 +495,175 @@ static size_t routine_control(UdsServer* server, const uint8_t* request, size_t 
   return 4u + (size_t)written;
 }
 
+/* ------------------------------------------------------------------------- */
+/* Firmware download (34/36/37), ISO 14229-1 clause 9.4                        */
+/* ------------------------------------------------------------------------- */
+
+/**
+ * dataFormatIdentifier: the low nibble selects (address bytes, size bytes).
+ * 0x01: 2+2, 0x02: 3+3, 0x03: 4+4, 0x04: 2+4, 0x05: 3+4, 0x06: 4+4.
+ * The high nibble (leading zero bytes of the size) is not supported.
+ */
+static bool download_format(uint8_t format, size_t* address_bytes, size_t* size_bytes) {
+  switch (format & 0x0Fu) {
+    case 0x01u: *address_bytes = 2; *size_bytes = 2; return true;
+    case 0x02u: *address_bytes = 3; *size_bytes = 3; return true;
+    case 0x03u: *address_bytes = 4; *size_bytes = 4; return true;
+    case 0x04u: *address_bytes = 2; *size_bytes = 4; return true;
+    case 0x05u: *address_bytes = 3; *size_bytes = 4; return true;
+    case 0x06u: *address_bytes = 4; *size_bytes = 4; return true;
+    default: return false;
+  }
+}
+
+static uint32_t read_be(const uint8_t* data, size_t length) {
+  uint32_t value = 0;
+  for (size_t i = 0; i < length; i++) {
+    value = (value << 8) | data[i];
+  }
+  return value;
+}
+
+static size_t request_download(UdsServer* server, const uint8_t* request, size_t length, uint8_t* response,
+                               uint8_t* nrc) {
+  /* Session gate first: outside the programming session the download services are
+   * simply not available (0x7F), which functional addressing also suppresses. The
+   * "configured out" answer 0x11 only makes sense once the session is right. */
+  if (server->session != UDS_SESSION_PROGRAMMING) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION;
+    return 0;
+  }
+  if (server->config.download_max_size == 0) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED;
+    return 0;
+  }
+  size_t address_bytes = 0;
+  size_t size_bytes = 0;
+  if (length < 2 || !download_format(request[1], &address_bytes, &size_bytes)) {
+    *nrc = UDS_NRC_REQUEST_OUT_OF_RANGE; /* unsupported data format */
+    return 0;
+  }
+  if (length != 2 + address_bytes + size_bytes) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  const uint32_t address = read_be(&request[2], address_bytes);
+  const uint32_t size = read_be(&request[2 + address_bytes], size_bytes);
+  if (size == 0 || size > server->config.download_max_size) {
+    *nrc = UDS_NRC_REQUEST_OUT_OF_RANGE;
+    return 0;
+  }
+  if (server->config.handlers.download_begin != NULL) {
+    const uint8_t result = server->config.handlers.download_begin(server->config.handlers.context, address, size);
+    if (result != 0) {
+      *nrc = result;
+      return 0;
+    }
+  }
+  /* A fresh 34 restarts: an interrupted download is overwritten, not continued. */
+  server->download_active = true;
+  server->download_address = address;
+  server->download_size = size;
+  server->download_bytes = 0;
+  server->download_seq = 0;
+  uint16_t max_block = server->config.download_max_block != 0 ? server->config.download_max_block
+                                                              : (uint16_t)UDS_DOWNLOAD_DEFAULT_MAX_BLOCK;
+  if (max_block > UDS_MAX_REQUEST - 2u) {
+    max_block = (uint16_t)(UDS_MAX_REQUEST - 2u); /* the request buffer is the limit */
+  }
+  server->download_max_block = (uint8_t)max_block;
+  /* maxNumberOfBlockLength covers SID + sequence counter + data (ISO 14229-1). */
+  response[1] = (uint8_t)max_block;
+  return 2;
+}
+
+static size_t transfer_data(UdsServer* server, const uint8_t* request, size_t length, uint8_t* response,
+                            uint8_t* nrc) {
+  /* Session gate first: outside the programming session the download services are
+   * simply not available (0x7F), which functional addressing also suppresses. The
+   * "configured out" answer 0x11 only makes sense once the session is right. */
+  if (server->session != UDS_SESSION_PROGRAMMING) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION;
+    return 0;
+  }
+  if (server->config.download_max_size == 0) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED;
+    return 0;
+  }
+  if (!server->download_active) {
+    *nrc = UDS_NRC_REQUEST_SEQUENCE_ERROR;
+    return 0;
+  }
+  if (length < 3) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  const size_t payload = length - 2u;
+  if (payload > (size_t)server->download_max_block - 2u) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  if (request[1] != server->download_seq) {
+    *nrc = UDS_NRC_WRONG_BLOCK_SEQUENCE_COUNTER;
+    return 0;
+  }
+  if (server->download_bytes + (uint32_t)payload > server->download_size) {
+    *nrc = UDS_NRC_GENERAL_PROGRAMMING_FAILURE; /* more data than declared */
+    return 0;
+  }
+  if (server->config.handlers.download_write != NULL) {
+    const uint8_t result = server->config.handlers.download_write(
+        server->config.handlers.context, server->download_address + server->download_bytes, &request[2], payload);
+    if (result != 0) {
+      *nrc = result;
+      return 0;
+    }
+  }
+  server->download_bytes += (uint32_t)payload;
+  server->download_seq = (uint8_t)(server->download_seq + 1u); /* wraps 0xFF -> 0x00 */
+  response[1] = request[1];                                    /* echo the sequence counter */
+  return 2;
+}
+
+static size_t request_transfer_exit(UdsServer* server, const uint8_t* request, size_t length, uint8_t* nrc) {
+  (void)request;
+  /* Session gate first: outside the programming session the download services are
+   * simply not available (0x7F), which functional addressing also suppresses. The
+   * "configured out" answer 0x11 only makes sense once the session is right. */
+  if (server->session != UDS_SESSION_PROGRAMMING) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION;
+    return 0;
+  }
+  if (server->config.download_max_size == 0) {
+    *nrc = UDS_NRC_SERVICE_NOT_SUPPORTED;
+    return 0;
+  }
+  if (length != 1) {
+    *nrc = UDS_NRC_INCORRECT_LENGTH;
+    return 0;
+  }
+  if (!server->download_active) {
+    *nrc = UDS_NRC_REQUEST_SEQUENCE_ERROR;
+    return 0;
+  }
+  if (server->download_bytes != server->download_size) {
+    *nrc = UDS_NRC_REQUEST_SEQUENCE_ERROR; /* the download is incomplete */
+    return 0;
+  }
+  if (server->config.handlers.download_exit != NULL) {
+    const uint8_t result =
+        server->config.handlers.download_exit(server->config.handlers.context, server->download_bytes);
+    if (result != 0) {
+      *nrc = result;
+      return 0;
+    }
+  }
+  server->download_active = false;
+  server->download_bytes = 0;
+  server->download_seq = 0;
+  return 1; /* the positive response is just the 0x77 byte (response[0] is pre-set) */
+}
+
 static bool suppressible(uint8_t sid) {
   return sid == UDS_SID_DIAGNOSTIC_SESSION_CONTROL || sid == UDS_SID_ECU_RESET ||
          sid == UDS_SID_TESTER_PRESENT;
@@ -524,6 +699,15 @@ size_t uds_server_process(UdsServer* server, const uint8_t* request, size_t leng
       break;
     case UDS_SID_ROUTINE_CONTROL:
       written = routine_control(server, request, length, response, capacity, &nrc);
+      break;
+    case UDS_SID_REQUEST_DOWNLOAD:
+      written = request_download(server, request, length, response, &nrc);
+      break;
+    case UDS_SID_TRANSFER_DATA:
+      written = transfer_data(server, request, length, response, &nrc);
+      break;
+    case UDS_SID_REQUEST_TRANSFER_EXIT:
+      written = request_transfer_exit(server, request, length, &nrc);
       break;
     case UDS_SID_WRITE_DATA_BY_IDENTIFIER:
       written = write_data(server, request, length, response, &nrc);
@@ -660,6 +844,8 @@ const char* uds_nrc_name(uint8_t nrc) {
     case UDS_NRC_INVALID_KEY: return "invalidKey";
     case UDS_NRC_EXCEEDED_NUMBER_OF_ATTEMPTS: return "exceededNumberOfAttempts";
     case UDS_NRC_REQUIRED_TIME_DELAY_NOT_EXPIRED: return "requiredTimeDelayNotExpired";
+    case UDS_NRC_GENERAL_PROGRAMMING_FAILURE: return "generalProgrammingFailure";
+    case UDS_NRC_WRONG_BLOCK_SEQUENCE_COUNTER: return "wrongBlockSequenceCounter";
     case UDS_NRC_RESPONSE_PENDING: return "requestCorrectlyReceived-ResponsePending";
     case UDS_NRC_SUBFUNCTION_NOT_SUPPORTED_IN_SESSION: return "subFunctionNotSupportedInActiveSession";
     case UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION: return "serviceNotSupportedInActiveSession";

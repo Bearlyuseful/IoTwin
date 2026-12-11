@@ -27,6 +27,10 @@
  * SecurityAccess (0x27) is enabled with a public placeholder algorithm (secret
  * LIGHT_ECU_SECURITY_SECRET, see uds.h) and RoutineControl (0x31) offers the
  * output self-test LIGHT_ECU_ROUTINE_SELF_TEST.
+ * Firmware download (34/36/37, programming session) stores the image in a RAM
+ * buffer at LIGHT_ECU_DOWNLOAD_BASE; DID 0x0110 reports the bytes of the last
+ * completed download. A real ECU would require SecurityAccess here and write
+ * to flash; the demo keeps it short (see uds.h).
  *
  * Free of I/O and threads, unit tested on the host.
  */
@@ -57,6 +61,13 @@ extern "C" {
  * start (0x01) takes the snapshot, stop (0x02) discards it, requestResults (0x03) reads it.
  */
 #define LIGHT_ECU_ROUTINE_SELF_TEST 0xFF01u
+
+/**
+ * @brief Fake flash region of the demo firmware download (34/36/37).
+ * The image lands in a RAM buffer; DID 0x0110 reports the bytes received.
+ */
+#define LIGHT_ECU_DOWNLOAD_BASE 0x08000000u
+#define LIGHT_ECU_DOWNLOAD_SIZE 2048u
 
 /**
  * @brief Secret of the public placeholder security algorithm (uds.h).
@@ -95,6 +106,7 @@ extern "C" {
 #define LIGHT_ECU_DID_FUSE 0x0107u           /**< blown (1 byte), heat in % of melting (1 byte) */
 #define LIGHT_ECU_DID_FAN_OUTPUT 0x0108u     /**< 1 byte fan output flags (read): bit 0 on, 1 stalled,
                                                   2 fuse blown, 3 switch protected */
+#define LIGHT_ECU_DID_DOWNLOADED 0x0110u     /**< uint32 bytes of the last completed download (read) */
 /**@}*/
 
 #define LIGHT_ECU_SUPPLY_NORMAL_MV 12600u
@@ -147,6 +159,8 @@ typedef struct {
   const char* software_version;
   bool selftest_run;        /**< LIGHT_ECU_ROUTINE_SELF_TEST was started and not stopped. */
   uint8_t selftest_status[4]; /**< Saved statusRecord of the last self-test start. */
+  uint8_t download_image[LIGHT_ECU_DOWNLOAD_SIZE]; /**< RAM image of the last download. */
+  uint32_t downloaded_bytes;                       /**< Bytes of the last completed download. */
 } LightEcuDiag;
 
 /**

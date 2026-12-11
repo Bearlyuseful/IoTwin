@@ -58,6 +58,27 @@ load with an inrush-current power model, a stall DTC and its own fuse.
 - Docs: [Diagnostics](docs/dev/diagnostics.md) section "SecurityAccess
   (27) and RoutineControl (31)".
 
+### UDS firmware download (34/36/37)
+- `libs/can/uds`: RequestDownload (34) / TransferData (36) /
+  RequestTransferExit (37), programming session only (10 02 is now
+  accepted): dataFormatIdentifier 0x01..0x06 (2/3/4-byte address and
+  size), `74 <maxNumberOfBlockLength>` (SID + sequence counter + data),
+  block sequence counter 0x00..0xFF with wrap, NRCs 72
+  generalProgrammingFailure and 73 wrongBlockSequenceCounter, server-side
+  byte counting, `download_begin`/`download_write`/`download_exit`
+  handlers, `download_max_size` (0 = serviceNotSupported) and
+  `download_max_block` (default 64, clamped to the request buffer). A
+  session change aborts an in-progress download, a fresh 34 restarts it.
+- Light ECU: 2048-byte RAM image at `0x08000000`, DID `0x0110` reports the
+  bytes of the last completed download.
+- `uds_client`: command `download <file> [address]` runs the whole flow
+  (programming session, 34, blocks with progress, 37, back to default).
+- Tests: "UDS firmware download (34/36/37)" in `test_uds` (session,
+  formats, sequence errors, wrap at 0xFF, handler refusal, abort on
+  session change) and a light ECU case (download + DID 0x0110).
+- Docs: [Diagnostics](docs/dev/diagnostics.md) section "Firmware download
+  (34/36/37)".
+
 ### Bus scaling and reliability
 - **Batch write per client**: the bus now flushes each client's send queue once
   per poll cycle instead of one `send()` per frame. The saturation collapse at

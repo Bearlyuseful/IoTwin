@@ -32,6 +32,14 @@ struct Server {
   bool with_reset = true;
   bool with_write = true;
 
+  /* Firmware download (34/36/37) test state. */
+  Bytes download_image;
+  uint32_t download_address_base = 0;
+  bool download_exit_called = false;
+  uint32_t download_exit_total = 0;
+  uint8_t download_begin_result = 0;
+  uint8_t download_result = 0;
+
   static bool send(void* context, const CanFrame* frame) {
     static_cast<Server*>(context)->sent.push_back(*frame);
     return true;
@@ -124,6 +132,42 @@ struct Server {
 
   void enable_routine() { server.config.handlers.routine_control = &Server::routine_control; }
 
+  void enable_download(uint32_t max_size, uint32_t base, uint8_t max_block = 0) {
+    server.config.download_max_size = max_size;
+    server.config.download_max_block = max_block;
+    server.config.handlers.download_begin = &Server::download_begin;
+    server.config.handlers.download_write = &Server::download_write;
+    server.config.handlers.download_exit = &Server::download_exit;
+    download_address_base = base;
+  }
+
+  static uint8_t download_begin(void* context, uint32_t address, uint32_t size) {
+    auto* self = static_cast<Server*>(context);
+    (void)address;
+    (void)size;
+    return self->download_begin_result;
+  }
+
+  static uint8_t download_write(void* context, uint32_t address, const uint8_t* data, size_t length) {
+    auto* self = static_cast<Server*>(context);
+    if (self->download_result != 0) {
+      return self->download_result;
+    }
+    const size_t offset = address - self->download_address_base;
+    if (self->download_image.size() < offset + length) {
+      self->download_image.resize(offset + length);
+    }
+    std::memcpy(&self->download_image[offset], data, length);
+    return 0;
+  }
+
+  static uint8_t download_exit(void* context, uint32_t total_bytes) {
+    auto* self = static_cast<Server*>(context);
+    self->download_exit_called = true;
+    self->download_exit_total = total_bytes;
+    return 0;
+  }
+
   explicit Server(bool reset_handler = true, bool write_handler = true) {
     uds_dtc_init(&dtcs[0], kDtcLampShort);
     uds_dtc_init(&dtcs[1], kDtcLampOpen);
@@ -170,7 +214,9 @@ TEST_CASE("UDS session control and tester present", "[uds]") {
 
   CHECK(s.request({0x10, 0x81}).empty());  // suppressed positive response, still executed
   CHECK(uds_server_session(&s.server) == UDS_SESSION_DEFAULT);
-  CHECK(s.request({0x10, 0x02}) == Bytes{0x7F, 0x10, 0x12});  // programming not supported
+  CHECK(s.request({0x10, 0x02}) == Bytes{0x50, 0x02, 0x00, 0x32, 0x01, 0xF4});  // programming session
+  CHECK(uds_server_session(&s.server) == UDS_SESSION_PROGRAMMING);
+  CHECK(s.request({0x10, 0x01}) == Bytes{0x50, 0x01, 0x00, 0x32, 0x01, 0xF4});  // back to default
   CHECK(s.request({0x10}) == Bytes{0x7F, 0x10, 0x13});
 
   CHECK(s.request({0x3E, 0x00}) == Bytes{0x7E, 0x00});
@@ -378,6 +424,109 @@ TEST_CASE("UDS RoutineControl", "[uds]") {
   CHECK(s.request({0x31, 0x01, 0x12}) == Bytes{0x7F, 0x31, 0x13});        // too short
   CHECK(s.request({0x31, 0x04, 0x12, 0x34}) == Bytes{0x7F, 0x31, 0x12});  // bad sub-function
   CHECK(s.request({0x31, 0x01, 0x99, 0x99}) == Bytes{0x7F, 0x31, 0x31});  // unknown routine
+}
+
+TEST_CASE("UDS firmware download (34/36/37)", "[uds]") {
+  Server s;
+  s.enable_download(4096, 0x08000000);
+
+  // The programming session is entered like any other.
+  CHECK(s.request({0x10, 0x02}) == Bytes{0x50, 0x02, 0x00, 0x32, 0x01, 0xF4});
+
+  // Wrong session: 34/36/37 need programming (and are silent when functional).
+  Server d;
+  const Bytes start_16 = {0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10};
+  CHECK(d.request(start_16) == Bytes{0x7F, 0x34, 0x7F});
+  CHECK(d.request(start_16, true).empty());
+  CHECK(d.request({0x36, 0x00, 0xAA}) == Bytes{0x7F, 0x36, 0x7F});
+  CHECK(d.request({0x37}) == Bytes{0x7F, 0x37, 0x7F});
+
+  // Bad format identifier, wrong length, zero and oversized sizes.
+  CHECK(s.request({0x34, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10}) == Bytes{0x7F, 0x34, 0x31});
+  CHECK(s.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00}) == Bytes{0x7F, 0x34, 0x13});
+  CHECK(s.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}) == Bytes{0x7F, 0x34, 0x31});
+  CHECK(s.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x01}) == Bytes{0x7F, 0x34, 0x31});
+
+  // The handler may refuse (e.g. memory busy).
+  s.download_begin_result = UDS_NRC_CONDITIONS_NOT_CORRECT;
+  CHECK(s.request(start_16) == Bytes{0x7F, 0x34, 0x22});
+  s.download_begin_result = 0;
+
+  // TransferData / RequestTransferExit without a download: sequence error.
+  CHECK(s.request({0x36, 0x00, 0xAA}) == Bytes{0x7F, 0x36, 0x24});
+  CHECK(s.request({0x37}) == Bytes{0x7F, 0x37, 0x24});
+
+  // Start: 16 bytes at 0x08000000, default maxNumberOfBlockLength 64.
+  CHECK(s.request(start_16) == Bytes{0x74, 64});
+
+  // Wrong sequence counter, block too long, block without data.
+  CHECK(s.request({0x36, 0x01, 0xAA}) == Bytes{0x7F, 0x36, 0x73});
+  {
+    Bytes overlong = {0x36, 0x00};              /* seq is still 0x00 after the 0x73 above */
+    overlong.insert(overlong.end(), 64u, 0xAA); /* 64 data bytes, but maxNumberOfBlockLength is 64 */
+    CHECK(s.request(overlong) == Bytes{0x7F, 0x36, 0x13});
+  }
+  CHECK(s.request({0x36, 0x00}) == Bytes{0x7F, 0x36, 0x13});
+
+  // Transfer in two blocks, then the write handler may fail.
+  CHECK(s.request({0x36, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06}) == Bytes{0x76, 0x00});
+  s.download_result = UDS_NRC_GENERAL_PROGRAMMING_FAILURE;
+  CHECK(s.request({0x36, 0x01, 0x07}) == Bytes{0x7F, 0x36, 0x72});
+  s.download_result = 0;
+  CHECK(s.request({0x36, 0x01, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10}) == Bytes{0x76, 0x01});
+  CHECK(s.download_image == Bytes{0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D,
+                                  0x0E, 0x0F, 0x10});
+
+  // More data than declared, exit before the size is reached is impossible here:
+  // 16 of 16 arrived, so the extra block is refused but 37 now succeeds.
+  CHECK(s.request({0x36, 0x02, 0x11}) == Bytes{0x7F, 0x36, 0x72});
+  CHECK(s.request({0x37}) == Bytes{0x77});
+  CHECK(s.download_exit_called);
+  CHECK(s.download_exit_total == 16u);
+  CHECK(s.request({0x37}) == Bytes{0x7F, 0x37, 0x24});  // no download anymore
+
+  // Leaving the programming session aborts an in-progress download.
+  Server a;
+  a.enable_download(4096, 0);
+  a.request({0x10, 0x02});
+  a.request({0x34, 0x01, 0x00, 0x00, 0x00, 0x10});
+  a.request({0x10, 0x01});
+  CHECK(a.request({0x36, 0x00, 0xAA}) == Bytes{0x7F, 0x36, 0x7F}); /* default session: service gone */
+  CHECK(a.request({0x34, 0x01, 0x00, 0x00, 0x00, 0x10}) == Bytes{0x7F, 0x34, 0x7F});
+  a.request({0x10, 0x02}); /* back into programming */
+  CHECK(a.request({0x36, 0x00, 0xAA}) == Bytes{0x7F, 0x36, 0x24}); /* the session change aborted the download */
+
+  // Download disabled: serviceNotSupported for all three services.
+  Server off;
+  off.request({0x10, 0x02});
+  CHECK(off.request({0x34, 0x01, 0x00, 0x00, 0x00, 0x10}) == Bytes{0x7F, 0x34, 0x11});
+  CHECK(off.request({0x36, 0x00, 0xAA}) == Bytes{0x7F, 0x36, 0x11});
+  CHECK(off.request({0x37}) == Bytes{0x7F, 0x37, 0x11});
+
+  // A configured max block above the request buffer is clamped to 254.
+  Server c;
+  c.enable_download(65536, 0, 255);
+  c.request({0x10, 0x02});
+  CHECK(c.request({0x34, 0x01, 0x00, 0x00, 0x00, 0x10}) == Bytes{0x74, 254});
+
+  // The sequence counter wraps 0xFF -> 0x00: 1024 bytes, 2 data bytes per block.
+  Server w;
+  w.enable_download(4096, 0, 4);
+  w.request({0x10, 0x02});
+  CHECK(w.request({0x34, 0x01, 0x00, 0x00, 0x04, 0x00}) == Bytes{0x74, 0x04});
+  bool all_ok = true;
+  for (int i = 0; i < 512; i++) {
+    const Bytes block = {0x36, static_cast<uint8_t>(i), static_cast<uint8_t>(i), static_cast<uint8_t>(i >> 8)};
+    all_ok = w.request(block) == Bytes({0x76, static_cast<uint8_t>(i)}) && all_ok;
+  }
+  CHECK(all_ok);
+  CHECK(w.download_image.size() == 1024u);
+  CHECK(w.download_image[510] == 255);  // block 255, first data byte
+  CHECK(w.download_image[511] == 0);
+  CHECK(w.download_image[512] == 0);    // block 256 (seq wrapped), first data byte
+  CHECK(w.download_image[513] == 1);
+  CHECK(w.request({0x37}) == Bytes{0x77});
+  CHECK(w.download_exit_total == 1024u);
 }
 
 TEST_CASE("UDS over ISO-TP: multi-frame response and functional addressing", "[uds]") {

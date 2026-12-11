@@ -86,6 +86,15 @@ static int read_did(void* context, uint16_t did, uint8_t* out, size_t capacity) 
       out[0] = flags;
       return 1;
     }
+    case LIGHT_ECU_DID_DOWNLOADED:
+      if (capacity < 4) {
+        return -(int)UDS_NRC_RESPONSE_TOO_LONG;
+      }
+      out[0] = (uint8_t)(diag->downloaded_bytes >> 24);
+      out[1] = (uint8_t)(diag->downloaded_bytes >> 16);
+      out[2] = (uint8_t)(diag->downloaded_bytes >> 8);
+      out[3] = (uint8_t)diag->downloaded_bytes;
+      return 4;
     default:
       return -(int)UDS_NRC_REQUEST_OUT_OF_RANGE;
   }
@@ -177,6 +186,39 @@ static int routine_control(void* context, uint8_t subfunction, uint16_t routine_
   return (int)sizeof(diag->selftest_status);
 }
 
+/* ------------------------------------------------------------------------- */
+/* Firmware download (34/36/37): the image lands in a RAM buffer.              */
+/* ------------------------------------------------------------------------- */
+
+static bool download_fits(uint32_t address, size_t length) {
+  return address >= LIGHT_ECU_DOWNLOAD_BASE &&
+         address - LIGHT_ECU_DOWNLOAD_BASE + length <= LIGHT_ECU_DOWNLOAD_SIZE;
+}
+
+static uint8_t download_begin(void* context, uint32_t address, uint32_t size) {
+  LightEcuDiag* diag = (LightEcuDiag*)context;
+  if (size == 0 || size > LIGHT_ECU_DOWNLOAD_SIZE || !download_fits(address, size)) {
+    return UDS_NRC_GENERAL_PROGRAMMING_FAILURE;
+  }
+  memset(diag->download_image, 0, sizeof(diag->download_image));
+  return 0;
+}
+
+static uint8_t download_write(void* context, uint32_t address, const uint8_t* data, size_t length) {
+  LightEcuDiag* diag = (LightEcuDiag*)context;
+  if (!download_fits(address, length)) {
+    return UDS_NRC_GENERAL_PROGRAMMING_FAILURE;
+  }
+  memcpy(&diag->download_image[address - LIGHT_ECU_DOWNLOAD_BASE], data, length);
+  return 0;
+}
+
+static uint8_t download_exit(void* context, uint32_t total_bytes) {
+  LightEcuDiag* diag = (LightEcuDiag*)context;
+  diag->downloaded_bytes = total_bytes;
+  return 0;
+}
+
 void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* context, const CanFrame* frame),
                          void* send_context, const char* software_version) {
   memset(diag, 0, sizeof(*diag));
@@ -205,7 +247,11 @@ void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* c
   config.handlers.write_did = write_did;
   config.handlers.reset = reset;
   config.handlers.routine_control = routine_control;
+  config.handlers.download_begin = download_begin;
+  config.handlers.download_write = download_write;
+  config.handlers.download_exit = download_exit;
   config.handlers.context = diag;
+  config.download_max_size = LIGHT_ECU_DOWNLOAD_SIZE;
   config.dtcs = diag->dtcs;
   config.dtc_count = LIGHT_ECU_DTC_COUNT;
   uds_server_init(&diag->uds, &config);

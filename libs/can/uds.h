@@ -7,7 +7,8 @@
  *
  * Supported services (requests without the transport header):
  *
- *   10 ss        DiagnosticSessionControl   default (01) and extended (03) session
+ *   10 ss        DiagnosticSessionControl   default (01), programming (02) and extended (03)
+ *                                          session
  *   11 rr        ECUReset                   hard (01) and soft (03) reset via callback
  *   14 gg gg gg  ClearDiagnosticInformation all DTCs (FFFFFF) or a single DTC
  *   19 01 mm     ReadDTCInformation         number of DTCs matching a status mask
@@ -20,6 +21,10 @@
  *   2E dd dd ..  WriteDataByIdentifier      extended session only
  *   31 ss rr rr  RoutineControl             start (01), stop (02), requestResults (03);
  *                                           extended session only
+ *   34 ff aa.. ss..  RequestDownload        programming session: start of a firmware
+ *                                           download (data format, address, size)
+ *   36 nn dd dd  TransferData               one block of the download
+ *   37           RequestTransferExit        finishes the download
  *   3E 00        TesterPresent              keeps a non-default session alive
  *
  * SecurityAccess (ISO 14229-1 clause 9.2.4): the application supplies a seed and a
@@ -36,6 +41,24 @@
  * extended one (switch back or S3 timeout). RoutineControl runs application routines
  * by id (31 01 rr rr -> 71 01 rr rr <statusRecord>); statusRecord is up to
  * UDS_MAX_ROUTINE_STATUS bytes.
+ *
+ * Firmware download (ISO 14229-1 clause 9.4): programming session only (10 02).
+ * RequestDownload (34 <dataFormatIdentifier> <memoryAddress> <memorySize>) declares
+ * the target; its positive response 74 <maxNumberOfBlockLength> names the largest
+ * TransferData message the server accepts - service id, block sequence counter and
+ * data together, so one block carries maxNumberOfBlockLength - 2 data bytes.
+ * TransferData (36 <seq> <data...>) sends the blocks; the counter starts at 0x00
+ * and wraps 0xFF -> 0x00, a wrong counter is answered with
+ * wrongBlockSequenceCounter (0x73) and an overlong block with incorrectLength.
+ * RequestTransferExit (37) finishes; it only succeeds when every declared byte
+ * arrived. The server tracks the sequence counter and the byte count itself; the
+ * application stores the data through the download_begin / download_write /
+ * download_exit handlers (all NULL = accept and discard, a learning ECU).
+ * Outside the programming session the three services are answered with 7F
+ * (serviceNotSupportedInActiveSession, suppressed on functional requests);
+ * download_max_size = 0 disables them even in the programming session (NRC 11).
+ * Leaving the programming session aborts an in-progress download. A fresh
+ * RequestDownload restarts: an interrupted download is overwritten, not continued.
  *
  * The suppressPosRspMsgIndicationBit (0x80 in the sub-function) is honoured
  * for 10, 11 and 3E. Requests arrive physically (request_id, ISO-TP, up to
@@ -69,6 +92,9 @@ extern "C" {
 #define UDS_SID_SECURITY_ACCESS 0x27u
 #define UDS_SID_ROUTINE_CONTROL 0x31u
 #define UDS_SID_WRITE_DATA_BY_IDENTIFIER 0x2Eu
+#define UDS_SID_REQUEST_DOWNLOAD 0x34u
+#define UDS_SID_TRANSFER_DATA 0x36u
+#define UDS_SID_REQUEST_TRANSFER_EXIT 0x37u
 #define UDS_SID_TESTER_PRESENT 0x3Eu
 #define UDS_SID_NEGATIVE_RESPONSE 0x7Fu
 #define UDS_POSITIVE_RESPONSE_OFFSET 0x40u
@@ -90,6 +116,8 @@ extern "C" {
 #define UDS_NRC_INVALID_KEY 0x35u
 #define UDS_NRC_EXCEEDED_NUMBER_OF_ATTEMPTS 0x36u
 #define UDS_NRC_REQUIRED_TIME_DELAY_NOT_EXPIRED 0x37u
+#define UDS_NRC_GENERAL_PROGRAMMING_FAILURE 0x72u
+#define UDS_NRC_WRONG_BLOCK_SEQUENCE_COUNTER 0x73u
 #define UDS_NRC_RESPONSE_PENDING 0x78u
 #define UDS_NRC_SUBFUNCTION_NOT_SUPPORTED_IN_SESSION 0x7Eu
 #define UDS_NRC_SERVICE_NOT_SUPPORTED_IN_SESSION 0x7Fu
@@ -141,6 +169,9 @@ typedef enum {
 #define UDS_MAX_DIDS_PER_REQUEST 8u
 #define UDS_MAX_SEED 8u
 #define UDS_MAX_ROUTINE_STATUS 32u
+/** Largest TransferData message (SID + sequence counter + data) reported in the
+ *  74 response when config.download_max_block is 0. */
+#define UDS_DOWNLOAD_DEFAULT_MAX_BLOCK 64u
 /** Failed security keys before the lockout kicks in (config override). */
 #define UDS_SECURITY_DEFAULT_MAX_ATTEMPTS 3u
 /** Lockout time after too many failed keys, ms (config override). */
@@ -199,6 +230,30 @@ typedef struct {
    */
   int (*routine_control)(void* context, uint8_t subfunction, uint16_t routine_id, const uint8_t* input,
                          size_t input_length, uint8_t* status, size_t capacity);
+  /**
+   * @brief RequestDownload (0x34) accepted: the ECU is ready for a download.
+   * @param address target memory address from the request
+   * @param size    total number of bytes the tester will send
+   * @return 0 = start the download, otherwise the NRC (e.g.
+   *         UDS_NRC_GENERAL_PROGRAMMING_FAILURE). NULL = always allowed within
+   *         download_max_size.
+   */
+  uint8_t (*download_begin)(void* context, uint32_t address, uint32_t size);
+  /**
+   * @brief TransferData (0x36): one data block of the download.
+   * @param address target address of this block (download address + offset)
+   * @param data    the block's bytes
+   * @return 0 = block accepted, otherwise the NRC (e.g.
+   *         UDS_NRC_GENERAL_PROGRAMMING_FAILURE for an address outside the
+   *         allowed region). NULL = accept and discard (learning ECU).
+   */
+  uint8_t (*download_write)(void* context, uint32_t address, const uint8_t* data, size_t length);
+  /**
+   * @brief RequestTransferExit (0x37): every declared byte has arrived.
+   * @param total_bytes number of bytes received (equals the declared size)
+   * @return 0 = download finished, otherwise the NRC. NULL = always finish.
+   */
+  uint8_t (*download_exit)(void* context, uint32_t total_bytes);
   void* context;
 } UdsServerHandlers;
 
@@ -217,6 +272,9 @@ typedef struct {
   uint32_t security_secret;   /**< Secret of the built-in placeholder seed/key algorithm. */
   uint8_t security_max_attempts; /**< Failed keys before lockout, 0 = UDS_SECURITY_DEFAULT_MAX_ATTEMPTS. */
   uint32_t security_delay_ms;    /**< Lockout duration in ms, 0 = UDS_SECURITY_DEFAULT_DELAY_MS. */
+  uint32_t download_max_size;    /**< Largest download in bytes, 0 = 34/36/37 not supported. */
+  uint8_t download_max_block;    /**< maxNumberOfBlockLength in the 74 response (SID + sequence
+                                      counter + data bytes), 0 = UDS_DOWNLOAD_DEFAULT_MAX_BLOCK. */
   UdsServerHandlers handlers;
   UdsDtc* dtcs;           /**< Application owned DTC table (may be NULL). */
   size_t dtc_count;
@@ -241,6 +299,12 @@ typedef struct {
   bool security_seed_pending; /**< A requestSeed waits for its sendKey. */
   uint8_t security_attempts;  /**< Failed keys since the last seed request or unlock. */
   uint64_t security_lockout_us; /**< Until when failed keys are blocked, 0 = not locked. */
+  bool download_active;       /**< A RequestDownload is in progress. */
+  uint32_t download_address;  /**< Target address of the first block. */
+  uint32_t download_size;     /**< Total bytes the download declares. */
+  uint32_t download_bytes;    /**< Bytes received so far. */
+  uint8_t download_max_block; /**< Reported maxNumberOfBlockLength (SID + seq + data). */
+  uint8_t download_seq;       /**< Next expected block sequence counter. */
 } UdsServer;
 
 /** @brief Defaults: functional id 0x7DF, P2 50 ms, P2* 5 s, S3 5 s, standard ids. */

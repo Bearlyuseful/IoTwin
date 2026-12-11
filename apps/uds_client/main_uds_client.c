@@ -5,6 +5,7 @@
  * One-shot:     uds_client scan
  *               uds_client --target gateway read 0200 0201
  *               uds_client session extended + write 0103 012C
+ *               uds_client download fw.bin 08000000
  * Interactive:  uds_client          (commands from stdin; TesterPresent keeps
  *                                    a non-default session alive)
  *
@@ -80,6 +81,8 @@ static const DidInfo kDids[] = {
     {0x0105, "brightness", FORMAT_UNSIGNED, "%"},
     {0x0106, "lamp current", FORMAT_UNSIGNED, "mA"},
     {0x0107, "fuse blown, heat", FORMAT_BYTES, "%"},
+    {0x0108, "fan output flags", FORMAT_UNSIGNED, ""},
+    {0x0110, "bytes of the last download", FORMAT_UNSIGNED, ""},
     /* gateway (firmware) */
     {0x0200, "CAN error counters TEC REC, state", FORMAT_HEX, ""},
     {0x0201, "frames to CAN, from CAN, echoes", FORMAT_HEX, ""},
@@ -379,6 +382,126 @@ static int list_dtcs(Client* client, uint8_t report, uint8_t mask) {
   return 0;
 }
 
+/* Firmware download (34/36/37): programming session, then the blocks. */
+static int download_file(Client* client, const char* path, const char* address_text) {
+  FILE* file = fopen(path, "rb");
+  if (file == NULL) {
+    printf("cannot open '%s'\n", path);
+    return 2;
+  }
+  fseek(file, 0, SEEK_END);
+  const long size = ftell(file);
+  rewind(file);
+  if (size <= 0 || size > 0x100000) {
+    printf("file size %ld out of range (1 byte .. 1 MiB)\n", size);
+    fclose(file);
+    return 2;
+  }
+  uint32_t address = 0;
+  if (address_text != NULL) {
+    const size_t digits = strlen(address_text);
+    char* end = NULL;
+    const unsigned long value = digits > 0 && digits <= 8 ? strtoul(address_text, &end, 16) : 0;
+    if (digits == 0 || digits > 8 || end == NULL || *end != '\0') {
+      printf("invalid address '%s' (1..8 hex digits, e.g. 08000000)\n", address_text);
+      fclose(file);
+      return 2;
+    }
+    address = (uint32_t)value;
+  }
+
+  // The download only works in the programming session.
+  const uint8_t session_request[] = {UDS_SID_DIAGNOSTIC_SESSION_CONTROL, UDS_SESSION_PROGRAMMING};
+  if (request_positive(client, session_request, sizeof(session_request)) < 0) {
+    fclose(file);
+    return 1;
+  }
+  client->session = UDS_SESSION_PROGRAMMING;
+
+  // Smallest data format that fits address and size: 0x01 (2+2), 0x02 (3+3), 0x03 (4+4).
+  uint8_t format = 0x03;
+  if (address <= 0xFFFFu && (uint32_t)size <= 0xFFFFu) {
+    format = 0x01;
+  } else if (address <= 0xFFFFFFu && (uint32_t)size <= 0xFFFFFFu) {
+    format = 0x02;
+  }
+  const size_t field = format == 0x01u ? 2u : (format == 0x02u ? 3u : 4u);
+  uint8_t request[2 + 2 * 4 + 1];
+  request[0] = UDS_SID_REQUEST_DOWNLOAD;
+  request[1] = format;
+  for (size_t i = 0; i < field; i++) {
+    request[2 + i] = (uint8_t)(address >> (8 * (field - 1 - i)));
+    request[2 + field + i] = (uint8_t)((uint32_t)size >> (8 * (field - 1 - i)));
+  }
+  const int received = request_positive(client, request, 2 + 2 * field);
+  if (received < 0) {
+    fclose(file);
+    return 1;
+  }
+  if (received < 2 || client->rx_buffer[0] != 0x74) {
+    printf("unexpected RequestDownload response\n");
+    fclose(file);
+    return 1;
+  }
+  const uint8_t max_block = client->rx_buffer[1];
+  if (max_block < 3) {
+    printf("node reports maxNumberOfBlockLength %u (at least 3 needed)\n", max_block);
+    fclose(file);
+    return 1;
+  }
+  const size_t payload_max = (size_t)max_block - 2; /* SID + sequence counter are not data */
+
+  printf("downloading %ld bytes to %08lX, %u data bytes per block\n", size, (unsigned long)address,
+         (unsigned)payload_max);
+  uint8_t buffer[UDS_MAX_REQUEST];
+  uint8_t seq = 0;
+  long offset = 0;
+  unsigned blocks = 0;
+  while (offset < size) {
+    size_t chunk = (size_t)(size - offset);
+    if (chunk > payload_max) {
+      chunk = payload_max;
+    }
+    buffer[0] = UDS_SID_TRANSFER_DATA;
+    buffer[1] = seq;
+    if (fread(&buffer[2], 1, chunk, file) != chunk) {
+      printf("reading '%s' failed at offset %ld\n", path, offset);
+      fclose(file);
+      return 1;
+    }
+    const int block_received = request_positive(client, buffer, 2 + chunk);
+    if (block_received < 0) {
+      fclose(file);
+      return 1;
+    }
+    if (block_received < 2 || client->rx_buffer[1] != seq) {
+      printf("unexpected TransferData response for block %u\n", seq);
+      fclose(file);
+      return 1;
+    }
+    seq = (uint8_t)(seq + 1); /* wraps 0xFF -> 0x00 */
+    offset += (long)chunk;
+    if ((++blocks & 0x3Fu) == 0) {
+      printf("%ld/%ld bytes\n", offset, size);
+    }
+  }
+
+  const uint8_t exit_request[] = {UDS_SID_REQUEST_TRANSFER_EXIT};
+  if (request_positive(client, exit_request, sizeof(exit_request)) < 0) {
+    fclose(file);
+    return 1;
+  }
+  fclose(file);
+  printf("downloaded %ld bytes to %08lX\n", size, (unsigned long)address);
+
+  // Leave the programming session (best effort; the node also falls back via S3).
+  const uint8_t back[] = {UDS_SID_DIAGNOSTIC_SESSION_CONTROL, UDS_SESSION_DEFAULT};
+  if (request_positive(client, back, sizeof(back)) >= 0) {
+    client->session = UDS_SESSION_DEFAULT;
+  }
+  return 0;
+}
+
 static void print_command_help(void) {
   printf("Commands (several in one call: separate them with '+'):\n"
          "  scan                      read the identification (F187 F189 F18C F190 F186)\n"
@@ -390,6 +513,8 @@ static void print_command_help(void) {
          "  security <level>          SecurityAccess requestSeed (odd level), e.g. security 01\n"
          "  key <level> <hex bytes>   send the key for the seed of that level, e.g. key 01 A5 3C 09 2F\n"
          "  routine start|stop|results <RID>  RoutineControl, e.g. routine start FF01\n"
+         "  download <file> [addr]    firmware download (programming session, 34/36/37),\n"
+         "                            e.g. download fw.bin 08000000\n"
          "  dtc [all|<mask>]          DTCs matching a status mask (default 09 = failed or confirmed)\n"
          "  dtc-supported             all DTCs the node knows, with status\n"
          "  clear [<DTC>]             ClearDiagnosticInformation, all or one (e.g. B1001-11)\n"
@@ -581,6 +706,9 @@ static int run_command(Client* client, int argc, char** argv) {
     }
     printf("\n");
     return 0;
+  }
+  if (strcmp(command, "download") == 0 && argc >= 2) {
+    return download_file(client, argv[1], argc >= 3 ? argv[2] : NULL);
   }
   if (strcmp(command, "dtc") == 0 && argc <= 2) {
     uint32_t mask = UDS_DTC_TEST_FAILED | UDS_DTC_CONFIRMED;

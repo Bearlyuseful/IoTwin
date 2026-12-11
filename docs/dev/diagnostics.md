@@ -19,6 +19,7 @@ uds_client scan                       # identification of the light ECU
 uds_client dtc                        # trouble codes (failed or confirmed)
 uds_client session extended + write 0103 012C + read 0103   # blink every 300 ms
 uds_client --target gateway read 0200 0201 0202             # NUCLEO live data
+uds_client download fw.bin 08000000     # firmware download (programming session)
 uds_client                            # interactive, keeps the session alive
 ```
 
@@ -33,7 +34,7 @@ runs in `can_sim` and on the STM32.
 
 | SID | Service                    | Supported                                              |
 |-----|----------------------------|--------------------------------------------------------|
-| 10  | DiagnosticSessionControl   | 01 default, 03 extended (P2 50 ms, P2* 5 s)            |
+| 10  | DiagnosticSessionControl   | 01 default, 02 programming, 03 extended (P2 50 ms, P2* 5 s) |
 | 11  | ECUReset                   | 01 hard, 03 soft                                       |
 | 14  | ClearDiagnosticInformation | FFFFFF (all) or a single DTC                           |
 | 19  | ReadDTCInformation         | 01 count by status mask, 02 by status mask, 0A all     |
@@ -41,6 +42,9 @@ runs in `can_sim` and on the STM32.
 | 27  | SecurityAccess             | extended session only, see below                       |
 | 2E  | WriteDataByIdentifier      | extended session only                                  |
 | 31  | RoutineControl             | 01 start, 02 stop, 03 requestResults; extended only    |
+| 34  | RequestDownload            | programming session only, see below                    |
+| 36  | TransferData               | one block per request, sequence counter 0x00..0xFF     |
+| 37  | RequestTransferExit        | finishes the download                                  |
 | 3E  | TesterPresent              | 00                                                     |
 
 - `suppressPosRspMsgIndicationBit` (sub-function | 0x80) for 10, 11 and 3E.
@@ -76,6 +80,40 @@ fuse. `uds_client` has the commands `security <level>`, `key <level>
 <bytes>` (the client sends the even key sub-function automatically) and
 `routine start|stop|results <RID>`.
 
+### Firmware download (34/36/37)
+
+Programming-session services (ISO 14229-1 clause 9.4), implemented in
+`libs/can/uds.c` for every node that sets `download_max_size`:
+
+1. `10 02` enters the programming session.
+2. `34 <dataFormatIdentifier> <address> <size>` declares the target. The
+   low nibble of the format selects the field widths (0x01: 2+2 bytes,
+   0x02: 3+3, 0x03: 4+4, 0x04..0x06: 2/3/4-byte address with 4-byte size).
+   The positive response `74 <maxNumberOfBlockLength>` names the largest
+   TransferData **message** the node accepts - SID, sequence counter and
+   data together - so one block carries `maxNumberOfBlockLength - 2` data
+   bytes (default 64 -> 62).
+3. `36 <seq> <data...>` sends the blocks. The counter starts at `0x00` and
+   wraps `0xFF -> 0x00`; a wrong counter is refused with NRC `73`
+   wrongBlockSequenceCounter, an overlong block or no data with `13`, more
+   data than declared with `72` generalProgrammingFailure. The server
+   counts the bytes itself and echoes the counter in `76 <seq>`.
+4. `37` finishes; it only succeeds when every declared byte arrived
+   (otherwise NRC `24` requestSequenceError) and answers `77`.
+
+The application stores the data through the `download_begin` /
+`download_write` / `download_exit` handlers (all optional; NULL = accept
+and discard). Leaving the programming session aborts an in-progress
+download, and a fresh `34` restarts it. `download_max_size = 0` (the
+default) answers NRC `11` serviceNotSupported for all three services.
+
+The light ECU (`can_sim`) accepts up to 2048 bytes at `0x08000000` into a
+RAM image and reports the byte count of the last completed download via
+DID `0x0110`. A real ECU would require SecurityAccess first and write to
+flash; the demo keeps the flow short. `uds_client download <file>
+[address]` runs the whole sequence (programming session, 34, blocks, 37,
+back to the default session).
+
 ## Light ECU (`can_sim`, 0x7E0 -> 0x7E8)
 
 | DID  | Content                         | Format         | Access     |
@@ -94,6 +132,7 @@ fuse. `uds_client` has the commands `security <level>`, `key <level>
 | 0106 | lamp current                    | uint16 mA      | read       |
 | 0107 | fuse: blown, heat in % of melting | 2 bytes      | read       |
 | 0108 | fan output flags                | 1 byte         | read       |
+| 0110 | bytes of the last download      | uint32         | read       |
 
 ### Faults and trouble codes
 
@@ -160,6 +199,6 @@ ISO-TP and UDS instead of signals.
 
 ## Not implemented (yet)
 
-Communication control (28), download (34/36/37), DTC snapshots and extended
-data, response pending (78) on the server side. ISO-TP with CAN FD and
-extended addressing.
+Communication control (28), DTC snapshots and extended data, response
+pending (78) on the server side. ISO-TP with CAN FD and extended
+addressing.

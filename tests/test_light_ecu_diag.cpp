@@ -381,3 +381,35 @@ TEST_CASE("Light ECU diagnostics: security access and output self-test", "[light
   f.step();
   CHECK(f.request({0x31, 0x01, 0xFF, 0x01}) == Bytes{0x71, 0x01, 0xFF, 0x01, 1, 0, 1, 1});
 }
+
+TEST_CASE("Light ECU diagnostics: firmware download into the RAM image", "[light_ecu_diag][uds]") {
+  Fixture f;
+  // The download needs the programming session.
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x7F, 0x34, 0x7F});
+  CHECK(f.request({0x10, 0x02}).size() == 6u);
+
+  // The handler refuses an address outside the fake flash region, the server
+  // refuses a size above the 2048-byte image.
+  CHECK(f.request({0x34, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x7F, 0x34, 0x72});
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x01}) == Bytes{0x7F, 0x34, 0x31});
+
+  // 100 bytes at 0x08000000, default maxNumberOfBlockLength 64 -> 62 data bytes.
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x74, 64});
+  Bytes block1 = {0x36, 0x00};
+  for (int i = 0; i < 62; i++) {
+    block1.push_back(static_cast<uint8_t>(i));
+  }
+  CHECK(f.request(block1) == Bytes{0x76, 0x00});
+  Bytes block2 = {0x36, 0x01};
+  for (int i = 62; i < 100; i++) {
+    block2.push_back(static_cast<uint8_t>(i));
+  }
+  CHECK(f.request(block2) == Bytes{0x76, 0x01});
+  CHECK(f.request({0x37}) == Bytes{0x77});
+
+  // The image holds the bytes, DID 0x0110 reports the count.
+  for (int i = 0; i < 100; i++) {
+    REQUIRE(f.diag.download_image[i] == static_cast<uint8_t>(i));
+  }
+  CHECK(f.request({0x22, 0x01, 0x10}) == Bytes{0x62, 0x01, 0x10, 0, 0, 0, 100});
+}
