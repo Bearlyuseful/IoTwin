@@ -235,3 +235,115 @@ TEST_CASE("Light ECU output stage: LAMP_STATUS every 200 ms", "[light_ecu_diag][
   CHECK_FALSE(light_ecu_diag_status(&f.diag, f.now_ms + 199, &status));
   CHECK(light_ecu_diag_status(&f.diag, f.now_ms + 200, &status));
 }
+
+// --- Fan output (E3): inductive motor load with inrush current ---
+
+TEST_CASE("Light ECU output stage: fan starts with inrush and settles at the running current", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(12.6 / 1.75).margin(0.01));  // 7.2 A locked rotor
+  CHECK(f.diag.fan_reading.speed_pu < 0.1);
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+
+  for (int i = 0; i < 400; i++) {  // 4 s: the fan runs at nominal speed
+    f.step();
+  }
+  CHECK(f.diag.fan_reading.speed_pu == Catch::Approx(1.0).margin(0.01));
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(1.44).margin(0.02));
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+  // A normal start must not look like a stall (debounce 200 ms).
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_STALL) & UDS_DTC_TEST_FAILED) == 0);
+}
+
+TEST_CASE("Light ECU output stage: FAN_STATUS every 200 ms", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  for (int i = 0; i < 400; i++) {
+    f.step();
+  }
+  CanFrame status;
+  f.diag.last_fan_status_ms = 0;
+  REQUIRE(light_ecu_diag_fan_status(&f.diag, f.now_ms, &status));
+  CHECK(status.id == LIGHT_ECU_ID_FAN_STATUS);
+  CHECK(status.dlc == 6);
+  const unsigned current_ma = status.data[0] | (status.data[1] << 8);
+  const unsigned supply_mv = status.data[2] | (status.data[3] << 8);
+  CHECK(current_ma == Catch::Approx(1440).margin(10));
+  CHECK(supply_mv == Catch::Approx(12528).margin(3));  // 12.6 V - 1.44 A * 50 mOhm
+  CHECK(status.data[4] == 100);  // speed in %
+  CHECK(status.data[5] == 0);
+  CHECK_FALSE(light_ecu_diag_fan_status(&f.diag, f.now_ms + 199, &status));
+  CHECK(light_ecu_diag_fan_status(&f.diag, f.now_ms + 200, &status));
+}
+
+TEST_CASE("Light ECU diagnostics: SWITCH_FAN frame and fan DID", "[light_ecu_diag][fan]") {
+  Fixture f;
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x00});
+
+  CanFrame frame;
+  uint8_t on = 1;
+  can_frame_set(&frame, LIGHT_ECU_ID_SWITCH_FAN, false, &on, 1);
+  CHECK(light_ecu_diag_on_frame(&f.diag, &frame, f.now_ms));
+  CHECK(f.diag.fan_on);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a > 5.0);  // inrush
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x01});
+
+  uint8_t off = 0;
+  can_frame_set(&frame, LIGHT_ECU_ID_SWITCH_FAN, false, &off, 1);
+  CHECK(light_ecu_diag_on_frame(&f.diag, &frame, f.now_ms));
+  CHECK_FALSE(f.diag.fan_on);
+  // The rotor coasts down, no current.
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == 0.0);
+}
+
+TEST_CASE("Light ECU diagnostics: fan stall sets B1005-11 and blows the fan fuse", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_FAN_STALL, true);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(7.2).margin(0.01));
+  CHECK(f.diag.fan_reading.speed_pu == 0.0);
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));  // debounce not elapsed yet
+
+  for (int i = 0; i < 20; i++) {
+    f.step();
+  }  // t = 200 ms (the first step has dt = 0)
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_STALL) & UDS_DTC_TEST_FAILED) != 0);
+  CHECK(light_ecu_diag_fan_stalled(&f.diag));
+
+  // (7.2^2 - 3^2) = 42.8 A^2/s excess -> the 40 A^2 s fuse blows after about 0.93 s.
+  int steps = 0;
+  while (!f.diag.fan_reading.fuse_blown && steps < 500) {
+    f.step();
+    steps++;
+  }
+  REQUIRE(f.diag.fan_reading.fuse_blown);
+  const unsigned blown_ms = 200u + (unsigned)steps * 10u;  // the debounce steps count too
+  CHECK(blown_ms > 850);
+  CHECK(blown_ms < 1100);
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_FUSE) & UDS_DTC_TEST_FAILED) != 0);
+  // The stall DTC latches while the rotor is blocked, also when the fuse blows.
+  CHECK(light_ecu_diag_fan_stalled(&f.diag));
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x01 | 0x02 | 0x04});
+
+  CanFrame status;
+  f.diag.last_fan_status_ms = 0;
+  REQUIRE(light_ecu_diag_fan_status(&f.diag, f.now_ms, &status));
+  CHECK((status.data[5] & LIGHT_ECU_FAN_STATUS_STALLED) != 0);
+  CHECK((status.data[5] & LIGHT_ECU_FAN_STATUS_FUSE_BLOWN) != 0);
+
+  // Replace the fuse and release the rotor: the fan starts again like new.
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_FAN_STALL, false);
+  light_ecu_diag_replace_fan_fuse(&f.diag);
+  for (int i = 0; i < 400; i++) {
+    f.step();
+  }
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+  CHECK(f.diag.fan_reading.speed_pu == Catch::Approx(1.0).margin(0.01));
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(1.44).margin(0.02));
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));
+}

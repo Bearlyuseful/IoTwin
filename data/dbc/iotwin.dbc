@@ -29,6 +29,17 @@ BO_ 514 SENSOR_DATA: 3 SensorNode
  SG_ AmbientLux : 0|16@1+ (1,0) [0|65535] "lx" LightECU
  SG_ SensorOk : 16|1@1+ (1,0) [0|1] "" LightECU
 
+BO_ 273 FAN_STATUS: 6 LightECU
+ SG_ FanCurrent : 0|16@1+ (0.001,0) [0|65.535] "A" Visualizer,Tester
+ SG_ FanSupplyVoltage : 16|16@1+ (0.001,0) [0|65.535] "V" Visualizer,Tester
+ SG_ FanSpeed : 32|8@1+ (1,0) [0|150] "%" Visualizer,Tester
+ SG_ FanStalled : 40|1@1+ (1,0) [0|1] "" Visualizer,Tester
+ SG_ FanFuseBlown : 41|1@1+ (1,0) [0|1] "" Visualizer,Tester
+ SG_ FanProtected : 42|1@1+ (1,0) [0|1] "" Visualizer,Tester
+
+BO_ 515 SWITCH_FAN: 1 WallSwitch
+ SG_ FanOn : 0|1@1+ (1,0) [0|1] "" LightECU
+
 BO_ 2015 DIAG_FUNCTIONAL_REQ: 8 Tester
 
 BO_ 2016 DIAG_ECU_REQ: 8 Tester
@@ -48,6 +59,13 @@ CM_ SG_ 256 LampLevel "Brightness, PWM duty of the lamp output";
 CM_ BO_ 257 "Output stage of the light ECU: measured lamp current and supply voltage, every 200 ms.";
 CM_ BO_ 513 "Requested brightness, e.g. from the mouse wheel in the visualizer.";
 CM_ BO_ 514 "Ambient light measurement of the sensor node (can_sensor), cyclically every 200-500 ms. Feeds the automatic lamp mode of the light ECU (E2).";
+CM_ BO_ 273 "Fan output of the light ECU (E3): measured motor current, supply voltage, speed and flags, every 200 ms.";
+CM_ SG_ 273 FanCurrent "Motor current; a stalled rotor keeps the locked rotor current (about 7.2 A) until the fuse blows.";
+CM_ SG_ 273 FanSpeed "Rotor speed in % of nominal (100 = nominal, 0 = standstill).";
+CM_ SG_ 273 FanStalled "1 = stall monitor active (B1005-11).";
+CM_ SG_ 273 FanFuseBlown "1 = fan fuse blown (B1006-13).";
+CM_ SG_ 273 FanProtected "1 = smart switch shut down (overcurrent).";
+CM_ BO_ 515 "Fan switch position (console 'fan on|off' in can_sim); the ECU drives the fan output with it.";
 CM_ SG_ 514 AmbientLux "Ambient light in lux, 1 lx per bit (0..65535).";
 CM_ SG_ 514 SensorOk "1 = sensor ok, 0 = sensor faulty; the ECU must then ignore AmbientLux and keep its fallback behaviour.";
 CM_ BO_ 2015 "UDS functional requests (ISO-TP single frames) to all ECUs, see docs/dev/diagnostics.md";
@@ -58,6 +76,7 @@ CM_ BO_ 2025 "UDS responses of the NUCLEO-G0B1RE gateway (ISO-TP)";
 
 VAL_ 256 LampOn 0 "Off" 1 "On" ;
 VAL_ 512 SwitchOn 0 "Off" 1 "On" ;
+VAL_ 515 FanOn 0 "Off" 1 "On" ;
 VAL_ 512 SwitchOrigin 0 "No origin" 1 "Nucleo" 2 "Shortcut" ;
 VAL_ 514 SensorOk 0 "Fault" 1 "Ok" ;
 VAL_ 257 FuseBlown 0 "OK" 1 "Blown" ;

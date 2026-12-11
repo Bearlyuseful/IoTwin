@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.0 - unreleased
+
+Fan and motor load (E3, part 1): the light ECU drives a second, inductive
+load with an inrush-current power model, a stall DTC and its own fuse.
+
+### New
+- Power model extension: motor load with RPM ramp-up, back-EMF, inrush and
+  stall current (`libs/power`, `step_motor` evaluates current every 20 ms
+  substep so fuse and protection see RMS/peak correctly).
+- Light ECU: second `PowerPath fan` (motor model), `SWITCH_FAN` input
+  (0x203) and `FAN_STATUS` output (0x111, 200 ms period: current, voltage,
+  RPM %, flags). DBC 0.5.
+- Diagnostics: DTC `B1005-11` fan stall (200 ms debounce, latched; normal
+  spin-up never triggers it), `B1006-13` fan fuse, DID `0x0108` fan flags.
+- Test bench (`can_sim` console): `fan on|off`, `fuse replace fan`,
+  `fault fan-stall on|off`; `status` shows the fan line.
+- Tests: motor-model unit tests (16 in `test_power`) and 4 fan ECU tests
+  (spin-up, `FAN_STATUS` layout/period, switch frame + DID, stall -> DTC ->
+  fuse blow -> replace -> restart).
+- Docs: [Power](docs/dev/power.md) "Fan (motor load)" section,
+  [Protocol](docs/dev/protocol.md) signal tables, [Diagnostics](docs/dev/diagnostics.md).
+
+### Compatibility
+- DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and
+  `SWITCH_FAN` (0x203). Receivers that do not know them are unaffected.
+
 ## 0.5.0 - 2026-12-11
 
 Sensors and automation (feature E2): a simulated ambient light sensor feeds

@@ -8,7 +8,7 @@
 #define MAX_PERIOD_MS 60000u
 #define MIN_PERIOD_MS 50u
 
-enum { DTC_SHORT, DTC_OPEN, DTC_OVERCURRENT, DTC_SUPPLY, DTC_FUSE, DTC_SENSOR };
+enum { DTC_SHORT, DTC_OPEN, DTC_OVERCURRENT, DTC_SUPPLY, DTC_FUSE, DTC_SENSOR, DTC_FAN_STALL, DTC_FAN_FUSE };
 
 static uint32_t round_milli(double value) {
   return value <= 0.0 ? 0u : (uint32_t)(value * 1000.0 + 0.5);
@@ -72,6 +72,20 @@ static int read_did(void* context, uint16_t did, uint8_t* out, size_t capacity) 
       out[1] = (uint8_t)(diag->power.fuse.blown ? 100u : (uint32_t)(heat * 100.0));
       return 2;
     }
+    case LIGHT_ECU_DID_FAN_OUTPUT: {
+      uint8_t flags = diag->fan_on ? 0x01u : 0x00u;
+      if (diag->dtcs[DTC_FAN_STALL].status & UDS_DTC_TEST_FAILED) {
+        flags |= 0x02u;
+      }
+      if (diag->fan.fuse.blown) {
+        flags |= 0x04u;
+      }
+      if (diag->fan_reading.tripped) {
+        flags |= 0x08u;
+      }
+      out[0] = flags;
+      return 1;
+    }
     default:
       return -(int)UDS_NRC_REQUEST_OUT_OF_RANGE;
   }
@@ -116,6 +130,8 @@ static void reset(void* context, uint8_t type) {
     uds_dtc_start_operation_cycle(&diag->dtcs[i]); /* DTC memory survives the reset */
   }
   diag->overcurrent_ms = 0;
+  diag->fan_on = false;
+  diag->fan_stall_ms = 0;
   diag->resets++;
 }
 
@@ -130,8 +146,12 @@ void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* c
   uds_dtc_init(&diag->dtcs[DTC_SUPPLY], LIGHT_ECU_DTC_SUPPLY_LOW);
   uds_dtc_init(&diag->dtcs[DTC_FUSE], LIGHT_ECU_DTC_FUSE_BLOWN);
   uds_dtc_init(&diag->dtcs[DTC_SENSOR], LIGHT_ECU_DTC_SENSOR_SIGNAL);
+  uds_dtc_init(&diag->dtcs[DTC_FAN_STALL], LIGHT_ECU_DTC_FAN_STALL);
+  uds_dtc_init(&diag->dtcs[DTC_FAN_FUSE], LIGHT_ECU_DTC_FAN_FUSE);
   power_path_init(&diag->power);
   diag->reading.supply_v = diag->power.supply.open_circuit_v;
+  power_path_init_motor(&diag->fan);
+  diag->fan_reading.supply_v = diag->fan.supply.open_circuit_v;
 
   UdsServerConfig config;
   uds_server_default_config(&config, LIGHT_ECU_DIAG_REQUEST_ID, LIGHT_ECU_DIAG_RESPONSE_ID);
@@ -147,6 +167,10 @@ void light_ecu_diag_init(LightEcuDiag* diag, LightEcu* ecu, bool (*send)(void* c
 }
 
 bool light_ecu_diag_on_frame(LightEcuDiag* diag, const CanFrame* frame, uint64_t now_ms) {
+  if (frame->id == LIGHT_ECU_ID_SWITCH_FAN) {
+    diag->fan_on = frame->dlc >= 1 && (frame->data[0] & 1u) != 0;
+    return true;
+  }
   return uds_server_on_frame(&diag->uds, frame, now_ms * 1000u);
 }
 
@@ -158,6 +182,33 @@ static void apply_faults(LightEcuDiag* diag) {
   power->load.power_factor = (diag->faults & LIGHT_FAULT_OVERLOAD) ? LIGHT_ECU_OVERLOAD_FACTOR : 1.0;
   power->supply.open_circuit_v =
       ((diag->faults & LIGHT_FAULT_SUPPLY_LOW) ? LIGHT_ECU_SUPPLY_LOW_MV : LIGHT_ECU_SUPPLY_NORMAL_MV) / 1000.0;
+  diag->fan.motor.stalled = (diag->faults & LIGHT_FAULT_FAN_STALL) != 0;
+}
+
+/* Fan monitors (E3): they only see the measured values, never the injected fault.
+ * A normal start does not trigger the stall DTC: the rotor passes the speed
+ * threshold within a few milliseconds, the debounce is LIGHT_ECU_FAN_STALL_MS. */
+static void run_fan_monitors(LightEcuDiag* diag, uint32_t dt_ms) {
+  const PowerReading* r = &diag->fan_reading;
+  const double nominal = power_path_nominal_current(&diag->fan);
+  const bool conducting = diag->fan_on && !r->tripped && !r->fuse_blown;
+
+  /* Stalled rotor: no speed although the locked rotor current flows. The DTC
+   * latches until the rotor spins again (or the fan switches off) - it must
+   * not clear when the fuse blows because of the stall. */
+  const bool stalled = conducting && r->speed_pu < LIGHT_ECU_FAN_STALL_SPEED &&
+                       r->current_a > 1.2 * nominal;
+  diag->fan_stall_ms = stalled ? diag->fan_stall_ms + dt_ms : 0u;
+  const bool spinning = !diag->fan_on || r->speed_pu >= LIGHT_ECU_FAN_STALL_SPEED;
+  if (diag->fan_stall_ms >= LIGHT_ECU_FAN_STALL_MS) {
+    uds_dtc_report(&diag->dtcs[DTC_FAN_STALL], true);
+  } else if (spinning) {
+    uds_dtc_report(&diag->dtcs[DTC_FAN_STALL], false);
+  }
+
+  if (diag->fan_on) {
+    uds_dtc_report(&diag->dtcs[DTC_FAN_FUSE], r->fuse_blown);
+  }
 }
 
 /* The monitors of a real ECU: they only see the measured values, never the injected fault. */
@@ -212,6 +263,10 @@ void light_ecu_diag_step(LightEcuDiag* diag, uint64_t now_ms) {
   light_ecu_set_output_inhibit(diag->ecu, diag->reading.tripped || diag->reading.fuse_blown);
   run_monitors(diag, dt_ms);
 
+  /* The fan output (E3): on/off only, the motor model runs with the same supply. */
+  power_path_step(&diag->fan, diag->fan_on, 1.0, dt_ms, &diag->fan_reading);
+  run_fan_monitors(diag, dt_ms);
+
   uds_server_poll(&diag->uds, now_ms * 1000u);
 }
 
@@ -241,6 +296,36 @@ bool light_ecu_diag_status(LightEcuDiag* diag, uint64_t now_ms, CanFrame* out) {
   return can_frame_set(out, LIGHT_ECU_ID_LAMP_STATUS, false, payload, sizeof(payload));
 }
 
+bool light_ecu_diag_fan_status(LightEcuDiag* diag, uint64_t now_ms, CanFrame* out) {
+  if (diag->last_fan_status_ms != 0 && now_ms - diag->last_fan_status_ms < LIGHT_ECU_STATUS_PERIOD_MS) {
+    return false;
+  }
+  diag->last_fan_status_ms = now_ms != 0 ? now_ms : 1u;
+  const PowerReading* r = &diag->fan_reading;
+  uint32_t current_ma = round_milli(r->current_a);
+  uint32_t supply_mv = round_milli(r->supply_v);
+  current_ma = current_ma > 0xFFFFu ? 0xFFFFu : current_ma;
+  supply_mv = supply_mv > 0xFFFFu ? 0xFFFFu : supply_mv;
+  uint8_t flags = 0;
+  if (diag->dtcs[DTC_FAN_STALL].status & UDS_DTC_TEST_FAILED) {
+    flags |= LIGHT_ECU_FAN_STATUS_STALLED;
+  }
+  if (r->fuse_blown) {
+    flags |= LIGHT_ECU_FAN_STATUS_FUSE_BLOWN;
+  }
+  if (r->tripped) {
+    flags |= LIGHT_ECU_FAN_STATUS_PROTECTED;
+  }
+  /* Same layout as LAMP_STATUS: current mA, supply mV, speed %, flags. */
+  const uint8_t payload[6] = {(uint8_t)current_ma, (uint8_t)(current_ma >> 8), (uint8_t)supply_mv,
+                              (uint8_t)(supply_mv >> 8), (uint8_t)(r->speed_pu * 100.0 + 0.5), flags};
+  return can_frame_set(out, LIGHT_ECU_ID_FAN_STATUS, false, payload, sizeof(payload));
+}
+
+void light_ecu_diag_set_fan(LightEcuDiag* diag, bool on) {
+  diag->fan_on = on;
+}
+
 void light_ecu_diag_set_fault(LightEcuDiag* diag, LightEcuFault fault, bool active) {
   if (active) {
     diag->faults = (uint8_t)(diag->faults | fault);
@@ -251,6 +336,12 @@ void light_ecu_diag_set_fault(LightEcuDiag* diag, LightEcuFault fault, bool acti
 
 void light_ecu_diag_replace_fuse(LightEcuDiag* diag) { power_path_replace_fuse(&diag->power); }
 
+void light_ecu_diag_replace_fan_fuse(LightEcuDiag* diag) { power_path_replace_fuse(&diag->fan); }
+
+bool light_ecu_diag_fan_stalled(const LightEcuDiag* diag) {
+  return (diag->dtcs[DTC_FAN_STALL].status & UDS_DTC_TEST_FAILED) != 0;
+}
+
 bool light_ecu_fault_from_name(const char* name, LightEcuFault* fault) {
   if (strcmp(name, "short") == 0) {
     *fault = LIGHT_FAULT_LAMP_SHORT;
@@ -260,6 +351,8 @@ bool light_ecu_fault_from_name(const char* name, LightEcuFault* fault) {
     *fault = LIGHT_FAULT_SUPPLY_LOW;
   } else if (strcmp(name, "overload") == 0) {
     *fault = LIGHT_FAULT_OVERLOAD;
+  } else if (strcmp(name, "fan-stall") == 0) {
+    *fault = LIGHT_FAULT_FAN_STALL;
   } else {
     return false;
   }
@@ -272,6 +365,7 @@ const char* light_ecu_fault_name(LightEcuFault fault) {
     case LIGHT_FAULT_LAMP_OPEN: return "lamp output open circuit";
     case LIGHT_FAULT_SUPPLY_LOW: return "supply voltage low";
     case LIGHT_FAULT_OVERLOAD: return "lamp overload (three times the rated power)";
+    case LIGHT_FAULT_FAN_STALL: return "fan rotor stalled";
     default: return "unknown fault";
   }
 }

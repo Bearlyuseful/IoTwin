@@ -66,6 +66,7 @@ runs in `can_sim` and on the STM32.
 | 0105 | brightness                      | 1 byte %       | read / write (0..100) |
 | 0106 | lamp current                    | uint16 mA      | read       |
 | 0107 | fuse: blown, heat in % of melting | 2 bytes      | read       |
+| 0108 | fan output flags                | 1 byte         | read       |
 
 ### Faults and trouble codes
 
@@ -78,6 +79,7 @@ the way a real ECU does:
 | `fault open on`     | none visible (lamp would stay dark)            | `B1001-13` | only while the lamp is on |
 | `fault supply on`   | DID 0104 drops to 9800 mV                      | `B1002-16` | always              |
 | `fault overload on` | 3x current; the 3 A fuse blows after about 2 s | `B1001-19`, `B1003-13` | while the lamp is on |
+| `fault fan-stall on` | fan rotor blocked; the fan fuse blows after about 0.93 s | `B1005-11`, `B1006-13` | while the fan is on |
 
 The faults act on an electrical model of the output (see [Power and Dimming](power.md));
 the monitors only see measured current and voltage. `fuse replace` puts in a new fuse.
