@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+Rule engine for the electrician-training product line
+(`libs/elsim/el_rules.h/.c`, CLI `iotwin-sim rules`).
+
+### New
+- **`el_rules`**: six installation checks as data (`el_rules_table()`), run
+  with `el_rules_run(model, rule_id, results, n)` — `protection-ratio`
+  (breaker/fuse vs. cable ampacity, conservative in-house table: 1.5 mm² →
+  13 A), `rcd-coverage` (warn), `pe-continuity`, `n-continuity`,
+  `cable-overheat` (from the conductor-heating model), `protection-tripped`
+  (warn, after a step). Structured results: id, verdict (pass/warn/fail/n/a),
+  target, value, message.
+- Deliberately consistent with `el_faultgen`: `wrong-breaker` (16 A on
+  1.5 mm² lighting cable) now fails `protection-ratio`; the ampacity table
+  caps 1.5 mm² at 13 A (lighting-circuit practice) so generator and rule
+  engine never disagree.
+- `iotwin-sim rules [rule_id]` runs all checks or one by id; interactive and
+  scriptable. `tests/test_rules.cpp` (10 cases): healthy installation, every
+  fault kind's expected rule, per-conductor breaks, message regression, the
+  shipped `demo-flat.json` and generated houses.
+
 Fault generator for the electrician-training product line
 (`libs/elsim/el_faultgen.h/.c`, CLI `iotwin-sim faultgen`).
 
