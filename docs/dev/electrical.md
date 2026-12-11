@@ -152,6 +152,29 @@ the length, as in the real world.
   voltage above 50 V is present. Loads that are still connected show up in
   the reading, as they do on site.
 
+### Fault generator (`el_faultgen`)
+
+`libs/elsim/el_faultgen.h` applies typical installation errors to a healthy
+model, the way a house is wired wrong or ages:
+
+| kind | fault | physical consequence (what the trainee should find) |
+|---|---|---|
+| `insulation` | insulation fault L→PE at a load downstream of an RCD | the RCD trips |
+| `short` | short circuit L–N at a load | the breaker trips magnetically |
+| `open-l` / `open-n` / `open-pe` | interrupted phase / neutral / protective conductor | no power; **open-PE is invisible to overcurrent** — only continuity or an RCD test shows it |
+| `wrong-breaker` | breaker rated above what its downstream cable carries | cable can overheat without tripping |
+| `swap-n-pe` | N and PE swapped at a socket downstream of the RCD | load current returns via PE → ~8.5 A residual, RCD trips |
+| `overload` | extra consumer on the circuit | current above In, breaker eventually trips |
+
+Targets are found by BFS over the connection graph (a device connects its
+terminals, so "downstream of this RCD" works for any installation shape);
+`el_faultgen_random(model, seed, plans, n)` picks 1–3 kinds and targets with
+a deterministic PRNG — **the same seed always produces the same faults**, so
+generated scenarios repeat exactly. CLI: `iotwin-sim faultgen <kind>|random [seed]`.
+
+The generator injects the fault; finding and fixing it (rule engine, the
+training flow) is the next step in the electrician-training product line.
+
 The tests (`tests/test_elsim.cpp`, `tests/elsim/demo-flat.sim`) check exactly
 the lessons a trainee should learn, for example:
 

@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+Fault generator for the electrician-training product line
+(`libs/elsim/el_faultgen.h/.c`, CLI `iotwin-sim faultgen`).
+
+### New
+- **`el_faultgen`**: applies eight typical installation errors to a healthy
+  model — insulation fault L→PE (RCD should trip), short circuit L–N (breaker
+  trips magnetically), interrupted L / N / PE, breaker rated above its
+  downstream cable, N and PE swapped at a socket, extra consumer on a circuit.
+  Targets are found with a BFS over the connection graph (device jumps via
+  terminals), so "downstream of the RCD" works on any installation shape.
+- **`el_faultgen_random(model, seed, …)`**: 1–3 random faults, xorshift32
+  PRNG with Fisher-Yates shuffle; the same seed always produces the same
+  faults, scenarios repeat exactly.
+- `iotwin-sim faultgen <kind>|random [seed]` applies and prints the fault
+  plan; `tests/test_faultgen.cpp` (11 cases) checks the physical consequence
+  of every kind (RCD trips, magnetic trip, open-PE invisible to overcurrent,
+  8.5 A residual current from the N/PE swap, …) plus determinism per seed;
+  `demo-flat.sim` runs four generated-fault sections.
+
 Conductor heating and IEC 60898-1 trip curves in the electrical simulation
 core (`libs/elsim`), on top of the reactive-load/motor work below.
 

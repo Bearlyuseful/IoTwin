@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "el_faultgen.h"
 #include "el_install.h"
 #include "elsim.h"
 
@@ -36,6 +37,8 @@ static void print_help(void) {
          "  test <rcd>                  press the RCD test button\n"
          "  level <dimmer> <percent>    dimmer level 0..100 %%\n"
          "  fault <a> <b> [ohm]         impedance between two terminals (default 0 = short circuit)\n"
+         "  faultgen <kind>|random [seed]  training fault: insulation short open-l open-n open-pe\n"
+         "                                wrong-breaker swap-n-pe overload (random: 1-3 faults)\n"
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
@@ -236,6 +239,27 @@ static bool handle(Sim* sim, char* line) {
     }
   } else if (strcmp(cmd, "fault") == 0 && (argc == 3 || argc == 4)) {
     ok = el_model_add_fault(m, argv[1], argv[2], argc == 4 ? atof(argv[3]) : 0.0, NULL) >= 0;
+    if (ok) {
+      run(sim, SETTLE_S);
+    }
+  } else if (strcmp(cmd, "faultgen") == 0 && (argc == 2 || argc == 3)) {
+    if (strcmp(argv[1], "random") == 0) {
+      ElFaultPlan plans[3];
+      const uint32_t seed = argc == 3 ? (uint32_t)strtoul(argv[2], NULL, 10) : 1u;
+      const size_t count = el_faultgen_random(m, seed, plans, 3);
+      for (size_t i = 0; i < count; i++) {
+        printf("  fault %zu: %s\n", i + 1, plans[i].description);
+      }
+      ok = count > 0;
+    } else {
+      ElFaultKind kind;
+      ElFaultPlan plan;
+      memset(&plan, 0, sizeof(plan));
+      ok = el_faultgen_kind_from_name(argv[1], &kind) && el_faultgen_apply(m, kind, &plan);
+      if (ok) {
+        printf("  applied: %s\n", plan.description);
+      }
+    }
     if (ok) {
       run(sim, SETTLE_S);
     }
