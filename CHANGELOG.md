@@ -99,6 +99,22 @@ load with an inrush-current power model, a stall DTC and its own fuse.
   could delete each other's scratch files (flaky "lamp parameters"); the dir
   is now unique per process.
 
+### Bus-off and error frames (PLAN D)
+- New library `libs/can/can_error`: ISO 11898-1 error confinement per node -
+  TEC/REC counters (+8 per error frame, -1 per success), error passive from
+  TEC 128, bus-off from TEC 256 with a recovery sequence. The virtual bus has
+  no bit-level errors, so error events are injected per node; the recovery
+  time is configurable (`--busoff-recovery-ms`, default 1000 ms instead of
+  the real ~2.8 ms) so scenarios can observe it.
+- `can_sim`: `fault busoff on|off` (force/clear bus-off), `fault
+  buserror on|off` (every transmit ends in an error frame), TX suppression
+  while bus-off (queued frames are lost, reception stays on), `status` shows
+  the error state with TEC/REC, transitions logged, `fault clear` resets it.
+- Tests: 9 cases in `test_can_error` (counters, passive/bus-off thresholds,
+  recovery deadline not extended by further errors, forced bus-off/recovery)
+  and scenario `busoff.scn` (silent during the recovery time, the periodic
+  `LAMP_CMD` resumes afterwards).
+
 ### Compatibility
 - DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and
   `SWITCH_FAN` (0x203). Receivers that do not know them are unaffected.

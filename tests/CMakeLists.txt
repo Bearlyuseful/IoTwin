@@ -15,6 +15,7 @@ target_link_libraries(iotwin_gateway_logic PUBLIC iotwin_can PRIVATE iotwin_comp
 # ---- Test Executable ----
 add_executable(iotwin_tests
     test_can_bus.cpp
+    test_can_error.cpp
     test_can_frame.cpp
     test_can_bit_timing.cpp
     test_can_signal.cpp

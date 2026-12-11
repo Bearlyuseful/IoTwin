@@ -28,6 +28,7 @@
 
 #include "can_bus.h"
 #include "can_frame.h"
+#include "can_error.h"
 #include "cli.h"
 #include "component_params.h"
 #include "cycle_timer.h"
@@ -56,6 +57,7 @@ typedef struct {
   bool interactive;
   const char* name;
   const char* components_dir; /**< Component database for the power model parameters. */
+  uint32_t busoff_recovery_ms; /**< Bus-off recovery time of the error confinement (PLAN D). */
   PalRtConfig rt;
 } SimOptions;
 
@@ -66,6 +68,8 @@ typedef struct {
   CanBus diag_queue; /* UDS responses, sent by the control loop */
   CanBus rx_queue; /* frames from the network, drained by the control loop */
   CanBus tx_queue; /* frames typed on the console, sent by the control loop */
+  CanErrorCounters bus_error; /* ISO 11898-1 error confinement of this node (PLAN D) */
+  bool buserror_active;       /* injected fault: every transmit ends in an error frame */
   atomic_bool connected;
   atomic_uint_fast64_t frames_sent;
   atomic_uint_fast64_t frames_received;
@@ -100,7 +104,11 @@ static void print_console_help(void) {
          "  send <frame>         put any frame on the bus, e.g. send 123#DEADBEEF\n"
          "  fan on|off           switch the fan output (inductive motor load, E3)\n"
          "  fault <f> on|off     inject a fault: short | open | supply | overload | fan-stall\n"
-         "                       (fault clear: all off)\n"
+         "                       | busoff | buserror (fault clear: all off)\n"
+         "  fault busoff on      force CAN bus-off (TEC 256): no transmissions until\n"
+         "                       --busoff-recovery-ms has elapsed, reception stays on\n"
+         "  fault buserror on    every transmit ends in an error frame (TEC += 8 per\n"
+         "                       pending transmission) until the node goes bus-off\n"
          "  fuse replace         put in a new lamp fuse after it blew\n"
          "  fuse replace fan     put in a new fan fuse\n"
          "  dtc                  show the trouble codes of the ECU\n"
@@ -244,6 +252,8 @@ static void handle_command(SimShared* shared, char* line) {
     light_ecu_diag_set_fault(&shared->diag, LIGHT_FAULT_SUPPLY_LOW, false);
     light_ecu_diag_set_fault(&shared->diag, LIGHT_FAULT_OVERLOAD, false);
     light_ecu_diag_set_fault(&shared->diag, LIGHT_FAULT_FAN_STALL, false);
+    can_error_force_recovery(&shared->bus_error);
+    shared->buserror_active = false;
     pthread_mutex_unlock(&shared->lock);
     log_info("all injected faults removed");
   } else if (strcmp(command, "fault") == 0 && argument != NULL) {
@@ -253,15 +263,42 @@ static void handle_command(SimShared* shared, char* line) {
       *state++ = '\0';
       state = trim(state);
     }
-    if (state == NULL || !light_ecu_fault_from_name(argument, &fault) ||
-        (strcmp(state, "on") != 0 && strcmp(state, "off") != 0)) {
-      printf("usage: fault short|open|supply|overload|fan-stall on|off\n");
-    } else {
-      const bool active = strcmp(state, "on") == 0;
+    const bool state_on = state != NULL && strcmp(state, "on") == 0;
+    const bool state_off = state != NULL && strcmp(state, "off") == 0;
+    if (!state_on && !state_off) {
+      printf("usage: fault short|open|supply|overload|fan-stall|busoff|buserror on|off\n");
+    } else if (strcmp(argument, "busoff") == 0 || strcmp(argument, "buserror") == 0) {
+      /* Bus interface faults (PLAN D): ISO 11898-1 error confinement. */
       pthread_mutex_lock(&shared->lock);
-      light_ecu_diag_set_fault(&shared->diag, fault, active);
+      if (strcmp(argument, "busoff") == 0) {
+        if (state_on) {
+          can_error_force_bus_off(&shared->bus_error, pal_time_monotonic_ms());
+        } else {
+          can_error_force_recovery(&shared->bus_error);
+        }
+      } else {
+        shared->buserror_active = state_on;
+      }
+      const uint32_t recovery_ms = shared->bus_error.recovery_ms;
       pthread_mutex_unlock(&shared->lock);
-      log_info("fault %s: %s", active ? "injected" : "removed", light_ecu_fault_name(fault));
+      if (strcmp(argument, "busoff") == 0) {
+        if (state_on) {
+          log_warn("bus-off forced (TEC 256): transmissions suspended for %u ms, reception stays on",
+                   recovery_ms);
+        } else {
+          log_info("bus-off cleared by the test bench, node is error active again");
+        }
+      } else {
+        log_info("transmit error injection: %s",
+                 state_on ? "on (every transmit ends in an error frame)" : "off");
+      }
+    } else if (!light_ecu_fault_from_name(argument, &fault)) {
+      printf("usage: fault short|open|supply|overload|fan-stall|busoff|buserror on|off\n");
+    } else {
+      pthread_mutex_lock(&shared->lock);
+      light_ecu_diag_set_fault(&shared->diag, fault, state_on);
+      pthread_mutex_unlock(&shared->lock);
+      log_info("fault %s: %s", state_on ? "injected" : "removed", light_ecu_fault_name(fault));
     }
   } else if (strcmp(command, "dtc") == 0) {
     pthread_mutex_lock(&shared->lock);
@@ -312,6 +349,9 @@ static void handle_command(SimShared* shared, char* line) {
     const PowerReading fan_reading = shared->diag.fan_reading;
     const bool fan = shared->diag.fan_on;
     const UdsSession session = uds_server_session(&shared->diag.uds);
+    const CanErrorState err_state = can_error_state(&shared->bus_error, pal_time_monotonic_ms());
+    const uint16_t err_tec = shared->bus_error.tec;
+    const uint16_t err_rec = shared->bus_error.rec;
     pthread_mutex_unlock(&shared->lock);
     printf("lamp: %s %u %%%s%s | %.3f A, %.2f V, %.1f W%s%s\n", lamp ? "ON" : "OFF", level,
            blink ? " (blinking)" : "", lamp && !output ? " (output off: protection)" : "", reading.current_a,
@@ -321,6 +361,8 @@ static void handle_command(SimShared* shared, char* line) {
            fan_reading.speed_pu * 100.0, fan_reading.supply_v, fan_reading.fuse_blown ? " | FUSE BLOWN" : "",
            fan_reading.tripped ? " | overcurrent shutdown" : "",
            fan && fan_reading.speed_pu < 0.05 && fan_reading.current_a > 1.0 ? " | STALLED" : "");
+    printf("bus error: %s (TEC %u, REC %u)%s\n", can_error_state_name(err_state), err_tec, err_rec,
+           err_state == CAN_ERROR_BUS_OFF ? " | transmissions suspended" : "");
     printf("diag session: %s | bus: %s | sent: %llu | received: %llu\n", uds_session_name((uint8_t)session),
            atomic_load(&shared->connected) ? "connected" : "offline",
            (unsigned long long)atomic_load(&shared->frames_sent),
@@ -401,6 +443,10 @@ static bool send_frame(net_socket_t socket, SimShared* shared, const CanFrame* f
     return false;
   }
   atomic_fetch_add(&shared->frames_sent, 1);
+  /* ISO 11898-1: a successful transmission lowers TEC by 1 (PLAN D). */
+  pthread_mutex_lock(&shared->lock);
+  can_error_tx_success(&shared->bus_error);
+  pthread_mutex_unlock(&shared->lock);
   return true;
 }
 
@@ -464,9 +510,11 @@ static void print_usage(const char* program) {
          "  --name NAME           node name on the bus for test bench commands (default ecu)\n"
          "  --components DIR      component database for the power model parameters\n"
          "                        (default data/components; falls back to built-in defaults)\n"
+         "  --busoff-recovery-ms N  bus-off recovery time in ms (default %u; real\n"
+         "                        controllers wait ~2.8 ms at 500 kbit/s)\n"
          "%s"
          "  --help                show this help\n",
-         program, LIGHT_ECU_DEFAULT_CYCLE_MS, cli_common_usage());
+         program, LIGHT_ECU_DEFAULT_CYCLE_MS, CAN_ERROR_BUSOFF_RECOVERY_MS_DEFAULT, cli_common_usage());
 }
 
 static int parse_options(int argc, char** argv, SimOptions* options) {
@@ -479,6 +527,7 @@ static int parse_options(int argc, char** argv, SimOptions* options) {
   options->interactive = true;
   options->name = "ecu";
   options->components_dir = "data/components";
+  options->busoff_recovery_ms = CAN_ERROR_BUSOFF_RECOVERY_MS_DEFAULT;
   pal_rt_default_config(&options->rt);
 
   for (int i = 1; i < argc; i++) {
@@ -525,6 +574,10 @@ static int parse_options(int argc, char** argv, SimOptions* options) {
                strchr(value_text, ' ') == NULL) {
       options->components_dir = value_text;
       i++;
+    } else if (strcmp(option, "--busoff-recovery-ms") == 0 &&
+               cli_parse_long(value_text, 1, 60000, &value)) {
+      options->busoff_recovery_ms = (uint32_t)value;
+      i++;
     } else {
       fprintf(stderr, "Unknown or incomplete option '%s' (see --help)\n", option);
       return 2;
@@ -569,6 +622,8 @@ int main(int argc, char** argv) {
   can_bus_init(&shared.rx_queue);
   can_bus_init(&shared.tx_queue);
   can_bus_init(&shared.diag_queue);
+  can_error_init(&shared.bus_error, options.busoff_recovery_ms);
+  shared.buserror_active = false;
   light_ecu_diag_init(&shared.diag, &shared.ecu, queue_diag_frame, &shared.diag_queue, IOTWIN_VERSION);
   atomic_init(&shared.connected, false);
   atomic_init(&shared.frames_sent, 0);
@@ -603,6 +658,7 @@ int main(int argc, char** argv) {
   bool last_fan_fuse_blown = false;
   bool last_fan_stalled = false;
   bool lamp_reported = false;
+  CanErrorState last_err_state = CAN_ERROR_ACTIVE;
 
   CycleTimer timer;
   cycle_timer_start(&timer, (uint64_t)options.tick_ms * PAL_NS_PER_MS);
@@ -711,6 +767,18 @@ int main(int argc, char** argv) {
     const bool fuse_blown = shared.diag.reading.fuse_blown;
     const bool fan_fuse_blown = shared.diag.fan.fuse.blown;
     const bool fan_stalled = light_ecu_diag_fan_stalled(&shared.diag);
+    /* --- error confinement (PLAN D): injected transmit errors, bus-off --- */
+    if (shared.buserror_active && atomic_load(&shared.connected) &&
+        !can_error_is_bus_off(&shared.bus_error, now_ms) &&
+        (send_output || send_status || send_fan_status || can_bus_count(&shared.diag_queue) > 0 ||
+         can_bus_count(&shared.tx_queue) > 0)) {
+      can_error_tx_error(&shared.bus_error, now_ms);
+    }
+    const CanErrorState err_state = can_error_state(&shared.bus_error, now_ms);
+    const bool bus_off = err_state == CAN_ERROR_BUS_OFF;
+    const uint16_t err_tec = shared.bus_error.tec;
+    const uint16_t err_rec = shared.bus_error.rec;
+    const uint32_t err_recovery_ms = shared.bus_error.recovery_ms;
     pthread_mutex_unlock(&shared.lock);
     const bool lamp_on = lamp_output;
     if (fuse_blown != last_fuse_blown) {
@@ -731,9 +799,31 @@ int main(int argc, char** argv) {
         log_warn("fan rotor stalled (B1005-11) - release the rotor and remove 'fault fan-stall'");
       }
     }
+    if (err_state != last_err_state) {
+      if (err_state == CAN_ERROR_BUS_OFF) {
+        log_warn("node BUS-OFF (TEC 256): transmissions suspended, recovery in %u ms", err_recovery_ms);
+      } else if (err_state == CAN_ERROR_PASSIVE) {
+        log_warn("node error passive (TEC %u, REC %u): passive error flags on the bus", err_tec, err_rec);
+      } else if (last_err_state == CAN_ERROR_BUS_OFF) {
+        log_info("bus-off recovery complete: node is error active again (TEC 0)");
+      } else {
+        log_info("node %s (TEC %u, REC %u)", can_error_state_name(err_state), err_tec, err_rec);
+      }
+      last_err_state = err_state;
+    }
 
     /* --- send --- */
-    if (send_output) {
+    if (bus_off) {
+      /* A bus-off node does not transmit; queued frames are lost (no retransmission). */
+      CanFrame dropped;
+      while (can_bus_receive(&shared.diag_queue, &dropped)) {
+        (void)dropped;
+      }
+      while (can_bus_receive(&shared.tx_queue, &dropped)) {
+        (void)dropped;
+      }
+    }
+    if (!bus_off && send_output) {
       char text[CAN_FRAME_TEXT_MAX];
       can_frame_to_text(&output, text, sizeof(text));
       if (!lamp_reported || lamp_on != last_reported_lamp) {
@@ -744,7 +834,7 @@ int main(int argc, char** argv) {
         log_debug("TX %s", text);
       }
     }
-    if (socket != NET_INVALID_SOCKET) {
+    if (socket != NET_INVALID_SOCKET && !bus_off) {
       bool ok = !send_output || send_frame(socket, &shared, &output);
       ok = ok && (!send_status || send_frame(socket, &shared, &status));
       ok = ok && (!send_fan_status || send_frame(socket, &shared, &fan_status));
