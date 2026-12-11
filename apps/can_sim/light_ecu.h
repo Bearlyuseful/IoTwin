@@ -29,6 +29,12 @@ extern "C" {
 #define LIGHT_ECU_ID_LAMP_CMD 0x100u
 #define LIGHT_ECU_ID_SWITCH_STATE 0x200u
 #define LIGHT_ECU_ID_DIMMER_CMD 0x201u
+#define LIGHT_ECU_ID_SENSOR_DATA 0x202u
+
+/** Time without a valid SENSOR_DATA frame after which the automatic mode
+ *  (E2) must fall back; the ECU ignores SENSOR_DATA for now, so missing or
+ *  faulty sensor frames never affect lamp control (backwards compatible). */
+#define LIGHT_ECU_SENSOR_TIMEOUT_MS 5000u
 #define LIGHT_ECU_DEFAULT_CYCLE_MS 500u
 #define LIGHT_ECU_DEFAULT_LEVEL 100u
 

@@ -63,8 +63,12 @@ TEST_CASE("Light ECU ignores unrelated and malformed frames", "[light_ecu]") {
   CanFrame frame;
   const uint8_t data[1] = {1};
 
-  can_frame_set(&frame, 0x202, false, data, 1);
+  // SENSOR_DATA (0x202) exists in the protocol; until the auto mode (E2)
+  // lands the ECU must tolerate it without changing lamp state.
+  const uint8_t sensor[3] = {0x2C, 0x01, 0x01};  // 300 lx, sensor ok
+  REQUIRE(can_frame_set(&frame, LIGHT_ECU_ID_SENSOR_DATA, false, sensor, 3));
   CHECK_FALSE(light_ecu_on_frame(&ecu, &frame));
+  CHECK_FALSE(ecu.lamp_on);
 
   can_frame_set(&frame, LIGHT_ECU_ID_SWITCH_STATE, false, nullptr, 0);
   CHECK_FALSE(light_ecu_on_frame(&ecu, &frame));

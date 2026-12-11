@@ -46,9 +46,16 @@ existing nodes (visualizer, `serial_bridge`) are not affected.
 | `101` | `LAMP_STATUS`  | `can_sim` (light ECU)| current, supply voltage, duty, flags ([Power](power.md#lamp_status-0x101)) |
 | `200` | `SWITCH_STATE` | Visualizer wall switch | `data[0]` bit 0: 1 = switch on       |
 | `201` | `DIMMER_CMD`   | Visualizer (mouse wheel) | `data[0]`: brightness 0..100 %    |
+| `202` | `SENSOR_DATA`  | Sensor node (`can_sensor`) | `data[0..1]`: ambient light 0..65535 lx (1 lx/bit); `data[2]` bit 0: sensor ok |
 
 The ECU sends `LAMP_CMD` on every change and cyclically (default every
 500 ms), so a node that connects later learns the state within one cycle.
+
+`SENSOR_DATA` is sent cyclically (200–500 ms) by the sensor node and feeds
+the automatic lamp mode of the ECU. Backwards compatibility: the ECU must
+tolerate missing or faulty sensor frames — if no valid `SENSOR_DATA` arrives
+within 5 s (or `SensorOk` = 0), the automatic mode keeps its fallback
+behaviour and manual `SWITCH_STATE`/`DIMMER_CMD` always win.
 
 ## Serial side
 
