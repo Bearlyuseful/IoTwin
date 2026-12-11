@@ -1,5 +1,76 @@
 # Changelog
 
+## Unreleased
+
+Fault generator for the electrician-training product line
+(`libs/elsim/el_faultgen.h/.c`, CLI `iotwin-sim faultgen`).
+
+### New
+- **`el_faultgen`**: applies eight typical installation errors to a healthy
+  model — insulation fault L→PE (RCD should trip), short circuit L–N (breaker
+  trips magnetically), interrupted L / N / PE, breaker rated above its
+  downstream cable, N and PE swapped at a socket, extra consumer on a circuit.
+  Targets are found with a BFS over the connection graph (device jumps via
+  terminals), so "downstream of the RCD" works on any installation shape.
+- **`el_faultgen_random(model, seed, …)`**: 1–3 random faults, xorshift32
+  PRNG with Fisher-Yates shuffle; the same seed always produces the same
+  faults, scenarios repeat exactly.
+- `iotwin-sim faultgen <kind>|random [seed]` applies and prints the fault
+  plan; `tests/test_faultgen.cpp` (11 cases) checks the physical consequence
+  of every kind (RCD trips, magnetic trip, open-PE invisible to overcurrent,
+  8.5 A residual current from the N/PE swap, …) plus determinism per seed;
+  `demo-flat.sim` runs four generated-fault sections.
+
+Conductor heating and IEC 60898-1 trip curves in the electrical simulation
+core (`libs/elsim`), on top of the reactive-load/motor work below.
+
+### New
+- **Conductor heating:** every cable is a thermal mass (copper 8960 kg/m³,
+  385 J/(kg·K)) with `I²R(T)` losses over all its conductors and 0.12 W/(m·K)
+  cooling — the steady-state rise is length-independent, as in reality.
+  `R(T) = R20·(1 + 0.00393·ΔT)` feeds back into the loop impedance; above
+  70 °C (PVC) a `cable overheating` event fires (reset at 65 °C).
+  Resistance write-back has a 0.01 K deadband so a stable installation keeps
+  its sparse factorization.
+- **IEC 60898-1 breaker curves:** the thermal unit integrates
+  `(I/In)^8.5` normalised to trip at `heat = 1`, calibrated to the standard's
+  points — 1.13 × In holds ≥ 1 h, 1.45 × In trips within 1 h, 2.55 × In
+  within 60 s; `thermal_limit` is the reference time (default 60 s), cooling
+  below In with τ = 120 s.
+- Snapshots carry `connection_temp_c` per connection (the cable's
+  temperature; ambient for links without a cable) so clients can colour
+  conductors; `iotwin-sim` prints the hottest conductor and marks
+  overheated cables.
+- Components `generic.mcb-b16`/`generic.mcb-b10`: `source: iec-60898-1`,
+  `verified: true`; schema describes the new semantics.
+
+### Changed
+- Tests: trip-curve points (1.13/1.45/2.55 × In), continuous overload,
+  24 A on 2.5 mm² → ~117 °C with an overheating event, short-circuit
+  heating, session snapshot temperatures — full suite green (213 tests).
+
+Reactive loads and a three-phase motor in the electrical simulation core
+(`libs/elsim`).
+
+### New
+- Loads are complex impedances now: parameter `power_factor` (cos φ, default
+  1) splits the rated impedance into R and X; every load reports `power_var`
+  (reactive power, inductive positive) next to `power_w` and `current_a`.
+- New device type `motor` (`EL_MOTOR`, terminals `L1 L2 L3 PE`): 400 V
+  three-phase induction motor, star-connected with an internal star point;
+  `power_w`/`power_var` are the sum over the three windings, `current_a` is
+  the L1 line current.
+- Component database: `generic.motor-750w` (750 W / 400 V / cos φ 0.8); the
+  demo flat gained a ventilation motor behind three B16 breakers (one per
+  phase) and cable `w-motor`.
+
+### Changed
+- Schema (`data/schema/installation.schema.json`): type `motor`, property
+  `power_factor`; `tools/validate_data.py` knows both.
+- Tests: reactive-load case (P/Q/S at cos φ 0.8 and 1), balanced three-phase
+  motor case (equal currents 120° apart, switch-off), loader case for the
+  demo-flat motor — full suite green (203 test cases).
+
 ## 0.6.0 - 2026-12-11
 
 Fan and motor load (E3, part 1): the light ECU drives a second, inductive

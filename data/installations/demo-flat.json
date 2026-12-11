@@ -2,7 +2,7 @@
   "$schema": "../schema/installation.schema.json",
   "id": "demo-flat",
   "name": "Demo flat: lighting and kitchen socket",
-  "description": "TN-S supply, one RCD 40 A / 30 mA for two circuits: F1 B10 for the living room light (switch and lamp), F2 B16 for a kitchen socket with a kettle.",
+  "description": "TN-S supply, one RCD 40 A / 30 mA for two circuits: F1 B10 for the living room light (switch and lamp), F2 B16 for a kitchen socket with a kettle, and a three-phase ventilation motor 750 W / 400 V / cos phi 0.8 behind B16 breakers in all three phases.",
   "cables": [
     {
       "id": "w-light-feed",
@@ -21,6 +21,12 @@
       "type": "NYM-J 3x2.5",
       "cross_section": 2.5,
       "length": 15
+    },
+    {
+      "id": "w-motor",
+      "type": "NYM-J 4x2.5",
+      "cross_section": 2.5,
+      "length": 10
     }
   ],
   "devices": [
@@ -81,6 +87,34 @@
       "label": "Kettle",
       "room": "kitchen",
       "plugged_into": "socket_kitchen"
+    },
+    {
+      "id": "f3",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F3 motor L1",
+      "room": "hall"
+    },
+    {
+      "id": "f4",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F4 motor L2",
+      "room": "hall"
+    },
+    {
+      "id": "f5",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F5 motor L3",
+      "room": "hall"
+    },
+    {
+      "id": "m1",
+      "type": "motor",
+      "component": "generic.motor-750w",
+      "label": "Ventilation motor",
+      "room": "utility"
     }
   ],
   "connections": [
@@ -156,6 +190,55 @@
       "to": "socket_kitchen:PE",
       "role": "PE",
       "cable": "w-kitchen"
+    },
+    {
+      "id": "motor-feed-l1",
+      "from": "intake:L1",
+      "to": "f3:in",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-feed-l2",
+      "from": "intake:L2",
+      "to": "f4:in",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-feed-l3",
+      "from": "intake:L3",
+      "to": "f5:in",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-l1",
+      "from": "f3:out",
+      "to": "m1:L1",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-l2",
+      "from": "f4:out",
+      "to": "m1:L2",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-l3",
+      "from": "f5:out",
+      "to": "m1:L3",
+      "role": "L",
+      "cable": "w-motor"
+    },
+    {
+      "id": "motor-pe",
+      "from": "intake:PE",
+      "to": "m1:PE",
+      "role": "PE",
+      "cable": "w-motor"
     }
   ]
 }

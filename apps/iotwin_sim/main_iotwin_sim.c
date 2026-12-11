@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "el_faultgen.h"
 #include "el_install.h"
 #include "elsim.h"
 
@@ -36,6 +37,8 @@ static void print_help(void) {
          "  test <rcd>                  press the RCD test button\n"
          "  level <dimmer> <percent>    dimmer level 0..100 %%\n"
          "  fault <a> <b> [ohm]         impedance between two terminals (default 0 = short circuit)\n"
+         "  faultgen <kind>|random [seed]  training fault: insulation short open-l open-n open-pe\n"
+         "                                wrong-breaker swap-n-pe overload (random: 1-3 faults)\n"
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
@@ -110,7 +113,9 @@ static void print_state(Sim* sim) {
     if (d->type == EL_RCD) {
       snprintf(note, sizeof(note), "residual %.1f mA", d->residual_a * 1000.0);
     } else if ((d->type == EL_BREAKER || d->type == EL_FUSE) && d->heat > 0.0) {
-      snprintf(note, sizeof(note), "thermal %.0f %%", 100.0 * d->heat / d->thermal_limit);
+      /* breaker: heat is the normalised trip state (1 = trip), fuse: A^2 s of melting integral */
+      snprintf(note, sizeof(note), "thermal %.0f %%",
+               d->type == EL_BREAKER ? 100.0 * d->heat : 100.0 * d->heat / d->thermal_limit);
     } else if (d->type == EL_DIMMER) {
       snprintf(note, sizeof(note), "level %.0f %%", d->level * 100.0);
     } else if (d->type == EL_SUPPLY) {
@@ -126,6 +131,12 @@ static void print_state(Sim* sim) {
   for (size_t i = 0; i < m->connection_count; i++) {
     if (m->connections[i].open) {
       printf("open conductor: %s\n", m->connections[i].id);
+    }
+  }
+  for (size_t i = 0; i < m->cable_count; i++) {
+    if (m->cables[i].overheated) {
+      printf("cable overheating: %s at %.0f C (limit %.0f C)\n", m->cables[i].id, m->cables[i].temperature_c,
+             EL_INSULATION_MAX_C);
     }
   }
 }
@@ -228,6 +239,27 @@ static bool handle(Sim* sim, char* line) {
     }
   } else if (strcmp(cmd, "fault") == 0 && (argc == 3 || argc == 4)) {
     ok = el_model_add_fault(m, argv[1], argv[2], argc == 4 ? atof(argv[3]) : 0.0, NULL) >= 0;
+    if (ok) {
+      run(sim, SETTLE_S);
+    }
+  } else if (strcmp(cmd, "faultgen") == 0 && (argc == 2 || argc == 3)) {
+    if (strcmp(argv[1], "random") == 0) {
+      ElFaultPlan plans[3];
+      const uint32_t seed = argc == 3 ? (uint32_t)strtoul(argv[2], NULL, 10) : 1u;
+      const size_t count = el_faultgen_random(m, seed, plans, 3);
+      for (size_t i = 0; i < count; i++) {
+        printf("  fault %zu: %s\n", i + 1, plans[i].description);
+      }
+      ok = count > 0;
+    } else {
+      ElFaultKind kind;
+      ElFaultPlan plan;
+      memset(&plan, 0, sizeof(plan));
+      ok = el_faultgen_kind_from_name(argv[1], &kind) && el_faultgen_apply(m, kind, &plan);
+      if (ok) {
+        printf("  applied: %s\n", plan.description);
+      }
+    }
     if (ok) {
       run(sim, SETTLE_S);
     }

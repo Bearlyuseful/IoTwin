@@ -58,17 +58,19 @@ written `device:terminal`:
 | `fuse` | `in out` | `rated_current`, `melting_i2t` |
 | `rcd` | `L_in N_in L_out N_out` | `rated_current`, `rated_residual_current` |
 | `switch` | `in out` | `contact_resistance`; starts **off** unless `"on": true` |
-| `load` | `L N PE` | `rated_power`, `rated_voltage`; `plugged_into` a socket |
+| `load` | `L N PE` | `rated_power`, `rated_voltage`, `power_factor` (cos φ, default 1); `plugged_into` a socket |
 | `socket` | `L N PE` | – |
 | `junction` | `L N PE` | – (junction box, terminal block; a port in Unreal) |
 | `dimmer` | `in out` | `level` 0..1, `contact_resistance`; starts **off** unless `"on": true` |
+| `motor` | `L1 L2 L3 PE` | `rated_power` (total active power), `rated_voltage` (line-to-line, 400), `power_factor` (cos φ, default 1); star-connected, internal star point |
 
 Parameters are taken from the type defaults, then from the referenced
 component in `data/components` (e.g. `generic.mcb-b16`), then from the device
 entry itself. Connections without a cable are short internal links (1 mΩ);
 with a cable their resistance is `0.0178 Ω·mm²/m × length / cross-section`
-(copper, 20 °C). `tools/validate_data.py` checks types, terminals, cables,
-components and sockets (CTest `data_validation`).
+(copper, 20 °C) and rises with the conductor temperature (see
+[Conductor heating](#conductor-heating)). `tools/validate_data.py` checks
+types, terminals, cables, components and sockets (CTest `data_validation`).
 
 ## Physics
 
@@ -89,6 +91,15 @@ components and sockets (CTest `data_validation`).
   Z = A + jB the dimmer sees: |Z + jX| = |Z| / √level. It is recomputed only
   when the network changes (`ElModel.revision`). The supply sees reactive
   power instead of the distortion power of a real dimmer.
+- **Loads are complex impedances.** `power_factor` (cos φ) splits the rated
+  impedance |Z| = U²·cos φ / P into R = |Z|·cos φ and X = |Z|·sin φ; the
+  current lags the voltage, and the device reports `power_w`, `power_var`
+  (reactive power, inductive positive) and `current_a` (RMS).
+- **Three-phase motor** (type `motor`): three equal impedances in star
+  between the three phases and an internal star point, fed with 400 V
+  line-to-line. `power_w`/`power_var` sum the three windings, `current_a` is
+  the L1 line current; in a balanced system all three line currents have the
+  same magnitude and are 120° apart.
 - A load counts as **powered** when it gets at least 1 % of its rated power.
 - Contacts that can open (switches, breakers, fuses, RCD poles, dimmers,
   loads, interrupted conductors) stay in the network as zero admittances when
@@ -104,9 +115,30 @@ again in the same step (cascades, e.g. RCD and breaker together).
 
 | Device | Model |
 |--------|-------|
-| Circuit breaker | **magnetic:** trips at once at `magnetic_trip_multiple` × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); **thermal:** integrates `((I/In)² − 1) dt` above In, trips at `thermal_limit` (60 s: about 45 s at 1.5 × In), cools down below In |
-| Fuse | integrates `(I² − In²) dt`, blows at `melting_i2t`; must be replaced (`reset`) |
+| Circuit breaker | **magnetic:** trips at once at `magnetic_trip_multiple` × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); **thermal:** an IEC 60898-1 time–current curve, `heat += (I/In)^8.5 · dt / k` normalised so that 1 = trip: 1.13 × In holds for ≥ 1 h, 1.45 × In trips within 1 h, 2.55 × In within 60 s; `thermal_limit` is the reference time in seconds (60 s), cooling below In with τ = 120 s |
+| Fuse | integrates `(I² − In²) dt`, blows at `melting_i2t`; must be replaced (`reset`) (a gG band is still to come) |
 | RCD | trips when `|I_L + I_N| ≥ 0.8 × IΔn` (IEC 61008-1: between 0.5 and 1.0 × IΔn); test button draws about 2 × IΔn |
+
+## Conductor heating
+
+Every cable is one thermal mass (copper: 8960 kg/m³, 385 J/(kg·K)). Its
+losses are the sum of `I²·R(T)` over all its conductors (L, N, PE carry the
+same current in a single-phase loop), it cools to ambient with 0.12 W/(m·K)
+per metre of cable — so the steady-state temperature rise is independent of
+the length, as in the real world.
+
+- The conductor resistance follows the temperature, `R(T) = R20 · (1 +
+  0.00393 · (T − 20 °C))`; a hot cable raises the loop impedance and lowers
+  the current (feedback into the solver). Values are written back only when
+  the temperature moved by ≥ 0.01 K, so a warm-but-stable installation keeps
+  its sparse factorization.
+- Above 70 °C (PVC) the cable reports a `cable overheating` event (reset
+  below 65 °C); `iotwin-sim` marks it, and the snapshot carries
+  `connection_temp_c` per connection so a visualizer can colour the
+  conductors.
+- This is training physics, not IEC 60364-4-434 sizing: a cable that is
+  undersized for its load overheats visibly instead of being rejected at
+  planning time.
 
 ## Faults and measurements
 
@@ -119,6 +151,29 @@ again in the same step (cascades, e.g. RCD and breaker together).
 - **Insulation resistance** (`riso`): like a real tester it refuses while a
   voltage above 50 V is present. Loads that are still connected show up in
   the reading, as they do on site.
+
+### Fault generator (`el_faultgen`)
+
+`libs/elsim/el_faultgen.h` applies typical installation errors to a healthy
+model, the way a house is wired wrong or ages:
+
+| kind | fault | physical consequence (what the trainee should find) |
+|---|---|---|
+| `insulation` | insulation fault L→PE at a load downstream of an RCD | the RCD trips |
+| `short` | short circuit L–N at a load | the breaker trips magnetically |
+| `open-l` / `open-n` / `open-pe` | interrupted phase / neutral / protective conductor | no power; **open-PE is invisible to overcurrent** — only continuity or an RCD test shows it |
+| `wrong-breaker` | breaker rated above what its downstream cable carries | cable can overheat without tripping |
+| `swap-n-pe` | N and PE swapped at a socket downstream of the RCD | load current returns via PE → ~8.5 A residual, RCD trips |
+| `overload` | extra consumer on the circuit | current above In, breaker eventually trips |
+
+Targets are found by BFS over the connection graph (a device connects its
+terminals, so "downstream of this RCD" works for any installation shape);
+`el_faultgen_random(model, seed, plans, n)` picks 1–3 kinds and targets with
+a deterministic PRNG — **the same seed always produces the same faults**, so
+generated scenarios repeat exactly. CLI: `iotwin-sim faultgen <kind>|random [seed]`.
+
+The generator injects the fault; finding and fixing it (rule engine, the
+training flow) is the next step in the electrician-training product line.
 
 The tests (`tests/test_elsim.cpp`, `tests/elsim/demo-flat.sim`) check exactly
 the lessons a trainee should learn, for example:
@@ -210,9 +265,13 @@ come back as events ("command rejected: ...").
 
 ## Limits and next steps
 
-- Resistive loads only; reactive loads (motors, power factor) and three-phase
-  devices need only new element types, the solver already uses complex numbers.
-- Simplified trip curves and no conductor heating.
+- Fuses still use a plain I²t integral (no gG I²t bands); breaker curves are
+  the IEC 60898-1 cold/hot boundary simplified to one curve.
+- Cable cooling is a single ambient value; no bundling/insulation derating
+  (IEC 60364-5-52 reference methods).
+- The motor is a static impedance: no slip, start-up behaviour or mechanical
+  load (the inrush-current power model in `libs/power` covers that for the
+  ECU side separately).
 - A new fault or plugging in changes the topology (a new ordering, under
   1 ms for a house); a fault generator could reserve elements to avoid that.
 - Out-of-process adapter (Zenoh, shared memory) with a FlatBuffers schema for

@@ -10,7 +10,12 @@
 #define RCD_TRIP_FRACTION 0.8   /* trips between 0.5 and 1.0 x I delta n, here at 0.8 */
 #define RCD_TEST_MULTIPLE 2.0   /* test button draws about twice I delta n */
 #define PLUG_CONTACT_OHM 0.005
-#define BREAKER_COOLING 1.0     /* normalised heat units per second below In */
+#define BREAKER_TRIP_EXPONENT 8.5    /* inverse-time exponent: t_trip = k / (I/In)^p */
+#define BREAKER_TRIP_CALIBRATION 1.45 /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */
+#define BREAKER_COOLING_TAU_S 120.0   /* cooling time constant of the thermal release below In */
+#define COPPER_DENSITY_KG_M3 8960.0
+#define COPPER_SPECIFIC_HEAT_J_KG_K 385.0
+#define RESISTANCE_UPDATE_STEP_C 0.01 /* temperature change that refreshes the resistance */
 #define MAX_TRIP_ITERATIONS 8
 #define DIMMER_OFF_LEVEL 0.001  /* below: open */
 #define DIMMER_FULL_LEVEL 0.999 /* above: fully on, contact only */
@@ -18,7 +23,7 @@
 
 static const char* const kTypeNames[EL_DEVICE_TYPES] = {"supply", "breaker", "fuse",     "rcd",
                                                         "switch", "load",    "socket", "junction",
-                                                        "dimmer"};
+                                                        "dimmer", "motor"};
 
 static const char* const kTerminals[EL_DEVICE_TYPES][EL_MAX_TERMINALS] = {
     {"L1", "L2", "L3", "N", "PE"},
@@ -30,13 +35,15 @@ static const char* const kTerminals[EL_DEVICE_TYPES][EL_MAX_TERMINALS] = {
     {"L", "N", "PE"},
     {"L", "N", "PE"},
     {"in", "out"},
+    {"L1", "L2", "L3", "PE"},
 };
-static const int kTerminalCount[EL_DEVICE_TYPES] = {5, 2, 2, 4, 2, 3, 3, 3, 2};
+static const int kTerminalCount[EL_DEVICE_TYPES] = {5, 2, 2, 4, 2, 3, 3, 3, 2, 4};
 
 enum { SUPPLY_L1, SUPPLY_L2, SUPPLY_L3, SUPPLY_N, SUPPLY_PE };
 enum { TWO_IN, TWO_OUT };
 enum { RCD_L_IN, RCD_N_IN, RCD_L_OUT, RCD_N_OUT };
 enum { LOAD_L, LOAD_N, LOAD_PE };
+enum { MOTOR_L1, MOTOR_L2, MOTOR_L3, MOTOR_PE };
 
 const char* el_device_type_name(ElDeviceType type) {
   return (type >= 0 && type < EL_DEVICE_TYPES) ? kTypeNames[type] : "unknown";
@@ -59,8 +66,8 @@ const char* el_terminal_name(ElDeviceType type, int terminal) {
 }
 
 bool el_device_powered(const ElDevice* device) {
-  return device->type == EL_LOAD && device->on && device->rated_power_w > 0.0 &&
-         device->power_w >= 0.01 * device->rated_power_w;
+  return (device->type == EL_LOAD || device->type == EL_MOTOR) && device->on &&
+         device->rated_power_w > 0.0 && device->power_w >= 0.01 * device->rated_power_w;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -144,7 +151,7 @@ static void set_defaults(ElDevice* d) {
     case EL_BREAKER:
       d->rated_current_a = 16.0;
       d->magnetic_multiple = 5.0; /* characteristic B: 3..5 In */
-      d->thermal_limit = 60.0;
+      d->thermal_limit = 3600.0;  /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */
       d->contact_ohm = 0.002;
       break;
     case EL_FUSE:
@@ -164,6 +171,12 @@ static void set_defaults(ElDevice* d) {
     case EL_LOAD:
       d->voltage_v = 230.0;
       d->rated_power_w = 100.0;
+      d->power_factor = 1.0;
+      break;
+    case EL_MOTOR:
+      d->voltage_v = 400.0; /* line-to-line voltage of the star connection */
+      d->rated_power_w = 750.0;
+      d->power_factor = 1.0;
       break;
     case EL_DIMMER:
       d->rated_current_a = 2.0;
@@ -189,9 +202,9 @@ int el_model_add_device(ElModel* model, const char* id, ElDeviceType type) {
   d->first_node = model->node_count;
   model->node_count += kTerminalCount[type];
   d->internal_node = -1;
-  if (type == EL_SUPPLY) {
-    d->internal_node = model->node_count;
-    model->node_count += SUPPLY_INTERNAL_NODES;
+  if (type == EL_SUPPLY || type == EL_MOTOR) {
+    d->internal_node = model->node_count; /* supply: star point of the transformer; motor: star point */
+    model->node_count += type == EL_SUPPLY ? SUPPLY_INTERNAL_NODES : 1;
   }
   set_defaults(d);
   model->revision++;
@@ -210,6 +223,10 @@ int el_model_add_cable(ElModel* model, const char* id, const char* type, double 
   copy_id(c->type, sizeof(c->type), type);
   c->cross_section_mm2 = cross_section_mm2;
   c->length_m = length_m;
+  c->temperature_c = EL_AMBIENT_C;
+  c->overheated = false;
+  c->resistance_at_c = EL_AMBIENT_C;
+  c->resistance_dirty = true;
   return (int)model->cable_count - 1;
 }
 
@@ -436,11 +453,33 @@ static int add_contact(ElCircuit* c, int a, int b, bool closed, double ohm) {
   return closed ? el_circuit_add_resistance(c, a, b, ohm) : el_circuit_add_admittance(c, a, b, el_phasor(0.0, 0.0));
 }
 
+/* Like add_contact but for a complex impedance (open = no admittance). */
+static int add_impedance_contact(ElCircuit* c, int a, int b, bool closed, ElPhasor z) {
+  return closed ? el_circuit_add_impedance(c, a, b, z)
+                : el_circuit_add_admittance(c, a, b, el_phasor(0.0, 0.0));
+}
+
 /* Half of the external loop impedance: in the line and in N (or PE) each. */
 static double supply_half_ohm(const ElDevice* d) { return fmax(d->loop_impedance_ohm / 2.0, 1e-6); }
 
-static double load_ohm(const ElDevice* d) {
-  return d->rated_power_w > 0.0 ? d->voltage_v * d->voltage_v / d->rated_power_w : 1e12;
+/*
+ * Impedance of a load or motor that draws its rated real power P at its
+ * rated voltage V with power factor cos(phi): |Z| = V^2 cos(phi) / P,
+ * R = |Z| cos(phi), X = |Z| sin(phi) (inductive, current lags).
+ * For the motor the rated voltage is the line-to-line voltage of its
+ * star connection, so the same formula gives the phase impedance.
+ */
+static ElPhasor rated_impedance(const ElDevice* d, double rated_voltage) {
+  if (d->rated_power_w <= 0.0 || rated_voltage <= 0.0) {
+    return el_phasor(1e12, 0.0);
+  }
+  double cos_phi = d->power_factor;
+  if (!(cos_phi > 0.0) || cos_phi > 1.0) {
+    cos_phi = 1.0; /* unset or nonsensical: resistive */
+  }
+  const double z = rated_voltage * rated_voltage * cos_phi / d->rated_power_w;
+  const double sin_phi = sqrt(fmax(0.0, 1.0 - cos_phi * cos_phi));
+  return el_phasor(z * cos_phi, z * sin_phi);
 }
 
 /*
@@ -520,8 +559,18 @@ static bool build_and_solve(ElModel* model, bool zero_sources, int inject_a, int
             el_circuit_add_resistance(c, t + k, s + k, PLUG_CONTACT_OHM);
           }
         }
-        d->element[0] = add_contact(c, t + LOAD_L, t + LOAD_N, d->on && (int)i != exclude, load_ohm(d));
+        d->element[0] = add_impedance_contact(c, t + LOAD_L, t + LOAD_N, d->on && (int)i != exclude,
+                                              rated_impedance(d, d->voltage_v));
         break;
+      case EL_MOTOR: {
+        /* Balanced star: one impedance per phase between a line and the internal star point. */
+        const ElPhasor z = rated_impedance(d, d->voltage_v);
+        const bool closed = d->on && (int)i != exclude;
+        for (int k = 0; k < 3; k++) {
+          d->element[k] = add_impedance_contact(c, t + k, d->internal_node, closed, z);
+        }
+        break;
+      }
       case EL_DIMMER:
         if (closed && d->level > DIMMER_OFF_LEVEL) {
           const double x = d->level >= DIMMER_FULL_LEVEL ? 0.0 : d->reactance_ohm;
@@ -557,6 +606,7 @@ static void read_results(ElModel* model) {
     d->current_a = d->element[0] >= 0 ? el_abs(el_circuit_current(c, d->element[0])) : 0.0;
     d->residual_a = 0.0;
     d->power_w = 0.0;
+    d->power_var = 0.0;
     d->voltage_v_measured = 0.0;
     if (d->type == EL_SUPPLY && d->element[0] >= 0) {
       /* L1 current delivered to the installation: source current minus the Norton shunt */
@@ -564,12 +614,28 @@ static void read_results(ElModel* model) {
       d->current_a = el_abs(el_sub(source, el_circuit_current(c, d->element[0])));
     } else if (d->type == EL_RCD && d->element[0] >= 0) {
       d->residual_a = el_abs(el_add(el_circuit_current(c, d->element[0]), el_circuit_current(c, d->element[1])));
-    } else if (d->type == EL_LOAD || d->type == EL_SOCKET || d->type == EL_JUNCTION) {
+    } else if (d->type == EL_LOAD || d->type == EL_SOCKET || d->type == EL_JUNCTION || d->type == EL_MOTOR) {
       const ElPhasor u = el_sub(el_circuit_voltage(c, d->first_node + LOAD_L), el_circuit_voltage(c, d->first_node + LOAD_N));
       d->voltage_v_measured = el_abs(u);
       if (d->type == EL_LOAD && d->element[0] >= 0) {
-        const ElPhasor current = el_circuit_current(c, d->element[0]);
-        d->power_w = el_real(el_mul(u, el_conj(current)));
+        const ElPhasor s = el_mul(u, el_conj(el_circuit_current(c, d->element[0])));
+        d->power_w = el_real(s);
+        d->power_var = el_imag(s);
+      } else if (d->type == EL_MOTOR) {
+        /* Balanced star: sum the complex power of all three windings. */
+        for (int k = 0; k < 3; k++) {
+          if (d->element[k] < 0) {
+            continue;
+          }
+          const ElPhasor uk = el_sub(el_circuit_voltage(c, d->first_node + k),
+                                     el_circuit_voltage(c, d->internal_node));
+          const ElPhasor s = el_mul(uk, el_conj(el_circuit_current(c, d->element[k])));
+          d->power_w += el_real(s);
+          d->power_var += el_imag(s);
+          if (k == 0) {
+            d->voltage_v_measured = el_abs(uk); /* winding voltage (line-to-star) */
+          }
+        }
       }
     }
   }
@@ -583,12 +649,84 @@ static void update_heat(ElModel* model, double dt) {
       continue;
     }
     if (d->type == EL_BREAKER) {
+      /* IEC 60898-1 inverse-time curve: from cold the breaker trips at this
+       * current after t = k / (I/In)^p, with k calibrated so that 1.45 x In
+       * takes thermal_limit seconds (1 h). Consequences: no trip at
+       * 1.13 x In within 1 h, trip at 2.55 x In within 60 s. */
       const double ratio = d->current_a / d->rated_current_a;
-      d->heat = ratio > 1.0 ? d->heat + (ratio * ratio - 1.0) * dt : fmax(0.0, d->heat - BREAKER_COOLING * dt);
+      if (ratio > 1.0 && d->thermal_limit > 0.0) {
+        const double k = d->thermal_limit * pow(BREAKER_TRIP_CALIBRATION, BREAKER_TRIP_EXPONENT);
+        d->heat += dt * pow(ratio, BREAKER_TRIP_EXPONENT) / k;
+      } else {
+        d->heat = fmax(0.0, d->heat - d->heat / BREAKER_COOLING_TAU_S * dt);
+      }
     } else if (d->type == EL_FUSE) {
       const double excess = d->current_a * d->current_a - d->rated_current_a * d->rated_current_a;
       d->heat = excess > 0.0 ? d->heat + excess * dt
                              : fmax(0.0, d->heat - 0.1 * d->rated_current_a * d->rated_current_a * dt);
+    }
+  }
+}
+
+/*
+ * Conductor heating: every cable is one thermal mass. The losses are the sum
+ * of I^2 R over all connections that use the cable (carrying current), the
+ * cooling is proportional to (T - ambient) and the cable length. Copper's
+ * resistance rises with temperature, so a hot cable raises the loop
+ * impedance and lowers the current of constant-impedance loads. Above the
+ * insulation limit an event is reported (with hysteresis). Called once per
+ * step with the currents of the solution before any trip.
+ */
+static void update_cable_temperatures(ElModel* model, double dt) {
+  for (size_t i = 0; i < model->cable_count; i++) {
+    ElCable* c = &model->cables[i];
+    if (c->length_m <= 0.0) {
+      continue; /* nothing to heat */
+    }
+    double loss_w = 0.0;
+    for (size_t k = 0; k < model->connection_count; k++) {
+      const ElConnection* con = &model->connections[k];
+      if (con->cable == (int)i && !con->open) {
+        loss_w += con->current_a * con->current_a * con->resistance_ohm;
+      }
+    }
+    const double heat_capacity_j_per_k =
+        COPPER_DENSITY_KG_M3 * COPPER_SPECIFIC_HEAT_J_KG_K * c->cross_section_mm2 * c->length_m * 1e-6;
+    c->temperature_c +=
+        dt * (loss_w - EL_CABLE_COOLING_W_PER_M * c->length_m * (c->temperature_c - EL_AMBIENT_C)) /
+        heat_capacity_j_per_k;
+    if (c->temperature_c < EL_AMBIENT_C && loss_w == 0.0) {
+      c->temperature_c = EL_AMBIENT_C;
+    }
+    if (fabs(c->temperature_c - c->resistance_at_c) >= RESISTANCE_UPDATE_STEP_C) {
+      c->resistance_at_c = c->temperature_c;
+      c->resistance_dirty = true;
+    }
+    if (!c->overheated && c->temperature_c >= EL_INSULATION_MAX_C) {
+      c->overheated = true;
+      push_event(model, "cable overheating: '%s' at %.0f C (insulation limit %.0f C)", c->id, c->temperature_c,
+                 EL_INSULATION_MAX_C);
+    } else if (c->overheated && c->temperature_c < EL_INSULATION_RESET_C) {
+      c->overheated = false;
+    }
+  }
+  /* The resistance follows the temperature: R(T) = R(20 C) * (1 + alpha * (T - 20)).
+   * Only cables whose temperature moved by RESISTANCE_UPDATE_STEP_C are written
+   * back, so a warm-but-stable installation keeps its factorization. All
+   * connections of a cable share its temperature (L, N and PE of one cable). */
+  for (size_t i = 0; i < model->cable_count; i++) {
+    ElCable* c = &model->cables[i];
+    if (!c->resistance_dirty) {
+      continue;
+    }
+    c->resistance_dirty = false;
+    const double r20 = EL_COPPER_RESISTIVITY * c->length_m / c->cross_section_mm2;
+    const double r_t = r20 * (1.0 + EL_COPPER_ALPHA * (c->temperature_c - EL_AMBIENT_C));
+    for (size_t k = 0; k < model->connection_count; k++) {
+      ElConnection* con = &model->connections[k];
+      if (con->cable >= 0 && con->cable == (int)i) {
+        con->resistance_ohm = r_t;
+      }
     }
   }
 }
@@ -606,7 +744,7 @@ static bool check_protection(ElModel* model) {
       if (ratio >= d->magnetic_multiple) {
         d->tripped = true;
         push_event(model, "%s tripped (short circuit, %.0f A = %.1f x In)", d->id, d->current_a, ratio);
-      } else if (d->heat >= d->thermal_limit) {
+      } else if (d->heat >= 1.0) { /* the thermal state is normalised: 1 = trip */
         d->tripped = true;
         push_event(model, "%s tripped (overload, %.1f A = %.2f x In)", d->id, d->current_a, ratio);
       }
@@ -670,6 +808,7 @@ bool el_model_step(ElModel* model, double dt_s) {
     read_results(model);
     if (iteration == 0) {
       update_heat(model, dt_s);
+      update_cable_temperatures(model, dt_s);
     }
     if (!check_protection(model)) {
       break;

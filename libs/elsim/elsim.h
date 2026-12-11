@@ -14,6 +14,9 @@
  *   cross-section) or is a short internal link.
  * - el_model_step() solves the network (complex phasors, 50 Hz), evaluates
  *   breakers, fuses and RCDs, re-solves after a trip and records events.
+ * - Cables heat up from I^2 R losses (lumped thermal model per cable); their
+ *   resistance rises with temperature and an event is reported above the
+ *   insulation limit (EL_INSULATION_MAX_C).
  * - Measurements see the same network: voltage and Thevenin impedance
  *   between two terminals (loop impedance, continuity, insulation).
  *
@@ -21,6 +24,7 @@
  *   supply  L1 L2 L3 N PE       breaker, fuse, switch, dimmer  in out
  *   rcd     L_in N_in L_out N_out
  *   load    L N PE              socket, junction  L N PE
+ *   motor   L1 L2 L3 PE         three-phase motor, star-connected
  *
  * Change the state only through the el_model_* functions: they mark the
  * network as changed (ElModel.revision), which dimmers need.
@@ -43,6 +47,17 @@ extern "C" {
 
 /** Copper at 20 °C in Ohm mm^2 / m. */
 #define EL_COPPER_RESISTIVITY 0.0178
+/** Temperature coefficient of copper (1/K): R(T) = R(20 °C) * (1 + alpha * (T - 20)). */
+#define EL_COPPER_ALPHA 0.00393
+/** Ambient temperature a conductor settles at without current (°C). */
+#define EL_AMBIENT_C 20.0
+/** Maximum conductor temperature of common cable insulation (PVC) in °C. */
+#define EL_INSULATION_MAX_C 70.0
+/** An overheated cable counts as cool again below this temperature (°C, hysteresis). */
+#define EL_INSULATION_RESET_C 65.0
+/** Heat a cable gives to its surroundings per metre and kelvin (W/(m K),
+ *  typical installation cable with two loaded cores L and N). */
+#define EL_CABLE_COOLING_W_PER_M 0.12
 /** Resistance of a short internal link (busbar, jumper) without a cable. */
 #define EL_LINK_OHM 0.001
 /** A voltage below this counts as "no voltage" for safety checks (V). */
@@ -58,6 +73,7 @@ typedef enum {
   EL_SOCKET,
   EL_JUNCTION, /**< junction box / terminal block: L N PE, no internal elements */
   EL_DIMMER,   /**< series dimmer in/out with a level 0..1 */
+  EL_MOTOR,    /**< three-phase motor L1 L2 L3 PE, star-connected, reactive */
   EL_DEVICE_TYPES
 } ElDeviceType;
 
@@ -81,16 +97,19 @@ typedef struct {
   double source_earth_ohm;    /**< supply: earthing of the transformer star point (R_B) */
   double rated_current_a;     /**< breaker, fuse, rcd */
   double magnetic_multiple;   /**< breaker: instantaneous trip at this multiple of In */
-  double thermal_limit;       /**< breaker: integral of ((I/In)^2 - 1) dt in s; fuse: melting I^2 t in A^2 s */
+  double thermal_limit;       /**< breaker: trip time in s at 1.45 x In from cold (IEC 60898-1);
+                                   fuse: melting I^2 t in A^2 s */
   double residual_rated_a;    /**< rcd: rated residual current (I delta n) */
-  double rated_power_w;       /**< load */
+  double rated_power_w;       /**< load, motor: real power at rated voltage */
+  double power_factor;        /**< load, motor: cos phi, 1 = resistive, < 1 = inductive (current lags) */
   double contact_ohm;         /**< breaker, fuse, rcd pole, switch/dimmer contact */
   int plugged_into;           /**< load: index of the socket it is plugged into, -1 = fixed wiring */
 
   /* state */
   bool on;           /**< handle of switch/breaker/rcd, a load's own switch */
   bool tripped;      /**< breaker/rcd tripped, fuse blown */
-  double heat;       /**< thermal state of breaker/fuse */
+  double heat;       /**< breaker: normalised trip state, 0..1 (1 = trip);
+                          fuse: melting integral in A^2 s */
   bool test_pressed; /**< rcd test button, for the next step */
   double level;      /**< dimmer: 0..1 (share of the full power of its load) */
   double reactance_ohm; /**< dimmer: series reactance that sets the level (computed) */
@@ -99,7 +118,8 @@ typedef struct {
   double current_a;  /**< load, breaker, fuse, switch; rcd: line pole; supply: L1 */
   double residual_a; /**< rcd */
   double voltage_v_measured; /**< load, socket, junction: across L-N */
-  double power_w;    /**< load */
+  double power_w;    /**< load, motor: real power */
+  double power_var;  /**< load, motor: reactive power (var), inductive = positive */
   int element[3];    /**< circuit elements of the last solution, -1 if not present */
 } ElDevice;
 
@@ -108,6 +128,15 @@ typedef struct {
   char type[EL_ID_MAX];
   double cross_section_mm2;
   double length_m;
+  /* thermal state (updated by el_model_step) */
+  double temperature_c; /**< conductor temperature, starts at EL_AMBIENT_C */
+  bool overheated;      /**< reached EL_INSULATION_MAX_C, resets below EL_INSULATION_RESET_C */
+
+  /* internal: the resistance of the connections using this cable is refreshed
+   * when the temperature moved by a small deadband (0.01 K), so a warm but
+   * stable installation keeps its cached factorization */
+  double resistance_at_c;
+  bool resistance_dirty;
 } ElCable;
 
 typedef struct {

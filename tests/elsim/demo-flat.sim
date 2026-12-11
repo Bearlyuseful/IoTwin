@@ -55,3 +55,34 @@ test rcd
 expect rcd tripped
 on rcd
 expect rcd on
+
+# ---- Fault generator (el_faultgen.h): deterministic training faults ----
+
+# Insulation fault at the first load behind the RCD (the ceiling lamp):
+# the RCD trips and both circuits are dark.
+faultgen insulation
+expect rcd tripped
+expect lamp unpowered
+expect kettle unpowered
+clear
+on rcd
+expect lamp powered
+expect kettle powered
+
+# Interrupted neutral of the lighting circuit: the lamp goes out.
+faultgen open-n
+expect lamp unpowered
+close light-n
+expect lamp powered
+
+# Wrong breaker: F1 (B10) is one size up although w-light-feed is 1.5 mm2.
+# (The rating stays changed - rebuild the model to undo it.)
+faultgen wrong-breaker
+expect f1 on
+expect u f1:in f1:out 0 1
+
+# N/PE swap at the kitchen socket: the kettle's return current bypasses the
+# RCD's N pole, so the RCD trips with the kettle on.
+faultgen swap-n-pe
+expect rcd tripped
+expect kettle unpowered
