@@ -26,6 +26,7 @@ add_executable(iotwin_tests
     test_line_reader.cpp
     test_light_ecu.cpp
     test_light_ecu_diag.cpp
+    test_sensor_sim.cpp
     test_power_path.cpp
     test_json.cpp
     test_elsim.cpp
@@ -43,6 +44,7 @@ add_executable(iotwin_tests
 target_link_libraries(iotwin_tests PRIVATE
     iotwin_bus_server
     iotwin_light_ecu
+    iotwin_sensor_sim
     iotwin_scenario
     iotwin_json
     iotwin_elsim
@@ -62,7 +64,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_compile_definitions(iotwin_tests PRIVATE SOCKETCAN_BRIDGE_PATH="$<TARGET_FILE:socketcan_bridge>")
 endif()
 # The end-to-end test starts the real serial_bridge executable.
-add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_scenario iotwin-sim elsim_bench)
+add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_sensor can_scenario iotwin-sim elsim_bench)
 
 # Electrical simulation: the demo installation driven by a command script.
 add_test(NAME electrical_demo
