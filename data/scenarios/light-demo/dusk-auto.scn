@@ -1,0 +1,18 @@
+name Dusk: the lamp switches on automatically below 30 lx and dims with the light
+# The light ECU follows SENSOR_DATA (0x202) in automatic mode (hysteresis 30/50 lx).
+# SENSOR_DATA: data[0..1] = lux (little endian, 1 lx/bit), data[2] bit 0 = SensorOk.
+bench ecu mode auto
+send 202#F40101                          # 500 lx: daylight, lamp stays off
+expect-not 100#01* for 1000
+send 202#1E0001                          # exactly 30 lx: not below the threshold yet
+expect-not 100#01* for 600
+send 202#1D0001                          # 29 lx: below 30 -> lamp on
+expect 100#0147 within 1000              # brightness 100 - 29 = 71 %
+send 202#0A0001                          # 10 lx: darker -> brighter
+expect 100#015A within 1000              # 90 %
+send 202#320001                          # exactly 50 lx: still on (hysteresis band)
+expect 100#0132 within 1000              # 50 %
+send 202#330001                          # 51 lx: above 50 -> lamp off
+expect 100#00* within 1000
+send 202#3C0001                          # 60 lx: stays off
+expect-not 100#01* for 600

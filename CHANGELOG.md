@@ -1,5 +1,174 @@
 # Changelog
 
+## 0.6.0 - 2026-12-11
+
+Fan and motor load (E3, part 1): the light ECU drives a second, inductive
+load with an inrush-current power model, a stall DTC and its own fuse.
+
+### New
+- Power model extension: motor load with RPM ramp-up, back-EMF, inrush and
+  stall current (`libs/power`, `step_motor` evaluates current every 20 ms
+  substep so fuse and protection see RMS/peak correctly).
+- Light ECU: second `PowerPath fan` (motor model), `SWITCH_FAN` input
+  (0x203) and `FAN_STATUS` output (0x111, 200 ms period: current, voltage,
+  RPM %, flags). DBC 0.5.
+- Diagnostics: DTC `B1005-11` fan stall (200 ms debounce, latched; normal
+  spin-up never triggers it), `B1006-13` fan fuse, DID `0x0108` fan flags.
+- Test bench (`can_sim` console): `fan on|off`, `fuse replace fan`,
+  `fault fan-stall on|off`; `status` shows the fan line.
+- Tests: motor-model unit tests (16 in `test_power`) and 4 fan ECU tests
+  (spin-up, `FAN_STATUS` layout/period, switch frame + DID, stall -> DTC ->
+  fuse blow -> replace -> restart).
+- Docs: [Power](docs/dev/power.md) "Fan (motor load)" section,
+  [Protocol](docs/dev/protocol.md) signal tables, [Diagnostics](docs/dev/diagnostics.md).
+- Component database: `generic.fan-12v` (actuator, motor parameters with
+  sources) and `generic.fuse-fan-40a2s` (protection), light demo system
+  extended with `FAN_STATUS`/`SWITCH_FAN`.
+- Scenario `fan-stall.scn` (23 steps): inrush -> stall DTC B1005-11 -> fuse
+  blow -> B1006-13 -> fuse replacement -> clean restart -> DTC memory clear.
+- Fix: `can_sim` console command `fuse replace fan` parsed the wrong token
+  and replaced the lamp fuse instead (scenario test caught it).
+- Power model parameters from the component database: `can_sim --components`
+  (default `data/components`) loads lamp, both fuses, the smart switch and the
+  fan motor; the fan back-EMF is derived from the running current. Missing or
+  invalid components fall back to the built-in defaults with a warning.
+  New components: `generic.lamp-12v-21w`, `generic.fuse-lamp-3a`,
+  `generic.hs-switch-12v`. Console command `params` shows the active values.
+  Tests: 8 cases in `test_component_params` including a round trip that
+  verifies the demo database reproduces the built-in model.
+
+### UDS SecurityAccess and RoutineControl
+- `libs/can/uds`: SecurityAccess (27) - odd seed / even key sub-function
+  pairing (`27 01` seed, `27 02` key for the same level), built-in
+  placeholder seed/key algorithm driven by `security_secret` or the
+  `security_seed`/`security_key` application handlers, lockout after
+  `security_max_attempts` (default 3) failed keys for `security_delay_ms`
+  (default 10 s, NRC 35/36/37), re-lock when the session leaves extended.
+- `libs/can/uds`: RoutineControl (31) start (01) / stop (02) /
+  requestResults (03) with statusRecord, extended session only.
+- Light ECU: routine `FF01` output self-test (lamp fuse, supply voltage,
+  failed-DTC count, fan fuse as 4 status bytes) and security secret
+  `LIGHT_ECU_SECURITY_SECRET`.
+- `uds_client`: commands `security <level>`, `key <level> <hex bytes>`
+  (sends the even key sub-function automatically) and
+  `routine start|stop|results <RID>`.
+- Tests: 4 cases in `test_uds` (built-in algorithm, lockout, application
+  handlers, RoutineControl) and 1 light ECU case (security access +
+  output self-test).
+- Docs: [Diagnostics](docs/dev/diagnostics.md) section "SecurityAccess
+  (27) and RoutineControl (31)".
+
+### UDS firmware download (34/36/37)
+- `libs/can/uds`: RequestDownload (34) / TransferData (36) /
+  RequestTransferExit (37), programming session only (10 02 is now
+  accepted): dataFormatIdentifier 0x01..0x06 (2/3/4-byte address and
+  size), `74 <maxNumberOfBlockLength>` (SID + sequence counter + data),
+  block sequence counter 0x00..0xFF with wrap, NRCs 72
+  generalProgrammingFailure and 73 wrongBlockSequenceCounter, server-side
+  byte counting, `download_begin`/`download_write`/`download_exit`
+  handlers, `download_max_size` (0 = serviceNotSupported) and
+  `download_max_block` (default 64, clamped to the request buffer). A
+  session change aborts an in-progress download, a fresh 34 restarts it.
+- Light ECU: 2048-byte RAM image at `0x08000000`, DID `0x0110` reports the
+  bytes of the last completed download.
+- `uds_client`: command `download <file> [address]` runs the whole flow
+  (programming session, 34, blocks with progress, 37, back to default).
+- Tests: "UDS firmware download (34/36/37)" in `test_uds` (session,
+  formats, sequence errors, wrap at 0xFF, handler refusal, abort on
+  session change) and a light ECU case (download + DID 0x0110).
+- Docs: [Diagnostics](docs/dev/diagnostics.md) section "Firmware download
+  (34/36/37)".
+
+### Bus scaling and reliability
+- **Batch write per client**: the bus now flushes each client's send queue once
+  per poll cycle instead of one `send()` per frame. The saturation collapse at
+  ~16k frames/s is gone: 16 × 1000 Hz runs loss-free (was 116 450 lost frames,
+  p99 8192 µs -> 0 lost, p99 203 µs) and 32 × 1000 Hz (~3 M deliveries/s) now
+  completes with p99 436 µs where the bus used to time out
+  (docs/dev/performance.md, `build/perf_batch`).
+- **Backpressure cap per client**: bounded 64 KiB send buffer with drop-oldest
+  per connection, so a client that stops reading can no longer stall the whole
+  bus (CAN state messages are idempotent). `!status` reports the new
+  `backpressure=` counter (docs/dev/protocol.md); the visualizer bus status
+  parses it (`FramesBackpressureDropped`). New test: "Bus server protects fast
+  nodes from a slow reader" (600k-frame flood, bus stays responsive).
+- Fix: ring-wraparound in `outbuf_flush()` could call `net_send()` across the
+  64 KiB buffer end (garbage bytes + loss) — caught by the new backpressure
+  test, `net_send()` never scatters past the buffer end now.
+- Fix: `test_component_params` used a fixed temp dir, so parallel CTest jobs
+  could delete each other's scratch files (flaky "lamp parameters"); the dir
+  is now unique per process.
+
+### Bus-off and error frames (PLAN D)
+- New library `libs/can/can_error`: ISO 11898-1 error confinement per node -
+  TEC/REC counters (+8 per error frame, -1 per success), error passive from
+  TEC 128, bus-off from TEC 256 with a recovery sequence. The virtual bus has
+  no bit-level errors, so error events are injected per node; the recovery
+  time is configurable (`--busoff-recovery-ms`, default 1000 ms instead of
+  the real ~2.8 ms) so scenarios can observe it.
+- `can_sim`: `fault busoff on|off` (force/clear bus-off), `fault
+  buserror on|off` (every transmit ends in an error frame), TX suppression
+  while bus-off (queued frames are lost, reception stays on), `status` shows
+  the error state with TEC/REC, transitions logged, `fault clear` resets it.
+- Tests: 9 cases in `test_can_error` (counters, passive/bus-off thresholds,
+  recovery deadline not extended by further errors, forced bus-off/recovery)
+  and scenario `busoff.scn` (silent during the recovery time, the periodic
+  `LAMP_CMD` resumes afterwards).
+
+### Compatibility
+- DBC version 0.4 -> 0.5: new messages `FAN_STATUS` (0x111) and
+  `SWITCH_FAN` (0x203). Receivers that do not know them are unaffected.
+
+## 0.5.0 - 2026-12-11
+
+Sensors and automation (feature E2): a simulated ambient light sensor feeds
+the light ECU, which switches and dims the lamp automatically; plus a bus
+fix, a bus stress tool and the origin-colored visualizer parts.
+
+### Compatibility
+- `SWITCH_STATE` (0x200) grew a third byte with the origin of the command
+  (0x01 NUCLEO, 0x02 visualizer); senders that only send byte 0 still work
+  (receivers treat a missing byte as no origin). `LAMP_CMD` unchanged.
+- New message `SENSOR_DATA` (0x202, 3 bytes): `AmbientLux` (0..65535 lx,
+  1 lx/bit) + `SensorOk`. DBC version 0.3 -> 0.4.
+- The visualizer HUD shows an "Ambient" line while a sensor is on the bus.
+
+### Sensors and automation (E2)
+- `apps/can_sensor`: bus node that sends `SENSOR_DATA` cyclically (300 ms);
+  test-bench commands `lux`, `dusk`/`dawn` (ramps), `sensor fail|ok`,
+  `status`; `@*` broadcasts supported. Catch2 tests for ramp and frames.
+- Light ECU automatic mode (`apps/can_sim`): lamp on below 30 lx, off above
+  50 lx (hysteresis), brightness `100 - lux` clamped to 20 % at 80 lx;
+  `DIMMER_CMD`/`SWITCH_STATE` override the automatic mode (`@ecu mode auto`
+  re-enables); missing/malformed sensor frames or a 5 s timeout disable it
+  and set DTC `B1004-11` via the existing UDS path. Covered by Catch2
+  (hysteresis edges, timeout, override).
+- Data: component `generic.lux-sensor` (category `sensor`), light-demo
+  system with node `sensor` and `SENSOR_DATA` wiring, new `lx` unit in
+  `tools/validate_data.py` and the component schema.
+- Scenarios: `dusk-auto.scn` (hysteresis edges, dimming curve) and
+  `sensor-fail.scn` (DTC set/clear, recovery broadcast, timeout path); the
+  CTest scenario suite now runs 11 scenarios.
+
+### Bus and visualizer
+- Fix: `bus_server` drains the accept queue, so late-joining nodes never
+  miss frames anymore (before, the first frame of a new client was dropped).
+- New `apps/bus_stress`: N clients at R Hz with per-frame latency
+  p50/p90/p99 and `!status` cross-check (CTest `bus_stress_smoke`).
+- Visualizer: `CanByteSignalComponent` transmits only its own byte of an
+  existing frame (fixes the overwritten switch byte on 0x200); origin-based
+  lamp coloring (NUCLEO vs. visualizer); scene-scale and fps benchmark hooks
+  (`-IoTwinSceneScale`, `IoTwinStats`, `-IoTwinQuitAfter`); live lux in the
+  3D HUD and DBC decoding of sensor frames in the schematic view.
+
+### Documentation
+- New `docs/dev/sensors.md` (nav: "Sensors and Automation"),
+  `docs/dev/performance.md` (bus saturation at ~16k frames/s is the dominant
+  bottleneck, ranked solutions; elsim scales linearly; visualizer keeps
+  >100 fps at 825 actors) and `docs/dev/origin-coloring.md`.
+- `docs/roadmap.md` feature E extended (sensors done, open: fan/motor);
+  `PLAN.md` E2 checked off.
+
 ## 0.4.0 - 2026-11-14
 
 The electrical simulation of the installation: a core shared by the three

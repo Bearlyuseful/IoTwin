@@ -235,3 +235,181 @@ TEST_CASE("Light ECU output stage: LAMP_STATUS every 200 ms", "[light_ecu_diag][
   CHECK_FALSE(light_ecu_diag_status(&f.diag, f.now_ms + 199, &status));
   CHECK(light_ecu_diag_status(&f.diag, f.now_ms + 200, &status));
 }
+
+// --- Fan output (E3): inductive motor load with inrush current ---
+
+TEST_CASE("Light ECU output stage: fan starts with inrush and settles at the running current", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(12.6 / 1.75).margin(0.01));  // 7.2 A locked rotor
+  CHECK(f.diag.fan_reading.speed_pu < 0.1);
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+
+  for (int i = 0; i < 400; i++) {  // 4 s: the fan runs at nominal speed
+    f.step();
+  }
+  CHECK(f.diag.fan_reading.speed_pu == Catch::Approx(1.0).margin(0.01));
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(1.44).margin(0.02));
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+  // A normal start must not look like a stall (debounce 200 ms).
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_STALL) & UDS_DTC_TEST_FAILED) == 0);
+}
+
+TEST_CASE("Light ECU output stage: FAN_STATUS every 200 ms", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  for (int i = 0; i < 400; i++) {
+    f.step();
+  }
+  CanFrame status;
+  f.diag.last_fan_status_ms = 0;
+  REQUIRE(light_ecu_diag_fan_status(&f.diag, f.now_ms, &status));
+  CHECK(status.id == LIGHT_ECU_ID_FAN_STATUS);
+  CHECK(status.dlc == 6);
+  const unsigned current_ma = status.data[0] | (status.data[1] << 8);
+  const unsigned supply_mv = status.data[2] | (status.data[3] << 8);
+  CHECK(current_ma == Catch::Approx(1440).margin(10));
+  CHECK(supply_mv == Catch::Approx(12528).margin(3));  // 12.6 V - 1.44 A * 50 mOhm
+  CHECK(status.data[4] == 100);  // speed in %
+  CHECK(status.data[5] == 0);
+  CHECK_FALSE(light_ecu_diag_fan_status(&f.diag, f.now_ms + 199, &status));
+  CHECK(light_ecu_diag_fan_status(&f.diag, f.now_ms + 200, &status));
+}
+
+TEST_CASE("Light ECU diagnostics: SWITCH_FAN frame and fan DID", "[light_ecu_diag][fan]") {
+  Fixture f;
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x00});
+
+  CanFrame frame;
+  uint8_t on = 1;
+  can_frame_set(&frame, LIGHT_ECU_ID_SWITCH_FAN, false, &on, 1);
+  CHECK(light_ecu_diag_on_frame(&f.diag, &frame, f.now_ms));
+  CHECK(f.diag.fan_on);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a > 5.0);  // inrush
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x01});
+
+  uint8_t off = 0;
+  can_frame_set(&frame, LIGHT_ECU_ID_SWITCH_FAN, false, &off, 1);
+  CHECK(light_ecu_diag_on_frame(&f.diag, &frame, f.now_ms));
+  CHECK_FALSE(f.diag.fan_on);
+  // The rotor coasts down, no current.
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == 0.0);
+}
+
+TEST_CASE("Light ECU diagnostics: fan stall sets B1005-11 and blows the fan fuse", "[light_ecu_diag][power][fan]") {
+  Fixture f;
+  light_ecu_diag_set_fan(&f.diag, true);
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_FAN_STALL, true);
+  f.step();
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(7.2).margin(0.01));
+  CHECK(f.diag.fan_reading.speed_pu == 0.0);
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));  // debounce not elapsed yet
+
+  for (int i = 0; i < 20; i++) {
+    f.step();
+  }  // t = 200 ms (the first step has dt = 0)
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_STALL) & UDS_DTC_TEST_FAILED) != 0);
+  CHECK(light_ecu_diag_fan_stalled(&f.diag));
+
+  // (7.2^2 - 3^2) = 42.8 A^2/s excess -> the 40 A^2 s fuse blows after about 0.93 s.
+  int steps = 0;
+  while (!f.diag.fan_reading.fuse_blown && steps < 500) {
+    f.step();
+    steps++;
+  }
+  REQUIRE(f.diag.fan_reading.fuse_blown);
+  const unsigned blown_ms = 200u + (unsigned)steps * 10u;  // the debounce steps count too
+  CHECK(blown_ms > 850);
+  CHECK(blown_ms < 1100);
+  CHECK((f.dtc_status(LIGHT_ECU_DTC_FAN_FUSE) & UDS_DTC_TEST_FAILED) != 0);
+  // The stall DTC latches while the rotor is blocked, also when the fuse blows.
+  CHECK(light_ecu_diag_fan_stalled(&f.diag));
+  CHECK(f.request({0x22, 0x01, 0x08}) == Bytes{0x62, 0x01, 0x08, 0x01 | 0x02 | 0x04});
+
+  CanFrame status;
+  f.diag.last_fan_status_ms = 0;
+  REQUIRE(light_ecu_diag_fan_status(&f.diag, f.now_ms, &status));
+  CHECK((status.data[5] & LIGHT_ECU_FAN_STATUS_STALLED) != 0);
+  CHECK((status.data[5] & LIGHT_ECU_FAN_STATUS_FUSE_BLOWN) != 0);
+
+  // Replace the fuse and release the rotor: the fan starts again like new.
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_FAN_STALL, false);
+  light_ecu_diag_replace_fan_fuse(&f.diag);
+  for (int i = 0; i < 400; i++) {
+    f.step();
+  }
+  CHECK_FALSE(f.diag.fan_reading.fuse_blown);
+  CHECK(f.diag.fan_reading.speed_pu == Catch::Approx(1.0).margin(0.01));
+  CHECK(f.diag.fan_reading.current_a == Catch::Approx(1.44).margin(0.02));
+  CHECK_FALSE(light_ecu_diag_fan_stalled(&f.diag));
+}
+
+TEST_CASE("Light ECU diagnostics: security access and output self-test", "[light_ecu_diag][uds]") {
+  Fixture f;
+  // Security requires the extended session.
+  CHECK(f.request({0x27, 0x01}) == Bytes{0x7F, 0x27, 0x7F});
+  CHECK(f.request({0x10, 0x03}).size() == 6u);
+
+  // The placeholder algorithm with the ECU secret (public, see light_ecu_diag.h).
+  uint8_t seed[4];
+  REQUIRE(uds_security_default_seed(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed)) == 4u);
+  CHECK(f.request({0x27, 0x01}) == Bytes{0x67, 0x01, seed[0], seed[1], seed[2], seed[3]});
+  uint8_t key[4];
+  REQUIRE(uds_security_default_key(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  key[0] = static_cast<uint8_t>(key[0] ^ 0xFF);
+  CHECK(f.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x7F, 0x27, 0x35});
+  REQUIRE(uds_security_default_key(LIGHT_ECU_SECURITY_SECRET, 1, seed, sizeof(seed), key, sizeof(key)) == 4u);
+  CHECK(f.request({0x27, 0x02, key[0], key[1], key[2], key[3]}) == Bytes{0x67, 0x02});
+  CHECK(uds_server_security_level(&f.diag.uds) == 1);
+
+  // Routine 0xFF01: results before the start answer "conditions not correct".
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x7F, 0x31, 0x22});
+  // Start takes the snapshot: lamp fuse intact, supply OK, no failed DTCs, fan fuse intact.
+  CHECK(f.request({0x31, 0x01, 0xFF, 0x01}) == Bytes{0x71, 0x01, 0xFF, 0x01, 1, 1, 0, 1});
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x71, 0x03, 0xFF, 0x01, 1, 1, 0, 1});
+  CHECK(f.request({0x31, 0x02, 0xFF, 0x01}) == Bytes{0x71, 0x02, 0xFF, 0x01});
+  CHECK(f.request({0x31, 0x03, 0xFF, 0x01}) == Bytes{0x7F, 0x31, 0x22});
+  // An unknown routine id is rejected by the application.
+  CHECK(f.request({0x31, 0x01, 0x12, 0x34}) == Bytes{0x7F, 0x31, 0x31});
+
+  // Low supply fault: the next step drops the measured voltage and sets B1002-16.
+  light_ecu_diag_set_fault(&f.diag, LIGHT_FAULT_SUPPLY_LOW, true);
+  f.step();
+  CHECK(f.request({0x31, 0x01, 0xFF, 0x01}) == Bytes{0x71, 0x01, 0xFF, 0x01, 1, 0, 1, 1});
+}
+
+TEST_CASE("Light ECU diagnostics: firmware download into the RAM image", "[light_ecu_diag][uds]") {
+  Fixture f;
+  // The download needs the programming session.
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x7F, 0x34, 0x7F});
+  CHECK(f.request({0x10, 0x02}).size() == 6u);
+
+  // The handler refuses an address outside the fake flash region, the server
+  // refuses a size above the 2048-byte image.
+  CHECK(f.request({0x34, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x7F, 0x34, 0x72});
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x01}) == Bytes{0x7F, 0x34, 0x31});
+
+  // 100 bytes at 0x08000000, default maxNumberOfBlockLength 64 -> 62 data bytes.
+  CHECK(f.request({0x34, 0x03, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}) == Bytes{0x74, 64});
+  Bytes block1 = {0x36, 0x00};
+  for (int i = 0; i < 62; i++) {
+    block1.push_back(static_cast<uint8_t>(i));
+  }
+  CHECK(f.request(block1) == Bytes{0x76, 0x00});
+  Bytes block2 = {0x36, 0x01};
+  for (int i = 62; i < 100; i++) {
+    block2.push_back(static_cast<uint8_t>(i));
+  }
+  CHECK(f.request(block2) == Bytes{0x76, 0x01});
+  CHECK(f.request({0x37}) == Bytes{0x77});
+
+  // The image holds the bytes, DID 0x0110 reports the count.
+  for (int i = 0; i < 100; i++) {
+    REQUIRE(f.diag.download_image[i] == static_cast<uint8_t>(i));
+  }
+  CHECK(f.request({0x22, 0x01, 0x10}) == Bytes{0x62, 0x01, 0x10, 0, 0, 0, 100});
+}

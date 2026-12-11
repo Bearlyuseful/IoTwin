@@ -9,6 +9,7 @@
 #include "GameFramework/Actor.h"
 #include "LampActor.generated.h"
 
+class UCanByteSignalComponent;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class UStaticMeshComponent;
@@ -56,12 +57,27 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Lamp")
 	FLinearColor BulbOffColor = FLinearColor(0.08f, 0.08f, 0.08f);
 
+	/** The CAN signal that receives the switch event origin. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Lamp")
+	UCanByteSignalComponent* OriginSignal;
+
+	/** Color for Nucleo-triggered ON state (green). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Lamp")
+	FLinearColor NucleoOnColor = FLinearColor(0.2f, 1.0f, 0.2f);
+
+	/** Color for shortcut-triggered ON state (blue). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Lamp")
+	FLinearColor ShortcutOnColor = FLinearColor(0.2f, 0.2f, 1.0f);
+
 private:
 	UFUNCTION()
 	void HandlePoweredChanged(bool bPowered);
 
 	UFUNCTION()
 	void HandlePowerLevelChanged(float Level);
+
+	UFUNCTION()
+	void HandleOriginChanged(uint8 Origin);
 
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> BulbMaterial;

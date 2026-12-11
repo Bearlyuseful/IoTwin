@@ -1,0 +1,21 @@
+name Sensor failure: automatic mode falls back and DTC B1004-11 is set
+# A faulty sensor signal (SensorOk = 0) or a timeout (> 5 s without a valid frame)
+# freezes the automatic control and reports DTC 0x900411 (B1004-11).
+bench ecu mode auto
+send 202#1D0001                          # 29 lx: dark, lamp on
+expect 100#01* within 1000
+send 202#1D0000                          # SensorOk = 0: faulty signal
+wait 300
+expect-not 100#00* for 800               # automatic mode no longer acts: lamp keeps its state
+uds ecu 190209 expect 59027F900411*      # DTC B1004-11 set
+send 202#1D0001                          # sensor healthy again
+wait 200
+uds ecu 190209 expect 59027F900411*      # confirmed until cleared
+uds ecu 14FFFFFF expect 54               # clear the DTC memory
+wait 50
+uds ecu 190209 expect 59027F             # memory empty
+# now the timeout path: no valid SENSOR_DATA for more than 5 s
+wait 5300
+uds ecu 190209 expect 59027F900411*      # timeout reports the same DTC
+bench ecu mode manual
+uds ecu 14FFFFFF expect 54               # leave a clean bus behind

@@ -147,8 +147,20 @@ void UCanSignalComponent::Transmit()
 		bTransmitPending = true;
 		return;
 	}
+	// Another component may bind a different byte of the same CAN id (e.g. the
+	// wall switch sends its state in byte 0 and the event origin in byte 2).
+	// Base the frame on the last one seen so no field is lost, instead of
+	// overwriting the id with a frame that only carries this bit.
 	TArray<uint8> Data;
-	Data.SetNumZeroed(ByteIndex + 1);
+	FCanFrame Last;
+	if (Subsystem->GetLastFrame(ResolvedId, bExtendedId, Last) && Last.Data.Num() > 0)
+	{
+		Data = Last.Data;
+	}
+	while (Data.Num() <= static_cast<size_t>(ByteIndex))
+	{
+		Data.Add(0);
+	}
 	if (bValue)
 	{
 		Data[ByteIndex] |= static_cast<uint8>(1u << BitIndex);

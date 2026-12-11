@@ -18,6 +18,7 @@
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "HAL/PlatformTime.h"
 #include "GameFramework/SpectatorPawn.h"
 #include "IoTwin.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -40,6 +41,10 @@ AGM_Simulation::AGM_Simulation()
 	HUDClass = AIoTwinHUD::StaticClass();
 	DefaultPawnClass = ASpectatorPawn::StaticClass();
 
+	// AGameModeBase disables ticking by default; the benchmark stats/exit hook
+	// (-IoTwinQuitAfter) needs Tick.
+	PrimaryActorTick.bCanEverTick = true;
+
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> Plane(TEXT("/Engine/BasicShapes/Plane.Plane"));
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> Material(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
@@ -50,7 +55,15 @@ AGM_Simulation::AGM_Simulation()
 
 void AGM_Simulation::StartPlay()
 {
-	if (bSpawnDemoScene)
+	// Benchmark hook: -IoTwinSceneScale=N builds a grid of N switch+lamp+relay+cable
+	// units instead of the single demo room (stats log every 5 s, see Tick).
+	int32 RequestedScale = 1;
+	if (FParse::Value(FCommandLine::Get(), TEXT("IoTwinSceneScale="), RequestedScale) && RequestedScale > 1)
+	{
+		SceneScale = RequestedScale;
+		SpawnScaledScene(RequestedScale);
+	}
+	else if (bSpawnDemoScene)
 	{
 		SpawnDemoScene();
 	}
@@ -80,15 +93,38 @@ void AGM_Simulation::StartPlay()
 			UE_LOG(LogIoTwin, Log, TEXT("Screenshot requested: %s"), *File);
 		}), ScreenshotDelay, false);
 	}
-	float QuitDelay = 0.0f;
-	if (FParse::Value(FCommandLine::Get(), TEXT("IoTwinQuitAfter="), QuitDelay) && QuitDelay > 0.0f)
+	// Exit is driven from Tick (game-time based, deterministic for benchmarks).
+	if (FParse::Value(FCommandLine::Get(), TEXT("IoTwinQuitAfter="), QuitDelayAfter) && QuitDelayAfter > 0.0f)
 	{
-		FTimerHandle Handle;
-		GetWorldTimerManager().SetTimer(Handle, FTimerDelegate::CreateLambda([]()
+		StatsElapsed = 0.f;
+	}
+}
+
+void AGM_Simulation::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	++StatsFrames;
+	++TotalFrames;
+	StatsElapsed += DeltaTime;
+	QuitElapsed += DeltaTime;
+	if (QuitDelayAfter > 0.f && QuitElapsed >= QuitDelayAfter)
+	{
+		UE_LOG(LogIoTwin, Log, TEXT("Quitting (-IoTwinQuitAfter=%.1f, avg fps=%.1f)"),
+			QuitDelayAfter, static_cast<float>(TotalFrames) / QuitElapsed);
+		FPlatformMisc::RequestExit(false);
+		return;
+	}
+	if (StatsElapsed >= 5.0f)
+	{
+		int32 ActorCount = 0;
+		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
 		{
-			UE_LOG(LogIoTwin, Log, TEXT("Quitting (-IoTwinQuitAfter)"));
-			FPlatformMisc::RequestExit(false);
-		}), QuitDelay, false);
+			++ActorCount;
+		}
+		UE_LOG(LogIoTwin, Log, TEXT("IoTwinStats: fps=%.1f actors=%d scale=%d"),
+			static_cast<float>(StatsFrames) / StatsElapsed, ActorCount, SceneScale);
+		StatsFrames = 0;
+		StatsElapsed = 0.f;
 	}
 }
 
@@ -269,4 +305,106 @@ void AGM_Simulation::SpawnDemoScene()
 	}
 
 	UE_LOG(LogIoTwin, Log, TEXT("Light demo created: relay on CAN 0x%03X, switch on CAN 0x%03X"), RelayId, SwitchId);
+}
+
+void AGM_Simulation::SpawnScaledScene(int32 Scale)
+{
+	UWorld* World = GetWorld();
+	if (World == nullptr || CubeMesh == nullptr || PlaneMesh == nullptr)
+	{
+		UE_LOG(LogIoTwin, Warning, TEXT("Scaled scene not created: engine basic shapes missing"));
+		return;
+	}
+
+	const double StartTime = FPlatformTime::Seconds();
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	const FVector O = DemoOrigin;
+	// Ground plane wide enough for the grid (10 units per row, 450 x 500 cm per unit).
+	const int32 Rows = (Scale + 9) / 10;
+	SpawnBlock(PlaneMesh, O + FVector(Rows * 225.0f, 0.0f, 0.0f),
+		FVector(Rows * 3.0f, 6.0f, 1.0f), FLinearColor(0.05f, 0.05f, 0.055f));
+
+	int32 Units = 0;
+	for (int32 i = 0; i < Scale; i++)
+	{
+		const int32 Col = i % 10;
+		const int32 Row = i / 10;
+		const FVector Base = O + FVector(Row * 450.0f, Col * 500.0f, 0.0f);
+
+		// Power source with CAN controlled relay (unique id per unit).
+		const FTransform SourceTransform(FRotator::ZeroRotator, Base + FVector(280.0f, -260.0f, 150.0f));
+		APowerSourceActor* Source = World->SpawnActorDeferred<APowerSourceActor>(
+			APowerSourceActor::StaticClass(), SourceTransform, nullptr, nullptr,
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+		if (Source)
+		{
+			Source->bControlledByCan = true;
+			Source->RelayControl->Configure(ECanSignalDirection::Receive, (uint32)(0x100 + i));
+			Source->Tags.Add(DemoTag);
+			Source->FinishSpawning(SourceTransform);
+		}
+
+		// Lamp.
+		ALampActor* Lamp = World->SpawnActor<ALampActor>(ALampActor::StaticClass(),
+			Base + FVector(120.0f, 0.0f, 250.0f), FRotator::ZeroRotator, Params);
+		if (Lamp)
+		{
+			Lamp->Tags.Add(DemoTag);
+		}
+
+		// Cable relay -> lamp.
+		if (Source && Lamp)
+		{
+			AElectricalCableActor* Cable = World->SpawnActor<AElectricalCableActor>(
+				AElectricalCableActor::StaticClass(), Source->GetActorLocation(),
+				FRotator::ZeroRotator, Params);
+			if (Cable)
+			{
+				Cable->Tags.Add(DemoTag);
+				Cable->ConnectBetween(Source->Port, Lamp->Port);
+			}
+		}
+
+		// Wall switch reporting its position (unique transmit id per unit).
+		const FTransform SwitchTransform(FRotator::ZeroRotator, Base + FVector(296.0f, 220.0f, 120.0f));
+		AWallSwitchActor* Switch = World->SpawnActorDeferred<AWallSwitchActor>(
+			AWallSwitchActor::StaticClass(), SwitchTransform, nullptr, nullptr,
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+		if (Switch)
+		{
+			Switch->Signal->Configure(ECanSignalDirection::Transmit, (uint32)(0x200 + i));
+			Switch->Tags.Add(DemoTag);
+			Switch->FinishSpawning(SwitchTransform);
+		}
+		Units++;
+	}
+
+	// Sun and fill light.
+	if (ADirectionalLight* Sun = World->SpawnActor<ADirectionalLight>(O, FRotator(-50.0f, 30.0f, 0.0f), Params))
+	{
+		Sun->GetLightComponent()->SetIntensity(2.0f);
+	}
+	if (APointLight* Fill = World->SpawnActor<APointLight>(
+		O + FVector(Rows * 225.0f, 0.0f, 500.0f), FRotator::ZeroRotator, Params))
+	{
+		Fill->Tags.Add(DemoTag);
+		Fill->PointLightComponent->SetIntensity(4000.0f);
+		Fill->PointLightComponent->SetAttenuationRadius(20000.0f);
+		Fill->PointLightComponent->SetCastShadows(false);
+	}
+
+	// Camera looking at the whole grid.
+	const FVector CameraLocation = O + FVector(Rows * 450.0f * 0.5f - 900.0f, 0.0f, 700.0f);
+	const FVector LookAt = O + FVector(Rows * 450.0f * 0.5f, 0.0f, 150.0f);
+	DemoCamera = World->SpawnActor<ACameraActor>(CameraLocation, (LookAt - CameraLocation).Rotation(), Params);
+	if (DemoCamera)
+	{
+		DemoCamera->GetCameraComponent()->SetFieldOfView(90.0f);
+		DemoCamera->GetCameraComponent()->bConstrainAspectRatio = false;
+	}
+
+	const double SpawnMs = (FPlatformTime::Seconds() - StartTime) * 1000.0;
+	UE_LOG(LogIoTwin, Log, TEXT("Scaled scene created: %d units, spawn time %.1f ms"), Units, SpawnMs);
 }

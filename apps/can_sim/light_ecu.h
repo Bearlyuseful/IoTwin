@@ -8,7 +8,15 @@
  * Signals (see docs/dev/protocol.md):
  *  - 0x200 SWITCH_STATE (input):  data[0] bit 0 = position of the wall switch
  *  - 0x201 DIMMER_CMD   (input):  data[0] = brightness 0..100 %
+ *  - 0x202 SENSOR_DATA  (input):  data[0..1] = AmbientLux (little endian, 1 lx/bit),
+ *                                 data[2] bit 0 = SensorOk (0 = faulty sensor)
  *  - 0x100 LAMP_CMD     (output): data[0] bit 0 = lamp on, data[1] = brightness 0..100 %
+ *
+ * Automatic mode (E2): while auto_mode is on and the sensor is valid the ECU
+ * switches the lamp with hysteresis (on below 30 lx, off above 50 lx) and dims
+ * it inversely to the ambient light. Any manual SWITCH_STATE or DIMMER_CMD
+ * leaves the automatic mode; a sensor timeout (no valid frame for
+ * LIGHT_ECU_SENSOR_TIMEOUT_MS) disables it until valid frames return.
  *
  * The ECU sets the lamp to the switch position, can blink the lamp on its
  * own, and sends LAMP_CMD on every change plus cyclically, so a node that
@@ -29,6 +37,18 @@ extern "C" {
 #define LIGHT_ECU_ID_LAMP_CMD 0x100u
 #define LIGHT_ECU_ID_SWITCH_STATE 0x200u
 #define LIGHT_ECU_ID_DIMMER_CMD 0x201u
+#define LIGHT_ECU_ID_SENSOR_DATA 0x202u
+
+/** Hysteresis thresholds of the automatic mode: the lamp switches on when the
+ *  ambient light drops below LIGHT_ECU_LUX_TURN_ON and off again above
+ *  LIGHT_ECU_LUX_TURN_OFF lux. */
+#define LIGHT_ECU_LUX_TURN_ON 30u
+#define LIGHT_ECU_LUX_TURN_OFF 50u
+
+/** Time without a valid SENSOR_DATA frame after which the automatic mode
+ *  (E2) must fall back; the ECU ignores SENSOR_DATA for now, so missing or
+ *  faulty sensor frames never affect lamp control (backwards compatible). */
+#define LIGHT_ECU_SENSOR_TIMEOUT_MS 5000u
 #define LIGHT_ECU_DEFAULT_CYCLE_MS 500u
 #define LIGHT_ECU_DEFAULT_LEVEL 100u
 
@@ -44,6 +64,13 @@ typedef struct {
   uint64_t last_toggle_ms;  /**< Time of the last blink toggle. */
   bool dirty;               /**< State changed, send immediately. */
   bool started;             /**< First step executed. */
+  bool auto_mode;           /**< Automatic light control (E2). */
+  bool sensor_ok;           /**< Last SENSOR_DATA frame was valid and not timed out. */
+  bool sensor_rx_pending;   /**< A SENSOR_DATA frame arrived since the last step. */
+  uint16_t lux;             /**< Last valid ambient light in lx. */
+  uint64_t last_sensor_rx_ms; /**< Time the last valid SENSOR_DATA frame was applied. */
+  uint32_t lux_on_threshold;  /**< Lamp on below this lux (auto mode). */
+  uint32_t lux_off_threshold; /**< Lamp off above this lux (auto mode). */
 } LightEcu;
 
 /** @brief Initialises the ECU (lamp off, not blinking). */
@@ -66,6 +93,18 @@ void light_ecu_set_blink(LightEcu* ecu, uint32_t period_ms);
 
 /** @brief Switches the output off regardless of the command (protection), or releases it. */
 void light_ecu_set_output_inhibit(LightEcu* ecu, bool inhibit);
+
+/**
+ * @brief Enables or disables the automatic mode.
+ *
+ * While on (and the sensor is valid) every step applies the hysteresis rule and
+ * the inverse brightness curve; manual SWITCH_STATE/DIMMER_CMD frames switch
+ * the mode off again.
+ */
+void light_ecu_set_auto_mode(LightEcu* ecu, bool on);
+
+/** @brief Brightness of the automatic mode: 100 % at 0 lx, linear down, clamped to 20 % from 80 lx. */
+uint8_t light_ecu_auto_level(uint16_t lux);
 
 /** @brief State of the lamp output: commanded and not inhibited. */
 bool light_ecu_output(const LightEcu* ecu);

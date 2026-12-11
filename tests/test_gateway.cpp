@@ -180,15 +180,16 @@ TEST_CASE_METHOD(Fixture, "Gateway button toggles the switch on both buses", "[g
   serial("l\r");
   board.take_output();
   gateway_on_button(&gw);
-  CHECK(board.take_output() == "t200101\r");
+  CHECK(board.take_output() == "t2003010001\r");  // state + origin byte 2 = NUCLEO
   REQUIRE(board.sent.size() == 1);
   CHECK(board.sent[0].data[0] == 0x01);
+  CHECK(board.sent[0].data[2] == 0x01);
 
   loop_back_sent();  // echo of the switch frame must not be reported again
   CHECK(board.take_output().empty());
 
   gateway_on_button(&gw);
-  CHECK(board.take_output() == "t200100\r");
+  CHECK(board.take_output() == "t2003000001\r");
 }
 
 TEST_CASE_METHOD(Fixture, "Gateway status flags and statistics", "[gateway]") {

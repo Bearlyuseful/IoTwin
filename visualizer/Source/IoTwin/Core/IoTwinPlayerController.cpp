@@ -88,6 +88,13 @@ void AIoTwinPlayerController::HandleResetKey(FKey Key)
 {
 	if (UIoTwinElectricalSubsystem* Electrical = UIoTwinElectricalSubsystem::Get(this))
 	{
+		// A full reset: a breaker cannot be reset into a still-present short
+		// circuit (it would trip again immediately), so clear the injected
+		// fault first and then re-close the protective devices.
+		if (Electrical->HasShortCircuit())
+		{
+			Electrical->ClearFaults();
+		}
 		Electrical->ResetProtection();
 	}
 }

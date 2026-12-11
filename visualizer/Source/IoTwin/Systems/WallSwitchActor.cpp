@@ -3,6 +3,7 @@
 #include "WallSwitchActor.h"
 
 #include "Bus/CanSignalComponent.h"
+#include "Bus/CanByteSignalComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "IoTwin.h"
@@ -38,6 +39,9 @@ AWallSwitchActor::AWallSwitchActor()
 
 	Signal = CreateDefaultSubobject<UCanSignalComponent>(TEXT("Signal"));
 	Signal->Configure(ECanSignalDirection::Transmit, 0x200);
+
+	OriginSignal = CreateDefaultSubobject<UCanByteSignalComponent>(TEXT("OriginSignal"));
+	OriginSignal->Configure(ECanSignalDirection::Transmit, 0x200, false, 2);
 }
 
 void AWallSwitchActor::BeginPlay()
@@ -61,6 +65,10 @@ void AWallSwitchActor::BeginPlay()
 	{
 		Signal->SetValue(bOn);
 	}
+	if (OriginSignal)
+	{
+		OriginSignal->SetValue(Origin);
+	}
 	UpdateVisuals();
 }
 
@@ -81,6 +89,14 @@ void AWallSwitchActor::SetSwitchOn(bool bNewOn)
 	if (Signal)
 	{
 		Signal->SetValue(bOn);
+	}
+	if (OriginSignal)
+	{
+		OriginSignal->SetValue(Origin);
+		// The origin usually does not change between toggles, so SetValue would
+		// not send anything; force it so the state frame (byte 0) and the origin
+		// byte (byte 2) travel together in one frame.
+		OriginSignal->ForceTransmit();
 	}
 	UpdateVisuals();
 }

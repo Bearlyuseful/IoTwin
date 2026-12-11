@@ -10,12 +10,14 @@
 #include "line_reader.h"
 #include "log.h"
 #include "net.h"
+#include "outbuf.h"
 #include "pal_time.h"
 
 #define SEND_TIMEOUT_MS 200
 #define NAME_MAX 32
 #define MAX_DELAY_MS 10000u
 #define MAX_SILENCE_MS 600000u
+#define BUS_BACKLOG_FLUSH_TIMEOUT_MS 10         /**< Poll timeout while a client buffer is not empty. */
 
 typedef struct {
   net_socket_t socket;
@@ -25,6 +27,7 @@ typedef struct {
   unsigned id;
   bool closing;
   bool testbench; /* receives test bench lines ("@...") */
+  OutBuf out;
 } BusClient;
 
 /* A frame waiting for its delivery time (fault "delay"). */
@@ -141,6 +144,11 @@ BusServerStats bus_server_get_stats(const BusServer* server) {
   stats.frames_dropped = atomic_load(&s->frames_dropped);
   stats.frames_delayed = atomic_load(&s->frames_delayed);
   stats.clients_accepted = atomic_load(&s->clients_accepted);
+  uint64_t backpressure = 0;
+  for (size_t i = 0; i < s->client_count; i++) {
+    backpressure += s->clients[i].out.drops;
+  }
+  stats.frames_backpressure_dropped = backpressure;
   return stats;
 }
 
@@ -169,6 +177,8 @@ static void accept_client(BusServer* server) {
   }
   BusClient* client = &server->clients[server->client_count++];
   memset(client, 0, sizeof(*client));
+  outbuf_init(&client->out);
+  net_set_nonblocking(socket, true); /* flushing is non-blocking, see outbuf_flush() */
   client->socket = socket;
   client->id = server->next_client_id++;
   snprintf(client->peer, sizeof(client->peer), "%s", peer);
@@ -178,13 +188,49 @@ static void accept_client(BusServer* server) {
            (unsigned)server->client_count);
 }
 
+static void outbuf_flush(BusClient* client) {
+  while (!client->closing && client->out.count > 0) {
+    const size_t pos = client->out.head;
+    /* Never cross the ring wrap: net_send() transmits contiguous memory. */
+    size_t chunk = client->out.count;
+    if (chunk > BUS_CLIENT_OUTBUF_BYTES - pos) {
+      chunk = BUS_CLIENT_OUTBUF_BYTES - pos;
+    }
+    if (chunk > 65536) {
+      chunk = 65536;
+    }
+    const int sent = net_send(client->socket, client->out.buf + pos, chunk);
+    if (sent > 0) {
+      client->out.head = (pos + (size_t)sent) % BUS_CLIENT_OUTBUF_BYTES;
+      client->out.count -= (size_t)sent;
+      continue;
+    }
+    if (sent == NET_SEND_WOULD_BLOCK) {
+      return; /* finished for now; the poll loop flushes again */
+    }
+    log_warn("bus: sending to node #%u failed (%s), disconnecting", client->id, net_last_error());
+    client->closing = true;
+    return;
+  }
+}
+
+/*
+ * Queues the line for a client. The actual send happens once per poll cycle
+ * (see flush_all_clients() in bus_server_poll), so a frame fanned out to
+ * many receivers costs one send() per receiver per cycle instead of one
+ * send() per frame - the dominant cost at high load was the syscall rate.
+ */
 static void send_to(BusClient* receiver, const char* text, size_t length) {
   if (receiver->closing) {
     return;
   }
-  if (net_send_all(receiver->socket, text, length, SEND_TIMEOUT_MS) != 0) {
-    log_warn("bus: sending to node #%u failed (%s), disconnecting", receiver->id, net_last_error());
-    receiver->closing = true;
+  outbuf_push(&receiver->out, text, length);
+}
+
+/* Drains every client buffer once (batch write per client). */
+static void flush_all_clients(BusServer* server) {
+  for (size_t i = 0; i < server->client_count; i++) {
+    outbuf_flush(&server->clients[i]);
   }
 }
 
@@ -393,10 +439,16 @@ static void control_command(BusServer* server, BusClient* client, const char* li
   } else if (strcmp(argv[0], "status") == 0 && argc == 1) {
     const BusFaults* f = &server->faults;
     const uint64_t now = pal_time_monotonic_ms();
+    uint64_t backpressure = 0;
+    for (size_t i = 0; i < server->client_count; i++) {
+      backpressure += server->clients[i].out.drops;
+    }
     reply(server, client,
-          "!status nodes=%u routed=%llu dropped=%llu delayed=%llu drop=%.1f%%%s delay=%u jitter=%u silence=%llu",
+          "!status nodes=%u routed=%llu dropped=%llu backpressure=%llu delayed=%llu drop=%.1f%%%s "
+          "delay=%u jitter=%u silence=%llu",
           (unsigned)server->client_count, (unsigned long long)atomic_load(&server->frames_routed),
           (unsigned long long)atomic_load(&server->frames_dropped),
+          (unsigned long long)backpressure,
           (unsigned long long)atomic_load(&server->frames_delayed), f->drop_probability * 100.0,
           f->drop_filtered ? "(filtered)" : "", (unsigned)f->delay_ms, (unsigned)f->jitter_ms,
           (unsigned long long)(f->silence_until_ms > now ? f->silence_until_ms - now : 0u));
@@ -516,9 +568,13 @@ int bus_server_poll(BusServer* server, int timeout_ms) {
   const size_t count = server->client_count;
   fds[0].socket = server->listener;
   fds[0].events = NET_POLL_IN;
+  bool backlog = false;
   for (size_t i = 0; i < count; i++) {
     fds[i + 1].socket = server->clients[i].socket;
     fds[i + 1].events = NET_POLL_IN;
+    if (server->clients[i].out.count > 0) {
+      backlog = true; /* not empty: keep the poll timeout short to retry */
+    }
   }
 
   /* Wake up in time for delayed frames. */
@@ -529,6 +585,11 @@ int bus_server_poll(BusServer* server, int timeout_ms) {
     if (timeout_ms < 0 || until_due < timeout_ms) {
       timeout_ms = until_due;
     }
+  }
+
+  /* Never sleep long while a client buffer still holds frames. */
+  if (backlog && (timeout_ms < 0 || timeout_ms > BUS_BACKLOG_FLUSH_TIMEOUT_MS)) {
+    timeout_ms = BUS_BACKLOG_FLUSH_TIMEOUT_MS;
   }
 
   int ready = net_poll(fds, count + 1, timeout_ms);
@@ -546,9 +607,24 @@ int bus_server_poll(BusServer* server, int timeout_ms) {
   }
   deliver_due(server, pal_time_monotonic_ms());
   remove_closed_clients(server);
-  if (ready > 0 && (fds[0].revents & NET_POLL_IN)) {
+  /* Drain the accept queue: a burst of connections (e.g. a stress test with
+   * many nodes) must not need one poll cycle per client, because frames
+   * routed before a node is accepted never reach it. */
+  while (ready > 0 && (fds[0].revents & NET_POLL_IN) &&
+         server->client_count < server->config.max_clients) {
+    const size_t before = server->client_count;
     accept_client(server);
+    if (server->client_count == before) {
+      break; /* accept failed or was rejected */
+    }
+    NetPollFd listener_fd = {server->listener, NET_POLL_IN, 0};
+    if (net_poll(&listener_fd, 1, 0) <= 0) {
+      break; /* no further pending connection */
+    }
   }
+  /* Batch write: everything queued during this cycle goes out now, one
+   * send() per client with data (previously one send() per frame). */
+  flush_all_clients(server);
   atomic_store(&server->published_client_count, server->client_count);
   return 0;
 }

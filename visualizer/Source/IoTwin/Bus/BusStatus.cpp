@@ -33,6 +33,10 @@ bool FIoTwinBusStatus::Parse(const FString& Line, FIoTwinBusStatus& OutStatus)
 		{
 			Status.FramesDropped = FCString::Atoi64(*Value);
 		}
+		else if (Key == TEXT("backpressure"))
+		{
+			Status.FramesBackpressureDropped = FCString::Atoi64(*Value);
+		}
 		else if (Key == TEXT("delayed"))
 		{
 			Status.FramesDelayed = FCString::Atoi64(*Value);

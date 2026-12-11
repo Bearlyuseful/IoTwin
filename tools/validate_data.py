@@ -17,7 +17,7 @@ from pathlib import Path
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(\.[a-z0-9][a-z0-9-]*)+$")
 NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]*$")
-UNITS = {"V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "%", "1", "A²s"}
+UNITS = {"V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "lx", "%", "1", "A²s"}
 CATEGORIES = {"microcontroller", "board", "transceiver", "sensor", "actuator", "lamp", "relay", "switch",
               "protection", "appliance",
               "power-supply", "cable", "connector", "ecu", "passive", "other"}

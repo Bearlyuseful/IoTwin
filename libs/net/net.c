@@ -259,6 +259,20 @@ bool net_set_nonblocking(net_socket_t socket, bool nonblocking) {
 #endif
 }
 
+bool net_set_receive_buffer(net_socket_t socket, int bytes) {
+#ifdef _WIN32
+  const int result =
+      setsockopt((SOCKET)socket, SOL_SOCKET, SO_RCVBUF, (const char*)&bytes, sizeof(bytes));
+#else
+  const int result = setsockopt(socket, SOL_SOCKET, SO_RCVBUF, &bytes, sizeof(bytes));
+#endif
+  if (result != 0) {
+    remember_error(last_error_code());
+    return false;
+  }
+  return true;
+}
+
 int net_send_all(net_socket_t socket, const void* data, size_t length, int timeout_ms) {
   const char* bytes = (const char*)data;
   while (length > 0) {
@@ -292,6 +306,24 @@ int net_send_all(net_socket_t socket, const void* data, size_t length, int timeo
     return -1;
   }
   return 0;
+}
+
+int net_send(net_socket_t socket, const void* data, size_t length) {
+  int chunk = length > 65536 ? 65536 : (int)length;
+#ifdef _WIN32
+  int sent = send((SOCKET)socket, (const char*)data, chunk, 0);
+#else
+  ssize_t sent = send(socket, data, (size_t)chunk, NET_SEND_FLAGS);
+#endif
+  if (sent >= 0) {
+    return (int)sent;
+  }
+  const int code = last_error_code();
+  if (is_interrupted(code) || is_would_block(code)) {
+    return NET_SEND_WOULD_BLOCK; /* retry on the next poll cycle */
+  }
+  remember_error(code);
+  return NET_SEND_ERROR;
 }
 
 int net_recv(net_socket_t socket, void* buffer, size_t length) {

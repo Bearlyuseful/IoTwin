@@ -15,6 +15,7 @@ target_link_libraries(iotwin_gateway_logic PUBLIC iotwin_can PRIVATE iotwin_comp
 # ---- Test Executable ----
 add_executable(iotwin_tests
     test_can_bus.cpp
+    test_can_error.cpp
     test_can_frame.cpp
     test_can_bit_timing.cpp
     test_can_signal.cpp
@@ -26,13 +27,16 @@ add_executable(iotwin_tests
     test_line_reader.cpp
     test_light_ecu.cpp
     test_light_ecu_diag.cpp
+    test_sensor_sim.cpp
     test_power_path.cpp
+    test_component_params.cpp
     test_json.cpp
     test_elsim.cpp
     test_elsim_session.cpp
     test_elsim_sparse.cpp
     test_cycle_timer.cpp
     test_bus_server.cpp
+    test_outbuf.cpp
     test_gateway.cpp
     test_bridge_core.cpp
     test_serial_port.cpp
@@ -43,6 +47,8 @@ add_executable(iotwin_tests
 target_link_libraries(iotwin_tests PRIVATE
     iotwin_bus_server
     iotwin_light_ecu
+    iotwin_component_params
+    iotwin_sensor_sim
     iotwin_scenario
     iotwin_json
     iotwin_elsim
@@ -62,7 +68,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_compile_definitions(iotwin_tests PRIVATE SOCKETCAN_BRIDGE_PATH="$<TARGET_FILE:socketcan_bridge>")
 endif()
 # The end-to-end test starts the real serial_bridge executable.
-add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_scenario iotwin-sim elsim_bench)
+add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_sensor can_scenario iotwin-sim elsim_bench)
 
 # Electrical simulation: the demo installation driven by a command script.
 add_test(NAME electrical_demo
@@ -85,6 +91,11 @@ if(Python3_Interpreter_FOUND)
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_scenarios.py
                      --bin $<TARGET_FILE_DIR:iotwin-bus> ${PROJECT_SOURCE_DIR}/data/scenarios/light-demo)
     set_tests_properties(scenarios PROPERTIES TIMEOUT 180)
+    # Bus load generator smoke test (throughput + latency path).
+    add_test(NAME bus_stress_smoke
+             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/bus_stress_smoke.py
+                     --bin $<TARGET_FILE_DIR:iotwin-bus>)
+    set_tests_properties(bus_stress_smoke PROPERTIES TIMEOUT 60)
 else()
     message(STATUS "Python 3 not found - data validation test disabled")
 endif()

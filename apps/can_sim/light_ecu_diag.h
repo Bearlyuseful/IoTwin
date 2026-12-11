@@ -15,8 +15,22 @@
  *    the fuse blows after about two seconds                                 B1003-13
  *  - supply voltage below 10.5 V                                            B1002-16
  *
+ * The fan output (E3) is a second PowerPath with an inductive motor load
+ * (power_path_init_motor): commanded by SWITCH_FAN (0x203), reported by
+ * FAN_STATUS (0x111) every 200 ms. A stalled rotor (injected fault
+ * "fan-stall") keeps the locked rotor current until the fuse blows:
+ *  - rotor stalled: speed zero while the output is on                      B1005-11
+ *  - fan fuse blown                                                        B1006-13
+ *
  * UDS: requests on 0x7E0 (and functional 0x7DF), responses on 0x7E8.
  * LAMP_STATUS (0x101) reports current, supply voltage, duty and flags every 200 ms.
+ * SecurityAccess (0x27) is enabled with a public placeholder algorithm (secret
+ * LIGHT_ECU_SECURITY_SECRET, see uds.h) and RoutineControl (0x31) offers the
+ * output self-test LIGHT_ECU_ROUTINE_SELF_TEST.
+ * Firmware download (34/36/37, programming session) stores the image in a RAM
+ * buffer at LIGHT_ECU_DOWNLOAD_BASE; DID 0x0110 reports the bytes of the last
+ * completed download. A real ECU would require SecurityAccess here and write
+ * to flash; the demo keeps it short (see uds.h).
  *
  * Free of I/O and threads, unit tested on the host.
  */
@@ -36,7 +50,36 @@ extern "C" {
 #define LIGHT_ECU_DIAG_REQUEST_ID 0x7E0u
 #define LIGHT_ECU_DIAG_RESPONSE_ID 0x7E8u
 #define LIGHT_ECU_ID_LAMP_STATUS 0x101u
+#define LIGHT_ECU_ID_FAN_STATUS 0x111u
+#define LIGHT_ECU_ID_SWITCH_FAN 0x203u
 #define LIGHT_ECU_STATUS_PERIOD_MS 200u
+
+/**
+ * @brief RoutineControl id: passive output self-test.
+ * StatusRecord (4 bytes): [0] lamp fuse intact (1) / blown (0), [1] supply voltage OK
+ * (1) / below threshold (0), [2] number of DTCs currently failed, [3] fan fuse intact (1) / blown (0).
+ * start (0x01) takes the snapshot, stop (0x02) discards it, requestResults (0x03) reads it.
+ */
+#define LIGHT_ECU_ROUTINE_SELF_TEST 0xFF01u
+
+/**
+ * @brief Fake flash region of the demo firmware download (34/36/37).
+ * The image lands in a RAM buffer; DID 0x0110 reports the bytes received.
+ */
+#define LIGHT_ECU_DOWNLOAD_BASE 0x08000000u
+#define LIGHT_ECU_DOWNLOAD_SIZE 2048u
+
+/**
+ * @brief Secret of the public placeholder security algorithm (uds.h).
+ * Learning value only - on a real ECU the secret and the key algorithm stay private.
+ */
+#define LIGHT_ECU_SECURITY_SECRET 0x496F7477u
+
+/** Debounce of the fan stall monitor: the rotor must stand (speed below
+ *  LIGHT_ECU_FAN_STALL_SPEED with the locked rotor current) for this long
+ *  before the DTC is set, so a normal start does not trigger it. */
+#define LIGHT_ECU_FAN_STALL_MS 200u
+#define LIGHT_ECU_FAN_STALL_SPEED 0.05
 
 /** @name DTCs */
 /**@{*/
@@ -45,7 +88,10 @@ extern "C" {
 #define LIGHT_ECU_DTC_OVERCURRENT 0x900119u  /**< B1001-19 lamp current above threshold */
 #define LIGHT_ECU_DTC_SUPPLY_LOW 0x900216u   /**< B1002-16 supply voltage below threshold */
 #define LIGHT_ECU_DTC_FUSE_BLOWN 0x900313u   /**< B1003-13 lamp fuse blown (circuit open) */
-#define LIGHT_ECU_DTC_COUNT 5u
+#define LIGHT_ECU_DTC_SENSOR_SIGNAL 0x900411u /**< B1004-11 ambient light sensor signal invalid */
+#define LIGHT_ECU_DTC_FAN_STALL 0x900511u     /**< B1005-11 fan rotor stalled */
+#define LIGHT_ECU_DTC_FAN_FUSE 0x900613u      /**< B1006-13 fan circuit fuse blown */
+#define LIGHT_ECU_DTC_COUNT 8u
 /**@}*/
 
 /** @name Data identifiers (besides F186, F187, F189, F18C, F190) */
@@ -58,6 +104,9 @@ extern "C" {
 #define LIGHT_ECU_DID_LEVEL 0x0105u          /**< 1 byte, brightness 0..100 % (read/write) */
 #define LIGHT_ECU_DID_CURRENT 0x0106u        /**< uint16 mA, lamp current (read) */
 #define LIGHT_ECU_DID_FUSE 0x0107u           /**< blown (1 byte), heat in % of melting (1 byte) */
+#define LIGHT_ECU_DID_FAN_OUTPUT 0x0108u     /**< 1 byte fan output flags (read): bit 0 on, 1 stalled,
+                                                  2 fuse blown, 3 switch protected */
+#define LIGHT_ECU_DID_DOWNLOADED 0x0110u     /**< uint32 bytes of the last completed download (read) */
 /**@}*/
 
 #define LIGHT_ECU_SUPPLY_NORMAL_MV 12600u
@@ -74,12 +123,20 @@ extern "C" {
 #define LIGHT_ECU_STATUS_SHORT_SHUTDOWN 0x04u
 /**@}*/
 
+/** @name FAN_STATUS flags (data[5]) */
+/**@{*/
+#define LIGHT_ECU_FAN_STATUS_STALLED 0x01u
+#define LIGHT_ECU_FAN_STATUS_FUSE_BLOWN 0x02u
+#define LIGHT_ECU_FAN_STATUS_PROTECTED 0x04u
+/**@}*/
+
 /** @brief Injectable faults (bit mask). */
 typedef enum {
   LIGHT_FAULT_LAMP_SHORT = 0x01,
   LIGHT_FAULT_LAMP_OPEN = 0x02,
   LIGHT_FAULT_SUPPLY_LOW = 0x04,
-  LIGHT_FAULT_OVERLOAD = 0x08
+  LIGHT_FAULT_OVERLOAD = 0x08,
+  LIGHT_FAULT_FAN_STALL = 0x10
 } LightEcuFault;
 
 typedef struct {
@@ -88,13 +145,22 @@ typedef struct {
   UdsDtc dtcs[LIGHT_ECU_DTC_COUNT];
   PowerPath power;
   PowerReading reading;     /**< Last result of the electrical model. */
+  PowerPath fan;            /**< Second output: the 12 V fan motor (E3). */
+  PowerReading fan_reading; /**< Last result of the fan model. */
+  bool fan_on;              /**< Fan commanded on (SWITCH_FAN). */
   uint8_t faults;           /**< Active LightEcuFault bits. */
   uint32_t resets;          /**< ECUReset requests executed. */
   uint32_t overcurrent_ms;  /**< Time the current has been above the threshold. */
+  uint32_t fan_stall_ms;    /**< Time the fan rotor has stood while commanded on. */
   uint64_t last_step_ms;
   uint64_t last_status_ms;
+  uint64_t last_fan_status_ms;
   bool stepped;
   const char* software_version;
+  bool selftest_run;        /**< LIGHT_ECU_ROUTINE_SELF_TEST was started and not stopped. */
+  uint8_t selftest_status[4]; /**< Saved statusRecord of the last self-test start. */
+  uint8_t download_image[LIGHT_ECU_DOWNLOAD_SIZE]; /**< RAM image of the last download. */
+  uint32_t downloaded_bytes;                       /**< Bytes of the last completed download. */
 } LightEcuDiag;
 
 /**
@@ -116,6 +182,18 @@ void light_ecu_diag_step(LightEcuDiag* diag, uint64_t now_ms);
 
 /** @brief LAMP_STATUS every LIGHT_ECU_STATUS_PERIOD_MS. @return true if @p out has to be sent. */
 bool light_ecu_diag_status(LightEcuDiag* diag, uint64_t now_ms, CanFrame* out);
+
+/** @brief Commands the fan output (SWITCH_FAN 0x203 data[0] bit 0 does the same). */
+void light_ecu_diag_set_fan(LightEcuDiag* diag, bool on);
+
+/** @brief FAN_STATUS (0x111) every LIGHT_ECU_STATUS_PERIOD_MS. @return true if @p out has to be sent. */
+bool light_ecu_diag_fan_status(LightEcuDiag* diag, uint64_t now_ms, CanFrame* out);
+
+/** @brief Replaces the fan fuse (cold, the rotor stands until the fan switches on). */
+void light_ecu_diag_replace_fan_fuse(LightEcuDiag* diag);
+
+/** @brief true while the fan stall monitor (B1005-11) reports the rotor as blocked. */
+bool light_ecu_diag_fan_stalled(const LightEcuDiag* diag);
 
 /** @brief Activates or removes an injected fault. */
 void light_ecu_diag_set_fault(LightEcuDiag* diag, LightEcuFault fault, bool active);

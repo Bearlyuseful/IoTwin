@@ -5,7 +5,14 @@
  * @file power_path.h
  * @brief Electrical model of one switched output of an ECU (quasi-static, per time step).
  *
- *   supply (U0, Ri) -- fuse -- smart high-side switch (PWM) -- wire -- resistive load -- GND
+ *   supply (U0, Ri) -- fuse -- smart high-side switch (PWM) -- wire -- load -- GND
+ *
+ * The load is either resistive (bulb) or an inductive motor (fan, E3):
+ *  - resistive: R = Un^2 / Pn, the current follows the duty immediately.
+ *  - motor: the rotor accelerates, the back-EMF grows with the speed, so the
+ *    start current (locked rotor) decays to the running current (inrush).
+ *    The fan load torque grows with the square of the speed. Faults: short,
+ *    open and stalled rotor (locked rotor current until the fuse blows).
  *
  * - Supply: open circuit voltage and internal resistance; the terminal voltage
  *   drops with the load current.
@@ -16,8 +23,16 @@
  *   shutdown, automatic restart after restart_ms (thermal retry), current sense.
  * - Load: resistive, R = Un^2 / Pn; faults: short (R = 0), open (no current),
  *   overload factor (power factor > 1 = lower resistance, e.g. wrong bulb).
+ * - Motor load (MotorLoad): quasi-static DC motor, speed as a per-unit value
+ *   (1.0 = nominal speed). Current = (duty * U - back-EMF) / winding
+ *   resistance; the speed integrates the torque balance (motor torque
+ *   proportional to current, fan torque proportional to speed squared).
+ *   The current is continuous over the PWM period (winding inductance), the
+ *   fuse sees the square of it. Fault: stalled rotor (speed forced to 0).
  *
- * Currents are averaged over the PWM period, the fuse uses the RMS value.
+ * Resistive currents are averaged over the PWM period, the fuse uses the RMS
+ * value; the motor current is continuous and the speed integration substeps
+ * internally (stable up to any dt).
  * Portable C without I/O, unit tested on the host.
  */
 
@@ -57,10 +72,20 @@ typedef struct {
 } ResistiveLoad;
 
 typedef struct {
+  bool enabled;      /**< true: inductive motor load, false: resistive load. */
+  bool stalled;      /**< Fault: rotor blocked, the locked rotor current flows. */
+  double winding_ohm; /**< Armature resistance (without supply and wire). */
+  double back_emf_v;  /**< Back-EMF at nominal speed (V). */
+  double mech_time_s; /**< Mechanical time constant of the speed (s). */
+  double speed_pu;    /**< State: speed, 1.0 = nominal speed, 0 = standstill. */
+} MotorLoad;
+
+typedef struct {
   PowerSupply supply;
   Fuse fuse;
   SmartSwitch output;
   ResistiveLoad load;
+  MotorLoad motor;    /**< Set enabled by power_path_init_motor. */
   double wire_ohm;
 } PowerPath;
 
@@ -73,6 +98,7 @@ typedef struct {
   double duty;       /**< Duty actually applied (0 while off, tripped or blown). */
   bool tripped;      /**< Smart switch is off because of overcurrent. */
   bool fuse_blown;
+  double speed_pu;   /**< Motor speed (0 for the resistive load). */
 } PowerReading;
 
 /**
@@ -82,7 +108,17 @@ typedef struct {
  */
 void power_path_init(PowerPath* path);
 
-/** @brief Nominal on-current of the load at the rated voltage (P / U). */
+/**
+ * @brief Defaults of the fan demo (E3): same supply, fuse and switch as the
+ *        light demo, but an inductive 12 V fan as the load (winding 1.68 Ohm,
+ *        back-EMF 10.08 V at nominal speed, mechanical time constant 1 s).
+ *        Locked rotor about 7.2 A (5 x the running current of 1.44 A), the
+ *        fuse survives a normal start and blows after about 1 s of stall.
+ */
+void power_path_init_motor(PowerPath* path);
+
+/** @brief Nominal on-current of the load: P / U for the resistive load,
+ *         the running current at the present supply voltage for the motor. */
 double power_path_nominal_current(const PowerPath* path);
 
 /**

@@ -1,7 +1,8 @@
 # Roadmap
 
-Status: November 2026 - v0.4.0: electrical simulation of the installation, running inside the
-visualizer; steps 0-3 implemented and verified on a NUCLEO-G0B1RE
+Status: December 2026 - v0.6.0 released (fan/motor E3, extended UDS
+diagnostics, bus reliability incl. ISO 11898-1 bus-off/error frames); steps
+0-3 implemented and verified on a NUCLEO-G0B1RE
 
 This roadmap merges the two earlier plans - the MVP plan of October 2025 and the
 post-MVP plan of March 2026 (virtual CAN bus → serial bridge → STM32 CAN
@@ -15,7 +16,7 @@ digital-twin features.
 
 | Item | Origin | Status |
 |------|--------|--------|
-| Virtual CAN bus (TCP software bus, `iotwin-bus`, `can_sim`) | Mar 2026, phase 1 | ✅ done in v0.1.0 |
+| Virtual CAN bus (TCP software bus, `iotwin-bus`, `can_sim`) | Mar 2026, phase 1 | ✅ done in v0.1.0; ✅ backpressure cap + batched writes fix the saturation collapse (v0.6.0) |
 | Communication layer (gRPC idea) | Oct 2025 | replaced by the TCP text protocol ([ADR 0002](adr/0002-bus-server-and-text-protocol.md)) |
 | Unreal integration, status display | Oct 2025 | ✅ as module code (bus subsystem, lamp, switch); not yet a standalone plugin |
 | Electrical / load simulation | Oct 2025 | ✅ core: installation as data, phasor network solver, breakers, fuses, RCDs, faults and measurements, `iotwin-sim` ([Electrical Simulation](dev/electrical.md)); ✅ runs inside the visualizer ([ADR 0008](adr/0008-simulation-interface.md)) |
@@ -26,8 +27,8 @@ digital-twin features.
 | STM32 as CAN controller | Mar 2026, phase 3 | ✅ FDCAN driver, internal loopback; ⚠️ real bus needs a transceiver + second node |
 | SocketCAN bridge | step 4 | ✅ `socketcan_bridge` ([CAN Tools](dev/can_tools.md)); live test needs `vcan0` |
 | Real-time measurements on PREEMPT_RT | step 4 | ❌ needs PREEMPT_RT hardware |
-| DBC, ISO-TP, UDS | step 5 | ✅ DBC reader + `can_monitor`, ISO-TP, UDS server in ECU and gateway, `uds_client` ([Diagnostics](dev/diagnostics.md)) |
-| Scenarios, more devices, extensions | Oct 2025 outlook | scenarios ✅ ([Scenarios and Faults](dev/scenarios.md)), more devices open |
+| DBC, ISO-TP, UDS | step 5 | ✅ DBC reader + `can_monitor`, ISO-TP, UDS server in ECU and gateway, `uds_client`, SecurityAccess (27), RoutineControl (31), firmware download (34/36/37) ([Diagnostics](dev/diagnostics.md)) |
+| Scenarios, more devices, extensions | Oct 2025 outlook | scenarios ✅ ([Scenarios and Faults](dev/scenarios.md)), more devices ✅ (light sensor E2, fan/motor with motor model E3) |
 
 ## Next phase (agreed November 2026)
 
@@ -42,14 +43,17 @@ Order of work:
 |---|---------|-------|
 | A | **Component database** ✅ (structure + NUCLEO-G0B1RE) | parts and their characteristics for simulation, first entry: NUCLEO-G0B1RE; plus a system description (instances, connections, buses) |
 | B | **Bus / schematic view in Unreal** ✅ (first version) | 2D view of nodes, buses and live messages, switch to 3D ([Visualizer](dev/visualizer.md#schematic-view-sourceiotwinschematic)); open: generated from circuit diagrams, wireless traffic, jump to the matching 3D object |
-| C | **UDS diagnostics** ✅ | on top of ISO-TP: server in ECU and gateway, `uds_client`, injectable faults as DTCs ([Diagnostics](dev/diagnostics.md)); open: SecurityAccess, RoutineControl, flashing |
-| D | **Scenarios and faults** ✅ | record/replay (candump format), scripted scenarios as tests, bus faults (loss, delay, silence), test bench faults in the ECU ([Scenarios and Faults](dev/scenarios.md)); faults shown in the schematic view; open: per-node bus-off and error frames |
-| E | **More devices and electrical model** ✅ (dimmer, current, fuse) | dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, `LAMP_STATUS` ([Power and Dimming](dev/power.md)); open: sensors, fan/motor |
+| C | **UDS diagnostics** ✅ | on top of ISO-TP: server in ECU and gateway, `uds_client`, injectable faults as DTCs, SecurityAccess (27) with lockout, RoutineControl (31), firmware download (34/36/37) ([Diagnostics](dev/diagnostics.md)) |
+| D | **Scenarios and faults** ✅ | record/replay (candump format), scripted scenarios as tests, bus faults (loss, delay, silence), test bench faults in the ECU ([Scenarios and Faults](dev/scenarios.md)); faults shown in the schematic view; per-node bus-off and error frames (ISO 11898-1 error confinement) |
+| E | **More devices and electrical model** ✅ (dimmer, current, fuse, sensors) | dimmable lamp with PWM (also on the NUCLEO LED), electrical model of the output with supply, fuse and smart switch, `LAMP_STATUS` ([Power and Dimming](dev/power.md)); simulated light sensor with ECU automatic mode and hysteresis ([Sensors and Automation](dev/sensors.md)); fan/motor with inrush current, stall DTC `B1005-11` and fan fuse `B1006-13`; power model parameters from the component database ([Power](dev/power.md)) |
 | F | **Real bus and real time** | transceiver + second node, PREEMPT_RT measurements (needs hardware) |
 
 Housekeeping: clearer repository structure, release 0.2.0, Git LFS, branch cleanup (all done).
 Release 0.3.0 contains features A-E. Release 0.4.0 contains the electrical
 simulation core, its integration into the visualizer and the sparse solver.
+Release 0.5.0 contains sensors and automation (E2). Release 0.6.0 contains
+fan/motor (E3), extended UDS diagnostics, bus reliability fixes and ISO
+11898-1 bus-off/error-frame handling.
 
 ## Product line (agreed November 2026)
 
@@ -66,9 +70,9 @@ One core, three products ([ADR 0006](adr/0006-one-core-three-products.md)):
 All three need an electrical simulation that owns the results, with Unreal
 only displaying them. Its core is done ([ADR 0007](adr/0007-electrical-simulation-core.md),
 [Electrical Simulation](dev/electrical.md)) and runs inside the visualizer
-([ADR 0008](adr/0008-simulation-interface.md)); next are a sparse solver for
-whole houses, the Zenoh adapter, reactive and three-phase loads, and the
-fault generator.
+([ADR 0008](adr/0008-simulation-interface.md)); the sparse solver for whole
+houses is done in v0.4.0; next are the Zenoh adapter, reactive and
+three-phase loads, and the fault generator.
 
 ## Order of the post-MVP steps
 
