@@ -1,6 +1,6 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 0)
+Letzter Durchlauf: 2026-12-15 (Welle 0 fertig, Welle 1 startet)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
@@ -13,12 +13,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       erledigt den offenen Punkt "roadmap status line says v0.1.0").
 - [x] `docs/dev/ue-representation.md` committet (wird von PLAN.md verlinkt).
 - [x] PROGRESS.md angelegt und committet.
-- [ ] CHANGELOG "Unreleased" → v0.7.0, Version-Bump, Tag, Merge nach main, Push.
+- [x] CHANGELOG "Unreleased" → v0.7.0, Version-Bump (CMake+package.ps1),
+      Tag v0.7.0, Merge nightly/auto → main (--no-ff), Push von main,
+      nightly/auto und Tag v0.7.0 — alle ok (Credentials funktionieren).
 
 ## Offene Punkte (Reihenfolge = Arbeitsreihenfolge)
 
-1. **Welle 0 Rest:** Release v0.7.0 (CHANGELOG, CMakeLists/package.ps1 Version,
-   Tag v0.7.0, Merge nightly/auto → main, Push von main/nightly/auto/Tag).
+1. ~~Welle 0~~ ✅ erledigt (v0.7.0 getaggt und gepusht, main gemergt).
 2. **Welle 1 – Saving/Loading a house (PLAN, elsim):** Installation +
    Schutzgerät-Zustände serialisieren (`el_save`/`el_load`), CLI
    `iotwin-sim save|load`, CTest.
