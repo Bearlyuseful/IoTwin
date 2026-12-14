@@ -216,6 +216,25 @@ void UIoTwinSchematicSubsystem::RecordFrame(const FCanFrame& Frame, bool bSentBy
 	const FString Decoded = Describe(Frame, &MessageName);
 	const FString Producer = GuessProducer(MessageName, bSentByThisNode);
 
+	// Track the ambient light for the HUD (SENSOR_DATA is decoded with the live DBC).
+	if (MessageName == TEXT("SENSOR_DATA") && Frame.Data.Num() >= 3)
+	{
+		if (const FCanMessageDef* Sensor = LiveDatabase.FindMessageByName(TEXT("SENSOR_DATA")))
+		{
+			const FCanSignalDef* Lux = Sensor->Signals.FindByPredicate(
+				[](const FCanSignalDef& Signal) { return Signal.Name == TEXT("AmbientLux"); });
+			const FCanSignalDef* Ok = Sensor->Signals.FindByPredicate(
+				[](const FCanSignalDef& Signal) { return Signal.Name == TEXT("SensorOk"); });
+			if (Lux != nullptr)
+			{
+				SensorState.bValid = true;
+				SensorState.Lux = FCanDatabase::Decode(*Lux, Frame.Data.GetData());
+				SensorState.bOk = Ok != nullptr ? FCanDatabase::Decode(*Ok, Frame.Data.GetData()) != 0.0 : true;
+				SensorState.LastSeen = Now;
+			}
+		}
+	}
+
 	++TotalFrames;
 	if (Now - RateWindowStart >= 1.0)
 	{

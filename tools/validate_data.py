@@ -17,7 +17,7 @@ from pathlib import Path
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(\.[a-z0-9][a-z0-9-]*)+$")
 NAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]*$")
-UNITS = {"V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "%", "1", "A²s"}
+UNITS = {"V", "A", "W", "Hz", "B", "bit/s", "°C", "s", "Ω", "F", "H", "lm", "lx", "%", "1", "A²s"}
 CATEGORIES = {"microcontroller", "board", "transceiver", "sensor", "actuator", "lamp", "relay", "switch",
               "protection", "appliance",
               "power-supply", "cable", "connector", "ecu", "passive", "other"}
@@ -173,6 +173,7 @@ TERMINALS = {
     "socket": {"L", "N", "PE"},
     "junction": {"L", "N", "PE"},
     "dimmer": {"in", "out"},
+    "motor": {"L1", "L2", "L3", "PE"},
 }
 # Component categories that fit a device type.
 TYPE_CATEGORIES = {
@@ -181,6 +182,7 @@ TYPE_CATEGORIES = {
     "rcd": {"protection"},
     "switch": {"switch"},
     "load": {"lamp", "appliance", "actuator", "other"},
+    "motor": {"appliance", "actuator", "other"},
     "socket": {"connector", "other"},
     "supply": {"power-supply", "other"},
     "junction": {"connector", "other"},

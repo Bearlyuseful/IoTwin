@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.lamp-12v-21w",
+  "name": "Lamp 12 V 21 W (light ECU output)",
+  "category": "lamp",
+  "description": "Resistive 12 V bulb of the light ECU demo output: PWM dimmed through a smart high-side switch, protected by a slow-blow fuse (generic.fuse-lamp-3a).",
+  "parameters": {
+    "rated_power": {
+      "value": 21,
+      "unit": "W",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "libs/power power_path_init default of the light demo"
+    },
+    "rated_voltage": {
+      "value": 12,
+      "unit": "V",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "libs/power power_path_init default of the light demo"
+    },
+    "power_factor": {
+      "value": 1,
+      "unit": "1",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "1 = nominal bulb; > 1 simulates a wrong (lower resistance) bulb"
+    }
+  },
+  "sources": [
+    {
+      "id": "iotwin-model",
+      "title": "IoTwin simulation parameters of the light output (docs/dev/power.md)",
+      "url": "../../../docs/dev/power.md"
+    }
+  ]
+}

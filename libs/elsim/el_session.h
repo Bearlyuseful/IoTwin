@@ -78,6 +78,8 @@ typedef struct {
   size_t connection_count;
   ElDeviceState* devices;
   double* connection_current_a;
+  double* connection_temp_c; /**< conductor temperature per connection: the cable's
+                                  temperature, ambient for links without a cable */
 } ElSnapshot;
 
 typedef struct ElSession ElSession;

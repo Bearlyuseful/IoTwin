@@ -18,6 +18,9 @@
  *  - test bench lines "@<target> <command>", forwarded only to nodes that sent
  *    "!testbench on" (e.g. can_sim executes "@ecu fault short on").
  *
+ * Output to each client is buffered (64 KiB per client, drop-oldest on
+ * overflow), so a client that stops reading never blocks the others.
+ *
  * The server is single threaded: call bus_server_poll() in a loop.
  * bus_server_port(), bus_server_client_count() and bus_server_get_stats()
  * may be called from other threads.
@@ -50,6 +53,11 @@ typedef struct {
   uint64_t frames_rejected;    /**< Lines that were not valid frames. */
   uint64_t frames_dropped;     /**< Valid frames lost by an injected fault (drop, silence). */
   uint64_t frames_delayed;     /**< Valid frames held back by an injected delay. */
+  uint64_t frames_backpressure_dropped; /**< Valid frames dropped because a client stopped
+                                         *   reading: every client has a bounded send buffer
+                                         *   (64 KiB) and the oldest queued frames are
+                                         *   discarded when it overflows, so one slow node
+                                         *   cannot stall the bus (see docs/dev/performance.md). */
   uint64_t clients_accepted;   /**< Connections accepted in total. */
 } BusServerStats;
 

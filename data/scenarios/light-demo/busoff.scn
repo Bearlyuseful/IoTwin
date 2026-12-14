@@ -1,0 +1,9 @@
+name Bus-off: error confinement stops transmissions, the node recovers automatically
+send 200#01
+expect 100#01* within 500               # ECU confirms the lamp command
+wait 600                                # periodic LAMP_CMD echo (500 ms) runs
+bench ecu fault busoff on               # force bus-off: TEC 256, transmissions stop
+expect-not 100#* for 600                # silent during the 1000 ms recovery time
+expect 100#* within 2000                # the periodic echo resumes after recovery
+bench ecu fault busoff off              # the test bench can also clear it early
+bench ecu fault clear                   # clean state for the next scenario

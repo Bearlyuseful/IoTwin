@@ -57,7 +57,8 @@ static bool alloc_snapshot(ElSnapshot* s, size_t devices, size_t connections) {
   s->connection_count = connections;
   s->devices = (ElDeviceState*)calloc(devices ? devices : 1, sizeof(ElDeviceState));
   s->connection_current_a = (double*)calloc(connections ? connections : 1, sizeof(double));
-  return s->devices != NULL && s->connection_current_a != NULL;
+  s->connection_temp_c = (double*)calloc(connections ? connections : 1, sizeof(double));
+  return s->devices != NULL && s->connection_current_a != NULL && s->connection_temp_c != NULL;
 }
 
 ElSession* el_session_create(ElModel* model) {
@@ -89,6 +90,7 @@ void el_session_destroy(ElSession* session) {
   for (int i = 0; i < 3; i++) {
     free(session->buffers[i].devices);
     free(session->buffers[i].connection_current_a);
+    free(session->buffers[i].connection_temp_c);
   }
   el_model_free(&session->model);
   free(session);
@@ -249,7 +251,9 @@ static void fill_snapshot(ElSession* session, ElSnapshot* s, bool solved) {
                    (el_device_powered(d) ? EL_STATE_POWERED : 0u);
   }
   for (size_t i = 0; i < m->connection_count; i++) {
-    s->connection_current_a[i] = m->connections[i].current_a;
+    const ElConnection* con = &m->connections[i];
+    s->connection_current_a[i] = con->current_a;
+    s->connection_temp_c[i] = con->cable >= 0 ? m->cables[con->cable].temperature_c : EL_AMBIENT_C;
   }
 }
 

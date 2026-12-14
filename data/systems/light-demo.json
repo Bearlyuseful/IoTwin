@@ -9,7 +9,7 @@
       "kind": "virtual",
       "label": "Light ECU",
       "program": "can_sim",
-      "description": "Simulated control unit with a dimmable 21 W output (PWM, 3 A fuse, smart switch); follows SWITCH_STATE and DIMMER_CMD, commands LAMP_CMD, reports LAMP_STATUS"
+      "description": "Simulated control unit with a dimmable 21 W output (PWM, 3 A fuse, smart switch) and a 12 V fan output (inductive motor load, own fuse); follows SWITCH_STATE, DIMMER_CMD and SWITCH_FAN, commands LAMP_CMD, reports LAMP_STATUS and FAN_STATUS"
     },
     {
       "id": "visualizer",
@@ -25,6 +25,14 @@
       "component": "st.nucleo-g0b1re",
       "firmware": "firmware/ (iotwin_gateway)",
       "description": "Real CAN controller (FDCAN1, internal loopback without transceiver), B1 = wall switch, LD4 = lamp"
+    },
+    {
+      "id": "sensor",
+      "kind": "virtual",
+      "label": "Ambient light sensor",
+      "program": "can_sensor",
+      "component": "generic.lux-sensor",
+      "description": "Simulated light sensor: sends SENSOR_DATA (0x202) cyclically; test bench commands via '@sensor lux|dusk|dawn|sensor fail|ok'"
     },
     {
       "id": "tester",
@@ -47,7 +55,7 @@
       "bitrate": 500000,
       "dbc": "../dbc/iotwin.dbc",
       "transport": "iotwin-bus tcp://127.0.0.1:8080",
-      "members": ["ecu", "visualizer", "tester", "gateway"]
+      "members": ["ecu", "visualizer", "sensor", "tester", "gateway"]
     }
   ],
   "links": [
@@ -62,6 +70,9 @@
   "messages": [
     { "name": "LAMP_CMD", "producers": ["ecu"], "consumers": ["visualizer", "gateway"] },
     { "name": "LAMP_STATUS", "producers": ["ecu"], "consumers": ["visualizer", "tester"] },
+    { "name": "FAN_STATUS", "producers": ["ecu"], "consumers": ["tester"] },
+    { "name": "SWITCH_FAN", "producers": ["tester"], "consumers": ["ecu"] },
+    { "name": "SENSOR_DATA", "producers": ["sensor"], "consumers": ["ecu"] },
     { "name": "DIMMER_CMD", "producers": ["visualizer"], "consumers": ["ecu"] },
     { "name": "SWITCH_STATE", "producers": ["visualizer", "gateway"], "consumers": ["ecu"] },
     { "name": "DIAG_FUNCTIONAL_REQ", "protocol": "uds", "producers": ["tester"], "consumers": ["ecu", "gateway"] },

@@ -101,6 +101,7 @@ static void apply(ElDevice* d, const JsonValue* component, const JsonValue* devi
       {"melting_i2t", &d->thermal_limit},
       {"rated_residual_current", &d->residual_rated_a},
       {"rated_power", &d->rated_power_w},
+      {"power_factor", &d->power_factor},
       {"rated_voltage", &d->voltage_v},
       {"contact_resistance", &d->contact_ohm},
       {"level", &d->level},

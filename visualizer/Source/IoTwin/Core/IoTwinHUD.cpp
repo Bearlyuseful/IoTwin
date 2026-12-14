@@ -118,8 +118,12 @@ void AIoTwinHUD::DrawSimulationPanel()
 	// LAMP_STATUS (0x101) of the light ECU: current, supply voltage, duty, flags.
 	FCanFrame Status;
 	const bool bHaveStatus = Bus && Bus->GetLastFrame(0x101, false, Status) && Status.Data.Num() >= 6;
+	// Ambient light from the last SENSOR_DATA frame (tracked by the schematic subsystem).
+	const UIoTwinSchematicSubsystem* Schematic = UIoTwinSchematicSubsystem::Get(this);
+	const FSchematicSensorState SensorState = Schematic ? Schematic->GetSensorState() : FSchematicSensorState();
 	const int32 ElectricalLines = bElectrical ? 3 + Electrical->GetRecentEvents().Num() : 0;
-	const float PanelHeight = LineHeight * (9.5f + (bHaveStatus ? 1.0f : 0.0f) + TrafficLines + ElectricalLines) + 24.0f;
+	const float PanelHeight = LineHeight * (9.5f + (bHaveStatus ? 1.0f : 0.0f) + (SensorState.bValid ? 1.0f : 0.0f)
+	                                        + TrafficLines + ElectricalLines) + 24.0f;
 	DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.72f), Left, 20.0f, bElectrical ? 380.0f : 255.0f, PanelHeight);
 
 	float Y = 30.0f;
@@ -153,6 +157,12 @@ void AIoTwinHUD::DrawSimulationPanel()
 	if (Switch)
 	{
 		DrawLine(FString::Printf(TEXT("Switch: %s"), Switch->IsOn() ? TEXT("ON") : TEXT("OFF")), TextColor, Y);
+	}
+	if (SensorState.bValid)
+	{
+		DrawLine(FString::Printf(TEXT("Ambient: %.0f lx  sensor %s"), SensorState.Lux,
+		                         SensorState.bOk ? TEXT("ok") : TEXT("FAULTY")),
+		         SensorState.bOk ? TextColor : BadColor, Y);
 	}
 	if (bHaveStatus)
 	{

@@ -78,3 +78,6 @@ __pycache__/
 .env/
 # Release packages (tools/package.ps1)
 dist/
+
+# Local UE build config (UnrealBuildTool)
+AppData/

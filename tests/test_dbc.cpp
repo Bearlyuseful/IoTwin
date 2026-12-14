@@ -152,6 +152,13 @@ TEST_CASE("The IoTwin demo DBC describes the light demo", "[dbc]") {
   frame.dlc = 1;
   frame.data[0] = 0;
   REQUIRE(dbc_describe_frame(&db, &frame, text, sizeof(text)) > 0);
-  CHECK(std::string(text) == "SWITCH_STATE SwitchOn=0 (Off)");
+  CHECK(std::string(text) == "SWITCH_STATE SwitchOn=0 (Off) SwitchOrigin=0 (No origin)");
+  frame.id = 0x202;  // SENSOR_DATA: AmbientLux 300 lx (0x012C), SensorOk = 1
+  frame.dlc = 3;
+  frame.data[0] = 0x2C;
+  frame.data[1] = 0x01;
+  frame.data[2] = 0x01;
+  REQUIRE(dbc_describe_frame(&db, &frame, text, sizeof(text)) > 0);
+  CHECK(std::string(text) == "SENSOR_DATA AmbientLux=300 lx SensorOk=1 (Ok)");
   dbc_free(&db);
 }

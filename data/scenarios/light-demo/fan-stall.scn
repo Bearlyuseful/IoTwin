@@ -1,0 +1,24 @@
+name Fan: inrush start, stall DTC B1005-11, fuse blows, fuse replacement
+send 203#01                              # SWITCH_FAN: fan on (0x203, bit 0)
+wait 1200                                # spin-up: inrush of 7.2 A for a moment, then 1.44 A running
+expect 111#XXXXXXXXXX00 within 500     # FAN_STATUS: running, no flags
+uds ecu 220108 expect 62010801           # DID 0108: fan output active
+uds ecu 190109 expect 59017F010000         # no DTC with test failed / confirmed yet
+bench ecu fault fan-stall on             # rotor blocked
+wait 100                                 # debounce 200 ms not elapsed yet
+uds ecu 190109 expect 59017F010000         # no DTC before the debounce
+wait 200
+uds ecu 190209 expect 59027F900511*      # B1005-11 fan rotor stalled (only DTC so far)
+expect 111#XXXXXXXXXX01 within 400     # FAN_STATUS: stall flag
+uds ecu 220108 expect 62010803           # DID 0108: active + stall
+expect 111#XXXXXXXXXX03 within 2000    # the 40 A^2 s fuse blows after about 1 s
+uds ecu 190109 expect 59017F010002         # a second DTC (fan fuse B1006-13) is confirmed
+bench ecu fault fan-stall off            # rotor free again
+bench ecu fuse replace fan               # new fuse
+send 203#00                              # fan off...
+send 203#01                              # ...and a fresh start
+wait 1200
+expect 111#XXXXXXXXXX00 within 500     # running again, no flags
+uds ecu 220108 expect 62010801
+uds ecu 14FFFFFF expect 54               # clear the DTC memory
+uds ecu 190209 expect 59027F             # memory empty

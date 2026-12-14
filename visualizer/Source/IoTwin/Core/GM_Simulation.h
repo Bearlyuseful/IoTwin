@@ -50,8 +50,13 @@ public:
 protected:
 	virtual void HandleStartingNewPlayer_Implementation(APlayerController* NewPlayer) override;
 
+	/** Logs average FPS and actor count every 5 s (IoTwinStats), for scene-scale benchmarks. */
+	virtual void Tick(float DeltaTime) override;
+
 private:
 	void SpawnDemoScene();
+	/** Benchmark scene: Scale wall-switch+lamp+relay+cable units in a grid (no labels). */
+	void SpawnScaledScene(int32 Scale);
 	AActor* SpawnBlock(UStaticMesh* Mesh, const FVector& Location, const FVector& Scale, const FLinearColor& Color);
 	void AddLabel(AActor* LabelOwner, const FString& Text, const FVector& WorldLocation, float Size = 12.0f);
 
@@ -66,4 +71,14 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<ACameraActor> DemoCamera;
+
+	/** Current scene scale (1 = demo scene), used by the stats log. */
+	int32 SceneScale = 1;
+	float StatsElapsed = 0.f;
+	int32 StatsFrames = 0;
+	// -IoTwinQuitAfter=<s>: seconds of game time after which Tick requests exit.
+	float QuitDelayAfter = 0.f;
+	// Independent accumulators (StatsElapsed/StatsFrames are reset every 5 s).
+	float QuitElapsed = 0.f;
+	int32 TotalFrames = 0;
 };

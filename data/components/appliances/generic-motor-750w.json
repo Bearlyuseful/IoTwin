@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.motor-750w",
+  "name": "Three-phase motor 750 W",
+  "category": "appliance",
+  "description": "Generic three-phase induction motor 750 W / 400 V (line-to-line), star-connected, cos phi 0.8, protection class I.",
+  "parameters": {
+    "rated_power": {
+      "value": 750,
+      "unit": "W",
+      "source": "nameplate",
+      "verified": true
+    },
+    "rated_voltage": {
+      "value": 400,
+      "unit": "V",
+      "source": "nameplate",
+      "verified": true
+    },
+    "power_factor": {
+      "value": 0.8,
+      "unit": "1",
+      "source": "nameplate",
+      "verified": true
+    }
+  },
+  "sources": [
+    {
+      "id": "nameplate",
+      "title": "Typical rating of such a motor (generic part, no specific product)"
+    }
+  ]
+}

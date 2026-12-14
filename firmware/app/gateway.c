@@ -395,8 +395,15 @@ void gateway_on_button(Gateway* gateway) {
   }
   gateway->switch_on = !gateway->switch_on;
   CanFrame frame;
-  const uint8_t payload = gateway->switch_on ? 0x01u : 0x00u;
-  can_frame_set(&frame, GATEWAY_ID_SWITCH_STATE, false, &payload, 1);
+  /* Byte 0 = switch position, byte 2 = event origin (0x01 = this NUCLEO
+   * board) so the visualizer can colour the lamp by its source; see
+   * docs/dev/origin-coloring.md. */
+  const uint8_t payload[3] = {
+      gateway->switch_on ? 0x01u : 0x00u,
+      0x00u,
+      0x01u,
+  };
+  can_frame_set(&frame, GATEWAY_ID_SWITCH_STATE, false, payload, sizeof(payload));
   /* The local node is on both buses: tell the serial side and the CAN bus. */
   report_frame(gateway, &frame);
   transmit(gateway, &frame);

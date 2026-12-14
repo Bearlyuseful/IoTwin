@@ -1,0 +1,60 @@
+# PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
+
+Letzter Durchlauf: 2026-12-15 (Welle 0)
+Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
+jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
+
+## Erledigt
+
+### Welle 0 – Housekeeping & Release (2026-12-15)
+- [x] Branch `nightly/auto` angelegt (von feature/rule-engine).
+- [x] Baseline verifiziert: Build ok, ctest 234/234 grün.
+- [x] `docs/roadmap.md`-Statuszeile mitgecommittet (war im Working Tree,
+      erledigt den offenen Punkt "roadmap status line says v0.1.0").
+- [x] `docs/dev/ue-representation.md` committet (wird von PLAN.md verlinkt).
+- [x] PROGRESS.md angelegt und committet.
+- [ ] CHANGELOG "Unreleased" → v0.7.0, Version-Bump, Tag, Merge nach main, Push.
+
+## Offene Punkte (Reihenfolge = Arbeitsreihenfolge)
+
+1. **Welle 0 Rest:** Release v0.7.0 (CHANGELOG, CMakeLists/package.ps1 Version,
+   Tag v0.7.0, Merge nightly/auto → main, Push von main/nightly/auto/Tag).
+2. **Welle 1 – Saving/Loading a house (PLAN, elsim):** Installation +
+   Schutzgerät-Zustände serialisieren (`el_save`/`el_load`), CLI
+   `iotwin-sim save|load`, CTest.
+3. **Welle 2 – Faultgen-Reservierung (PLAN):** Faults reservieren Elemente,
+   damit neue Faults die Topologie/Ordering nicht ändern.
+4. **Welle 3 – Training flow (PLAN, Produkt 3):** five safety rules,
+   messen, fixen, assessment — Lib + CLI + Tests.
+5. **Welle 4 – Schematic aus Installationsbeschreibung (PLAN):**
+   z. B. `iotwin-sim schematic` (SVG/Graphviz-Text), CTest.
+6. **Welle 5 – Incremental topology changes (PLAN):** rebuild statt full,
+   Breaker-States erhalten. (Schwieriger; nach 3 Versuchen notieren.)
+7. **Welle 6 – Zenoh adapter (PLAN):** hängt an zenoh-c-Dependency; erst
+   prüfen, ob verfügbar — sonst als CMake-Option `IOTWIN_ZENOH=OFF` stubben.
+8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
+   nachtragen und nach denselben Regeln abarbeiten.
+
+## Entscheidungen (mit Begründung)
+
+- **2026-12-15 – `src/` (6.5 GB, altes nested Repo):** behalten, nicht
+  committen. Leichteste umkehrbare Option; Löschen erst auf explizite
+  Rückmeldung (steht auch als Entscheidungs-Punkt in PLAN.md).
+- **2026-12-15 – Untracked Alt-Dokumente** (IMPLEMENTATION_SUMMARY.md,
+  ORIGIN_IMPLEMENTATION.md, RUN_INSTRUCTIONS.md, TEST_ORIGIN_COLORING.md,
+  USER_GUIDE.md, pr_body.md, opencode.json, "GitHub CLI/"): vorerst untracked
+  lassen, nicht ins Repo heben — könnten veraltet sein; Aufräumen ist
+  umkehrbar, committen ohne Prüfung eher nicht.
+- **2026-12-15 – Release-Nummer:** Unreleased (reactive loads, conductor
+  heating, faultgen, rule engine) wird **v0.7.0**; v0.6.0 ist bereits
+  getaggt und deckt E2/Sensored ab.
+- **2026-12-15 – Merge-Strategie:** ohne gh-Login direkt git-merge
+  nightly/auto → main + Push; falls Push scheitert, Stand auf
+  nightly/auto halten und in PROGRESS notieren.
+
+## Probleme
+
+- `gh` nicht eingeloggt → PR-Fluss nicht verfügbar; Merge/Push per git.
+- Keine Hardware (NUCLEO, Pi) → F-Welle und "checks only you can do" blockiert.
+- Unreal-Compilation hier nicht verifizierbar → UE-Welle (A–D aus
+  ue-representation.md) nur als Code/Doku bearbeitbar, nicht testbar.

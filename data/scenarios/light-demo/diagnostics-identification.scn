@@ -8,7 +8,7 @@ uds ecu 2E0103012C expect 6E0103                # blink every 300 ms
 uds ecu 220103 expect 620103012C
 expect 100#01* within 500
 expect 100#00* within 500
-uds ecu 3101 expect 7F3111                      # service not supported
+uds ecu 3101 expect 7F3113                      # RoutineControl without routineId: too short
 uds ecu 1101 expect 5101                        # hard reset: application restarts
 wait 100
 uds ecu 22F186 expect 62F18601                  # back in the default session

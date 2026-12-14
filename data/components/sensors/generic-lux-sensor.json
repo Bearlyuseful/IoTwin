@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.lux-sensor",
+  "name": "Ambient light sensor (generic)",
+  "category": "sensor",
+  "description": "Generic digital ambient light sensor: reports the illuminance cyclically on CAN (SENSOR_DATA 0x202, 1 lx/bit plus health bit). Simulated by apps/can_sensor (sensor_sim).",
+  "properties": {
+    "bus": "CAN 500 kbit/s",
+    "can_id": "0x202 SENSOR_DATA",
+    "payload": "data[0..1] = AmbientLux (little endian, 1 lx/bit), data[2] bit 0 = SensorOk"
+  },
+  "parameters": {
+    "illuminance_min": {
+      "value": 0,
+      "min": 0,
+      "max": 65535,
+      "unit": "lx",
+      "source": "datasheet-generic",
+      "verified": true
+    },
+    "illuminance_max": {
+      "value": 65535,
+      "max": 65535,
+      "unit": "lx",
+      "source": "datasheet-generic",
+      "verified": true
+    },
+    "resolution": {
+      "value": 1,
+      "unit": "lx",
+      "source": "datasheet-generic",
+      "verified": true
+    },
+    "report_period": {
+      "value": 0.3,
+      "min": 0.2,
+      "max": 0.5,
+      "unit": "s",
+      "source": "protocol",
+      "verified": true,
+      "note": "SENSOR_DATA is sent cyclically every 200-500 ms; 300 ms is the simulator default"
+    }
+  },
+  "interfaces": [
+    {
+      "type": "can",
+      "count": 1,
+      "source": "protocol",
+      "verified": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "datasheet-generic",
+      "title": "Typical values of a generic digital ambient light sensor (generic part, no specific product)"
+    },
+    {
+      "id": "protocol",
+      "title": "IoTwin CAN protocol, docs/dev/protocol.md (SENSOR_DATA 0x202)"
+    }
+  ]
+}

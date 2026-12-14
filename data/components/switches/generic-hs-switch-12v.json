@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "generic.hs-switch-12v",
+  "name": "Smart high-side switch 12 V (PROFET type)",
+  "category": "switch",
+  "description": "Smart high-side switch of the light ECU outputs: PWM capable, overcurrent shutdown with automatic restart and current sense.",
+  "parameters": {
+    "current_limit_a": {
+      "value": 15,
+      "unit": "A",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "shutdown threshold of the output stage; libs/power power_path_init default"
+    },
+    "restart_time": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "iotwin-model",
+      "verified": false,
+      "note": "automatic retry after an overcurrent shutdown (thermal retry)"
+    }
+  },
+  "sources": [
+    {
+      "id": "iotwin-model",
+      "title": "IoTwin simulation parameters of the output stage (docs/dev/power.md)",
+      "url": "../../../docs/dev/power.md"
+    }
+  ]
+}

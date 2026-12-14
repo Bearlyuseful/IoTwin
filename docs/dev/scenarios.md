@@ -92,10 +92,33 @@ one typed on its console:
 | `fault open on/off` | open load: DTC `B1001-13` while the lamp is on |
 | `fault supply on/off` | supply voltage low: DTC `B1002-16` |
 | `fault overload on/off` | bulb with three times the power: DTC `B1001-19`, the fuse blows (`B1003-13`) |
+| `fault busoff on/off` | force or clear CAN bus-off: no transmissions until the recovery time elapsed, reception stays on |
+| `fault buserror on/off` | every transmit ends in an error frame (ISO 11898-1 error confinement, see below) |
 | `fuse replace` | put in a new lamp fuse |
 | `dim <0..100>` | brightness |
 | `fault clear` | remove all injected faults |
 | `lamp on/off/toggle`, `blink <ms>/off` | operate the ECU directly |
+
+### Error confinement (bus-off and error frames)
+
+`can_sim` watches its own transmissions like a real CAN controller
+(ISO 11898-1, `libs/can/can_error`): every transmit that ends in an error
+frame raises the TEC by 8, a successful one lowers it by 1. From TEC 128 the
+node is *error passive*, from TEC 256 it is *bus-off*: it leaves the bus for
+time (queued frames are lost, reception stays on) and returns after the
+bus-off recovery sequence. The virtual bus has no bit-level errors, so error
+events are injected per node:
+
+- `fault buserror on` - every transmit ends in an error frame; TEC climbs
+  ~40/s at the default status period, so the node goes error passive after a
+  few seconds and bus-off after twice that long
+- `fault busoff on` - bus-off immediately, `fault busoff off` clears it
+- `--busoff-recovery-ms N` - length of the recovery sequence (default
+  1000 ms; real controllers wait for 128 × 11 recessive bits, ~2.8 ms at
+  500 kbit/s - the model uses a longer time so scenarios can observe it)
+
+`status` shows `bus error: <state> (TEC n, REC n)`; state changes are logged
+(`node error passive`, `node BUS-OFF`, `bus-off recovery complete`).
 
 ## Recording and replay
 
@@ -127,6 +150,7 @@ IoTwin logs can be played on a real bus with `canplayer`:
 | `frame-loss` | lost `SWITCH_STATE`: the lamp does not react |
 | `bus-delay` | 250 ms delay adds up in both directions |
 | `bus-silence` | silent bus: nothing arrives, the ECU continues afterwards |
+| `busoff` | forced bus-off: transmissions stop, the node recovers after 1000 ms |
 | `dimmer` | `DIMMER_CMD` -> brightness in `LAMP_CMD`, duty and current in `LAMP_STATUS` |
 | `overload-fuse` | overload: overcurrent DTC, fuse blows, replaced fuse brings the lamp back |
 
