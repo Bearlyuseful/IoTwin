@@ -73,7 +73,9 @@ only displaying them. Its core is done ([ADR 0007](adr/0007-electrical-simulatio
 ([ADR 0008](adr/0008-simulation-interface.md)); the sparse solver for whole
 houses is done in v0.4.0; reactive and three-phase loads (motors, power
 factor, 400 V) followed; conductor heating and IEC 60898-1 trip curves are
-done; next are the Zenoh adapter and the fault generator.
+done; the fault generator and the rule engine followed (PRs #19, #20); next
+are the Zenoh adapter and the Unreal representation of the new core features
+([plan](dev/ue-representation.md)).
 
 ## Order of the post-MVP steps
 
