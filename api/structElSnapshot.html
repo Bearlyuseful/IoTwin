@@ -103,6 +103,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ab0826b5139f071862c4fed03fbb429b1" id="r_ab0826b5139f071862c4fed03fbb429b1"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0826b5139f071862c4fed03fbb429b1">connection_count</a></td></tr>
 <tr class="memitem:a5b1a1440ad4f3ec82d3e4b196b74fbda" id="r_a5b1a1440ad4f3ec82d3e4b196b74fbda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structElDeviceState.html">ElDeviceState</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b1a1440ad4f3ec82d3e4b196b74fbda">devices</a></td></tr>
 <tr class="memitem:a63f7c53f1761ed8a609440d152ac85b5" id="r_a63f7c53f1761ed8a609440d152ac85b5"><td class="memItemLeft" align="right" valign="top">double *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63f7c53f1761ed8a609440d152ac85b5">connection_current_a</a></td></tr>
+<tr class="memitem:a7a11a8539169f2c86015c34a263e64d6" id="r_a7a11a8539169f2c86015c34a263e64d6"><td class="memItemLeft" align="right" valign="top">double *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a11a8539169f2c86015c34a263e64d6">connection_temp_c</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Complete electrical state after a step. Arrays are indexed like <a class="el" href="structElModel.html#ac90530245178bdf007c4833c049629c5">ElModel.devices</a> / connections. </p>
@@ -132,6 +133,21 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a11a8539169f2c86015c34a263e64d6" name="a7a11a8539169f2c86015c34a263e64d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a11a8539169f2c86015c34a263e64d6">&#9670;&#160;</a></span>connection_temp_c</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double* ElSnapshot::connection_temp_c</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>conductor temperature per connection: the cable's temperature, ambient for links without a cable </p>
 
 </div>
 </div>

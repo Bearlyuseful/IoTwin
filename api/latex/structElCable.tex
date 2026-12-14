@@ -14,6 +14,14 @@ char \mbox{\hyperlink{structElCable_adf3b31943b257b4c585ff01fe8587242}{type}} \m
 double \mbox{\hyperlink{structElCable_adce5138cc1a7f6a130382f6772f04ad6}{cross\+\_\+section\+\_\+mm2}}
 \item 
 double \mbox{\hyperlink{structElCable_a18dd7db4e18908333a6c55f1d634d7fe}{length\+\_\+m}}
+\item 
+double \mbox{\hyperlink{structElCable_a8e5d9fcdb8f6fdcb2b93421ec81b38e1}{temperature\+\_\+c}}
+\item 
+bool \mbox{\hyperlink{structElCable_a2e51ceab9e9c13235c381574c6882d67}{overheated}}
+\item 
+double \mbox{\hyperlink{structElCable_a07e32472d3bd26c7a6e7dea390be3267}{resistance\+\_\+at\+\_\+c}}
+\item 
+bool \mbox{\hyperlink{structElCable_ac805c9350831a85d9d7e3133a9a5333a}{resistance\+\_\+dirty}}
 \end{DoxyCompactItemize}
 
 
@@ -38,7 +46,31 @@ char El\+Cable\+::id\mbox{[}\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91ff
 {\footnotesize\ttfamily \label{structElCable_a18dd7db4e18908333a6c55f1d634d7fe} 
 double El\+Cable\+::length\+\_\+m}
 
-\Hypertarget{structElCable_adf3b31943b257b4c585ff01fe8587242}\index{ElCable@{ElCable}!type@{type}}
+\Hypertarget{structElCable_a2e51ceab9e9c13235c381574c6882d67}\index{ElCable@{ElCable}!overheated@{overheated}}
+\index{overheated@{overheated}!ElCable@{ElCable}}
+\doxysubsubsection{\texorpdfstring{overheated}{overheated}}
+{\footnotesize\ttfamily \label{structElCable_a2e51ceab9e9c13235c381574c6882d67} 
+bool El\+Cable\+::overheated}
+
+reached EL\+\_\+\+INSULATION\+\_\+\+MAX\+\_\+C, resets below EL\+\_\+\+INSULATION\+\_\+\+RESET\+\_\+C \Hypertarget{structElCable_a07e32472d3bd26c7a6e7dea390be3267}\index{ElCable@{ElCable}!resistance\_at\_c@{resistance\_at\_c}}
+\index{resistance\_at\_c@{resistance\_at\_c}!ElCable@{ElCable}}
+\doxysubsubsection{\texorpdfstring{resistance\_at\_c}{resistance\_at\_c}}
+{\footnotesize\ttfamily \label{structElCable_a07e32472d3bd26c7a6e7dea390be3267} 
+double El\+Cable\+::resistance\+\_\+at\+\_\+c}
+
+\Hypertarget{structElCable_ac805c9350831a85d9d7e3133a9a5333a}\index{ElCable@{ElCable}!resistance\_dirty@{resistance\_dirty}}
+\index{resistance\_dirty@{resistance\_dirty}!ElCable@{ElCable}}
+\doxysubsubsection{\texorpdfstring{resistance\_dirty}{resistance\_dirty}}
+{\footnotesize\ttfamily \label{structElCable_ac805c9350831a85d9d7e3133a9a5333a} 
+bool El\+Cable\+::resistance\+\_\+dirty}
+
+\Hypertarget{structElCable_a8e5d9fcdb8f6fdcb2b93421ec81b38e1}\index{ElCable@{ElCable}!temperature\_c@{temperature\_c}}
+\index{temperature\_c@{temperature\_c}!ElCable@{ElCable}}
+\doxysubsubsection{\texorpdfstring{temperature\_c}{temperature\_c}}
+{\footnotesize\ttfamily \label{structElCable_a8e5d9fcdb8f6fdcb2b93421ec81b38e1} 
+double El\+Cable\+::temperature\+\_\+c}
+
+conductor temperature, starts at EL\+\_\+\+AMBIENT\+\_\+C \Hypertarget{structElCable_adf3b31943b257b4c585ff01fe8587242}\index{ElCable@{ElCable}!type@{type}}
 \index{type@{type}!ElCable@{ElCable}}
 \doxysubsubsection{\texorpdfstring{type}{type}}
 {\footnotesize\ttfamily \label{structElCable_adf3b31943b257b4c585ff01fe8587242} 

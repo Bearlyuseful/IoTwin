@@ -1,0 +1,109 @@
+\doxysection{libs/elsim/el\+\_\+rules.c File Reference}
+\hypertarget{el__rules_8c}{}\label{el__rules_8c}\index{libs/elsim/el\_rules.c@{libs/elsim/el\_rules.c}}
+
+
+Implementation of the installation checks (see \doxylink{el__rules_8h}{el\+\_\+rules.\+h}).  
+
+
+{\ttfamily \#include "{}el\+\_\+rules.\+h"{}}\newline
+{\ttfamily \#include $<$stdarg.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structRun}{Run}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{el__rules_8c_a808cd17a666c8881ea628e06d549ab8f}{RULE\+\_\+\+COUNT}}~(sizeof(RULES) / sizeof(RULES\mbox{[}0\mbox{]}))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__rules_8c_a8a2ddc0d452ff5b6e8a642dd69e5f481}{Rule\+Check}}) (\mbox{\hyperlink{structRun}{Run}} \texorpdfstring{$\ast$}{*})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__rules_8c_a0793ca01550f5f0112aade54b821c1a3}{el\+\_\+rule\+\_\+verdict\+\_\+name}} (\mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801}{El\+Rule\+Verdict}} verdict)
+\begin{DoxyCompactList}\small\item\em Verdict as a short name ("{}pass"{}, "{}fail"{}, "{}warn"{}, "{}n/a"{}). \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{el__rules_8c_a32ded7e9c5921ff4ce5f86b645bfc7e4}{el\+\_\+rules\+\_\+table}} (\mbox{\hyperlink{structElRule}{El\+Rule}} \texorpdfstring{$\ast$}{*}rules, size\+\_\+t max)
+\begin{DoxyCompactList}\small\item\em Fills {\ttfamily rules} with the table of all checks. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{el__rules_8c_a19951f5552178e2dbe823812e635a8ff}{el\+\_\+rules\+\_\+run}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}rule\+\_\+id, \mbox{\hyperlink{structElRuleResult}{El\+Rule\+Result}} \texorpdfstring{$\ast$}{*}results, size\+\_\+t max)
+\begin{DoxyCompactList}\small\item\em Runs the checks over {\ttfamily model}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the installation checks (see \doxylink{el__rules_8h}{el\+\_\+rules.\+h}). 
+
+The checks are wiring and rating inspections\+: they need the loaded model, not a simulation run (except cable temperature and tripped state, which a step fills in). Wording is our own; DIN VDE texts are copyrighted. 
+
+\label{doc-define-members}
+\Hypertarget{el__rules_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{el__rules_8c_a808cd17a666c8881ea628e06d549ab8f}\index{el\_rules.c@{el\_rules.c}!RULE\_COUNT@{RULE\_COUNT}}
+\index{RULE\_COUNT@{RULE\_COUNT}!el\_rules.c@{el\_rules.c}}
+\doxysubsubsection{\texorpdfstring{RULE\_COUNT}{RULE\_COUNT}}
+{\footnotesize\ttfamily \label{el__rules_8c_a808cd17a666c8881ea628e06d549ab8f} 
+\#define RULE\+\_\+\+COUNT~(sizeof(RULES) / sizeof(RULES\mbox{[}0\mbox{]}))}
+
+
+
+\label{doc-typedef-members}
+\Hypertarget{el__rules_8c_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{el__rules_8c_a8a2ddc0d452ff5b6e8a642dd69e5f481}\index{el\_rules.c@{el\_rules.c}!RuleCheck@{RuleCheck}}
+\index{RuleCheck@{RuleCheck}!el\_rules.c@{el\_rules.c}}
+\doxysubsubsection{\texorpdfstring{RuleCheck}{RuleCheck}}
+{\footnotesize\ttfamily \label{el__rules_8c_a8a2ddc0d452ff5b6e8a642dd69e5f481} 
+typedef void(\texorpdfstring{$\ast$}{*} Rule\+Check) (\mbox{\hyperlink{structRun}{Run}} \texorpdfstring{$\ast$}{*})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{el__rules_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__rules_8c_a0793ca01550f5f0112aade54b821c1a3}\index{el\_rules.c@{el\_rules.c}!el\_rule\_verdict\_name@{el\_rule\_verdict\_name}}
+\index{el\_rule\_verdict\_name@{el\_rule\_verdict\_name}!el\_rules.c@{el\_rules.c}}
+\doxysubsubsection{\texorpdfstring{el\_rule\_verdict\_name()}{el\_rule\_verdict\_name()}}
+{\footnotesize\ttfamily \label{el__rules_8c_a0793ca01550f5f0112aade54b821c1a3} 
+const char \texorpdfstring{$\ast$}{*} el\+\_\+rule\+\_\+verdict\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801}{El\+Rule\+Verdict}}}]{verdict}{}\end{DoxyParamCaption})}
+
+
+
+Verdict as a short name ("{}pass"{}, "{}fail"{}, "{}warn"{}, "{}n/a"{}). 
+
+\Hypertarget{el__rules_8c_a19951f5552178e2dbe823812e635a8ff}\index{el\_rules.c@{el\_rules.c}!el\_rules\_run@{el\_rules\_run}}
+\index{el\_rules\_run@{el\_rules\_run}!el\_rules.c@{el\_rules.c}}
+\doxysubsubsection{\texorpdfstring{el\_rules\_run()}{el\_rules\_run()}}
+{\footnotesize\ttfamily \label{el__rules_8c_a19951f5552178e2dbe823812e635a8ff} 
+size\+\_\+t el\+\_\+rules\+\_\+run (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{rule\+\_\+id}{, }\item[{\mbox{\hyperlink{structElRuleResult}{El\+Rule\+Result}} \texorpdfstring{$\ast$}{*}}]{results}{, }\item[{size\+\_\+t}]{max}{}\end{DoxyParamCaption})}
+
+
+
+Runs the checks over {\ttfamily model}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rule\+\_\+id} & \doxylink{structRun}{Run} only this rule (NULL or "{}\texorpdfstring{$\ast$}{*}"{} = all), false if unknown. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of results written to {\ttfamily results}. 
+\end{DoxyReturn}
+\Hypertarget{el__rules_8c_a32ded7e9c5921ff4ce5f86b645bfc7e4}\index{el\_rules.c@{el\_rules.c}!el\_rules\_table@{el\_rules\_table}}
+\index{el\_rules\_table@{el\_rules\_table}!el\_rules.c@{el\_rules.c}}
+\doxysubsubsection{\texorpdfstring{el\_rules\_table()}{el\_rules\_table()}}
+{\footnotesize\ttfamily \label{el__rules_8c_a32ded7e9c5921ff4ce5f86b645bfc7e4} 
+size\+\_\+t el\+\_\+rules\+\_\+table (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElRule}{El\+Rule}} \texorpdfstring{$\ast$}{*}}]{rules}{, }\item[{size\+\_\+t}]{max}{}\end{DoxyParamCaption})}
+
+
+
+Fills {\ttfamily rules} with the table of all checks. 
+
+\begin{DoxyReturn}{Returns}
+Number of rules written (never more than {\ttfamily max}). 
+\end{DoxyReturn}

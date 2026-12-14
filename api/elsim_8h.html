@@ -116,6 +116,11 @@ Macros</h2></td></tr>
 <tr class="memitem:a1c57264ca5a0f5f57668147517a038b7" id="r_a1c57264ca5a0f5f57668147517a038b7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c57264ca5a0f5f57668147517a038b7">EL_MAX_EVENTS</a>&#160;&#160;&#160;64</td></tr>
 <tr class="memitem:a4b3fb4becf42f710a135bf09e183b5c3" id="r_a4b3fb4becf42f710a135bf09e183b5c3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3fb4becf42f710a135bf09e183b5c3">EL_MAX_TERMINALS</a>&#160;&#160;&#160;5</td></tr>
 <tr class="memitem:a4e2a20b4f87a060dd28cf448b33c9efe" id="r_a4e2a20b4f87a060dd28cf448b33c9efe"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e2a20b4f87a060dd28cf448b33c9efe">EL_COPPER_RESISTIVITY</a>&#160;&#160;&#160;0.0178</td></tr>
+<tr class="memitem:ae20d1e1b72ee2c1c38b0c79712608863" id="r_ae20d1e1b72ee2c1c38b0c79712608863"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae20d1e1b72ee2c1c38b0c79712608863">EL_COPPER_ALPHA</a>&#160;&#160;&#160;0.00393</td></tr>
+<tr class="memitem:abfc0ae915ed3106cc5398050df489c3a" id="r_abfc0ae915ed3106cc5398050df489c3a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfc0ae915ed3106cc5398050df489c3a">EL_AMBIENT_C</a>&#160;&#160;&#160;20.0</td></tr>
+<tr class="memitem:aedec6c3d837d54c0d2f121ac4f09307d" id="r_aedec6c3d837d54c0d2f121ac4f09307d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedec6c3d837d54c0d2f121ac4f09307d">EL_INSULATION_MAX_C</a>&#160;&#160;&#160;70.0</td></tr>
+<tr class="memitem:a99edd9ddbbcebf215f0b33e854d3ffe8" id="r_a99edd9ddbbcebf215f0b33e854d3ffe8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99edd9ddbbcebf215f0b33e854d3ffe8">EL_INSULATION_RESET_C</a>&#160;&#160;&#160;65.0</td></tr>
+<tr class="memitem:a69a10f1d532ebcc16393374c22f27272" id="r_a69a10f1d532ebcc16393374c22f27272"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69a10f1d532ebcc16393374c22f27272">EL_CABLE_COOLING_W_PER_M</a>&#160;&#160;&#160;0.12</td></tr>
 <tr class="memitem:a7529c34344def98d3678bc09b3d39b6c" id="r_a7529c34344def98d3678bc09b3d39b6c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7529c34344def98d3678bc09b3d39b6c">EL_LINK_OHM</a>&#160;&#160;&#160;0.001</td></tr>
 <tr class="memitem:a993e60cb377b29b2e0dbd9a7ae646796" id="r_a993e60cb377b29b2e0dbd9a7ae646796"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a993e60cb377b29b2e0dbd9a7ae646796">EL_SAFE_VOLTAGE</a>&#160;&#160;&#160;50.0</td></tr>
 </table><table class="memberdecls">
@@ -133,6 +138,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a80059183db089c9f33dcabaf5cb941d0a940f37a7bfa7c0583ee68348a1c476bc">EL_JUNCTION</a>
 , <br />
 &#160;&#160;<a class="el" href="#a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449">EL_DIMMER</a>
+, <a class="el" href="#a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc">EL_MOTOR</a>
 , <a class="el" href="#a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55">EL_DEVICE_TYPES</a>
 <br />
  }</td></tr>
@@ -196,11 +202,57 @@ Functions</h2></td></tr>
 <li>A <b>device</b> has typed <b>terminals</b>, referred to as "device:terminal" (e.g. "lamp_living:L"). Every terminal is a node of the network.</li>
 <li>A <b>connection</b> is one conductor between two terminals (role L, N or PE); its resistance comes from its <b>cable</b> (copper, length, cross-section) or is a short internal link.</li>
 <li><a class="el" href="#aab5e45876d1ab22015c30e1e4609ffe1" title="Advances the time by dt_s: solve, protection, results, events.">el_model_step()</a> solves the network (complex phasors, 50 Hz), evaluates breakers, fuses and RCDs, re-solves after a trip and records events.</li>
+<li>Cables heat up from I^2 R losses (lumped thermal model per cable); their resistance rises with temperature and an event is reported above the insulation limit (EL_INSULATION_MAX_C).</li>
 <li>Measurements see the same network: voltage and Thevenin impedance between two terminals (loop impedance, continuity, insulation).</li>
 </ul>
-<p>Terminals per type: supply L1 L2 L3 N PE breaker, fuse, switch, dimmer in out rcd L_in N_in L_out N_out load L N PE socket, junction L N PE</p>
+<p>Terminals per type: supply L1 L2 L3 N PE breaker, fuse, switch, dimmer in out rcd L_in N_in L_out N_out load L N PE socket, junction L N PE motor L1 L2 L3 PE three-phase motor, star-connected</p>
 <p>Change the state only through the el_model_* functions: they mark the network as changed (<a class="el" href="structElModel.html#a25f148570c659bdb56caaea7a63c596f">ElModel.revision</a>), which dimmers need. For running the model in its own (real-time) thread see <a class="el" href="el__session_8h.html" title="Transport-independent interface of the electrical simulation (ADR 0008).">el_session.h</a>. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="abfc0ae915ed3106cc5398050df489c3a" name="abfc0ae915ed3106cc5398050df489c3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfc0ae915ed3106cc5398050df489c3a">&#9670;&#160;</a></span>EL_AMBIENT_C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_AMBIENT_C&#160;&#160;&#160;20.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Ambient temperature a conductor settles at without current (°C). </p>
+
+</div>
+</div>
+<a id="a69a10f1d532ebcc16393374c22f27272" name="a69a10f1d532ebcc16393374c22f27272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69a10f1d532ebcc16393374c22f27272">&#9670;&#160;</a></span>EL_CABLE_COOLING_W_PER_M</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_CABLE_COOLING_W_PER_M&#160;&#160;&#160;0.12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Heat a cable gives to its surroundings per metre and kelvin (W/(m K), typical installation cable with two loaded cores L and N). </p>
+
+</div>
+</div>
+<a id="ae20d1e1b72ee2c1c38b0c79712608863" name="ae20d1e1b72ee2c1c38b0c79712608863"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae20d1e1b72ee2c1c38b0c79712608863">&#9670;&#160;</a></span>EL_COPPER_ALPHA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_COPPER_ALPHA&#160;&#160;&#160;0.00393</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Temperature coefficient of copper (1/K): R(T) = R(20 °C) * (1 + alpha * (T - 20)). </p>
+
+</div>
+</div>
 <a id="a4e2a20b4f87a060dd28cf448b33c9efe" name="a4e2a20b4f87a060dd28cf448b33c9efe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4e2a20b4f87a060dd28cf448b33c9efe">&#9670;&#160;</a></span>EL_COPPER_RESISTIVITY</h2>
 
@@ -227,6 +279,36 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aedec6c3d837d54c0d2f121ac4f09307d" name="aedec6c3d837d54c0d2f121ac4f09307d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedec6c3d837d54c0d2f121ac4f09307d">&#9670;&#160;</a></span>EL_INSULATION_MAX_C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_INSULATION_MAX_C&#160;&#160;&#160;70.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Maximum conductor temperature of common cable insulation (PVC) in °C. </p>
+
+</div>
+</div>
+<a id="a99edd9ddbbcebf215f0b33e854d3ffe8" name="a99edd9ddbbcebf215f0b33e854d3ffe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99edd9ddbbcebf215f0b33e854d3ffe8">&#9670;&#160;</a></span>EL_INSULATION_RESET_C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_INSULATION_RESET_C&#160;&#160;&#160;65.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>An overheated cable counts as cool again below this temperature (°C, hysteresis). </p>
 
 </div>
 </div>
@@ -325,6 +407,8 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a80059183db089c9f33dcabaf5cb941d0a940f37a7bfa7c0583ee68348a1c476bc" name="a80059183db089c9f33dcabaf5cb941d0a940f37a7bfa7c0583ee68348a1c476bc"></a>EL_JUNCTION&#160;</td><td class="fielddoc"><p>junction box / terminal block: L N PE, no internal elements </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449" name="a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449"></a>EL_DIMMER&#160;</td><td class="fielddoc"><p>series dimmer in/out with a level 0..1 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc" name="a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc"></a>EL_MOTOR&#160;</td><td class="fielddoc"><p>three-phase motor L1 L2 L3 PE, star-connected, reactive </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55" name="a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55"></a>EL_DEVICE_TYPES&#160;</td><td class="fielddoc"></td></tr>
 </table>

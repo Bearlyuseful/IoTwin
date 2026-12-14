@@ -1,0 +1,49 @@
+\doxysection{el\+\_\+faultgen.\+h}
+\hypertarget{el__faultgen_8h_source}{}\label{el__faultgen_8h_source}\index{libs/elsim/el\_faultgen.h@{libs/elsim/el\_faultgen.h}}
+\mbox{\hyperlink{el__faultgen_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_EL\_FAULTGEN\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_EL\_FAULTGEN\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{elsim_8h}{elsim.h}}"{}}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00034\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00038\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767ab915b8e1b27c52fd5488d580bc91203c}{EL\_FGEN\_INSULATION}},\ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a0123988981d32239c2ccfb944382c3c4}{EL\_FGEN\_SHORT}},\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a586a33ef5d7d8742afce91e8d52301a0}{EL\_FGEN\_OPEN\_L}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a0bda0fca3b152ab38a5f23f22fa2c23c}{EL\_FGEN\_OPEN\_N}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a6d52b0702f83b3b5a18230251c44b02f}{EL\_FGEN\_OPEN\_PE}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a05a95045ca4de1a14d432df97226d6aa}{EL\_FGEN\_WRONG\_BREAKER}},\ }
+\DoxyCodeLine{00044\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767a094768589a29e4ee213b6bd647d922e5}{EL\_FGEN\_SWAP\_N\_PE}},\ \ \ \ \ }
+\DoxyCodeLine{00045\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767ac2e141e28d17659a074172367b311e17}{EL\_FGEN\_OVERLOAD}},\ \ \ \ \ \ }
+\DoxyCodeLine{00046\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767aad42b4fe8ab8c9262481dca591ebfe88}{EL\_FGEN\_TYPES}}}
+\DoxyCodeLine{00047\ \}\ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00050\ \ \ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}}\ \mbox{\hyperlink{structElFaultPlan_a2df91ce76c81c7bd040355decc895206}{kind}};}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structElFaultPlan_ab55f7586953ea3d24e3726cce15f82d0}{description}}[\mbox{\hyperlink{elsim_8h_a3b4741695aa2b335c2c550d2f10d5ba8}{EL\_TEXT\_MAX}}];\ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structElFaultPlan_ade3dc70616ccad47981df228f68b9a05}{target}}[\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91fff8009c8}{EL\_ID\_MAX}}];\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structElFaultPlan_a8fb54fe89aa5266ca823a23c7c432377}{value}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \}\ \mbox{\hyperlink{structElFaultPlan}{ElFaultPlan}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__faultgen_8h_a5c4b8a4d03a5780426ad6d40597d71eb}{el\_faultgen\_kind\_name}}(\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}}\ kind);}
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__faultgen_8h_af457f529f657189a9b41669230525d3e}{el\_faultgen\_kind\_from\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}}*\ kind);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__faultgen_8h_a2461c87d79ec9b09e569a60d4d602e0b}{el\_faultgen\_apply}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}}\ kind,\ \mbox{\hyperlink{structElFaultPlan}{ElFaultPlan}}*\ plan);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{el__faultgen_8h_a5826b9ff7eb475a7e6a6a43ef36c0feb}{el\_faultgen\_random}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ uint32\_t\ seed,\ \mbox{\hyperlink{structElFaultPlan}{ElFaultPlan}}*\ plans,\ \textcolor{keywordtype}{size\_t}\ max\_plans);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00082\ \}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_EL\_FAULTGEN\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

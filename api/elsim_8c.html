@@ -106,7 +106,12 @@ Macros</h2></td></tr>
 <tr class="memitem:ac42bb4179ee76ae62bbd7d6bd46150a9" id="r_ac42bb4179ee76ae62bbd7d6bd46150a9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac42bb4179ee76ae62bbd7d6bd46150a9">RCD_TRIP_FRACTION</a>&#160;&#160;&#160;0.8   /* trips between 0.5 and 1.0 x I delta n, here at 0.8 */</td></tr>
 <tr class="memitem:ac846b16facc48c49c6547e31b3160d08" id="r_ac846b16facc48c49c6547e31b3160d08"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac846b16facc48c49c6547e31b3160d08">RCD_TEST_MULTIPLE</a>&#160;&#160;&#160;2.0   /* test button draws about twice I delta n */</td></tr>
 <tr class="memitem:a154305d13ec00aa82c8bc60fb5556ab8" id="r_a154305d13ec00aa82c8bc60fb5556ab8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a154305d13ec00aa82c8bc60fb5556ab8">PLUG_CONTACT_OHM</a>&#160;&#160;&#160;0.005</td></tr>
-<tr class="memitem:aac27b7a66a902a08bae3e791dae14a33" id="r_aac27b7a66a902a08bae3e791dae14a33"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac27b7a66a902a08bae3e791dae14a33">BREAKER_COOLING</a>&#160;&#160;&#160;1.0     /* normalised heat units per second below In */</td></tr>
+<tr class="memitem:adc4e9e25871974e563c0cbd77ee40b57" id="r_adc4e9e25871974e563c0cbd77ee40b57"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc4e9e25871974e563c0cbd77ee40b57">BREAKER_TRIP_EXPONENT</a>&#160;&#160;&#160;8.5    /* inverse-time exponent: t_trip = k / (I/In)^p */</td></tr>
+<tr class="memitem:a57cb0fdd6a33509563c0a8192d4dd6a4" id="r_a57cb0fdd6a33509563c0a8192d4dd6a4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57cb0fdd6a33509563c0a8192d4dd6a4">BREAKER_TRIP_CALIBRATION</a>&#160;&#160;&#160;1.45 /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */</td></tr>
+<tr class="memitem:a239104acedf00c20ef870cae966188ff" id="r_a239104acedf00c20ef870cae966188ff"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a239104acedf00c20ef870cae966188ff">BREAKER_COOLING_TAU_S</a>&#160;&#160;&#160;120.0   /* cooling time constant of the thermal release below In */</td></tr>
+<tr class="memitem:a08439ac5115a492cdc5326c83a06d74d" id="r_a08439ac5115a492cdc5326c83a06d74d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08439ac5115a492cdc5326c83a06d74d">COPPER_DENSITY_KG_M3</a>&#160;&#160;&#160;8960.0</td></tr>
+<tr class="memitem:a18201114ca71bc1bd5ae6c4585c41c8e" id="r_a18201114ca71bc1bd5ae6c4585c41c8e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18201114ca71bc1bd5ae6c4585c41c8e">COPPER_SPECIFIC_HEAT_J_KG_K</a>&#160;&#160;&#160;385.0</td></tr>
+<tr class="memitem:a8c127d55feefb8f089c41584030bd018" id="r_a8c127d55feefb8f089c41584030bd018"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c127d55feefb8f089c41584030bd018">RESISTANCE_UPDATE_STEP_C</a>&#160;&#160;&#160;0.01 /* temperature change that refreshes the resistance */</td></tr>
 <tr class="memitem:aa6094c815d6c61ae1c5d183ddd905a13" id="r_aa6094c815d6c61ae1c5d183ddd905a13"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6094c815d6c61ae1c5d183ddd905a13">MAX_TRIP_ITERATIONS</a>&#160;&#160;&#160;8</td></tr>
 <tr class="memitem:ab1d32844a9d6a4929fa257bb56c176c7" id="r_ab1d32844a9d6a4929fa257bb56c176c7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1d32844a9d6a4929fa257bb56c176c7">DIMMER_OFF_LEVEL</a>&#160;&#160;&#160;0.001  /* below: open */</td></tr>
 <tr class="memitem:ad79de2b7a0b3478b13f91d08647f4e0d" id="r_ad79de2b7a0b3478b13f91d08647f4e0d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad79de2b7a0b3478b13f91d08647f4e0d">DIMMER_FULL_LEVEL</a>&#160;&#160;&#160;0.999 /* above: fully on, contact only */</td></tr>
@@ -134,6 +139,11 @@ Enumerations</h2></td></tr>
 <tr class="memitem:a349c6843fe3de3e206e06cbc0f4a3ed2" id="r_a349c6843fe3de3e206e06cbc0f4a3ed2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="#a349c6843fe3de3e206e06cbc0f4a3ed2a144c25a46f11ee66d1f6998550a046f3">LOAD_L</a>
 , <a class="el" href="#a349c6843fe3de3e206e06cbc0f4a3ed2a2a09a8931de6a4a0c0b6bfc341c22ade">LOAD_N</a>
 , <a class="el" href="#a349c6843fe3de3e206e06cbc0f4a3ed2aec6974ba8118067dbe792fe5b177f76e">LOAD_PE</a>
+ }</td></tr>
+<tr class="memitem:a6dc01cc4b7f38d35fce5da5657f9aca8" id="r_a6dc01cc4b7f38d35fce5da5657f9aca8"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="#a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8">MOTOR_L1</a>
+, <a class="el" href="#a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31">MOTOR_L2</a>
+, <a class="el" href="#a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05">MOTOR_L3</a>
+, <a class="el" href="#a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382">MOTOR_PE</a>
  }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -181,14 +191,70 @@ Functions</h2></td></tr>
 <tr class="memdesc:aeccf98c941e94923c407172da97f9f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insulation resistance between a and b. Like a real tester it refuses (returns false) while a voltage above EL_SAFE_VOLTAGE is present.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="aac27b7a66a902a08bae3e791dae14a33" name="aac27b7a66a902a08bae3e791dae14a33"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac27b7a66a902a08bae3e791dae14a33">&#9670;&#160;</a></span>BREAKER_COOLING</h2>
+<a id="a239104acedf00c20ef870cae966188ff" name="a239104acedf00c20ef870cae966188ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a239104acedf00c20ef870cae966188ff">&#9670;&#160;</a></span>BREAKER_COOLING_TAU_S</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BREAKER_COOLING&#160;&#160;&#160;1.0     /* normalised heat units per second below In */</td>
+          <td class="memname">#define BREAKER_COOLING_TAU_S&#160;&#160;&#160;120.0   /* cooling time constant of the thermal release below In */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a57cb0fdd6a33509563c0a8192d4dd6a4" name="a57cb0fdd6a33509563c0a8192d4dd6a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57cb0fdd6a33509563c0a8192d4dd6a4">&#9670;&#160;</a></span>BREAKER_TRIP_CALIBRATION</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BREAKER_TRIP_CALIBRATION&#160;&#160;&#160;1.45 /* IEC 60898-1: trips within 1 h at 1.45 x In from cold */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc4e9e25871974e563c0cbd77ee40b57" name="adc4e9e25871974e563c0cbd77ee40b57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc4e9e25871974e563c0cbd77ee40b57">&#9670;&#160;</a></span>BREAKER_TRIP_EXPONENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BREAKER_TRIP_EXPONENT&#160;&#160;&#160;8.5    /* inverse-time exponent: t_trip = k / (I/In)^p */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a08439ac5115a492cdc5326c83a06d74d" name="a08439ac5115a492cdc5326c83a06d74d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08439ac5115a492cdc5326c83a06d74d">&#9670;&#160;</a></span>COPPER_DENSITY_KG_M3</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define COPPER_DENSITY_KG_M3&#160;&#160;&#160;8960.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a18201114ca71bc1bd5ae6c4585c41c8e" name="a18201114ca71bc1bd5ae6c4585c41c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18201114ca71bc1bd5ae6c4585c41c8e">&#9670;&#160;</a></span>COPPER_SPECIFIC_HEAT_J_KG_K</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define COPPER_SPECIFIC_HEAT_J_KG_K&#160;&#160;&#160;385.0</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -293,6 +359,20 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a8c127d55feefb8f089c41584030bd018" name="a8c127d55feefb8f089c41584030bd018"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c127d55feefb8f089c41584030bd018">&#9670;&#160;</a></span>RESISTANCE_UPDATE_STEP_C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RESISTANCE_UPDATE_STEP_C&#160;&#160;&#160;0.01 /* temperature change that refreshes the resistance */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a960696fcc5f8f6d616034d0f1134e268" name="a960696fcc5f8f6d616034d0f1134e268"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a960696fcc5f8f6d616034d0f1134e268">&#9670;&#160;</a></span>SUPPLY_INTERNAL_NODES</h2>
 
@@ -363,6 +443,26 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a21ae3f45cb6806d10f267a39ea3c33b9a0710f61c9151b27f07c7ca8404024a3e" name="a21ae3f45cb6806d10f267a39ea3c33b9a0710f61c9151b27f07c7ca8404024a3e"></a>SUPPLY_L3&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a21ae3f45cb6806d10f267a39ea3c33b9ac96e556d4849d048802d3ad0f184f334" name="a21ae3f45cb6806d10f267a39ea3c33b9ac96e556d4849d048802d3ad0f184f334"></a>SUPPLY_N&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a21ae3f45cb6806d10f267a39ea3c33b9ac37e6ea99f322ec897c721aaa1dc9d26" name="a21ae3f45cb6806d10f267a39ea3c33b9ac37e6ea99f322ec897c721aaa1dc9d26"></a>SUPPLY_PE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a6dc01cc4b7f38d35fce5da5657f9aca8" name="a6dc01cc4b7f38d35fce5da5657f9aca8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dc01cc4b7f38d35fce5da5657f9aca8">&#9670;&#160;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8" name="a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8"></a>MOTOR_L1&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31" name="a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31"></a>MOTOR_L2&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05" name="a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05"></a>MOTOR_L3&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382" name="a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382"></a>MOTOR_PE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>

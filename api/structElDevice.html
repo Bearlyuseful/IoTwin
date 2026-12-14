@@ -114,6 +114,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a7e481940b5ef3b3051670ed35c5421dc" id="r_a7e481940b5ef3b3051670ed35c5421dc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e481940b5ef3b3051670ed35c5421dc">thermal_limit</a></td></tr>
 <tr class="memitem:a40cf51f98d118c7e8ae9e65fc6292e5a" id="r_a40cf51f98d118c7e8ae9e65fc6292e5a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40cf51f98d118c7e8ae9e65fc6292e5a">residual_rated_a</a></td></tr>
 <tr class="memitem:a5f2c334c96f0d7e74b902525c1a7d2ce" id="r_a5f2c334c96f0d7e74b902525c1a7d2ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f2c334c96f0d7e74b902525c1a7d2ce">rated_power_w</a></td></tr>
+<tr class="memitem:a133671771eb1721072df34f36740f1a3" id="r_a133671771eb1721072df34f36740f1a3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a133671771eb1721072df34f36740f1a3">power_factor</a></td></tr>
 <tr class="memitem:a32b0d8674ed0bdbe7300c44bed3abfa4" id="r_a32b0d8674ed0bdbe7300c44bed3abfa4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32b0d8674ed0bdbe7300c44bed3abfa4">contact_ohm</a></td></tr>
 <tr class="memitem:ade1f2c5e2bd6a4536bab6331e369fe8a" id="r_ade1f2c5e2bd6a4536bab6331e369fe8a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade1f2c5e2bd6a4536bab6331e369fe8a">plugged_into</a></td></tr>
 <tr class="memitem:ae20dae4f8c4d84ca955202beeac6a668" id="r_ae20dae4f8c4d84ca955202beeac6a668"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae20dae4f8c4d84ca955202beeac6a668">on</a></td></tr>
@@ -126,6 +127,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:af48f5fc69b08624ba187d2568d35dc23" id="r_af48f5fc69b08624ba187d2568d35dc23"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af48f5fc69b08624ba187d2568d35dc23">residual_a</a></td></tr>
 <tr class="memitem:a30eaf7fe381171a6e313e598fccb9813" id="r_a30eaf7fe381171a6e313e598fccb9813"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30eaf7fe381171a6e313e598fccb9813">voltage_v_measured</a></td></tr>
 <tr class="memitem:ab0eeef3989fbeade232ab0e06563adef" id="r_ab0eeef3989fbeade232ab0e06563adef"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0eeef3989fbeade232ab0e06563adef">power_w</a></td></tr>
+<tr class="memitem:a45d43121ebd1ca99893588a68f8bbc71" id="r_a45d43121ebd1ca99893588a68f8bbc71"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45d43121ebd1ca99893588a68f8bbc71">power_var</a></td></tr>
 <tr class="memitem:a6d6b47efc57de282de226946ffea640e" id="r_a6d6b47efc57de282de226946ffea640e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d6b47efc57de282de226946ffea640e">element</a> [3]</td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -259,7 +261,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>thermal state of breaker/fuse </p>
+<p>breaker: normalised trip state, 0..1 (1 = trip); fuse: melting integral in A^2 s </p>
 
 </div>
 </div>
@@ -381,6 +383,36 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a133671771eb1721072df34f36740f1a3" name="a133671771eb1721072df34f36740f1a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a133671771eb1721072df34f36740f1a3">&#9670;&#160;</a></span>power_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ElDevice::power_factor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>load, motor: cos phi, 1 = resistive, &lt; 1 = inductive (current lags) </p>
+
+</div>
+</div>
+<a id="a45d43121ebd1ca99893588a68f8bbc71" name="a45d43121ebd1ca99893588a68f8bbc71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45d43121ebd1ca99893588a68f8bbc71">&#9670;&#160;</a></span>power_var</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ElDevice::power_var</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>load, motor: reactive power (var), inductive = positive </p>
+
+</div>
+</div>
 <a id="ab0eeef3989fbeade232ab0e06563adef" name="ab0eeef3989fbeade232ab0e06563adef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab0eeef3989fbeade232ab0e06563adef">&#9670;&#160;</a></span>power_w</h2>
 
@@ -392,7 +424,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>load </p>
+<p>load, motor: real power </p>
 
 </div>
 </div>
@@ -422,7 +454,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>load </p>
+<p>load, motor: real power at rated voltage </p>
 
 </div>
 </div>
@@ -526,7 +558,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>breaker: integral of ((I/In)^2 - 1) dt in s; fuse: melting I^2 t in A^2 s </p>
+<p>breaker: trip time in s at 1.45 x In from cold (IEC 60898-1); fuse: melting I^2 t in A^2 s </p>
 
 </div>
 </div>

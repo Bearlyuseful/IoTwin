@@ -1,0 +1,110 @@
+\doxysection{libs/elsim/el\+\_\+faultgen.c File Reference}
+\hypertarget{el__faultgen_8c}{}\label{el__faultgen_8c}\index{libs/elsim/el\_faultgen.c@{libs/elsim/el\_faultgen.c}}
+
+
+Fault generator for training scenarios\+: see \doxylink{el__faultgen_8h}{el\+\_\+faultgen.\+h}.  
+
+
+{\ttfamily \#include $<$stdarg.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}el\+\_\+faultgen.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structFgenRng}{Fgen\+Rng}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{el__faultgen_8c_a17b912eb679a1cd48710795d1f62bba6}{FGEN\+\_\+\+MIN\+\_\+\+CABLE\+\_\+\+MM2}}~2.\+5
+\item 
+\#define \mbox{\hyperlink{el__faultgen_8c_a1c6ed7e250bd371e1407195fcf785de1}{FGEN\+\_\+\+OVERLOAD\+\_\+W}}~8000.\+0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__faultgen_8c_a5c4b8a4d03a5780426ad6d40597d71eb}{el\+\_\+faultgen\+\_\+kind\+\_\+name}} (\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}} kind)
+\item 
+bool \mbox{\hyperlink{el__faultgen_8c_af457f529f657189a9b41669230525d3e}{el\+\_\+faultgen\+\_\+kind\+\_\+from\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name, \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}} \texorpdfstring{$\ast$}{*}kind)
+\item 
+bool \mbox{\hyperlink{el__faultgen_8c_a2461c87d79ec9b09e569a60d4d602e0b}{el\+\_\+faultgen\+\_\+apply}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}} kind, \mbox{\hyperlink{structElFaultPlan}{El\+Fault\+Plan}} \texorpdfstring{$\ast$}{*}plan)
+\begin{DoxyCompactList}\small\item\em Applies one fault of {\ttfamily kind} to the first suitable target. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{el__faultgen_8c_a5826b9ff7eb475a7e6a6a43ef36c0feb}{el\+\_\+faultgen\+\_\+random}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, uint32\+\_\+t seed, \mbox{\hyperlink{structElFaultPlan}{El\+Fault\+Plan}} \texorpdfstring{$\ast$}{*}plans, size\+\_\+t max\+\_\+plans)
+\begin{DoxyCompactList}\small\item\em Applies 1..3 random faults with a deterministic generator ({\ttfamily seed}). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Fault generator for training scenarios\+: see \doxylink{el__faultgen_8h}{el\+\_\+faultgen.\+h}. 
+
+Targets are chosen deterministically (first suitable device or connection in model order); only the values of random faults are seeded. The helpers "{}reaches\+\_\+device"{} and "{}node\+\_\+owner"{} walk the connection graph; the installation is radial, so reaching a device through connections is enough to decide which circuit a terminal belongs to.
+
+The generator has no undo\+: it changes the model in place. Rebuild the installation from its data (el\+\_\+load\+\_\+installation) for a healthy house. 
+
+\label{doc-define-members}
+\Hypertarget{el__faultgen_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{el__faultgen_8c_a17b912eb679a1cd48710795d1f62bba6}\index{el\_faultgen.c@{el\_faultgen.c}!FGEN\_MIN\_CABLE\_MM2@{FGEN\_MIN\_CABLE\_MM2}}
+\index{FGEN\_MIN\_CABLE\_MM2@{FGEN\_MIN\_CABLE\_MM2}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{FGEN\_MIN\_CABLE\_MM2}{FGEN\_MIN\_CABLE\_MM2}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_a17b912eb679a1cd48710795d1f62bba6} 
+\#define FGEN\+\_\+\+MIN\+\_\+\+CABLE\+\_\+\+MM2~2.\+5}
+
+A breaker is "{}wrong"{} when its downstream cable is smaller than this (mm2). \Hypertarget{el__faultgen_8c_a1c6ed7e250bd371e1407195fcf785de1}\index{el\_faultgen.c@{el\_faultgen.c}!FGEN\_OVERLOAD\_W@{FGEN\_OVERLOAD\_W}}
+\index{FGEN\_OVERLOAD\_W@{FGEN\_OVERLOAD\_W}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{FGEN\_OVERLOAD\_W}{FGEN\_OVERLOAD\_W}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_a1c6ed7e250bd371e1407195fcf785de1} 
+\#define FGEN\+\_\+\+OVERLOAD\+\_\+W~8000.\+0}
+
+Extra power an overload fault adds to a circuit (W). 
+
+\label{doc-func-members}
+\Hypertarget{el__faultgen_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__faultgen_8c_a2461c87d79ec9b09e569a60d4d602e0b}\index{el\_faultgen.c@{el\_faultgen.c}!el\_faultgen\_apply@{el\_faultgen\_apply}}
+\index{el\_faultgen\_apply@{el\_faultgen\_apply}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{el\_faultgen\_apply()}{el\_faultgen\_apply()}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_a2461c87d79ec9b09e569a60d4d602e0b} 
+bool el\+\_\+faultgen\+\_\+apply (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}}}]{kind}{, }\item[{\mbox{\hyperlink{structElFaultPlan}{El\+Fault\+Plan}} \texorpdfstring{$\ast$}{*}}]{plan}{}\end{DoxyParamCaption})}
+
+
+
+Applies one fault of {\ttfamily kind} to the first suitable target. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em plan} & receives kind, description, target and value (may be NULL). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+false if the installation has no suitable target (nothing changes). 
+\end{DoxyReturn}
+\Hypertarget{el__faultgen_8c_af457f529f657189a9b41669230525d3e}\index{el\_faultgen.c@{el\_faultgen.c}!el\_faultgen\_kind\_from\_name@{el\_faultgen\_kind\_from\_name}}
+\index{el\_faultgen\_kind\_from\_name@{el\_faultgen\_kind\_from\_name}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{el\_faultgen\_kind\_from\_name()}{el\_faultgen\_kind\_from\_name()}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_af457f529f657189a9b41669230525d3e} 
+bool el\+\_\+faultgen\+\_\+kind\+\_\+from\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}} \texorpdfstring{$\ast$}{*}}]{kind}{}\end{DoxyParamCaption})}
+
+\begin{DoxyReturn}{Returns}
+false for an unknown name. 
+\end{DoxyReturn}
+\Hypertarget{el__faultgen_8c_a5c4b8a4d03a5780426ad6d40597d71eb}\index{el\_faultgen.c@{el\_faultgen.c}!el\_faultgen\_kind\_name@{el\_faultgen\_kind\_name}}
+\index{el\_faultgen\_kind\_name@{el\_faultgen\_kind\_name}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{el\_faultgen\_kind\_name()}{el\_faultgen\_kind\_name()}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_a5c4b8a4d03a5780426ad6d40597d71eb} 
+const char \texorpdfstring{$\ast$}{*} el\+\_\+faultgen\+\_\+kind\+\_\+name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}}}]{kind}{}\end{DoxyParamCaption})}
+
+\Hypertarget{el__faultgen_8c_a5826b9ff7eb475a7e6a6a43ef36c0feb}\index{el\_faultgen.c@{el\_faultgen.c}!el\_faultgen\_random@{el\_faultgen\_random}}
+\index{el\_faultgen\_random@{el\_faultgen\_random}!el\_faultgen.c@{el\_faultgen.c}}
+\doxysubsubsection{\texorpdfstring{el\_faultgen\_random()}{el\_faultgen\_random()}}
+{\footnotesize\ttfamily \label{el__faultgen_8c_a5826b9ff7eb475a7e6a6a43ef36c0feb} 
+size\+\_\+t el\+\_\+faultgen\+\_\+random (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{uint32\+\_\+t}]{seed}{, }\item[{\mbox{\hyperlink{structElFaultPlan}{El\+Fault\+Plan}} \texorpdfstring{$\ast$}{*}}]{plans}{, }\item[{size\+\_\+t}]{max\+\_\+plans}{}\end{DoxyParamCaption})}
+
+
+
+Applies 1..3 random faults with a deterministic generator ({\ttfamily seed}). 
+
+Kinds are shuffled with the seed and values (fault resistance, short resistance) are randomized; targets already used by an earlier fault of this call are skipped. {\ttfamily plans} must hold {\ttfamily max} entries. \begin{DoxyReturn}{Returns}
+The number of faults applied (0 if no kind fits the installation). 
+\end{DoxyReturn}

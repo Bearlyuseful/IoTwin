@@ -17,7 +17,17 @@
 \item 
 \#define \mbox{\hyperlink{elsim_8c_a154305d13ec00aa82c8bc60fb5556ab8}{PLUG\+\_\+\+CONTACT\+\_\+\+OHM}}~0.\+005
 \item 
-\#define \mbox{\hyperlink{elsim_8c_aac27b7a66a902a08bae3e791dae14a33}{BREAKER\+\_\+\+COOLING}}~1.\+0     /\texorpdfstring{$\ast$}{*} normalised heat units per second below In \texorpdfstring{$\ast$}{*}/
+\#define \mbox{\hyperlink{elsim_8c_adc4e9e25871974e563c0cbd77ee40b57}{BREAKER\+\_\+\+TRIP\+\_\+\+EXPONENT}}~8.\+5    /\texorpdfstring{$\ast$}{*} inverse-\/time exponent\+: t\+\_\+trip = k / (I/In)\texorpdfstring{$^\wedge$}{\string^}p \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{elsim_8c_a57cb0fdd6a33509563c0a8192d4dd6a4}{BREAKER\+\_\+\+TRIP\+\_\+\+CALIBRATION}}~1.\+45 /\texorpdfstring{$\ast$}{*} IEC 60898-\/1\+: trips within 1 h at 1.\+45 x In from cold \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{elsim_8c_a239104acedf00c20ef870cae966188ff}{BREAKER\+\_\+\+COOLING\+\_\+\+TAU\+\_\+S}}~120.\+0   /\texorpdfstring{$\ast$}{*} cooling time constant of the thermal release below In \texorpdfstring{$\ast$}{*}/
+\item 
+\#define \mbox{\hyperlink{elsim_8c_a08439ac5115a492cdc5326c83a06d74d}{COPPER\+\_\+\+DENSITY\+\_\+\+KG\+\_\+\+M3}}~8960.\+0
+\item 
+\#define \mbox{\hyperlink{elsim_8c_a18201114ca71bc1bd5ae6c4585c41c8e}{COPPER\+\_\+\+SPECIFIC\+\_\+\+HEAT\+\_\+\+J\+\_\+\+KG\+\_\+K}}~385.\+0
+\item 
+\#define \mbox{\hyperlink{elsim_8c_a8c127d55feefb8f089c41584030bd018}{RESISTANCE\+\_\+\+UPDATE\+\_\+\+STEP\+\_\+C}}~0.\+01 /\texorpdfstring{$\ast$}{*} temperature change that refreshes the resistance \texorpdfstring{$\ast$}{*}/
 \item 
 \#define \mbox{\hyperlink{elsim_8c_aa6094c815d6c61ae1c5d183ddd905a13}{MAX\+\_\+\+TRIP\+\_\+\+ITERATIONS}}~8
 \item 
@@ -52,6 +62,12 @@ enum \{ \mbox{\hyperlink{elsim_8c_af578b85ec97e2010f84281c19a2fb015a4bae542bf59e
 enum \{ \mbox{\hyperlink{elsim_8c_a349c6843fe3de3e206e06cbc0f4a3ed2a144c25a46f11ee66d1f6998550a046f3}{LOAD\+\_\+L}}
 , \mbox{\hyperlink{elsim_8c_a349c6843fe3de3e206e06cbc0f4a3ed2a2a09a8931de6a4a0c0b6bfc341c22ade}{LOAD\+\_\+N}}
 , \mbox{\hyperlink{elsim_8c_a349c6843fe3de3e206e06cbc0f4a3ed2aec6974ba8118067dbe792fe5b177f76e}{LOAD\+\_\+\+PE}}
+ \}
+\item 
+enum \{ \mbox{\hyperlink{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8}{MOTOR\+\_\+\+L1}}
+, \mbox{\hyperlink{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31}{MOTOR\+\_\+\+L2}}
+, \mbox{\hyperlink{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05}{MOTOR\+\_\+\+L3}}
+, \mbox{\hyperlink{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382}{MOTOR\+\_\+\+PE}}
  \}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
@@ -116,11 +132,35 @@ bool \mbox{\hyperlink{elsim_8c_aeccf98c941e94923c407172da97f9f6a}{el\+\_\+model\
 \label{doc-define-members}
 \Hypertarget{elsim_8c_doc-define-members}
 \doxysubsection{Macro Definition Documentation}
-\Hypertarget{elsim_8c_aac27b7a66a902a08bae3e791dae14a33}\index{elsim.c@{elsim.c}!BREAKER\_COOLING@{BREAKER\_COOLING}}
-\index{BREAKER\_COOLING@{BREAKER\_COOLING}!elsim.c@{elsim.c}}
-\doxysubsubsection{\texorpdfstring{BREAKER\_COOLING}{BREAKER\_COOLING}}
-{\footnotesize\ttfamily \label{elsim_8c_aac27b7a66a902a08bae3e791dae14a33} 
-\#define BREAKER\+\_\+\+COOLING~1.\+0     /\texorpdfstring{$\ast$}{*} normalised heat units per second below In \texorpdfstring{$\ast$}{*}/}
+\Hypertarget{elsim_8c_a239104acedf00c20ef870cae966188ff}\index{elsim.c@{elsim.c}!BREAKER\_COOLING\_TAU\_S@{BREAKER\_COOLING\_TAU\_S}}
+\index{BREAKER\_COOLING\_TAU\_S@{BREAKER\_COOLING\_TAU\_S}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{BREAKER\_COOLING\_TAU\_S}{BREAKER\_COOLING\_TAU\_S}}
+{\footnotesize\ttfamily \label{elsim_8c_a239104acedf00c20ef870cae966188ff} 
+\#define BREAKER\+\_\+\+COOLING\+\_\+\+TAU\+\_\+S~120.\+0   /\texorpdfstring{$\ast$}{*} cooling time constant of the thermal release below In \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{elsim_8c_a57cb0fdd6a33509563c0a8192d4dd6a4}\index{elsim.c@{elsim.c}!BREAKER\_TRIP\_CALIBRATION@{BREAKER\_TRIP\_CALIBRATION}}
+\index{BREAKER\_TRIP\_CALIBRATION@{BREAKER\_TRIP\_CALIBRATION}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{BREAKER\_TRIP\_CALIBRATION}{BREAKER\_TRIP\_CALIBRATION}}
+{\footnotesize\ttfamily \label{elsim_8c_a57cb0fdd6a33509563c0a8192d4dd6a4} 
+\#define BREAKER\+\_\+\+TRIP\+\_\+\+CALIBRATION~1.\+45 /\texorpdfstring{$\ast$}{*} IEC 60898-\/1\+: trips within 1 h at 1.\+45 x In from cold \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{elsim_8c_adc4e9e25871974e563c0cbd77ee40b57}\index{elsim.c@{elsim.c}!BREAKER\_TRIP\_EXPONENT@{BREAKER\_TRIP\_EXPONENT}}
+\index{BREAKER\_TRIP\_EXPONENT@{BREAKER\_TRIP\_EXPONENT}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{BREAKER\_TRIP\_EXPONENT}{BREAKER\_TRIP\_EXPONENT}}
+{\footnotesize\ttfamily \label{elsim_8c_adc4e9e25871974e563c0cbd77ee40b57} 
+\#define BREAKER\+\_\+\+TRIP\+\_\+\+EXPONENT~8.\+5    /\texorpdfstring{$\ast$}{*} inverse-\/time exponent\+: t\+\_\+trip = k / (I/In)\texorpdfstring{$^\wedge$}{\string^}p \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{elsim_8c_a08439ac5115a492cdc5326c83a06d74d}\index{elsim.c@{elsim.c}!COPPER\_DENSITY\_KG\_M3@{COPPER\_DENSITY\_KG\_M3}}
+\index{COPPER\_DENSITY\_KG\_M3@{COPPER\_DENSITY\_KG\_M3}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{COPPER\_DENSITY\_KG\_M3}{COPPER\_DENSITY\_KG\_M3}}
+{\footnotesize\ttfamily \label{elsim_8c_a08439ac5115a492cdc5326c83a06d74d} 
+\#define COPPER\+\_\+\+DENSITY\+\_\+\+KG\+\_\+\+M3~8960.\+0}
+
+\Hypertarget{elsim_8c_a18201114ca71bc1bd5ae6c4585c41c8e}\index{elsim.c@{elsim.c}!COPPER\_SPECIFIC\_HEAT\_J\_KG\_K@{COPPER\_SPECIFIC\_HEAT\_J\_KG\_K}}
+\index{COPPER\_SPECIFIC\_HEAT\_J\_KG\_K@{COPPER\_SPECIFIC\_HEAT\_J\_KG\_K}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{COPPER\_SPECIFIC\_HEAT\_J\_KG\_K}{COPPER\_SPECIFIC\_HEAT\_J\_KG\_K}}
+{\footnotesize\ttfamily \label{elsim_8c_a18201114ca71bc1bd5ae6c4585c41c8e} 
+\#define COPPER\+\_\+\+SPECIFIC\+\_\+\+HEAT\+\_\+\+J\+\_\+\+KG\+\_\+K~385.\+0}
 
 \Hypertarget{elsim_8c_ad79de2b7a0b3478b13f91d08647f4e0d}\index{elsim.c@{elsim.c}!DIMMER\_FULL\_LEVEL@{DIMMER\_FULL\_LEVEL}}
 \index{DIMMER\_FULL\_LEVEL@{DIMMER\_FULL\_LEVEL}!elsim.c@{elsim.c}}
@@ -163,6 +203,12 @@ bool \mbox{\hyperlink{elsim_8c_aeccf98c941e94923c407172da97f9f6a}{el\+\_\+model\
 \doxysubsubsection{\texorpdfstring{RCD\_TRIP\_FRACTION}{RCD\_TRIP\_FRACTION}}
 {\footnotesize\ttfamily \label{elsim_8c_ac42bb4179ee76ae62bbd7d6bd46150a9} 
 \#define RCD\+\_\+\+TRIP\+\_\+\+FRACTION~0.\+8   /\texorpdfstring{$\ast$}{*} trips between 0.\+5 and 1.\+0 x I delta n, here at 0.\+8 \texorpdfstring{$\ast$}{*}/}
+
+\Hypertarget{elsim_8c_a8c127d55feefb8f089c41584030bd018}\index{elsim.c@{elsim.c}!RESISTANCE\_UPDATE\_STEP\_C@{RESISTANCE\_UPDATE\_STEP\_C}}
+\index{RESISTANCE\_UPDATE\_STEP\_C@{RESISTANCE\_UPDATE\_STEP\_C}!elsim.c@{elsim.c}}
+\doxysubsubsection{\texorpdfstring{RESISTANCE\_UPDATE\_STEP\_C}{RESISTANCE\_UPDATE\_STEP\_C}}
+{\footnotesize\ttfamily \label{elsim_8c_a8c127d55feefb8f089c41584030bd018} 
+\#define RESISTANCE\+\_\+\+UPDATE\+\_\+\+STEP\+\_\+C~0.\+01 /\texorpdfstring{$\ast$}{*} temperature change that refreshes the resistance \texorpdfstring{$\ast$}{*}/}
 
 \Hypertarget{elsim_8c_a960696fcc5f8f6d616034d0f1134e268}\index{elsim.c@{elsim.c}!SUPPLY\_INTERNAL\_NODES@{SUPPLY\_INTERNAL\_NODES}}
 \index{SUPPLY\_INTERNAL\_NODES@{SUPPLY\_INTERNAL\_NODES}!elsim.c@{elsim.c}}
@@ -234,6 +280,28 @@ SUPPLY\+\_\+N&\\
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{SUPPLY\_PE@{SUPPLY\_PE}!elsim.c@{elsim.c}}\index{elsim.c@{elsim.c}!SUPPLY\_PE@{SUPPLY\_PE}}}\Hypertarget{elsim_8c_a21ae3f45cb6806d10f267a39ea3c33b9ac37e6ea99f322ec897c721aaa1dc9d26}\label{elsim_8c_a21ae3f45cb6806d10f267a39ea3c33b9ac37e6ea99f322ec897c721aaa1dc9d26} 
 SUPPLY\+\_\+\+PE&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8}\doxysubsubsection{\texorpdfstring{anonymous enum}{anonymous enum}}
+{\footnotesize\ttfamily \label{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8} 
+anonymous enum}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_L1@{MOTOR\_L1}!elsim.c@{elsim.c}}\index{elsim.c@{elsim.c}!MOTOR\_L1@{MOTOR\_L1}}}\Hypertarget{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8}\label{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a5842fcacfebfd2a4384dd4d07349d5f8} 
+MOTOR\+\_\+\+L1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_L2@{MOTOR\_L2}!elsim.c@{elsim.c}}\index{elsim.c@{elsim.c}!MOTOR\_L2@{MOTOR\_L2}}}\Hypertarget{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31}\label{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8a70e1e08110d2aa70e4ec6d5b327e4f31} 
+MOTOR\+\_\+\+L2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_L3@{MOTOR\_L3}!elsim.c@{elsim.c}}\index{elsim.c@{elsim.c}!MOTOR\_L3@{MOTOR\_L3}}}\Hypertarget{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05}\label{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8aa5c632a956f1282102ee01f31de1ab05} 
+MOTOR\+\_\+\+L3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_PE@{MOTOR\_PE}!elsim.c@{elsim.c}}\index{elsim.c@{elsim.c}!MOTOR\_PE@{MOTOR\_PE}}}\Hypertarget{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382}\label{elsim_8c_a6dc01cc4b7f38d35fce5da5657f9aca8ad11793987454c1838a622f756d9b0382} 
+MOTOR\+\_\+\+PE&\\
 \hline
 
 \end{DoxyEnumFields}

@@ -100,6 +100,10 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:adf3b31943b257b4c585ff01fe8587242" id="r_adf3b31943b257b4c585ff01fe8587242"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf3b31943b257b4c585ff01fe8587242">type</a> [<a class="el" href="elsim_8h.html#a713bc251729b43fd9922d91fff8009c8">EL_ID_MAX</a>]</td></tr>
 <tr class="memitem:adce5138cc1a7f6a130382f6772f04ad6" id="r_adce5138cc1a7f6a130382f6772f04ad6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adce5138cc1a7f6a130382f6772f04ad6">cross_section_mm2</a></td></tr>
 <tr class="memitem:a18dd7db4e18908333a6c55f1d634d7fe" id="r_a18dd7db4e18908333a6c55f1d634d7fe"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18dd7db4e18908333a6c55f1d634d7fe">length_m</a></td></tr>
+<tr class="memitem:a8e5d9fcdb8f6fdcb2b93421ec81b38e1" id="r_a8e5d9fcdb8f6fdcb2b93421ec81b38e1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e5d9fcdb8f6fdcb2b93421ec81b38e1">temperature_c</a></td></tr>
+<tr class="memitem:a2e51ceab9e9c13235c381574c6882d67" id="r_a2e51ceab9e9c13235c381574c6882d67"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e51ceab9e9c13235c381574c6882d67">overheated</a></td></tr>
+<tr class="memitem:a07e32472d3bd26c7a6e7dea390be3267" id="r_a07e32472d3bd26c7a6e7dea390be3267"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07e32472d3bd26c7a6e7dea390be3267">resistance_at_c</a></td></tr>
+<tr class="memitem:ac805c9350831a85d9d7e3133a9a5333a" id="r_ac805c9350831a85d9d7e3133a9a5333a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac805c9350831a85d9d7e3133a9a5333a">resistance_dirty</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="adce5138cc1a7f6a130382f6772f04ad6" name="adce5138cc1a7f6a130382f6772f04ad6"></a>
@@ -141,6 +145,64 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e51ceab9e9c13235c381574c6882d67" name="a2e51ceab9e9c13235c381574c6882d67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e51ceab9e9c13235c381574c6882d67">&#9670;&#160;</a></span>overheated</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ElCable::overheated</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>reached EL_INSULATION_MAX_C, resets below EL_INSULATION_RESET_C </p>
+
+</div>
+</div>
+<a id="a07e32472d3bd26c7a6e7dea390be3267" name="a07e32472d3bd26c7a6e7dea390be3267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07e32472d3bd26c7a6e7dea390be3267">&#9670;&#160;</a></span>resistance_at_c</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ElCable::resistance_at_c</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac805c9350831a85d9d7e3133a9a5333a" name="ac805c9350831a85d9d7e3133a9a5333a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac805c9350831a85d9d7e3133a9a5333a">&#9670;&#160;</a></span>resistance_dirty</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ElCable::resistance_dirty</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e5d9fcdb8f6fdcb2b93421ec81b38e1" name="a8e5d9fcdb8f6fdcb2b93421ec81b38e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e5d9fcdb8f6fdcb2b93421ec81b38e1">&#9670;&#160;</a></span>temperature_c</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ElCable::temperature_c</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>conductor temperature, starts at EL_AMBIENT_C </p>
 
 </div>
 </div>

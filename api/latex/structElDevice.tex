@@ -43,6 +43,8 @@ double \mbox{\hyperlink{structElDevice_a40cf51f98d118c7e8ae9e65fc6292e5a}{residu
 \item 
 double \mbox{\hyperlink{structElDevice_a5f2c334c96f0d7e74b902525c1a7d2ce}{rated\+\_\+power\+\_\+w}}
 \item 
+double \mbox{\hyperlink{structElDevice_a133671771eb1721072df34f36740f1a3}{power\+\_\+factor}}
+\item 
 double \mbox{\hyperlink{structElDevice_a32b0d8674ed0bdbe7300c44bed3abfa4}{contact\+\_\+ohm}}
 \item 
 int \mbox{\hyperlink{structElDevice_ade1f2c5e2bd6a4536bab6331e369fe8a}{plugged\+\_\+into}}
@@ -66,6 +68,8 @@ double \mbox{\hyperlink{structElDevice_af48f5fc69b08624ba187d2568d35dc23}{residu
 double \mbox{\hyperlink{structElDevice_a30eaf7fe381171a6e313e598fccb9813}{voltage\+\_\+v\+\_\+measured}}
 \item 
 double \mbox{\hyperlink{structElDevice_ab0eeef3989fbeade232ab0e06563adef}{power\+\_\+w}}
+\item 
+double \mbox{\hyperlink{structElDevice_a45d43121ebd1ca99893588a68f8bbc71}{power\+\_\+var}}
 \item 
 int \mbox{\hyperlink{structElDevice_a6d6b47efc57de282de226946ffea640e}{element}} \mbox{[}3\mbox{]}
 \end{DoxyCompactItemize}
@@ -128,7 +132,7 @@ supply \Hypertarget{structElDevice_a479ff6e380b72aabec74a2a53531c312}\index{ElDe
 {\footnotesize\ttfamily \label{structElDevice_a479ff6e380b72aabec74a2a53531c312} 
 double El\+Device\+::heat}
 
-thermal state of breaker/fuse \Hypertarget{structElDevice_a665dad3064540fc8d5599ff0283cd39a}\index{ElDevice@{ElDevice}!id@{id}}
+breaker\+: normalised trip state, 0..1 (1 = trip); fuse\+: melting integral in A\texorpdfstring{$^\wedge$}{\string^}2 s \Hypertarget{structElDevice_a665dad3064540fc8d5599ff0283cd39a}\index{ElDevice@{ElDevice}!id@{id}}
 \index{id@{id}!ElDevice@{ElDevice}}
 \doxysubsubsection{\texorpdfstring{id}{id}}
 {\footnotesize\ttfamily \label{structElDevice_a665dad3064540fc8d5599ff0283cd39a} 
@@ -176,13 +180,25 @@ handle of switch/breaker/rcd, a load\textquotesingle{}s own switch \Hypertarget{
 {\footnotesize\ttfamily \label{structElDevice_ade1f2c5e2bd6a4536bab6331e369fe8a} 
 int El\+Device\+::plugged\+\_\+into}
 
-load\+: index of the socket it is plugged into, -\/1 = fixed wiring \Hypertarget{structElDevice_ab0eeef3989fbeade232ab0e06563adef}\index{ElDevice@{ElDevice}!power\_w@{power\_w}}
+load\+: index of the socket it is plugged into, -\/1 = fixed wiring \Hypertarget{structElDevice_a133671771eb1721072df34f36740f1a3}\index{ElDevice@{ElDevice}!power\_factor@{power\_factor}}
+\index{power\_factor@{power\_factor}!ElDevice@{ElDevice}}
+\doxysubsubsection{\texorpdfstring{power\_factor}{power\_factor}}
+{\footnotesize\ttfamily \label{structElDevice_a133671771eb1721072df34f36740f1a3} 
+double El\+Device\+::power\+\_\+factor}
+
+load, motor\+: cos phi, 1 = resistive, \texorpdfstring{$<$}{<} 1 = inductive (current lags) \Hypertarget{structElDevice_a45d43121ebd1ca99893588a68f8bbc71}\index{ElDevice@{ElDevice}!power\_var@{power\_var}}
+\index{power\_var@{power\_var}!ElDevice@{ElDevice}}
+\doxysubsubsection{\texorpdfstring{power\_var}{power\_var}}
+{\footnotesize\ttfamily \label{structElDevice_a45d43121ebd1ca99893588a68f8bbc71} 
+double El\+Device\+::power\+\_\+var}
+
+load, motor\+: reactive power (var), inductive = positive \Hypertarget{structElDevice_ab0eeef3989fbeade232ab0e06563adef}\index{ElDevice@{ElDevice}!power\_w@{power\_w}}
 \index{power\_w@{power\_w}!ElDevice@{ElDevice}}
 \doxysubsubsection{\texorpdfstring{power\_w}{power\_w}}
 {\footnotesize\ttfamily \label{structElDevice_ab0eeef3989fbeade232ab0e06563adef} 
 double El\+Device\+::power\+\_\+w}
 
-load \Hypertarget{structElDevice_adf6d00b7ad4c832e3ea4b5bb161c2fa0}\index{ElDevice@{ElDevice}!rated\_current\_a@{rated\_current\_a}}
+load, motor\+: real power \Hypertarget{structElDevice_adf6d00b7ad4c832e3ea4b5bb161c2fa0}\index{ElDevice@{ElDevice}!rated\_current\_a@{rated\_current\_a}}
 \index{rated\_current\_a@{rated\_current\_a}!ElDevice@{ElDevice}}
 \doxysubsubsection{\texorpdfstring{rated\_current\_a}{rated\_current\_a}}
 {\footnotesize\ttfamily \label{structElDevice_adf6d00b7ad4c832e3ea4b5bb161c2fa0} 
@@ -194,7 +210,7 @@ breaker, fuse, rcd \Hypertarget{structElDevice_a5f2c334c96f0d7e74b902525c1a7d2ce
 {\footnotesize\ttfamily \label{structElDevice_a5f2c334c96f0d7e74b902525c1a7d2ce} 
 double El\+Device\+::rated\+\_\+power\+\_\+w}
 
-load \Hypertarget{structElDevice_abccf655aa40f1505b9fa167705cf5138}\index{ElDevice@{ElDevice}!reactance\_ohm@{reactance\_ohm}}
+load, motor\+: real power at rated voltage \Hypertarget{structElDevice_abccf655aa40f1505b9fa167705cf5138}\index{ElDevice@{ElDevice}!reactance\_ohm@{reactance\_ohm}}
 \index{reactance\_ohm@{reactance\_ohm}!ElDevice@{ElDevice}}
 \doxysubsubsection{\texorpdfstring{reactance\_ohm}{reactance\_ohm}}
 {\footnotesize\ttfamily \label{structElDevice_abccf655aa40f1505b9fa167705cf5138} 
@@ -236,7 +252,7 @@ rcd test button, for the next step \Hypertarget{structElDevice_a7e481940b5ef3b30
 {\footnotesize\ttfamily \label{structElDevice_a7e481940b5ef3b3051670ed35c5421dc} 
 double El\+Device\+::thermal\+\_\+limit}
 
-breaker\+: integral of ((I/\+In)\texorpdfstring{$^\wedge$}{\string^}2 -\/ 1) dt in s; fuse\+: melting I\texorpdfstring{$^\wedge$}{\string^}2 t in A\texorpdfstring{$^\wedge$}{\string^}2 s \Hypertarget{structElDevice_a1189886881016a360fd7eaae3b9f9b09}\index{ElDevice@{ElDevice}!tripped@{tripped}}
+breaker\+: trip time in s at 1.\+45 x In from cold (IEC 60898-\/1); fuse\+: melting I\texorpdfstring{$^\wedge$}{\string^}2 t in A\texorpdfstring{$^\wedge$}{\string^}2 s \Hypertarget{structElDevice_a1189886881016a360fd7eaae3b9f9b09}\index{ElDevice@{ElDevice}!tripped@{tripped}}
 \index{tripped@{tripped}!ElDevice@{ElDevice}}
 \doxysubsubsection{\texorpdfstring{tripped}{tripped}}
 {\footnotesize\ttfamily \label{structElDevice_a1189886881016a360fd7eaae3b9f9b09} 

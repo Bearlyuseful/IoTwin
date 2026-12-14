@@ -17,6 +17,8 @@ var structElDevice =
     [ "magnetic_multiple", "structElDevice.html#a2467e609f2233d995e6025cec114d8e0", null ],
     [ "on", "structElDevice.html#ae20dae4f8c4d84ca955202beeac6a668", null ],
     [ "plugged_into", "structElDevice.html#ade1f2c5e2bd6a4536bab6331e369fe8a", null ],
+    [ "power_factor", "structElDevice.html#a133671771eb1721072df34f36740f1a3", null ],
+    [ "power_var", "structElDevice.html#a45d43121ebd1ca99893588a68f8bbc71", null ],
     [ "power_w", "structElDevice.html#ab0eeef3989fbeade232ab0e06563adef", null ],
     [ "rated_current_a", "structElDevice.html#adf6d00b7ad4c832e3ea4b5bb161c2fa0", null ],
     [ "rated_power_w", "structElDevice.html#a5f2c334c96f0d7e74b902525c1a7d2ce", null ],

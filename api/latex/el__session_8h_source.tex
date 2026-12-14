@@ -59,33 +59,34 @@
 \DoxyCodeLine{00078\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structElSnapshot_ab0826b5139f071862c4fed03fbb429b1}{connection\_count}};}
 \DoxyCodeLine{00079\ \ \ \mbox{\hyperlink{structElDeviceState}{ElDeviceState}}*\ \mbox{\hyperlink{structElSnapshot_a5b1a1440ad4f3ec82d3e4b196b74fbda}{devices}};}
 \DoxyCodeLine{00080\ \ \ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{structElSnapshot_a63f7c53f1761ed8a609440d152ac85b5}{connection\_current\_a}};}
-\DoxyCodeLine{00081\ \}\ \mbox{\hyperlink{structElSnapshot}{ElSnapshot}};}
-\DoxyCodeLine{00082\ }
-\DoxyCodeLine{00083\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structElSession}{ElSession}}\ \mbox{\hyperlink{structElSession}{ElSession}};}
+\DoxyCodeLine{00081\ \ \ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{structElSnapshot_a7a11a8539169f2c86015c34a263e64d6}{connection\_temp\_c}};\ }
+\DoxyCodeLine{00083\ \}\ \mbox{\hyperlink{structElSnapshot}{ElSnapshot}};}
 \DoxyCodeLine{00084\ }
-\DoxyCodeLine{00090\ \mbox{\hyperlink{structElSession}{ElSession}}*\ \mbox{\hyperlink{el__session_8h_ab231a9dc3408506497265b3a4a1eef47}{el\_session\_create}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ \mbox{\hyperlink{structElSession_a5200b3f47e0faa5c742f414bcfaff4a6}{model}});}
-\DoxyCodeLine{00091\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{el__session_8h_aed7d6c5b1c2ebef7e02e8a6fd652657c}{el\_session\_destroy}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
-\DoxyCodeLine{00092\ }
-\DoxyCodeLine{00095\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{el__session_8h_a97f8681fb41d2f0d85ba5ef5e4ad3f01}{el\_session\_device\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
-\DoxyCodeLine{00096\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{el__session_8h_a6e34490c3de0cae701ea84f04e206bdc}{el\_session\_find\_device}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keywordtype}{id});}
-\DoxyCodeLine{00097\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__session_8h_aa7ee7134f6c5a8e900ebb955d1fd80c0}{el\_session\_device\_id}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
-\DoxyCodeLine{00098\ \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{ElDeviceType}}\ \mbox{\hyperlink{el__session_8h_a73ce2da8a8b16062adf3debf1649f5cb}{el\_session\_device\_type}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
-\DoxyCodeLine{00100\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{el__session_8h_a3c6f0cf45420c2c3495d2bab5c72958b}{el\_session\_rated\_power}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
-\DoxyCodeLine{00102\ }
-\DoxyCodeLine{00104\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_a52c1159df76a452a746dd7e6010ba798}{el\_session\_send}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structElCommand}{ElCommand}}*\ command);}
-\DoxyCodeLine{00105\ }
-\DoxyCodeLine{00111\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_af5fe6544d701f01e1d7c18736c514f2a}{el\_session\_step}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{double}\ dt\_s);}
-\DoxyCodeLine{00112\ }
-\DoxyCodeLine{00114\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structElSnapshot}{ElSnapshot}}*\ \mbox{\hyperlink{el__session_8h_ae639925d599aa90426a4a24a90d01d64}{el\_session\_snapshot}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
-\DoxyCodeLine{00115\ }
-\DoxyCodeLine{00117\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_a182ad2f0e344f96dbda98fdaaccab337}{el\_session\_next\_event}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \mbox{\hyperlink{structElEvent}{ElEvent}}*\ event);}
-\DoxyCodeLine{00118\ }
-\DoxyCodeLine{00120\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{el__session_8h_a1fcdf66861f88220a7b9638370c26e65}{el\_session\_dropped\_events}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
-\DoxyCodeLine{00121\ }
-\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00123\ \}}
-\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{00125\ }
-\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_EL\_SESSION\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00085\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structElSession}{ElSession}}\ \mbox{\hyperlink{structElSession}{ElSession}};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00092\ \mbox{\hyperlink{structElSession}{ElSession}}*\ \mbox{\hyperlink{el__session_8h_ab231a9dc3408506497265b3a4a1eef47}{el\_session\_create}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ \mbox{\hyperlink{structElSession_a5200b3f47e0faa5c742f414bcfaff4a6}{model}});}
+\DoxyCodeLine{00093\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{el__session_8h_aed7d6c5b1c2ebef7e02e8a6fd652657c}{el\_session\_destroy}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{el__session_8h_a97f8681fb41d2f0d85ba5ef5e4ad3f01}{el\_session\_device\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{el__session_8h_a6e34490c3de0cae701ea84f04e206bdc}{el\_session\_find\_device}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00099\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__session_8h_aa7ee7134f6c5a8e900ebb955d1fd80c0}{el\_session\_device\_id}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
+\DoxyCodeLine{00100\ \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{ElDeviceType}}\ \mbox{\hyperlink{el__session_8h_a73ce2da8a8b16062adf3debf1649f5cb}{el\_session\_device\_type}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{el__session_8h_a3c6f0cf45420c2c3495d2bab5c72958b}{el\_session\_rated\_power}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{size\_t}\ index);}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00106\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_a52c1159df76a452a746dd7e6010ba798}{el\_session\_send}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structElCommand}{ElCommand}}*\ command);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00113\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_af5fe6544d701f01e1d7c18736c514f2a}{el\_session\_step}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \textcolor{keywordtype}{double}\ dt\_s);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00116\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structElSnapshot}{ElSnapshot}}*\ \mbox{\hyperlink{el__session_8h_ae639925d599aa90426a4a24a90d01d64}{el\_session\_snapshot}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__session_8h_a182ad2f0e344f96dbda98fdaaccab337}{el\_session\_next\_event}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session,\ \mbox{\hyperlink{structElEvent}{ElEvent}}*\ event);}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{el__session_8h_a1fcdf66861f88220a7b9638370c26e65}{el\_session\_dropped\_events}}(\mbox{\hyperlink{structElSession}{ElSession}}*\ session);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00125\ \}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_EL\_SESSION\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

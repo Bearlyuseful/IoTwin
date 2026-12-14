@@ -14,5 +14,7 @@ var searchData=
   ['candump_5flog_5fline_5fmax_11',['CANDUMP_LOG_LINE_MAX',['../candump__log_8h.html#ac62d1463de3e0c27d5db4dd5190c0b74',1,'candump_log.h']]],
   ['command_5ftimeout_5fms_12',['COMMAND_TIMEOUT_MS',['../main__can__scenario_8c.html#aaccae77dd0ec9bf8de503250665c7185',1,'COMMAND_TIMEOUT_MS:&#160;main_can_scenario.c'],['../main__serial__bridge_8c.html#aaccae77dd0ec9bf8de503250665c7185',1,'COMMAND_TIMEOUT_MS:&#160;main_serial_bridge.c']]],
   ['component_5fpath_5fmax_13',['COMPONENT_PATH_MAX',['../component__params_8h.html#a755adb9c41ea473b486550771c10e57a',1,'component_params.h']]],
-  ['core_5fvectors_14',['CORE_VECTORS',['../startup_8c.html#a3d8fd21cb72d524df68ebc6de1fecf33',1,'startup.c']]]
+  ['copper_5fdensity_5fkg_5fm3_14',['COPPER_DENSITY_KG_M3',['../elsim_8c.html#a08439ac5115a492cdc5326c83a06d74d',1,'elsim.c']]],
+  ['copper_5fspecific_5fheat_5fj_5fkg_5fk_15',['COPPER_SPECIFIC_HEAT_J_KG_K',['../elsim_8c.html#a18201114ca71bc1bd5ae6c4585c41c8e',1,'elsim.c']]],
+  ['core_5fvectors_16',['CORE_VECTORS',['../startup_8c.html#a3d8fd21cb72d524df68ebc6de1fecf33',1,'startup.c']]]
 ];

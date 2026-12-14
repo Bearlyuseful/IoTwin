@@ -6,8 +6,13 @@ var elsim_8h =
     [ "ElFault", "structElFault.html", "structElFault" ],
     [ "ElEvent", "structElEvent.html", "structElEvent" ],
     [ "ElModel", "structElModel.html", "structElModel" ],
+    [ "EL_AMBIENT_C", "elsim_8h.html#abfc0ae915ed3106cc5398050df489c3a", null ],
+    [ "EL_CABLE_COOLING_W_PER_M", "elsim_8h.html#a69a10f1d532ebcc16393374c22f27272", null ],
+    [ "EL_COPPER_ALPHA", "elsim_8h.html#ae20d1e1b72ee2c1c38b0c79712608863", null ],
     [ "EL_COPPER_RESISTIVITY", "elsim_8h.html#a4e2a20b4f87a060dd28cf448b33c9efe", null ],
     [ "EL_ID_MAX", "elsim_8h.html#a713bc251729b43fd9922d91fff8009c8", null ],
+    [ "EL_INSULATION_MAX_C", "elsim_8h.html#aedec6c3d837d54c0d2f121ac4f09307d", null ],
+    [ "EL_INSULATION_RESET_C", "elsim_8h.html#a99edd9ddbbcebf215f0b33e854d3ffe8", null ],
     [ "EL_LINK_OHM", "elsim_8h.html#a7529c34344def98d3678bc09b3d39b6c", null ],
     [ "EL_MAX_EVENTS", "elsim_8h.html#a1c57264ca5a0f5f57668147517a038b7", null ],
     [ "EL_MAX_TERMINALS", "elsim_8h.html#a4b3fb4becf42f710a135bf09e183b5c3", null ],
@@ -23,6 +28,7 @@ var elsim_8h =
       [ "EL_SOCKET", "elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0a8bc782042f5488aa09376cc82e3bd0f3", null ],
       [ "EL_JUNCTION", "elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0a940f37a7bfa7c0583ee68348a1c476bc", null ],
       [ "EL_DIMMER", "elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449", null ],
+      [ "EL_MOTOR", "elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc", null ],
       [ "EL_DEVICE_TYPES", "elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55", null ]
     ] ],
     [ "ElEarthing", "elsim_8h.html#a3de5758270d1a8a2bd617fb14a377064", [

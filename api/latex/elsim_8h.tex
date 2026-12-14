@@ -36,6 +36,16 @@ struct \mbox{\hyperlink{structElModel}{El\+Model}}
 \item 
 \#define \mbox{\hyperlink{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe}{EL\+\_\+\+COPPER\+\_\+\+RESISTIVITY}}~0.\+0178
 \item 
+\#define \mbox{\hyperlink{elsim_8h_ae20d1e1b72ee2c1c38b0c79712608863}{EL\+\_\+\+COPPER\+\_\+\+ALPHA}}~0.\+00393
+\item 
+\#define \mbox{\hyperlink{elsim_8h_abfc0ae915ed3106cc5398050df489c3a}{EL\+\_\+\+AMBIENT\+\_\+C}}~20.\+0
+\item 
+\#define \mbox{\hyperlink{elsim_8h_aedec6c3d837d54c0d2f121ac4f09307d}{EL\+\_\+\+INSULATION\+\_\+\+MAX\+\_\+C}}~70.\+0
+\item 
+\#define \mbox{\hyperlink{elsim_8h_a99edd9ddbbcebf215f0b33e854d3ffe8}{EL\+\_\+\+INSULATION\+\_\+\+RESET\+\_\+C}}~65.\+0
+\item 
+\#define \mbox{\hyperlink{elsim_8h_a69a10f1d532ebcc16393374c22f27272}{EL\+\_\+\+CABLE\+\_\+\+COOLING\+\_\+\+W\+\_\+\+PER\+\_\+M}}~0.\+12
+\item 
 \#define \mbox{\hyperlink{elsim_8h_a7529c34344def98d3678bc09b3d39b6c}{EL\+\_\+\+LINK\+\_\+\+OHM}}~0.\+001
 \item 
 \#define \mbox{\hyperlink{elsim_8h_a993e60cb377b29b2e0dbd9a7ae646796}{EL\+\_\+\+SAFE\+\_\+\+VOLTAGE}}~50.\+0
@@ -55,6 +65,7 @@ enum \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{El\+Device\+Ty
 , \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a940f37a7bfa7c0583ee68348a1c476bc}{EL\+\_\+\+JUNCTION}}
 , \newline
 \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449}{EL\+\_\+\+DIMMER}}
+, \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc}{EL\+\_\+\+MOTOR}}
 , \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55}{EL\+\_\+\+DEVICE\+\_\+\+TYPES}}
  \}
 \item 
@@ -148,17 +159,36 @@ See docs/adr/0007-\/electrical-\/simulation-\/core.\+md and docs/dev/electrical.
 \item A {\bfseries{device}} has typed {\bfseries{terminals}}, referred to as "{}device\+:terminal"{} (e.\+g. "{}lamp\+\_\+living\+:\+L"{}). Every terminal is a node of the network.
 \item A {\bfseries{connection}} is one conductor between two terminals (role L, N or PE); its resistance comes from its {\bfseries{cable}} (copper, length, cross-\/section) or is a short internal link.
 \item \doxylink{elsim_8h_aab5e45876d1ab22015c30e1e4609ffe1}{el\+\_\+model\+\_\+step()} solves the network (complex phasors, 50 Hz), evaluates breakers, fuses and RCDs, re-\/solves after a trip and records events.
+\item Cables heat up from I\texorpdfstring{$^\wedge$}{\string^}2 R losses (lumped thermal model per cable); their resistance rises with temperature and an event is reported above the insulation limit (EL\+\_\+\+INSULATION\+\_\+\+MAX\+\_\+C).
 \item Measurements see the same network\+: voltage and Thevenin impedance between two terminals (loop impedance, continuity, insulation).
 \end{DoxyItemize}
 
-Terminals per type\+: supply L1 L2 L3 N PE breaker, fuse, switch, dimmer in out rcd L\+\_\+in N\+\_\+in L\+\_\+out N\+\_\+out load L N PE socket, junction L N PE
+Terminals per type\+: supply L1 L2 L3 N PE breaker, fuse, switch, dimmer in out rcd L\+\_\+in N\+\_\+in L\+\_\+out N\+\_\+out load L N PE socket, junction L N PE motor L1 L2 L3 PE three-\/phase motor, star-\/connected
 
 Change the state only through the el\+\_\+model\+\_\+\texorpdfstring{$\ast$}{*} functions\+: they mark the network as changed (\doxylink{structElModel_a25f148570c659bdb56caaea7a63c596f}{El\+Model.\+revision}), which dimmers need. For running the model in its own (real-\/time) thread see \doxylink{el__session_8h}{el\+\_\+session.\+h}. 
 
 \label{doc-define-members}
 \Hypertarget{elsim_8h_doc-define-members}
 \doxysubsection{Macro Definition Documentation}
-\Hypertarget{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe}\index{elsim.h@{elsim.h}!EL\_COPPER\_RESISTIVITY@{EL\_COPPER\_RESISTIVITY}}
+\Hypertarget{elsim_8h_abfc0ae915ed3106cc5398050df489c3a}\index{elsim.h@{elsim.h}!EL\_AMBIENT\_C@{EL\_AMBIENT\_C}}
+\index{EL\_AMBIENT\_C@{EL\_AMBIENT\_C}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_AMBIENT\_C}{EL\_AMBIENT\_C}}
+{\footnotesize\ttfamily \label{elsim_8h_abfc0ae915ed3106cc5398050df489c3a} 
+\#define EL\+\_\+\+AMBIENT\+\_\+C~20.\+0}
+
+Ambient temperature a conductor settles at without current (°C). \Hypertarget{elsim_8h_a69a10f1d532ebcc16393374c22f27272}\index{elsim.h@{elsim.h}!EL\_CABLE\_COOLING\_W\_PER\_M@{EL\_CABLE\_COOLING\_W\_PER\_M}}
+\index{EL\_CABLE\_COOLING\_W\_PER\_M@{EL\_CABLE\_COOLING\_W\_PER\_M}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_CABLE\_COOLING\_W\_PER\_M}{EL\_CABLE\_COOLING\_W\_PER\_M}}
+{\footnotesize\ttfamily \label{elsim_8h_a69a10f1d532ebcc16393374c22f27272} 
+\#define EL\+\_\+\+CABLE\+\_\+\+COOLING\+\_\+\+W\+\_\+\+PER\+\_\+M~0.\+12}
+
+Heat a cable gives to its surroundings per metre and kelvin (W/(m K), typical installation cable with two loaded cores L and N). \Hypertarget{elsim_8h_ae20d1e1b72ee2c1c38b0c79712608863}\index{elsim.h@{elsim.h}!EL\_COPPER\_ALPHA@{EL\_COPPER\_ALPHA}}
+\index{EL\_COPPER\_ALPHA@{EL\_COPPER\_ALPHA}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_COPPER\_ALPHA}{EL\_COPPER\_ALPHA}}
+{\footnotesize\ttfamily \label{elsim_8h_ae20d1e1b72ee2c1c38b0c79712608863} 
+\#define EL\+\_\+\+COPPER\+\_\+\+ALPHA~0.\+00393}
+
+Temperature coefficient of copper (1/K)\+: R(\+T) = R(20 °C) \texorpdfstring{$\ast$}{*} (1 + alpha \texorpdfstring{$\ast$}{*} (T -\/ 20)). \Hypertarget{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe}\index{elsim.h@{elsim.h}!EL\_COPPER\_RESISTIVITY@{EL\_COPPER\_RESISTIVITY}}
 \index{EL\_COPPER\_RESISTIVITY@{EL\_COPPER\_RESISTIVITY}!elsim.h@{elsim.h}}
 \doxysubsubsection{\texorpdfstring{EL\_COPPER\_RESISTIVITY}{EL\_COPPER\_RESISTIVITY}}
 {\footnotesize\ttfamily \label{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe} 
@@ -170,7 +200,19 @@ Copper at 20 °C in Ohm mm\texorpdfstring{$^\wedge$}{\string^}2 / m. \Hypertarge
 {\footnotesize\ttfamily \label{elsim_8h_a713bc251729b43fd9922d91fff8009c8} 
 \#define EL\+\_\+\+ID\+\_\+\+MAX~48}
 
-\Hypertarget{elsim_8h_a7529c34344def98d3678bc09b3d39b6c}\index{elsim.h@{elsim.h}!EL\_LINK\_OHM@{EL\_LINK\_OHM}}
+\Hypertarget{elsim_8h_aedec6c3d837d54c0d2f121ac4f09307d}\index{elsim.h@{elsim.h}!EL\_INSULATION\_MAX\_C@{EL\_INSULATION\_MAX\_C}}
+\index{EL\_INSULATION\_MAX\_C@{EL\_INSULATION\_MAX\_C}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_INSULATION\_MAX\_C}{EL\_INSULATION\_MAX\_C}}
+{\footnotesize\ttfamily \label{elsim_8h_aedec6c3d837d54c0d2f121ac4f09307d} 
+\#define EL\+\_\+\+INSULATION\+\_\+\+MAX\+\_\+C~70.\+0}
+
+Maximum conductor temperature of common cable insulation (PVC) in °C. \Hypertarget{elsim_8h_a99edd9ddbbcebf215f0b33e854d3ffe8}\index{elsim.h@{elsim.h}!EL\_INSULATION\_RESET\_C@{EL\_INSULATION\_RESET\_C}}
+\index{EL\_INSULATION\_RESET\_C@{EL\_INSULATION\_RESET\_C}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_INSULATION\_RESET\_C}{EL\_INSULATION\_RESET\_C}}
+{\footnotesize\ttfamily \label{elsim_8h_a99edd9ddbbcebf215f0b33e854d3ffe8} 
+\#define EL\+\_\+\+INSULATION\+\_\+\+RESET\+\_\+C~65.\+0}
+
+An overheated cable counts as cool again below this temperature (°C, hysteresis). \Hypertarget{elsim_8h_a7529c34344def98d3678bc09b3d39b6c}\index{elsim.h@{elsim.h}!EL\_LINK\_OHM@{EL\_LINK\_OHM}}
 \index{EL\_LINK\_OHM@{EL\_LINK\_OHM}!elsim.h@{elsim.h}}
 \doxysubsubsection{\texorpdfstring{EL\_LINK\_OHM}{EL\_LINK\_OHM}}
 {\footnotesize\ttfamily \label{elsim_8h_a7529c34344def98d3678bc09b3d39b6c} 
@@ -246,6 +288,10 @@ EL\+\_\+\+JUNCTION&junction box / terminal block\+: L N PE, no internal elements
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{EL\_DIMMER@{EL\_DIMMER}!elsim.h@{elsim.h}}\index{elsim.h@{elsim.h}!EL\_DIMMER@{EL\_DIMMER}}}\Hypertarget{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449}\label{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a63fbae8ff3950a599df11de4033fb449} 
 EL\+\_\+\+DIMMER&series dimmer in/out with a level 0..1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EL\_MOTOR@{EL\_MOTOR}!elsim.h@{elsim.h}}\index{elsim.h@{elsim.h}!EL\_MOTOR@{EL\_MOTOR}}}\Hypertarget{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc}\label{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a812d2e24aedbff39bcd7fa1fab3c8abc} 
+EL\+\_\+\+MOTOR&three-\/phase motor L1 L2 L3 PE, star-\/connected, reactive \\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{EL\_DEVICE\_TYPES@{EL\_DEVICE\_TYPES}!elsim.h@{elsim.h}}\index{elsim.h@{elsim.h}!EL\_DEVICE\_TYPES@{EL\_DEVICE\_TYPES}}}\Hypertarget{elsim_8h_a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55}\label{elsim_8h_a80059183db089c9f33dcabaf5cb941d0ad5473966b131aa89a72ba0cb4bc67b55} 

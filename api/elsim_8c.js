@@ -1,6 +1,10 @@
 var elsim_8c =
 [
-    [ "BREAKER_COOLING", "elsim_8c.html#aac27b7a66a902a08bae3e791dae14a33", null ],
+    [ "BREAKER_COOLING_TAU_S", "elsim_8c.html#a239104acedf00c20ef870cae966188ff", null ],
+    [ "BREAKER_TRIP_CALIBRATION", "elsim_8c.html#a57cb0fdd6a33509563c0a8192d4dd6a4", null ],
+    [ "BREAKER_TRIP_EXPONENT", "elsim_8c.html#adc4e9e25871974e563c0cbd77ee40b57", null ],
+    [ "COPPER_DENSITY_KG_M3", "elsim_8c.html#a08439ac5115a492cdc5326c83a06d74d", null ],
+    [ "COPPER_SPECIFIC_HEAT_J_KG_K", "elsim_8c.html#a18201114ca71bc1bd5ae6c4585c41c8e", null ],
     [ "DIMMER_FULL_LEVEL", "elsim_8c.html#ad79de2b7a0b3478b13f91d08647f4e0d", null ],
     [ "DIMMER_MAX_REACTANCE", "elsim_8c.html#a9fa3a2691d158f872f8f2eb65f1cc8ea", null ],
     [ "DIMMER_OFF_LEVEL", "elsim_8c.html#ab1d32844a9d6a4929fa257bb56c176c7", null ],
@@ -8,6 +12,7 @@ var elsim_8c =
     [ "PLUG_CONTACT_OHM", "elsim_8c.html#a154305d13ec00aa82c8bc60fb5556ab8", null ],
     [ "RCD_TEST_MULTIPLE", "elsim_8c.html#ac846b16facc48c49c6547e31b3160d08", null ],
     [ "RCD_TRIP_FRACTION", "elsim_8c.html#ac42bb4179ee76ae62bbd7d6bd46150a9", null ],
+    [ "RESISTANCE_UPDATE_STEP_C", "elsim_8c.html#a8c127d55feefb8f089c41584030bd018", null ],
     [ "SUPPLY_INTERNAL_NODES", "elsim_8c.html#a960696fcc5f8f6d616034d0f1134e268", null ],
     [ "el_device_powered", "elsim_8c.html#a41e7669610c3deeaa75fbea913a91e41", null ],
     [ "el_device_type_from_name", "elsim_8c.html#af48408bad4050f77ffd7853f775389c4", null ],

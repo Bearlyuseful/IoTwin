@@ -928,6 +928,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#conductor-heating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conductor heating
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#faults-and-measurements" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -935,6 +946,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Faults and measurements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fault-generator-el_faultgen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fault generator (el_faultgen)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rule-engine-el_rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rule engine (el_rules)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1526,7 +1565,7 @@ written <code>device:terminal</code>:</p>
 <tr>
 <td><code>load</code></td>
 <td><code>L N PE</code></td>
-<td><code>rated_power</code>, <code>rated_voltage</code>; <code>plugged_into</code> a socket</td>
+<td><code>rated_power</code>, <code>rated_voltage</code>, <code>power_factor</code> (cos φ, default 1); <code>plugged_into</code> a socket</td>
 </tr>
 <tr>
 <td><code>socket</code></td>
@@ -1543,14 +1582,20 @@ written <code>device:terminal</code>:</p>
 <td><code>in out</code></td>
 <td><code>level</code> 0..1, <code>contact_resistance</code>; starts <strong>off</strong> unless <code>"on": true</code></td>
 </tr>
+<tr>
+<td><code>motor</code></td>
+<td><code>L1 L2 L3 PE</code></td>
+<td><code>rated_power</code> (total active power), <code>rated_voltage</code> (line-to-line, 400), <code>power_factor</code> (cos φ, default 1); star-connected, internal star point</td>
+</tr>
 </tbody>
 </table>
 <p>Parameters are taken from the type defaults, then from the referenced
 component in <code>data/components</code> (e.g. <code>generic.mcb-b16</code>), then from the device
 entry itself. Connections without a cable are short internal links (1 mΩ);
 with a cable their resistance is <code>0.0178 Ω·mm²/m × length / cross-section</code>
-(copper, 20 °C). <code>tools/validate_data.py</code> checks types, terminals, cables,
-components and sockets (CTest <code>data_validation</code>).</p>
+(copper, 20 °C) and rises with the conductor temperature (see
+<a href="#conductor-heating">Conductor heating</a>). <code>tools/validate_data.py</code> checks
+types, terminals, cables, components and sockets (CTest <code>data_validation</code>).</p>
 <h2 id="physics">Physics<a class="headerlink" href="#physics" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Steady state per time step</strong> (10 ms), complex phasors at 50 Hz, nodal
@@ -1570,6 +1615,15 @@ components and sockets (CTest <code>data_validation</code>).</p>
   Z = A + jB the dimmer sees: |Z + jX| = |Z| / √level. It is recomputed only
   when the network changes (<code>ElModel.revision</code>). The supply sees reactive
   power instead of the distortion power of a real dimmer.</li>
+<li><strong>Loads are complex impedances.</strong> <code>power_factor</code> (cos φ) splits the rated
+  impedance |Z| = U²·cos φ / P into R = |Z|·cos φ and X = |Z|·sin φ; the
+  current lags the voltage, and the device reports <code>power_w</code>, <code>power_var</code>
+  (reactive power, inductive positive) and <code>current_a</code> (RMS).</li>
+<li><strong>Three-phase motor</strong> (type <code>motor</code>): three equal impedances in star
+  between the three phases and an internal star point, fed with 400 V
+  line-to-line. <code>power_w</code>/<code>power_var</code> sum the three windings, <code>current_a</code> is
+  the L1 line current; in a balanced system all three line currents have the
+  same magnitude and are 120° apart.</li>
 <li>A load counts as <strong>powered</strong> when it gets at least 1 % of its rated power.</li>
 <li>Contacts that can open (switches, breakers, fuses, RCD poles, dimmers,
   loads, interrupted conductors) stay in the network as zero admittances when
@@ -1591,11 +1645,11 @@ again in the same step (cascades, e.g. RCD and breaker together).</p>
 <tbody>
 <tr>
 <td>Circuit breaker</td>
-<td><strong>magnetic:</strong> trips at once at <code>magnetic_trip_multiple</code> × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); <strong>thermal:</strong> integrates <code>((I/In)² − 1) dt</code> above In, trips at <code>thermal_limit</code> (60 s: about 45 s at 1.5 × In), cools down below In</td>
+<td><strong>magnetic:</strong> trips at once at <code>magnetic_trip_multiple</code> × In (B 5, C 10, D 20 – the upper limits of IEC 60898-1); <strong>thermal:</strong> an IEC 60898-1 time–current curve, <code>heat += (I/In)^8.5 · dt / k</code> normalised so that 1 = trip: 1.13 × In holds for ≥ 1 h, 1.45 × In trips within 1 h, 2.55 × In within 60 s; <code>thermal_limit</code> is the reference time in seconds (60 s), cooling below In with τ = 120 s</td>
 </tr>
 <tr>
 <td>Fuse</td>
-<td>integrates <code>(I² − In²) dt</code>, blows at <code>melting_i2t</code>; must be replaced (<code>reset</code>)</td>
+<td>integrates <code>(I² − In²) dt</code>, blows at <code>melting_i2t</code>; must be replaced (<code>reset</code>) (a gG band is still to come)</td>
 </tr>
 <tr>
 <td>RCD</td>
@@ -1603,6 +1657,26 @@ again in the same step (cascades, e.g. RCD and breaker together).</p>
 </tr>
 </tbody>
 </table>
+<h2 id="conductor-heating">Conductor heating<a class="headerlink" href="#conductor-heating" title="Permanent link">&para;</a></h2>
+<p>Every cable is one thermal mass (copper: 8960 kg/m³, 385 J/(kg·K)). Its
+losses are the sum of <code>I²·R(T)</code> over all its conductors (L, N, PE carry the
+same current in a single-phase loop), it cools to ambient with 0.12 W/(m·K)
+per metre of cable — so the steady-state temperature rise is independent of
+the length, as in the real world.</p>
+<ul>
+<li>The conductor resistance follows the temperature, <code>R(T) = R20 · (1 +
+  0.00393 · (T − 20 °C))</code>; a hot cable raises the loop impedance and lowers
+  the current (feedback into the solver). Values are written back only when
+  the temperature moved by ≥ 0.01 K, so a warm-but-stable installation keeps
+  its sparse factorization.</li>
+<li>Above 70 °C (PVC) the cable reports a <code>cable overheating</code> event (reset
+  below 65 °C); <code>iotwin-sim</code> marks it, and the snapshot carries
+  <code>connection_temp_c</code> per connection so a visualizer can colour the
+  conductors.</li>
+<li>This is training physics, not IEC 60364-4-434 sizing: a cable that is
+  undersized for its load overheats visibly instead of being rejected at
+  planning time.</li>
+</ul>
 <h2 id="faults-and-measurements">Faults and measurements<a class="headerlink" href="#faults-and-measurements" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Faults:</strong> an impedance between any two terminals (<code>fault a b ohm</code>: short
@@ -1615,6 +1689,58 @@ again in the same step (cascades, e.g. RCD and breaker together).</p>
   voltage above 50 V is present. Loads that are still connected show up in
   the reading, as they do on site.</li>
 </ul>
+<h3 id="fault-generator-el_faultgen">Fault generator (<code>el_faultgen</code>)<a class="headerlink" href="#fault-generator-el_faultgen" title="Permanent link">&para;</a></h3>
+<p><code>libs/elsim/el_faultgen.h</code> applies typical installation errors to a healthy
+model, the way a house is wired wrong or ages:</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>fault</th>
+<th>physical consequence (what the trainee should find)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>insulation</code></td>
+<td>insulation fault L→PE at a load downstream of an RCD</td>
+<td>the RCD trips</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>short circuit L–N at a load</td>
+<td>the breaker trips magnetically</td>
+</tr>
+<tr>
+<td><code>open-l</code> / <code>open-n</code> / <code>open-pe</code></td>
+<td>interrupted phase / neutral / protective conductor</td>
+<td>no power; <strong>open-PE is invisible to overcurrent</strong> — only continuity or an RCD test shows it</td>
+</tr>
+<tr>
+<td><code>wrong-breaker</code></td>
+<td>breaker rated above what its downstream cable carries</td>
+<td>cable can overheat without tripping</td>
+</tr>
+<tr>
+<td><code>swap-n-pe</code></td>
+<td>N and PE swapped at a socket downstream of the RCD</td>
+<td>load current returns via PE → ~8.5 A residual, RCD trips</td>
+</tr>
+<tr>
+<td><code>overload</code></td>
+<td>extra consumer on the circuit</td>
+<td>current above In, breaker eventually trips</td>
+</tr>
+</tbody>
+</table>
+<p>Targets are found by BFS over the connection graph (a device connects its
+terminals, so "downstream of this RCD" works for any installation shape);
+<code>el_faultgen_random(model, seed, plans, n)</code> picks 1–3 kinds and targets with
+a deterministic PRNG — <strong>the same seed always produces the same faults</strong>, so
+generated scenarios repeat exactly. CLI: <code>iotwin-sim faultgen &lt;kind&gt;|random [seed]</code>.</p>
+<p>The generator injects the fault; the rule engine below is how a trainee (or
+an automated assessment) finds it — the guided training flow (isolation,
+measuring, fixing) is the next step in the electrician-training product line.</p>
 <p>The tests (<code>tests/test_elsim.cpp</code>, <code>tests/elsim/demo-flat.sim</code>) check exactly
 the lessons a trainee should learn, for example:</p>
 <ul>
@@ -1624,6 +1750,60 @@ the lessons a trainee should learn, for example:</p>
   the housing is at a deadly touch voltage, only the RCD protects;</li>
 <li>an interrupted neutral leaves the load dead but puts line potential on N.</li>
 </ul>
+<h3 id="rule-engine-el_rules">Rule engine (<code>el_rules</code>)<a class="headerlink" href="#rule-engine-el_rules" title="Permanent link">&para;</a></h3>
+<p><code>libs/elsim/el_rules.h</code> checks an installation against wiring rules — the
+inspection side of the electrician-training product line. The table is data
+(<code>el_rules_table()</code>), every check emits structured results (<code>ElRuleResult</code>:
+id, verdict, target, value, message):</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>verdicts</th>
+<th>what it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protection-ratio</code></td>
+<td>fail</td>
+<td>every breaker/fuse is rated at or below the ampacity of its downstream cable (conservative in-house table: 1.5 mm² → 13 A, 2.5 → 20, 4 → 25, …)</td>
+</tr>
+<tr>
+<td><code>rcd-coverage</code></td>
+<td>warn</td>
+<td>every socket circuit has an RCD upstream</td>
+</tr>
+<tr>
+<td><code>pe-continuity</code></td>
+<td>fail</td>
+<td>PE runs unbroken from the supply to every socket</td>
+</tr>
+<tr>
+<td><code>n-continuity</code></td>
+<td>fail</td>
+<td>N runs unbroken from the supply to every socket</td>
+</tr>
+<tr>
+<td><code>cable-overheat</code></td>
+<td>fail</td>
+<td>no cable above its insulation temperature limit (from the conductor-heating model)</td>
+</tr>
+<tr>
+<td><code>protection-tripped</code></td>
+<td>warn</td>
+<td>no breaker/RCD is tripped (after a step)</td>
+</tr>
+</tbody>
+</table>
+<p>The rules and the fault generator are deliberately consistent: <code>wrong-breaker</code>
+puts a 16 A breaker on 1.5 mm² lighting cable, which <code>protection-ratio</code> then
+fails (1.5 mm² caps at 13 A — lighting-circuit practice). Static rules see
+wiring errors; dynamic faults (trip, residual current, heat) are found by
+stepping the model and re-running the rules. CLI: <code>iotwin-sim rules [rule_id]</code>.</p>
+<p>The tests (<code>tests/test_rules.cpp</code>, 10 cases) cover the healthy installation,
+each fault kind's expected rule, per-conductor breaks, the fail-message
+numbers, and the shipped <code>demo-flat.json</code>.</p>
 <h2 id="iotwin-sim">iotwin-sim<a class="headerlink" href="#iotwin-sim" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>iotwin-sim [--data DIR] [--script FILE] [installation.json]
 </code></pre></div>
@@ -1650,6 +1830,14 @@ the lessons a trainee should learn, for example:</p>
 <tr>
 <td><code>fault &lt;a&gt; &lt;b&gt; [ohm]</code>, <code>open/close &lt;conn&gt;</code>, <code>clear</code></td>
 <td>faults</td>
+</tr>
+<tr>
+<td><code>faultgen &lt;kind&gt;\|random [seed]</code></td>
+<td>training fault (see <code>el_faultgen</code>)</td>
+</tr>
+<tr>
+<td><code>rules [rule_id]</code></td>
+<td>run the installation checks (all, or one by id)</td>
 </tr>
 <tr>
 <td><code>plug &lt;load&gt; &lt;socket&gt;</code>, <code>unplug &lt;load&gt;</code></td>
@@ -1768,9 +1956,13 @@ real-time simulation thread never waits for a slow reader. Rejected commands
 come back as events ("command rejected: ...").</p>
 <h2 id="limits-and-next-steps">Limits and next steps<a class="headerlink" href="#limits-and-next-steps" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Resistive loads only; reactive loads (motors, power factor) and three-phase
-  devices need only new element types, the solver already uses complex numbers.</li>
-<li>Simplified trip curves and no conductor heating.</li>
+<li>Fuses still use a plain I²t integral (no gG I²t bands); breaker curves are
+  the IEC 60898-1 cold/hot boundary simplified to one curve.</li>
+<li>Cable cooling is a single ambient value; no bundling/insulation derating
+  (IEC 60364-5-52 reference methods).</li>
+<li>The motor is a static impedance: no slip, start-up behaviour or mechanical
+  load (the inrush-current power model in <code>libs/power</code> covers that for the
+  ECU side separately).</li>
 <li>A new fault or plugging in changes the topology (a new ordering, under
   1 ms for a house); a fault generator could reserve elements to avoid that.</li>
 <li>Out-of-process adapter (Zenoh, shared memory) with a FlatBuffers schema for

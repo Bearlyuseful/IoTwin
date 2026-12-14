@@ -43,7 +43,7 @@ var searchData=
   ['describeelectrical_40',['DescribeElectrical',['../classIElectricalElement.html#a105c29291eb0200efd15d0b67c6e69ce',1,'IElectricalElement::DescribeElectrical()'],['../classAElectricalCableActor.html#a8a403d8801bb4335e4e22ae3c10da692',1,'AElectricalCableActor::DescribeElectrical()'],['../classAPowerSourceActor.html#af2cac76619ba70a606113418bb78ca3b',1,'APowerSourceActor::DescribeElectrical()']]],
   ['describefaults_41',['DescribeFaults',['../structFIoTwinBusStatus.html#ae73a0518e9beeb3ad60e7fdf4d7225cd',1,'FIoTwinBusStatus']]],
   ['description_42',['Description',['../structFComponentInfo.html#a8d05a374ba99f79eaf2fad6b626d7854',1,'FComponentInfo::Description'],['../structFSystemNode.html#a6629cb97d88e4f8dcd3cc515fb6702b9',1,'FSystemNode::Description'],['../classFSystemDescription.html#a27606d353da05f84d90f4fad569a5a17',1,'FSystemDescription::Description']]],
-  ['description_43',['description',['../structElFault.html#a0b8fc3c6efe38e289187121611f4db93',1,'ElFault']]],
+  ['description_43',['description',['../structElFaultPlan.html#ab55f7586953ea3d24e3726cce15f82d0',1,'ElFaultPlan::description'],['../structElRule.html#ad2dd18a8cddf6fbcb341271ff6e9aafd',1,'ElRule::description'],['../structElFault.html#a0b8fc3c6efe38e289187121611f4db93',1,'ElFault::description']]],
   ['device_44',['Device',['../classALampActor.html#a483de8992df3799767c441417aae482c',1,'ALampActor']]],
   ['device_5fcount_45',['device_count',['../structElSnapshot.html#a0259a139f79203d0a2997600161b9653',1,'ElSnapshot::device_count'],['../structElModel.html#a4beacf0a5e70e54487fe539deef066c8',1,'ElModel::device_count']]],
   ['device_5fvectors_46',['DEVICE_VECTORS',['../startup_8c.html#a35d208335cd2ece446be19dd2205c597',1,'startup.c']]],

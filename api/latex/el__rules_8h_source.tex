@@ -1,0 +1,50 @@
+\doxysection{el\+\_\+rules.\+h}
+\hypertarget{el__rules_8h_source}{}\label{el__rules_8h_source}\index{libs/elsim/el\_rules.h@{libs/elsim/el\_rules.h}}
+\mbox{\hyperlink{el__rules_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_EL\_RULES\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_EL\_RULES\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{elsim_8h}{elsim.h}}"{}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00029\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801ab37fd4a43a30e59cd2e0ed9fd64b66dd}{EL\_RULE\_PASS}},\ }
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801a8ebb75c881c25ccbf0de89afb5875a85}{EL\_RULE\_FAIL}},\ }
+\DoxyCodeLine{00036\ \ \ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801a53fd1406560181dc911b3c4c4a505aa7}{EL\_RULE\_WARN}},\ }
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801a486a697083f4196a98971741f9d486a6}{EL\_RULE\_NA}}\ \ \ \ }
+\DoxyCodeLine{00038\ \}\ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801}{ElRuleVerdict}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{char}\ \textcolor{keywordtype}{id}[\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91fff8009c8}{EL\_ID\_MAX}}];}
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structElRule_ad2dd18a8cddf6fbcb341271ff6e9aafd}{description}}[\mbox{\hyperlink{elsim_8h_a3b4741695aa2b335c2c550d2f10d5ba8}{EL\_TEXT\_MAX}}];}
+\DoxyCodeLine{00044\ \}\ \mbox{\hyperlink{structElRule}{ElRule}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00048\ \ \ \textcolor{keywordtype}{char}\ \textcolor{keywordtype}{id}[\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91fff8009c8}{EL\_ID\_MAX}}];\ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801}{ElRuleVerdict}}\ \mbox{\hyperlink{structElRuleResult_a2ca3f88ded33c9f25c0d6ffc91b7fe79}{verdict}};}
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structElRuleResult_a7d79d67afafe054590bebf2cb66f0d3e}{target}}[\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91fff8009c8}{EL\_ID\_MAX}}];\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structElRuleResult_ae4803d94f6d57e84eda26c49983aade9}{value}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structElRuleResult_a66a7b828ddf575cb41bef552081767e3}{message}}[\mbox{\hyperlink{elsim_8h_a3b4741695aa2b335c2c550d2f10d5ba8}{EL\_TEXT\_MAX}}];}
+\DoxyCodeLine{00053\ \}\ \mbox{\hyperlink{structElRuleResult}{ElRuleResult}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__rules_8h_a0793ca01550f5f0112aade54b821c1a3}{el\_rule\_verdict\_name}}(\mbox{\hyperlink{el__rules_8h_a5aeea5fbc226ae247ff9e24d40760801}{ElRuleVerdict}}\ verdict);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{el__rules_8h_a32ded7e9c5921ff4ce5f86b645bfc7e4}{el\_rules\_table}}(\mbox{\hyperlink{structElRule}{ElRule}}*\ rules,\ \textcolor{keywordtype}{size\_t}\ max);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{el__rules_8h_a19951f5552178e2dbe823812e635a8ff}{el\_rules\_run}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ rule\_id,\ \mbox{\hyperlink{structElRuleResult}{ElRuleResult}}*\ results,\ \textcolor{keywordtype}{size\_t}\ max);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00073\ \}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_EL\_RULES\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}
