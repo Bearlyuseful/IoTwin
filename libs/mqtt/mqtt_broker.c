@@ -84,10 +84,10 @@ static int emit_suback(EmitCtx* e, int client_id, uint16_t packet_id, size_t n_c
 }
 
 static int emit_publish(EmitCtx* e, int client_id, const char* topic, const uint8_t* payload, size_t payload_len,
-                        int retain, uint8_t qos)
+                        int retain, uint8_t qos, uint16_t pid)
 {
   uint8_t buf[512];
-  const int n = mqtt_encode_publish(buf, sizeof(buf), topic, payload, payload_len, qos, retain, 0);
+  const int n = mqtt_encode_publish(buf, sizeof(buf), topic, payload, payload_len, qos, retain, pid);
   return n < 0 ? -1 : emit(e, client_id, buf, (size_t)n);
 }
 
@@ -181,7 +181,7 @@ int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int clie
       {
         if (mqtt_topic_matches(b->subs[s].topic, b->retained[r].topic) && b->subs[s].owner == client_id)
         {
-          if (emit_publish(&e, client_id, b->retained[r].topic, b->retained[r].payload, b->retained[r].len, 1, 0) < 0)
+          if (emit_publish(&e, client_id, b->retained[r].topic, b->retained[r].payload, b->retained[r].len, 1, 0, 0) < 0)
           {
             return -1;
           }
@@ -243,7 +243,8 @@ int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int clie
         if (mqtt_topic_matches(b->subs[s].topic, topic_buf))
         {
           const uint8_t dqos = qos < b->subs[s].qos ? qos : b->subs[s].qos; /* min(pub, sub) */
-          if (emit_publish(&e, b->subs[s].owner, topic_buf, payload, payload_len, 0, dqos) < 0)
+          const uint16_t dp = dqos > 0 ? (uint16_t)(++b->pid_counter) : 0; /* retransmit key */
+          if (emit_publish(&e, b->subs[s].owner, topic_buf, payload, payload_len, 0, dqos, dp) < 0)
           {
             return -1;
           }

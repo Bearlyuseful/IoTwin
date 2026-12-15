@@ -8,10 +8,53 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #define MAX_CLIENTS 16
 #define RECV_CAP 8192
 #define SEND_CAP 16384
+#define MAX_PENDING 64
+#define RETRY_MS 1000
+
+typedef struct {
+  int client;
+  uint16_t pid;
+  uint8_t buf[160];
+  size_t len;
+  unsigned due_ms; /* clock() ms of the next retransmit */
+} Pending;
+
+static Pending pending[MAX_PENDING];
+static size_t pending_count = 0;
+
+static void pending_add(int client, uint16_t pid, const uint8_t* data, size_t len)
+{
+  if (pending_count >= MAX_PENDING || len > sizeof(pending[0].buf)) { return; }
+  Pending* p = &pending[pending_count++];
+  p->client = client;
+  p->pid = pid;
+  memcpy(p->buf, data, len);
+  p->len = len;
+  p->due_ms = (unsigned)clock() + RETRY_MS;
+}
+
+static void pending_remove_client(int client)
+{
+  for (size_t i = 0; i < pending_count;) {
+    if (pending[i].client == client) {
+      pending[i] = pending[--pending_count];
+    } else { i++; }
+  }
+}
+
+static void pending_remove_pid(int client, uint16_t pid)
+{
+  for (size_t i = 0; i < pending_count;) {
+    if (pending[i].client == client && pending[i].pid == pid) {
+      pending[i] = pending[--pending_count];
+    } else { i++; }
+  }
+}
 
 typedef struct {
   net_socket_t sock;
@@ -32,6 +75,16 @@ static int deliver(void* user, const MqttDelivery* d) {
   }
   memcpy(c->send_buf + c->send_len, d->data, d->len);
   c->send_len += d->len;
+  /* QoS>0 deliveries are retransmitted until the subscriber PUBACKs. */
+  MqttPacket p;
+  if (d->len >= 4 && mqtt_parse(d->data, d->len, &p) == 0 && p.type == MQTT_PUBLISH &&
+      ((p.flags >> 1) & 0x03) > 0 && p.remaining >= 4) {
+    const size_t tlen = ((size_t)p.body[0] << 8) | p.body[1];
+    if (p.remaining >= 2 + tlen + 2) {
+      const uint16_t pid = (uint16_t)(((uint16_t)p.body[2 + tlen] << 8) | p.body[3 + tlen]);
+      pending_add(d->client_id, pid, d->data, d->len);
+    }
+  }
   return 0;
 }
 
@@ -39,6 +92,7 @@ static void close_client(Client* c) {
   net_close(c->sock);
   c->sock = NET_INVALID_SOCKET;
   c->alive = false;
+  pending_remove_client((int)(c - clients));
 }
 
 /* Feeds every complete packet in c->recv_buf to the broker; the rest stays
@@ -53,6 +107,10 @@ static void process(MqttBroker* broker, Client* c) {
         return;
       }
       break; /* incomplete packet: wait for more bytes */
+    }
+    if (p.type == MQTT_PUBACK && p.remaining >= 2) {
+      const uint16_t pid = (uint16_t)(((uint16_t)p.body[0] << 8) | p.body[1]);
+      pending_remove_pid((int)(c - clients), pid); /* acknowledged: stop retransmitting */
     }
     const size_t header = 1 + mqtt_remaining_len_bytes(p.remaining);
     if (mqtt_broker_handle_ex(broker, c->recv_buf + off, header + p.remaining, (int)(c - clients), c, deliver) < 0) {
@@ -181,6 +239,17 @@ int main(int argc, char** argv) {
       }
       if (c->alive && (revents & (NET_POLL_ERR | NET_POLL_HUP))) {
         close_client(c);
+      }
+    }
+    /* Retransmit due QoS>0 deliveries (until PUBACK or client close). */
+    const unsigned now_ms = (unsigned)clock();
+    for (size_t i = 0; i < pending_count; i++) {
+      Pending* p = &pending[i];
+      Client* c = &clients[p->client];
+      if (c->alive && now_ms >= p->due_ms && c->send_len + p->len <= SEND_CAP) {
+        memcpy(c->send_buf + c->send_len, p->buf, p->len);
+        c->send_len += p->len;
+        p->due_ms = now_ms + RETRY_MS;
       }
     }
   }

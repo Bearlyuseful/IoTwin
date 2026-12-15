@@ -37,6 +37,7 @@ typedef struct {
   int seen_client[MQTT_BROKER_DUP_SLOTS];
   uint16_t seen_pid[MQTT_BROKER_DUP_SLOTS];
   size_t seen_next; /* ring write index */
+  uint16_t pid_counter; /* packet ids for QoS>0 deliveries (retransmit key) */
 } MqttBroker;
 
 void mqtt_broker_init(MqttBroker* b);
