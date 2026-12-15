@@ -101,6 +101,10 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       2 m. Entscheidung: Sockets/Junctions ohne Actor werden übersprungen
       (kein Socket-Actor vorhanden); Breaker haben noch keine Ports, daher
       keine Kabel an ihnen.
+- [x] **Zustand überlebt Rebuild**: `Rebuild()` snapshotet die On-States des
+      alten Modells und wendet sie auf das neue an (Schalter/Breaker-Stellung
+      bleibt bei Verdrahtungsänderung erhalten; Schritt zu "incremental
+      topology", PLAN Zeile 172).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.

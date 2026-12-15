@@ -140,6 +140,22 @@ void UIoTwinElectricalSubsystem::Rebuild()
 		return;
 	}
 
+	// Keep switch/breaker positions across the rebuild: snapshot the on-states
+	// of the old model and re-apply them to the new one below (a step towards
+	// incremental topology: breaker states survive wiring changes).
+	TMap<FString, bool> SavedOn;
+	if (Session != nullptr)
+	{
+		const ElModel* Old = el_session_model(Session);
+		for (size_t i = 0; i < Old->device_count; ++i)
+		{
+			if (Old->devices[i].on)
+			{
+				SavedOn.Add(UTF8_TO_TCHAR(Old->devices[i].id), true);
+			}
+		}
+	}
+
 	ElModel Model;
 	el_model_init(&Model);
 	FElectricalModelBuilder Builder(Model);
@@ -228,6 +244,10 @@ void UIoTwinElectricalSubsystem::Rebuild()
 	{
 		UE_LOG(LogIoTwin, Error, TEXT("Electrical simulation: out of memory"));
 		return;
+	}
+	for (const TPair<FString, bool>& Saved : SavedOn)
+	{
+		el_model_set_on(el_session_model(Session), TCHAR_TO_UTF8(*Saved.Key), 1.0);
 	}
 	for (size_t i = 0; i < DeviceCount; ++i)
 	{
