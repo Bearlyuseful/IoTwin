@@ -75,6 +75,14 @@ endif()
 # The end-to-end test starts the real serial_bridge executable.
 add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_sensor can_scenario iotwin-sim elsim_bench)
 
+# Zenoh adapter smoke test (only with IOTWIN_ZENOH=ON).
+if(IOTWIN_ZENOH)
+    target_sources(iotwin_tests PRIVATE test_zenoh.cpp)
+    target_link_libraries(iotwin_tests PRIVATE iotwin_zenoh)
+    add_test(NAME zenoh_smoke COMMAND iotwin_tests "[zenoh]")
+    set_tests_properties(zenoh_smoke PROPERTIES TIMEOUT 60)
+endif()
+
 # Electrical simulation: the demo installation driven by a command script.
 add_test(NAME electrical_demo
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/demo-flat.sim)
