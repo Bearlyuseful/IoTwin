@@ -35,6 +35,7 @@ add_executable(iotwin_tests
     test_elsim_session.cpp
     test_faultgen.cpp
     test_rules.cpp
+    test_state.cpp
     test_elsim_sparse.cpp
     test_cycle_timer.cpp
     test_bus_server.cpp

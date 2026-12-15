@@ -1,6 +1,6 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 0 fertig, Welle 1 startet)
+Letzter Durchlauf: 2026-12-15 (Welle 1 fertig)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
@@ -20,9 +20,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 ## Offene Punkte (Reihenfolge = Arbeitsreihenfolge)
 
 1. ~~Welle 0~~ ✅ erledigt (v0.7.0 getaggt und gepusht, main gemergt).
-2. **Welle 1 – Saving/Loading a house (PLAN, elsim):** Installation +
-   Schutzgerät-Zustände serialisieren (`el_save`/`el_load`), CLI
-   `iotwin-sim save|load`, CTest.
+2. ~~Welle 1 – Saving/Loading~~ ✅ `el_state_save_json/load_json/save_file/
+   load_file` (libs/elsim/el_state.c), CLI `iotwin-sim save|load <file>`,
+   tests/test_state.cpp (4 Fälle), ctest 238/238.
 3. **Welle 2 – Faultgen-Reservierung (PLAN):** Faults reservieren Elemente,
    damit neue Faults die Topologie/Ordering nicht ändern.
 4. **Welle 3 – Training flow (PLAN, Produkt 3):** five safety rules,
@@ -50,8 +50,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   heating, faultgen, rule engine) wird **v0.7.0**; v0.6.0 ist bereits
   getaggt und deckt E2/Sensored ab.
 - **2026-12-15 – Merge-Strategie:** ohne gh-Login direkt git-merge
-  nightly/auto → main + Push; falls Push scheitert, Stand auf
-  nightly/auto halten und in PROGRESS notieren.
+  nightly/auto → main + Push; hat geklappt (main, nightly/auto, v0.7.0
+  sind auf origin).
+- **2026-12-15 – Build-Umgebung:** cc1.exe starb mit
+  STATUS_ENTRYPOINT_NOT_FOUND, weil Git-for-Windows' mingw64-DLLs
+  (libgcc_s, libwinpthread, …) vor ucrt64 geladen wurden. Fix: jeden
+  Build/ctest mit `PATH="/c/msys64/ucrt64/bin:$PATH"` aufrufen.
+  Pacman-Reinstall hat nicht geholfen, PATH-Reihenfolge war die Ursache.
 
 ## Probleme
 

@@ -16,6 +16,7 @@
 
 #include "el_faultgen.h"
 #include "el_rules.h"
+#include "el_state.h"
 #include "el_install.h"
 #include "elsim.h"
 
@@ -41,6 +42,8 @@ static void print_help(void) {
          "  faultgen <kind>|random [seed]  training fault: insulation short open-l open-n open-pe\n"
          "                                wrong-breaker swap-n-pe overload (random: 1-3 faults)\n"
          "  rules [rule_id]                run the installation checks (all, or one by id)\n"
+         "  save <file>                    write the runtime state (trips, positions, cable temps)\n"
+         "  load <file>                    restore a state saved by 'save'\n"
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
@@ -264,6 +267,19 @@ static bool handle(Sim* sim, char* line) {
     }
     if (ok) {
       run(sim, SETTLE_S);
+    }
+  } else if (strcmp(cmd, "save") == 0 && argc == 2) {
+    ok = el_state_save_file(m, argv[1]);
+    if (ok) {
+      printf("  state saved to %s\n", argv[1]);
+    }
+  } else if (strcmp(cmd, "load") == 0 && argc == 2) {
+    char error[160];
+    ok = el_state_load_file(m, argv[1], error, sizeof(error));
+    if (ok) {
+      run(sim, SETTLE_S);
+    } else {
+      printf("  load failed: %s\n", error);
     }
   } else if (strcmp(cmd, "rules") == 0 && (argc == 1 || argc == 2)) {
     ElRuleResult results[64];
