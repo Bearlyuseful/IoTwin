@@ -509,6 +509,70 @@ bool UIoTwinElectricalSubsystem::ApplyFault(const FString& Kind, int32 Seed)
 	return el_faultgen_apply(Model, FaultKind, &Plan);
 }
 
+bool UIoTwinElectricalSubsystem::StartTraining(const FString& Kind)
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	ElModel* Model = el_session_model(Session);
+	ElFaultKind FaultKind = EL_FGEN_INSULATION;
+	if (!Kind.IsEmpty())
+	{
+		const FTCHARToUTF8 Name(*Kind);
+		if (!el_faultgen_kind_from_name(Name.Get(), &FaultKind))
+		{
+			return false;
+		}
+	}
+	FMemory::Memset(&Training, 0, sizeof(Training));
+	bTraining = el_training_begin(Model, &Training, FaultKind);
+	return bTraining;
+}
+
+bool UIoTwinElectricalSubsystem::TrainIsolate(const FString& BreakerId)
+{
+	return Session != nullptr && bTraining &&
+	       el_training_isolate(el_session_model(Session), &Training, TCHAR_TO_UTF8(*BreakerId));
+}
+
+bool UIoTwinElectricalSubsystem::TrainVerify(const FString& TerminalA, const FString& TerminalB)
+{
+	return Session != nullptr && bTraining &&
+	       el_training_verify(el_session_model(Session), &Training, TCHAR_TO_UTF8(*TerminalA),
+	                          TCHAR_TO_UTF8(*TerminalB));
+}
+
+bool UIoTwinElectricalSubsystem::TrainFix()
+{
+	return Session != nullptr && bTraining && el_training_fix(el_session_model(Session), &Training);
+}
+
+bool UIoTwinElectricalSubsystem::TrainRestore(const FString& BreakerId)
+{
+	const bool Ok = Session != nullptr && bTraining &&
+	                el_training_restore(el_session_model(Session), &Training, TCHAR_TO_UTF8(*BreakerId));
+	if (Ok && Training.stage == EL_TRAIN_DONE)
+	{
+		bTraining = false;
+	}
+	return Ok;
+}
+
+double UIoTwinElectricalSubsystem::GetTrainingScore() const
+{
+	return Session != nullptr && bTraining ? el_training_score(el_session_model(Session), &Training) : 0.0;
+}
+
+void UIoTwinElectricalSubsystem::GetTrainingRules(TArray<bool>& OutRules) const
+{
+	OutRules.Reset(5);
+	for (int i = 0; i < 5; i++)
+	{
+		OutRules.Add(bTraining && Training.rules[i]);
+	}
+}
+
 bool UIoTwinElectricalSubsystem::MeasureVoltage(const FString& TerminalA, const FString& TerminalB, float& OutVolts)
 {
 	if (Session == nullptr)

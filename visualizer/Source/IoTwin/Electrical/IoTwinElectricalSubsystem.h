@@ -6,6 +6,7 @@
 #include "Subsystems/WorldSubsystem.h"
 
 #include "el_session.h"
+#include "el_training.h"
 
 #include "IoTwinElectricalSubsystem.generated.h"
 
@@ -188,6 +189,38 @@ public:
 	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
 	bool ApplyFault(const FString& Kind, int32 Seed);
 
+	/** @name Training flow (five safety rules, el_training) */
+	/**@{
+	 * Starts the flow with a fault of @p Kind (empty = insulation). Then
+	 * isolate/verify/fix/restore in order; the score is 20 per stage. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool StartTraining(const FString& Kind);
+
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool TrainIsolate(const FString& BreakerId);
+
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool TrainVerify(const FString& TerminalA, const FString& TerminalB);
+
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool TrainFix();
+
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool TrainRestore(const FString& BreakerId);
+
+	/** Current stage 0..4 (isolate, verify, fix, restore, done), -1 if none. */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	int32 GetTrainingStage() const { return bTraining ? static_cast<int32>(Training.stage) : -1; }
+
+	/** 0..100: 20 per completed stage, 100 when done and no rule fails. */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	double GetTrainingScore() const;
+
+	/** The five safety rules proven so far, in order. */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	void GetTrainingRules(TArray<bool>& OutRules) const;
+	/**@} */
+
 	/** Voltage between two terminals ("device:terminal"), in V. */
 	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
 	bool MeasureVoltage(const FString& TerminalA, const FString& TerminalB, float& OutVolts);
@@ -252,4 +285,8 @@ private:
 	TArray<FString> RecentEvents;
 	/** Label per device id, for readable events. */
 	TMap<FString, FString> DisplayNames;
+
+	/** Training flow state (el_training); bTraining false when no flow runs. */
+	ElTraining Training;
+	bool bTraining = false;
 };

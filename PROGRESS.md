@@ -85,6 +85,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **Rule-Inspector** (`Systems/RuleInspectorActor.*`, Welle C): `Run(id)`
       über Subsystem `RunRules`, Ergebnisliste für HUD/Widget; Click-to-Focus
       editor-seitig.
+- [x] **Training im Subsystem** (Welle C, Assessment): `StartTraining/TrainIsolate/
+      TrainVerify/TrainFix/TrainRestore`, `GetTrainingStage/Score/Rules` —
+      Wrap von el_training; Assessment-Score BP-aufrufbar.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
