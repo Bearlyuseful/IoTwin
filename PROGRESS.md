@@ -7,6 +7,17 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
 ## Erledigt
 
+### CI-Fix 2026-12-15 – GitHub Actions "Build and Deploy" (core-linux + core-windows)
+- Ursache: `-DIOTWIN_WARNINGS_AS_ERRORS=ON` im Workflow; neue Codes hatten
+  drei -Werror-Verstöße: `el_state.c:149` unused-value (`x && snprintf(...)`),
+  `mqtt_broker.c` stringop-truncation (2x strncpy), unbenutzte Variablen in
+  `test_mqtt.cpp`/`test_rules.cpp`/`test_elsim.cpp`.
+- Fix: explizites if; strncpy→snprintf; Variablen entfernt. Lokal mit
+  `-Werror` nachgebaut, 267/267 ctest grün, auf main gemergt + gepusht.
+- Regel für nächste Läufe: vor jedem Push `cmake --build build/gcc-release`
+  (nutzt -Werror) als CI-Vorabprüfung. `gh` ist hier nicht authentifiziert,
+  CI-Status kann nur über den Push-Trigger geprüft werden.
+
 ### Welle 10 – iotwin-sim --broker + mqttevent-Fix (2026-12-15)
 - `iotwin-sim --broker host:port`: mqttpub/mqttevent senden CONNECT+PUBLISH+
   DISCONNECT als echten TCP-Stream an den Broker; Smoke-Test E2E.
