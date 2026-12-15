@@ -1,0 +1,25 @@
+// IoTwin - Zenoh payload schema for electrical events (roadmap: "Zenoh adapter
+// with a FlatBuffers schema"). One ElectricalEvent per OnElectricalEventCategorized
+// broadcast; the category matches EIoTwinElectricalEventCategory.
+// Compile with: flatc --c iotwin_events.fbs
+
+namespace iotwin.electrical;
+
+enum EventCategory : byte {
+  Info = 0,
+  Trip = 1,
+  Overheat = 2,
+  Residual = 3,
+  Fault = 4,
+  State = 5
+}
+
+table ElectricalEvent {
+  sim_time_s:double; // simulated time of the event (s)
+  category:EventCategory;
+  device:string;       // device id ("" if global)
+  message:string;      // human-readable text, as in the HUD feed
+  value:double;        // current/residual/power value when applicable, else 0
+}
+
+root_type ElectricalEvent;
