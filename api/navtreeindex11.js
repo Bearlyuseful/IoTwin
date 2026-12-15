@@ -206,11 +206,13 @@ var NAVTREEINDEX11 =
 "uds_8h.html#aff4a3f811cff34911ea7e958619f3807":[2,0,2,0,19,50],
 "uds_8h_source.html":[2,0,2,0,19],
 "zenoh__adapter_8c.html":[2,0,2,9,0],
-"zenoh__adapter_8c.html#a070bcc489ea036411afa6d28eb8b28fb":[2,0,2,9,0,2],
+"zenoh__adapter_8c.html#a070bcc489ea036411afa6d28eb8b28fb":[2,0,2,9,0,3],
 "zenoh__adapter_8c.html#a77c252c3399b5630e124128df3239283":[2,0,2,9,0,1],
+"zenoh__adapter_8c.html#a9b102a12264568621b8bbd4287cfe140":[2,0,2,9,0,2],
 "zenoh__adapter_8h.html":[2,0,2,9,1],
-"zenoh__adapter_8h.html#a070bcc489ea036411afa6d28eb8b28fb":[2,0,2,9,1,2],
+"zenoh__adapter_8h.html#a070bcc489ea036411afa6d28eb8b28fb":[2,0,2,9,1,3],
 "zenoh__adapter_8h.html#a77c252c3399b5630e124128df3239283":[2,0,2,9,1,1],
+"zenoh__adapter_8h.html#a9b102a12264568621b8bbd4287cfe140":[2,0,2,9,1,2],
 "zenoh__adapter_8h.html#acaa5de049a3e6314b681c7741fed91bd":[2,0,2,9,1,0],
 "zenoh__adapter_8h_source.html":[2,0,2,9,1]
 };

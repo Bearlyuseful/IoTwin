@@ -108,6 +108,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a77c252c3399b5630e124128df3239283" id="r_a77c252c3399b5630e124128df3239283"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c252c3399b5630e124128df3239283">el_zenoh_hello</a> (const char *mode, const char *keyexpr, const char *hello)</td></tr>
 <tr class="memdesc:a77c252c3399b5630e124128df3239283"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a Zenoh session at <code class="param">mode</code> ("p"/"c") and publishes <code class="param">hello</code> under <code class="param">keyexpr</code>. Returns false when the session cannot be opened.  <br /></td></tr>
 <tr class="memitem:a070bcc489ea036411afa6d28eb8b28fb" id="r_a070bcc489ea036411afa6d28eb8b28fb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a070bcc489ea036411afa6d28eb8b28fb">el_zenoh_sub</a> (const char *keyexpr, <a class="el" href="#acaa5de049a3e6314b681c7741fed91bd">ElZenohMsgCb</a> cb, void *user, volatile int *stop)</td></tr>
+<tr class="memitem:a9b102a12264568621b8bbd4287cfe140" id="r_a9b102a12264568621b8bbd4287cfe140"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b102a12264568621b8bbd4287cfe140">el_zenoh_pub</a> (const char *keyexpr, const void *payload, size_t len)</td></tr>
+<tr class="memdesc:a9b102a12264568621b8bbd4287cfe140"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publishes <code class="param">len</code> bytes under <code class="param">keyexpr</code> (peer mode, one-shot session). Used by the MQTT-&gt;Zenoh bridge direction. Returns false on session/put error.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Zenoh adapter for the simulation session (ADR 0008), skeleton. </p>
@@ -155,6 +157,34 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Opens a Zenoh session at <code class="param">mode</code> ("p"/"c") and publishes <code class="param">hello</code> under <code class="param">keyexpr</code>. Returns false when the session cannot be opened. </p>
+
+</div>
+</div>
+<a id="a9b102a12264568621b8bbd4287cfe140" name="a9b102a12264568621b8bbd4287cfe140"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b102a12264568621b8bbd4287cfe140">&#9670;&#160;</a></span>el_zenoh_pub()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool el_zenoh_pub </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>keyexpr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>payload</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publishes <code class="param">len</code> bytes under <code class="param">keyexpr</code> (peer mode, one-shot session). Used by the MQTT-&gt;Zenoh bridge direction. Returns false on session/put error. </p>
 
 </div>
 </div>

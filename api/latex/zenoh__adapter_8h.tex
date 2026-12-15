@@ -17,7 +17,9 @@ typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{zenoh__adapter_8h_acaa5
 bool \mbox{\hyperlink{zenoh__adapter_8h_a77c252c3399b5630e124128df3239283}{el\+\_\+zenoh\+\_\+hello}} (const char \texorpdfstring{$\ast$}{*}mode, const char \texorpdfstring{$\ast$}{*}keyexpr, const char \texorpdfstring{$\ast$}{*}hello)
 \begin{DoxyCompactList}\small\item\em Opens a Zenoh session at {\ttfamily mode} ("{}p"{}/"{}c"{}) and publishes {\ttfamily hello} under {\ttfamily keyexpr}. Returns false when the session cannot be opened. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb}{el\+\_\+zenoh\+\_\+sub}} (const char \texorpdfstring{$\ast$}{*}keyexpr, \mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{El\+Zenoh\+Msg\+Cb}} cb, void \texorpdfstring{$\ast$}{*}user, volatile int \texorpdfstring{$\ast$}{*}stop)
-\end{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{zenoh__adapter_8h_a9b102a12264568621b8bbd4287cfe140}{el\+\_\+zenoh\+\_\+pub}} (const char \texorpdfstring{$\ast$}{*}keyexpr, const void \texorpdfstring{$\ast$}{*}payload, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Publishes {\ttfamily len} bytes under {\ttfamily keyexpr} (peer mode, one-\/shot session). Used by the MQTT-\/\texorpdfstring{$>$}{>}Zenoh bridge direction. Returns false on session/put error. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -52,6 +54,16 @@ bool el\+\_\+zenoh\+\_\+hello (\begin{DoxyParamCaption}\item[{const char \texorp
 
 
 Opens a Zenoh session at {\ttfamily mode} ("{}p"{}/"{}c"{}) and publishes {\ttfamily hello} under {\ttfamily keyexpr}. Returns false when the session cannot be opened. 
+
+\Hypertarget{zenoh__adapter_8h_a9b102a12264568621b8bbd4287cfe140}\index{zenoh\_adapter.h@{zenoh\_adapter.h}!el\_zenoh\_pub@{el\_zenoh\_pub}}
+\index{el\_zenoh\_pub@{el\_zenoh\_pub}!zenoh\_adapter.h@{zenoh\_adapter.h}}
+\doxysubsubsection{\texorpdfstring{el\_zenoh\_pub()}{el\_zenoh\_pub()}}
+{\footnotesize\ttfamily \label{zenoh__adapter_8h_a9b102a12264568621b8bbd4287cfe140} 
+bool el\+\_\+zenoh\+\_\+pub (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{keyexpr}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Publishes {\ttfamily len} bytes under {\ttfamily keyexpr} (peer mode, one-\/shot session). Used by the MQTT-\/\texorpdfstring{$>$}{>}Zenoh bridge direction. Returns false on session/put error. 
 
 \Hypertarget{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb}\index{zenoh\_adapter.h@{zenoh\_adapter.h}!el\_zenoh\_sub@{el\_zenoh\_sub}}
 \index{el\_zenoh\_sub@{el\_zenoh\_sub}!zenoh\_adapter.h@{zenoh\_adapter.h}}
