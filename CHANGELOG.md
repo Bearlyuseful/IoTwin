@@ -20,6 +20,7 @@
   CTest "Incremental removal". CLI `remove device|connection|cable <id>`.
 - **MQTT broker** (`libs/mqtt/mqtt_broker`): minimal single-threaded broker
   (CONNACK/SUBACK/routing/retained, `+`/`#` filters) + tests; docs/dev/mqtt.md.
+  TCP app `apps/mqtt_broker` + CTest `mqtt_broker_smoke` (real sockets).
 
 ## 0.7.0 - 2026-12-15
 

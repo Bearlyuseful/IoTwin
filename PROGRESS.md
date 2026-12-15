@@ -1,11 +1,26 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 7-8: incremental removal, MQTT-Broker;
-265/265 grün)
+Letzter Durchlauf: 2026-12-15 (Welle 7-9: incremental removal, MQTT-Broker
+in-process + über TCP; 266/266 grün)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
 ## Erledigt
+
+### Welle 9 – MQTT-Broker über TCP + E2E (2026-12-15)
+- [x] **`mqtt_broker_handle_ex`** mit Liefer-Callback (`MqttDelivery` mit
+      client_id); Subscriptions tragen `owner`. `mqtt_broker_handle` bleibt
+      Buffer-Sammler für Tests.
+- [x] **`apps/mqtt_broker`**: select-basierter TCP-Broker (Listener + 16
+      Clients, non-blocking, Pending-Send-Buffer), verpackt libs/mqtt.
+- [x] **CTest `mqtt_broker_smoke`** (`tools/mqtt_broker_smoke.py`): echte
+      Sockets — Route (A subscribes, B published), Retain (neuer Subscriber
+      bekommt retain=1), Wildcard #. 266/266 grün.
+- Bugs auf dem Weg: akzeptierter Socket war blockierend (recv-Schleife
+      hängt bis Peer schließt → non-blocking nach accept); deliver lieferte
+      an den verarbeitenden Client statt an d->client_id; SUBACK jetzt vor
+      retained Deliveries (wie übliche Broker); + matcht nur ein Level
+      (Testfilter auf # korrigiert).
 
 ### Welle 8 – MQTT-Broker (2026-12-15)
 - [x] **`libs/mqtt/mqtt_broker.{h,c}`**: minimaler Single-Thread-Broker —

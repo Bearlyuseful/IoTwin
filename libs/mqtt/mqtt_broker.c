@@ -40,35 +40,32 @@ int mqtt_topic_matches(const char* filter, const char* topic)
   return *topic == '\0';
 }
 
-/* The mqtt_encode_* helpers write a complete packet (fixed header included)
- * and return its length; the broker only appends those bytes. */
-static int append_bytes(uint8_t* out, size_t cap, size_t* len, const uint8_t* data, size_t n)
+typedef struct {
+  void* user;
+  int (*deliver)(void* user, const MqttDelivery* d);
+} EmitCtx;
+
+static int emit(EmitCtx* e, int client_id, const uint8_t* data, size_t len)
 {
-  if (*len + n > cap)
-  {
-    return -1;
-  }
-  memcpy(out + *len, data, n);
-  *len += n;
-  return 0;
+  const MqttDelivery d = { client_id, data, len };
+  return e->deliver(e->user, &d);
 }
 
-static int send_connack(MqttBroker* b, uint8_t* out, size_t cap, size_t* len)
+static int emit_connack(EmitCtx* e, int client_id)
 {
   uint8_t buf[4];
   const int n = mqtt_encode_connack(buf, sizeof(buf), 0, 0); /* session present, accepted */
-  return n < 0 ? -1 : append_bytes(out, cap, len, buf, (size_t)n);
+  return n < 0 ? -1 : emit(e, client_id, buf, (size_t)n);
 }
 
-static int send_publish(MqttBroker* b, uint8_t* out, size_t cap, size_t* len, const char* topic,
-                        const uint8_t* payload, size_t payload_len, int retain)
+static int emit_pingresp(EmitCtx* e, int client_id)
 {
-  uint8_t buf[512];
-  const int n = mqtt_encode_publish(buf, sizeof(buf), topic, payload, payload_len, 0, retain, 0);
-  return n < 0 ? -1 : append_bytes(out, cap, len, buf, (size_t)n);
+  uint8_t buf[4];
+  const int n = mqtt_encode_pingresp(buf, sizeof(buf));
+  return n < 0 ? -1 : emit(e, client_id, buf, (size_t)n);
 }
 
-static int send_suback(MqttBroker* b, uint8_t* out, size_t cap, size_t* len, uint16_t packet_id, size_t n_codes)
+static int emit_suback(EmitCtx* e, int client_id, uint16_t packet_id, size_t n_codes)
 {
   uint8_t buf[64];
   const size_t header = mqtt_fixed_header(buf, sizeof(buf), MQTT_SUBACK, 0, 2 + n_codes);
@@ -82,7 +79,15 @@ static int send_suback(MqttBroker* b, uint8_t* out, size_t cap, size_t* len, uin
   {
     buf[header + 2 + i] = 0; /* granted, qos 0 */
   }
-  return append_bytes(out, cap, len, buf, header + 2 + n_codes);
+  return emit(e, client_id, buf, header + 2 + n_codes);
+}
+
+static int emit_publish(EmitCtx* e, int client_id, const char* topic, const uint8_t* payload, size_t payload_len,
+                        int retain)
+{
+  uint8_t buf[512];
+  const int n = mqtt_encode_publish(buf, sizeof(buf), topic, payload, payload_len, 0, retain, 0);
+  return n < 0 ? -1 : emit(e, client_id, buf, (size_t)n);
 }
 
 static void store_retained(MqttBroker* b, const char* topic, const uint8_t* payload, size_t len)
@@ -106,24 +111,21 @@ static void store_retained(MqttBroker* b, const char* topic, const uint8_t* payl
   }
 }
 
-int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* out, size_t cap, size_t* out_len)
+int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int client_id, void* user,
+                          int (*deliver)(void* user, const MqttDelivery* d))
 {
   MqttPacket pkt;
-  *out_len = 0;
-  if (b == NULL || mqtt_parse(in, len, &pkt) < 0)
+  EmitCtx e = { user, deliver };
+  if (b == NULL || deliver == NULL || mqtt_parse(in, len, &pkt) < 0)
   {
     return -1;
   }
   switch (pkt.type)
   {
   case MQTT_CONNECT:
-    return send_connack(b, out, cap, out_len);
+    return emit_connack(&e, client_id);
   case MQTT_PINGREQ:
-  {
-    uint8_t buf[4];
-    const int n = mqtt_encode_pingresp(buf, sizeof(buf));
-    return n < 0 ? -1 : append_bytes(out, cap, out_len, buf, (size_t)n);
-  }
+    return emit_pingresp(&e, client_id);
   case MQTT_SUBSCRIBE:
   {
     if (pkt.remaining < 3)
@@ -153,6 +155,7 @@ int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* ou
         if (strcmp(b->subs[s].topic, filter) == 0)
         {
           b->subs[s].qos = qos;
+          b->subs[s].owner = client_id;
           replaced = 1;
           break;
         }
@@ -162,23 +165,31 @@ int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* ou
         strncpy(b->subs[b->sub_count].topic, filter, MQTT_BROKER_TOPIC_MAX - 1);
         b->subs[b->sub_count].topic[MQTT_BROKER_TOPIC_MAX - 1] = '\0';
         b->subs[b->sub_count].qos = qos;
+        b->subs[b->sub_count].owner = client_id;
         b->sub_count++;
       }
       n_codes++;
-      /* retained messages for this filter go out right away (retain flag set) */
+    }
+    if (emit_suback(&e, client_id, packet_id, n_codes) < 0)
+    {
+      return -1;
+    }
+    /* retained messages for the new filters go out after the SUBACK
+     * (retain flag set), like most brokers do it */
+    for (size_t s = 0; s < b->sub_count; s++)
+    {
       for (size_t r = 0; r < b->retained_count; r++)
       {
-        if (mqtt_topic_matches(filter, b->retained[r].topic))
+        if (mqtt_topic_matches(b->subs[s].topic, b->retained[r].topic) && b->subs[s].owner == client_id)
         {
-          if (send_publish(b, out, cap, out_len, b->retained[r].topic, b->retained[r].payload, b->retained[r].len,
-                           1) < 0)
+          if (emit_publish(&e, client_id, b->retained[r].topic, b->retained[r].payload, b->retained[r].len, 1) < 0)
           {
             return -1;
           }
         }
       }
     }
-    return send_suback(b, out, cap, out_len, packet_id, n_codes);
+    return 0;
   }
   case MQTT_PUBLISH:
   {
@@ -205,7 +216,7 @@ int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* ou
     {
       if (mqtt_topic_matches(b->subs[s].topic, topic_buf))
       {
-        if (send_publish(b, out, cap, out_len, topic_buf, payload, payload_len, 0) < 0)
+        if (emit_publish(&e, b->subs[s].owner, topic_buf, payload, payload_len, 0) < 0)
         {
           return -1;
         }
@@ -216,6 +227,33 @@ int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* ou
   default: /* PUBACK, PUBREC, DISCONNECT, ...: no response */
     return 0;
   }
+}
+
+typedef struct {
+  uint8_t* out;
+  size_t cap;
+  size_t len;
+} CollectCtx;
+
+static int collect(void* user, const MqttDelivery* d)
+{
+  CollectCtx* c = (CollectCtx*)user;
+  if (c->len + d->len > c->cap)
+  {
+    return -1;
+  }
+  memcpy(c->out + c->len, d->data, d->len);
+  c->len += d->len;
+  return 0;
+}
+
+int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* out, size_t cap, size_t* out_len)
+{
+  CollectCtx c = { out, cap, 0 };
+  *out_len = 0;
+  const int rc = mqtt_broker_handle_ex(b, in, len, 0, &c, collect);
+  *out_len = c.len;
+  return rc;
 }
 
 void mqtt_broker_init(MqttBroker* b)
