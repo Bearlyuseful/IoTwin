@@ -61,7 +61,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       SetConnectionOpen, PressTest, GetCableTempC, Event-Kategorie-Enum +
       zweiter Delegate. Nicht hier kompilierbar (kein UE-Toolchain) —
       Entscheidung: Code+Review statt Build; umkehrbar per Revert.
-- [ ] UE Phase B (visuelle Sprache: Temp-Ramp, Thermik-Balken, Event-Feed)
+- [~] **UE Phase B, Kabel-Temperatur-Slice**: `AElectricalCableActor` kennt
+      jetzt seine Connection-Ids (explizite Ids im Builder), liest die
+      heißeste Ader über `GetCableTempC` und feuert `OnTemperatureChanged`
+      (BlueprintImplementableEvent); Subsystem hat `GetConnectionTemps`.
+      Rest Phase B: Thermik-Balken Schalter/Sicherung, Event-Feed-HUD,
+      RCD-Test-Interaktion (sofort nach erstem UE-Build).
+- [ ] UE Phase B Rest (Thermik-Balken, Event-Feed-HUD, RCD-Button)
 - [ ] Zenoh-Volladapter, sobald zenoh-c verfügbar
 
 ## Probleme / Umgebungs-Hacks

@@ -583,3 +583,14 @@ bool UIoTwinElectricalSubsystem::GetCableTempC(const FString& ConnectionId, floa
 	OutTempC = ConnectionTemps[*Index];
 	return true;
 }
+
+void UIoTwinElectricalSubsystem::GetConnectionTemps(TArray<FString>& OutConnectionIds, TArray<float>& OutTempC) const
+{
+	OutConnectionIds.Reset(ConnectionIds.Num());
+	OutTempC.Reset(ConnectionTemps.Num());
+	for (const TPair<FString, int32>& Pair : ConnectionIds)
+	{
+		OutConnectionIds.Add(Pair.Key);
+		OutTempC.Add(ConnectionTemps.IsValidIndex(Pair.Value) ? ConnectionTemps[Pair.Value] : 0.0f);
+	}
+}

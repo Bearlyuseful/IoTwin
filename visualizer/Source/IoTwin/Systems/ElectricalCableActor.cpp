@@ -4,6 +4,7 @@
 
 #include "CableComponent.h"
 #include "Electrical/ElectricalModelBuilder.h"
+#include "Electrical/IoTwinElectricalSubsystem.h"
 
 AElectricalCableActor::AElectricalCableActor()
 {
@@ -77,11 +78,34 @@ void AElectricalCableActor::DescribeElectrical(FElectricalModelBuilder& Builder)
 	{
 		return;
 	}
+	ConnectionIds.Reset();
 	for (const TCHAR* Terminal : {TEXT("L"), TEXT("N"), TEXT("PE")})
 	{
-		Builder.Connect(A + TEXT(":") + Terminal, B + TEXT(":") + Terminal, Terminal, Cable);
+		// An explicit id so ApplyElectrical can look the temperature up later.
+		const FString Id = Builder.MakeId(this, FString::Printf(TEXT("cable-%s"), Terminal));
+		ConnectionIds.Add(Id);
+		Builder.Connect(A + TEXT(":") + Terminal, B + TEXT(":") + Terminal, Terminal, Cable, Id);
 	}
 	Builder.ClaimWire(EndA, EndB);
+}
+
+void AElectricalCableActor::ApplyElectrical(const UIoTwinElectricalSubsystem& Simulation)
+{
+	// The hottest of the three conductors drives the visual (Phase B colour ramp).
+	float Hottest = SimulatedTempC;
+	for (const FString& Id : ConnectionIds)
+	{
+		float TempC = 0.0f;
+		if (Simulation.GetCableTempC(Id, TempC))
+		{
+			Hottest = FMath::Max(Hottest, TempC);
+		}
+	}
+	if (FMath::Abs(Hottest - SimulatedTempC) > 0.25f)
+	{
+		SimulatedTempC = Hottest;
+		OnTemperatureChanged(SimulatedTempC);
+	}
 }
 
 void AElectricalCableActor::RefreshCable()

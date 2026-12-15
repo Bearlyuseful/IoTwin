@@ -212,6 +212,10 @@ public:
 	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
 	bool GetCableTempC(const FString& ConnectionId, float& OutTempC) const;
 
+	/** All conductor temperatures (connection id + °C), for HUD and colour ramps. */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	void GetConnectionTemps(TArray<FString>& OutConnectionIds, TArray<float>& OutTempC) const;
+
 	/** Simulated time per step in s. */
 	UPROPERTY(EditAnywhere, Category="IoTwin|Electrical")
 	float StepSeconds = 0.01f;

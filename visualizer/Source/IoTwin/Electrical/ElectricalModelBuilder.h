@@ -41,8 +41,10 @@ public:
 	/** Adds a copper cable; returns its id (empty on failure). */
 	FString AddCable(const FString& Id, double CrossSectionMm2, double LengthM);
 
-	/** Conductor between two terminals ("device:terminal"); Cable empty = short internal link. */
-	bool Connect(const FString& From, const FString& To, const TCHAR* Role, const FString& Cable = FString());
+	/** Conductor between two terminals ("device:terminal"); Cable empty = short internal link.
+	 *  Id empty = generated ("c<N>"); an explicit id lets the owner find the connection later. */
+	bool Connect(const FString& From, const FString& To, const TCHAR* Role, const FString& Cable = FString(),
+		const FString& Id = FString());
 
 	/** Connects L, N and PE of a three-terminal device (load, socket, junction) with the port. */
 	bool ConnectToPort(const FString& Device, const UElectricalPortComponent* Port, const FString& Cable = FString());
