@@ -22,3 +22,6 @@ schematic e2e_schematic.svg
 
 # The rule engine runs cleanly after the repair.
 rules
+
+# stats command must be known and print the incremental-solve counter.
+stats
