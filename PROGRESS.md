@@ -88,7 +88,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **Zenoh-Subscriber**: `el_zenoh_sub(keyexpr, cb, user, stop)` (Peer-Mode,
       z_declare_subscriber, 20-ms-Poll auf stop) + CLI `--script`-Kommando
       `sub <keyexpr>`; live verifiziert (publish → sub empfängt Payload).
-      ctest 249/249 (build-zenoh).
+      ctest 249/249 (build-zenoh). FlatBuffers-Schema `libs/zenoh/iotwin_events.fbs`,
+      Doku `docs/dev/zenoh.md`, CLI-Hilfe für `sub` ergänzt.
 
 ## Probleme / Umgebungs-Hacks
 

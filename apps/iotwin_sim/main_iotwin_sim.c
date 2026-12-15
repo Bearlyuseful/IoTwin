@@ -66,6 +66,7 @@ static void print_help(void) {
          "  schematic [file]               write an SVG schematic of the installation\n"
 #ifdef IOTWIN_ZENOH
          "  publish <keyexpr> <payload>     publish a payload via Zenoh (peer mode)\n"
+         "  sub <keyexpr>                   print Zenoh samples until Ctrl-C (peer mode)\n"
 #endif
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
