@@ -231,6 +231,7 @@ iotwin-sim [--data DIR] [--script FILE] [installation.json]
 | `faultgen <kind>\|random [seed]` | training fault (see `el_faultgen`) |
 | `rules [rule_id]` | run the installation checks (all, or one by id) |
 | `plug <load> <socket>`, `unplug <load>` | appliances |
+| `remove device/connection/cable <id>` | incremental topology change |
 | `u`, `z`, `riso <a> <b>` | measurements |
 | `wait <ms>` | let time pass (every change already lets 200 ms pass) |
 | `save <file>` / `load <file>` | runtime state round trip (see `el_state`) |
@@ -239,6 +240,16 @@ iotwin-sim [--data DIR] [--script FILE] [installation.json]
 | `expect <id> powered/unpowered/tripped/on/off`, `expect u/z <a> <b> <min> <max>` | checks for scripts |
 
 With `--script` the exit code is 1 if an `expect` fails (CTest `electrical_demo`).
+
+### Incremental removal
+
+`el_model_remove_device/connection/cable` take elements out of a running
+installation without a full rebuild: node slots are assigned once at add and
+stay stable, so the remaining devices keep their indices, breaker states and
+the cached factorisation of untouched parts. Removing a device also removes
+every connection and fault that touches its terminals and fixes up
+`plugged_into` (a device index). `el_model_remove_cable` fails while a
+connection still uses the cable, so no resistance changes silently.
 
 ## Solver
 
