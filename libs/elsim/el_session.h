@@ -100,6 +100,14 @@ const char* el_session_device_id(const ElSession* session, size_t index);
 ElDeviceType el_session_device_type(const ElSession* session, size_t index);
 /** @brief Rated power of a load (W) - a fixed parameter. */
 double el_session_rated_power(const ElSession* session, size_t index);
+
+/**
+ * @brief The model the session runs (rules, faultgen, measurements).
+ *
+ * Callers outside the simulation thread must not step the model while a
+ * step runs; reading it between steps is fine.
+ */
+ElModel* el_session_model(ElSession* session);
 /**@}*/
 
 /** @brief Command thread: queues a command for the next step. @return false if the queue is full. */
