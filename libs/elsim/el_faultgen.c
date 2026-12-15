@@ -307,10 +307,12 @@ static bool apply_wrong_breaker(ElModel* model, ElFaultPlan* plan) {
         break;
       }
     }
+    const double before = d->rated_current_a;
     d->rated_current_a = next;
     el_model_touch(model);
     fill(plan, EL_FGEN_WRONG_BREAKER, d->id, next, "%s rated %.4g A although its cable is only %.4g mm2", d->id, next,
          cable);
+    plan->original = before;
     return true;
   }
   return false;
