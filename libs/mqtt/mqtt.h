@@ -33,7 +33,11 @@ int mqtt_fixed_header(uint8_t* buf, size_t cap, MqttType type, uint8_t flags, si
 int mqtt_encode_connect(uint8_t* buf, size_t cap, const char* client_id, uint16_t keepalive_s);
 int mqtt_encode_connack(uint8_t* buf, size_t cap, uint8_t session_present, uint8_t return_code);
 int mqtt_encode_publish(uint8_t* buf, size_t cap, const char* topic, const uint8_t* payload, size_t len,
-                        uint8_t qos, uint16_t packet_id);
+                        uint8_t qos, int retain, uint16_t packet_id);
+/** Control packets with no variable header (PINGREQ/PINGRESP/DISCONNECT). */
+int mqtt_encode_pingreq(uint8_t* buf, size_t cap);
+int mqtt_encode_pingresp(uint8_t* buf, size_t cap);
+int mqtt_encode_disconnect(uint8_t* buf, size_t cap);
 int mqtt_encode_subscribe(uint8_t* buf, size_t cap, const char* topic_filter, uint16_t packet_id, uint8_t qos);
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n);
 int mqtt_encode_ping(uint8_t* buf, size_t cap, MqttType type);

@@ -41,7 +41,7 @@ TEST_CASE("mqtt publish round trip")
 {
   uint8_t buf[128];
   const char payload[] = "{\"t\":21.5}";
-  const int n = mqtt_encode_publish(buf, sizeof(buf), "home/kitchen", (const uint8_t*)payload, sizeof(payload) - 1, 0, 0);
+  const int n = mqtt_encode_publish(buf, sizeof(buf), "home/kitchen", (const uint8_t*)payload, sizeof(payload) - 1, 0, 0, 0);
   REQUIRE(n > 0);
   MqttPacket pkt;
   REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
@@ -78,8 +78,20 @@ TEST_CASE("mqtt connack and suback parse")
 TEST_CASE("mqtt truncated input fails")
 {
   uint8_t buf[16];
-  const int n = mqtt_encode_publish(buf, sizeof(buf), "a", (const uint8_t*)"bb", 2, 0, 0);
+  const int n = mqtt_encode_publish(buf, sizeof(buf), "a", (const uint8_t*)"bb", 2, 0, 0, 0);
   MqttPacket pkt;
   REQUIRE(mqtt_parse(buf, (size_t)n - 1, &pkt) == -1);
   REQUIRE(mqtt_parse(buf, 1, &pkt) == -1);
+}
+
+TEST_CASE("mqtt control packets")
+{
+  uint8_t buf[4];
+  REQUIRE(mqtt_encode_pingreq(buf, sizeof(buf)) == 2);
+  REQUIRE(buf[0] == (MQTT_PINGREQ << 4));
+  REQUIRE(buf[1] == 0);
+  REQUIRE(mqtt_encode_pingresp(buf, sizeof(buf)) == 2);
+  REQUIRE(buf[0] == (MQTT_PINGRESP << 4));
+  REQUIRE(mqtt_encode_disconnect(buf, sizeof(buf)) == 2);
+  REQUIRE(buf[0] == (MQTT_DISCONNECT << 4));
 }

@@ -100,7 +100,7 @@ int mqtt_encode_connack(uint8_t* buf, size_t cap, uint8_t session_present, uint8
 }
 
 int mqtt_encode_publish(uint8_t* buf, size_t cap, const char* topic, const uint8_t* payload, size_t len,
-                        uint8_t qos, uint16_t packet_id)
+                        uint8_t qos, int retain, uint16_t packet_id)
 {
   if (topic == NULL)
   {
@@ -112,7 +112,7 @@ int mqtt_encode_publish(uint8_t* buf, size_t cap, const char* topic, const uint8
   {
     remaining += 2;
   }
-  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBLISH, (uint8_t)(qos << 1), remaining);
+  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBLISH, (uint8_t)((retain ? 8 : 0) | (qos << 1)), remaining);
   if (head < 0)
   {
     return -1;
@@ -180,6 +180,21 @@ int mqtt_encode_subscribe(uint8_t* buf, size_t cap, const char* topic_filter, ui
   at += tlen;
   buf[at] = qos;
   return (int)(head + remaining);
+}
+
+int mqtt_encode_pingreq(uint8_t* buf, size_t cap)
+{
+  return mqtt_fixed_header(buf, cap, MQTT_PINGREQ, 0, 0);
+}
+
+int mqtt_encode_pingresp(uint8_t* buf, size_t cap)
+{
+  return mqtt_fixed_header(buf, cap, MQTT_PINGRESP, 0, 0);
+}
+
+int mqtt_encode_disconnect(uint8_t* buf, size_t cap)
+{
+  return mqtt_fixed_header(buf, cap, MQTT_DISCONNECT, 0, 0);
 }
 
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n)
