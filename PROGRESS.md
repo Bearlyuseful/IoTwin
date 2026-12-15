@@ -194,6 +194,19 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **Editor-Guide Event-Feed-HUD + RCD-Button**: `docs/dev/ue-hud.md`
       (Delegate-Bindung, Farbschema, PressTest, Thermik-Balken). Der BP-Nachbau
       selbst bleibt Editor-Arbeit.
+- [x] **UE retained PUBLISH pro Gerät** (2026-12-15): Delegate
+      `FOnMqttDeviceEvent(DeviceId, Kind, Text)` + `OnMqttDeviceEvent` im
+      Subsystem, `CategoryKindName` als Topic-Kind; BP verdrahtet den
+      Publisher. Nicht hier kompilierbar → Code+Review.
+- [x] **Zenoh↔MQTT-Bridge** (2026-12-15): `apps/zenoh_mqtt_bridge`
+      (`--keyexpr --mqtt host:port [--topic prefix]`), leitet Zenoh-Samples
+      als MQTT-PUBLISH (QoS 0) weiter; IOTWIN_ZENOH-guarded; Smoke: CONNECT +
+      Subscribe gegen lokalen Broker ok. Bug auf dem Weg: fehlendes
+      `net_init()` vor net_connect_tcp. Reverse-Richtung (MQTT→Zenoh) offen.
+- [~] **QoS > 0** (2026-12-15): QoS-1-PUBLISH → Broker sendet PUBACK an den
+      Publisher (`mqtt_encode_puback`, Test "QoS 1 publish gets PUBACK",
+      268/268). Offen: QoS 2 (PUBREC/PUBREL/PUBCOMP), Retransmit-Timeouts,
+      Delivery an Subscriber mit min(qos).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.

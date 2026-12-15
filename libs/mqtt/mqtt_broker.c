@@ -221,6 +221,20 @@ int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int clie
         }
       }
     }
+    if (((pkt.flags >> 1) & 0x03) == 1) /* QoS 1: acknowledge the publisher */
+    {
+      const size_t tlen = ((size_t)pkt.body[0] << 8) | pkt.body[1];
+      if (pkt.remaining >= 2 + tlen + 2)
+      {
+        const uint16_t pid = (uint16_t)(((uint16_t)pkt.body[2 + tlen] << 8) | pkt.body[3 + tlen]);
+        uint8_t ack[4];
+        const int an = mqtt_encode_puback(ack, sizeof(ack), pid);
+        if (an > 0 && emit(&e, client_id, ack, (size_t)an) < 0)
+        {
+          return -1;
+        }
+      }
+    }
     return 0;
   }
   default: /* PUBACK, PUBREC, DISCONNECT, ...: no response */
