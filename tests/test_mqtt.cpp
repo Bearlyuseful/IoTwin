@@ -313,3 +313,29 @@ TEST_CASE("mqtt broker: QoS 1 publish gets PUBACK")
   REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n0, 1, &c, collect_deliver) == 0);
   REQUIRE(c.len == 0);
 }
+
+TEST_CASE("mqtt broker: QoS 2 flow PUBREC/PUBCOMP")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256];
+  Collect c = {.buf = {0}, .len = 0, .last_client = -1};
+
+  // QoS-2 PUBLISH -> PUBREC with the same packet id.
+  const int n = mqtt_encode_publish(in, sizeof(in), "t/qos2", (const uint8_t*)"x", 1, 2, 0, 7);
+  REQUIRE(n > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  MqttPacket p;
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBREC);
+  REQUIRE(p.body[1] == 7);
+
+  // PUBREL -> PUBCOMP.
+  c.len = 0;
+  const int rn = mqtt_encode_pubrel(in, sizeof(in), 7);
+  REQUIRE(rn > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)rn, 1, &c, collect_deliver) == 0);
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBCOMP);
+  REQUIRE(p.body[1] == 7);
+}
