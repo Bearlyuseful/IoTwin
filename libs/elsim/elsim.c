@@ -502,7 +502,19 @@ static bool build_and_solve(ElModel* model, bool zero_sources, int inject_a, int
     ElConnection* k = &model->connections[i];
     k->element = add_contact(c, k->a, k->b, !k->open, k->resistance_ohm);
   }
-  for (size_t i = 0; i < model->fault_count; i++) {
+  /* Fault elements occupy fixed slots (EL_FAULT_RESERVE): a fault added or
+   * removed later keeps the element indices of connections and devices, so
+   * the cached factorisation of the sparse solver stays valid. Empty slots
+   * get a 1e12 Ohm placeholder between earth and node 1 (negligible). */
+  for (int slot = 0; slot < EL_FAULT_RESERVE; slot++) {
+    ElFault* f = slot < (int)model->fault_count ? &model->faults[slot] : NULL;
+    const int element =
+        el_circuit_add_resistance(c, f != NULL ? f->a : 0, f != NULL ? f->b : 1, f != NULL ? f->resistance_ohm : 1e12);
+    if (f != NULL) {
+      f->element = element;
+    }
+  }
+  for (size_t i = EL_FAULT_RESERVE; i < model->fault_count; i++) {
     ElFault* f = &model->faults[i];
     f->element = el_circuit_add_resistance(c, f->a, f->b, f->resistance_ohm);
   }
