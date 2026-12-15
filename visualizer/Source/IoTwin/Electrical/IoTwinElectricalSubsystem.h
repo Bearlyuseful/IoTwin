@@ -67,6 +67,12 @@ enum class EIoTwinElectricalEventCategory : uint8
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnElectricalEventCategorized, const FString&, Text,
 	EIoTwinElectricalEventCategory, Category);
 
+/** Same as OnElectricalEventCategorized, for an MQTT bridge: Blueprint can wire
+ *  this to a publisher on iotwin/events/<device>/<category> (the topic scheme
+ *  of mqtt_encode_event_publish in libs/mqtt). */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnMqttEvent, const FString&, Text,
+	EIoTwinElectricalEventCategory, Category);
+
 /** One rule check result (el_rules.h), as Blueprints see it. */
 USTRUCT(BlueprintType)
 struct FIoTwinRuleResult
@@ -178,6 +184,9 @@ public:
 	/** Same events, with a category (trip/overheat/residual/fault/info). */
 	UPROPERTY(BlueprintAssignable, Category="IoTwin|Electrical")
 	FOnElectricalEventCategorized OnElectricalEventCategorized;
+
+	/** Mirror of the categorized event for an MQTT bridge (see FOnMqttEvent). */
+	FOnMqttEvent OnMqttEvent;
 
 	/** Runs the installation checks (el_rules); empty RuleId runs all. */
 	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
