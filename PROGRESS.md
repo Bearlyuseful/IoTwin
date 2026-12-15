@@ -88,6 +88,10 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **Training im Subsystem** (Welle C, Assessment): `StartTraining/TrainIsolate/
       TrainVerify/TrainFix/TrainRestore`, `GetTrainingStage/Score/Rules` —
       Wrap von el_training; Assessment-Score BP-aufrufbar.
+- [x] **Motor-Aktor** (`Systems/MotorActor.*`, Welle D): EL_MOTOR (Stern,
+      L1/L2/L3/PE) mit RatedPowerW/VoltageV/cos-phi; L1 vom Port, L2/L3 offen
+      (balancierter Stern toleriert das). Entscheidung: kein drehender Mesh,
+      nur Zylinder-Körper; ApplyElectrical entfällt (kein Visuelles nötig).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
