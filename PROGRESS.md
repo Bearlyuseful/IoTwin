@@ -111,7 +111,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       + Client-State-Machine + Round-Trip-Test; CLI `mqttpub <topic> <payload>`
       (hex-Stream) + ctest `mqtt_cli`; retained-Event-Helfer
       `mqtt_encode_event_publish` (Topic `iotwin/events/<device>/<kind>`);
-      ctest 259/259, MQTT 10 Cases/68 Assertions. Doku `docs/dev/mqtt.md`.
+      CLI `mqttevent <device> <kind> <msg>`; ctest 260/260, MQTT 10 Cases/68
+      Assertions. Doku `docs/dev/mqtt.md`.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
