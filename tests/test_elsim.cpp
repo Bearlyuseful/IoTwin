@@ -499,3 +499,22 @@ TEST_CASE("Fault elements keep their slots: adding or removing a fault does not 
   el_model_free(&m);
 }
 
+TEST_CASE("Incremental step: direct field writes are seen, unchanged networks keep their solution", "[elsim]") {
+  Installation in(false, false, 2000.0); // no RCD, 2 kW load
+  REQUIRE(el_model_step(&in.m, 0.01));
+  const int load = el_model_find_device(&in.m, "load");
+  const double i_before = in.m.devices[load].current_a;
+  REQUIRE(i_before > 0);
+  // A direct write without el_model_touch must still trigger a rebuild.
+  in.m.devices[load].rated_power_w = 4000.0;
+  REQUIRE(el_model_step(&in.m, 0.01));
+  // Not exactly 2x: the cable drop grows with the current.
+  REQUIRE(in.m.devices[load].current_a == Approx(i_before * 2.0).margin(i_before * 0.06));
+  // Steps without any change keep the stored solution stable.
+  const double i_stable = in.m.devices[load].current_a;
+  for (int k = 0; k < 5; k++) {
+    REQUIRE(el_model_step(&in.m, 0.01));
+  }
+  REQUIRE(in.m.devices[load].current_a == Approx(i_stable).margin(i_stable * 1e-6));
+}
+

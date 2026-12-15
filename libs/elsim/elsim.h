@@ -189,6 +189,8 @@ typedef struct {
   size_t event_count;
   unsigned revision;        /**< incremented by every change of the network */
   unsigned dimmer_revision; /**< revision the dimmer reactances were computed for */
+  unsigned net_checksum;    /**< FNV-1a over the network build_and_solve reads */
+  bool net_valid;           /**< net_checksum matches the current network state */
 } ElModel;
 
 void el_model_init(ElModel* model);

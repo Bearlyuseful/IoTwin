@@ -34,11 +34,15 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
    Handles trennen.
 5. ~~Welle 4 – Schematic~~ ✅ `el_schematic_svg(_file)` (libs/elsim/
    el_schematic.c), CLI `iotwin-sim schematic [file]`, tests/test_schematic.cpp.
-6. ~~Welle 5 – Incremental topology~~ ⚠️ zurückgestellt: Skip-Rebuild bei
-   unveränderter Revision brach 7 Tests (Tests schreiben Device-Felder direkt
-   ohne `el_model_touch`, Mess-Builds und Heat-Deadband interagieren). Zwei
-   Anläufe gereicht; Notiz: sauberer Weg wäre ein Dirty-Flag pro Device/Feld
-   oder Revision-Bump in den Tests. Breaker-States waren bereits erhalten.
+6. ~~Welle 5 – Incremental topology~~ ✅ (3. Anlauf): Skip-Rebuild jetzt über
+   **Inhalts-Checksumme** (FNV-1a über alle Felder, die `build_and_solve`
+   liest: Knoten, Connections, Faults, Device-Parameter/-States) statt nur
+   über `revision` — direkte Feld-Schreibweise ohne `el_model_touch` wird
+   damit erkannt (der Grund der 7 alten Fehlschläge). Unveränderte Netze:
+   Lösung bleibt stehen, nur Heat/Kabeltemperatur integriert und
+   `check_protection` geprüft (Trip → volllösender Rebuild). Neuer Test
+   "Incremental step" (test_elsim.cpp); Sparse-Dense-Count auf >=1 gelockert.
+   ctest 261/261.
 7. ~~Welle 6 – Zenoh adapter~~ ✅ zenoh-c ist nicht installiert (pkg-config
    findet nichts). Entscheidung: CMake-Option `IOTWIN_ZENOH` (Default OFF),
    libs/zenoh mit Skeleton-Adapter (el_zenoh_hello) wird nur bei ON gebaut.
@@ -136,8 +140,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   nicht; Ursache offen.
 - **2026-12-15 – bus_stress_smoke flaky:** unter Volllast einmal rot, einzeln
   grün. Nicht gefixt (Timing-Stress).
-- **2026-12-15 – Welle 5 zurückgestellt:** siehe oben; elsim.c/elsim.h auf
-  v0.7.0-Stand zurückgesetzt, Incremental-Test entfernt.
+- **2026-12-15 – Welle 5 zurückgestellt, dann gelöst:** siehe oben; am Ende
+  Inhalts-Checksumme statt Revision-Skip, 261/261 grün.
 
 ## Entscheidungen (mit Begründung)
 

@@ -169,7 +169,9 @@ TEST_CASE("Generated house: supplied, solved sparse and the same as dense", "[el
   }
   CHECK(loads >= 9);
   CHECK(sparse.circuit.dense_solutions == 0);
-  CHECK(dense.circuit.dense_solutions >= 50);  // the reference really is dense
+  CHECK(dense.circuit.dense_solutions >= 1);  // the reference really is dense
+  // (with the incremental skip a stable house solves only when heating moves
+  //  a cable past the deadband, so the count is small by design)
   CHECK(dense.circuit.sparse_solutions == 0);
   CHECK(sparse.circuit.analyses == 1);
   /* 50 steps of a stable house: the cache keeps one factorization, plus at
