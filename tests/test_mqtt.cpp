@@ -314,6 +314,41 @@ TEST_CASE("mqtt broker: QoS 1 publish gets PUBACK")
   REQUIRE(c.len == 0);
 }
 
+TEST_CASE("mqtt broker: delivery uses min(pub qos, sub qos)")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256];
+  Collect c = {.buf = {0}, .len = 0, .last_client = -1};
+
+  // client 0 subscribes with QoS 1.
+  int n = mqtt_encode_connect(in, sizeof(in), "c0", 60);
+  REQUIRE(n > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 0, &c, collect_deliver) == 0);
+  n = mqtt_encode_subscribe(in, sizeof(in), "t/q", 1, 1);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 0, &c, collect_deliver) == 0);
+
+  // QoS-1 publish -> delivered with QoS 1.
+  n = mqtt_encode_publish(in, sizeof(in), "t/q", (const uint8_t*)"x", 1, 1, 0, 3);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  MqttPacket p;
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBLISH);
+  REQUIRE(((p.flags >> 1) & 0x03) == 1);
+
+  // QoS-0 publish -> delivered with QoS 0 (min).
+  c.len = 0;
+  n = mqtt_encode_publish(in, sizeof(in), "t/q", (const uint8_t*)"x", 1, 0, 0, 0);
+  REQUIRE(n > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(((p.flags >> 1) & 0x03) == 0);
+}
+
 TEST_CASE("mqtt broker: QoS 2 flow PUBREC/PUBCOMP")
 {
   MqttBroker b;

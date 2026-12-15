@@ -206,8 +206,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [~] **QoS > 0** (2026-12-15): QoS-1-PUBLISH → Broker sendet PUBACK an den
       Publisher (`mqtt_encode_puback`, Test "QoS 1 publish gets PUBACK",
       268/268). QoS 2 folgt: PUBLISH→PUBREC, PUBREL→PUBCOMP (Test
-      "QoS 2 flow PUBREC/PUBCOMP", 269/269). Offen: Retransmit-Timeouts,
-      Delivery an Subscriber mit min(qos), Duplikat-Schutz.
+      "QoS 2 flow PUBREC/PUBCOMP", 269/269). Delivery jetzt mit
+      min(pub-qos, sub-qos) (Test "delivery uses min(pub qos, sub qos)",
+      270/270). Offen: Retransmit-Timeouts, Duplikat-Schutz.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
