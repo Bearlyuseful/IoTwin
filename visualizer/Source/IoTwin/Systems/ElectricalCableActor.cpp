@@ -5,6 +5,7 @@
 #include "CableComponent.h"
 #include "Electrical/ElectricalModelBuilder.h"
 #include "Electrical/IoTwinElectricalSubsystem.h"
+#include "HeatBarComponent.h"
 
 AElectricalCableActor::AElectricalCableActor()
 {
@@ -27,6 +28,10 @@ AElectricalCableActor::AElectricalCableActor()
 	CableMesh->NumSegments = 16;
 	CableMesh->NumSides = 6;
 	CableMesh->SetCastShadow(false);
+
+	HeatBar = CreateDefaultSubobject<UHeatBarComponent>(TEXT("HeatBar"));
+	HeatBar->SetupAttachment(Root);
+	HeatBar->SetRelativeLocation(FVector(0.0f, 0.0f, 5.0f));
 }
 
 void AElectricalCableActor::OnConstruction(const FTransform& Transform)
@@ -104,6 +109,10 @@ void AElectricalCableActor::ApplyElectrical(const UIoTwinElectricalSubsystem& Si
 	if (FMath::Abs(Hottest - SimulatedTempC) > 0.25f)
 	{
 		SimulatedTempC = Hottest;
+		if (HeatBar)
+		{
+			HeatBar->SetTemperature(SimulatedTempC);
+		}
 		OnTemperatureChanged(SimulatedTempC);
 	}
 }

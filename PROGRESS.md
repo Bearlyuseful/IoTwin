@@ -67,7 +67,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       (BlueprintImplementableEvent); Subsystem hat `GetConnectionTemps`.
       Rest Phase B: Thermik-Balken Schalter/Sicherung, Event-Feed-HUD,
       RCD-Test-Interaktion (sofort nach erstem UE-Build).
-- [ ] UE Phase B Rest (Thermik-Balken, Event-Feed-HUD, RCD-Button)
+- [x] **Thermik-Balken**: neue `UHeatBarComponent` (Systems/HeatBarComponent.*) —
+      Farb-Rampe grün→amber→rot + Höhen-Wachstum; am Kabel-Actor eingehängt und
+      in ApplyElectrical mit der heißesten Ader gefüttert. Wiederverwendbar für
+      Schalter/Sicherung später.
+- [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
+      OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
+      im Editor anlegen, kein C++ nötig.
 - [ ] Zenoh-Volladapter, sobald zenoh-c verfügbar
 
 ## Probleme / Umgebungs-Hacks

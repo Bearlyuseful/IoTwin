@@ -9,6 +9,7 @@
 #include "ElectricalCableActor.generated.h"
 
 class UCableComponent;
+class UHeatBarComponent;
 
 /** In the electrical simulation: a three-core copper cable (L, N, PE) between its ends. */
 UCLASS()
@@ -32,6 +33,10 @@ public:
 	/** Visual cable from EndA to EndB. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Cable")
 	UCableComponent* CableMesh;
+
+	/** Phase B thermal bar: colour/height track the hottest conductor. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Cable")
+	UHeatBarComponent* HeatBar;
 
 	/** Cable length relative to the distance of its ends (> 1 = sagging). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Cable", meta=(ClampMin=1.0))
