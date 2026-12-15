@@ -27,11 +27,16 @@ typedef struct {
   size_t len;
 } MqttBrokerRetained;
 
+#define MQTT_BROKER_DUP_SLOTS 16 /* small ring of (client, packet-id) seen for QoS>=1 */
+
 typedef struct {
   MqttBrokerSub subs[MQTT_BROKER_MAX_SUBS];
   size_t sub_count;
   MqttBrokerRetained retained[MQTT_BROKER_MAX_RETAINED];
   size_t retained_count;
+  int seen_client[MQTT_BROKER_DUP_SLOTS];
+  uint16_t seen_pid[MQTT_BROKER_DUP_SLOTS];
+  size_t seen_next; /* ring write index */
 } MqttBroker;
 
 void mqtt_broker_init(MqttBroker* b);

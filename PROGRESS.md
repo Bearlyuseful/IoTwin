@@ -209,7 +209,10 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       268/268). QoS 2 folgt: PUBLISH→PUBREC, PUBREL→PUBCOMP (Test
       "QoS 2 flow PUBREC/PUBCOMP", 269/269). Delivery jetzt mit
       min(pub-qos, sub-qos) (Test "delivery uses min(pub qos, sub qos)",
-      270/270). Offen: Retransmit-Timeouts, Duplikat-Schutz.
+      270/270). Duplikat-Schutz erledigt: Ring über (client, packet-id),
+      Retransmission wird nur acked, nicht erneut geroutet (Test "QoS 1
+      duplicate is acked but not re-routed", 271/271). Offen: Retransmit-
+      Timeouts (Broker-seitiger Retry-Timer).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
