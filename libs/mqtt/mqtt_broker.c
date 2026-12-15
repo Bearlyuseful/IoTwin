@@ -2,6 +2,7 @@
 #include "mqtt_broker.h"
 
 #include "mqtt.h"
+#include <stdio.h>
 
 #include <string.h>
 

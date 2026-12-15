@@ -20,6 +20,11 @@
 #include "el_training.h"
 #include "el_schematic.h"
 #include "mqtt.h"
+#include "net.h"
+
+static const char* g_broker = NULL; /**< host:port of an MQTT broker (--broker) */
+static bool mqtt_send_to_broker(const uint8_t* data, size_t len);
+
 #ifdef IOTWIN_ZENOH
 #include <signal.h>
 
@@ -74,6 +79,7 @@ static void print_help(void) {
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
          "  remove device|connection|cable <id>\n"
+         "  (--broker host:port sends mqttpub/mqttevent to a real broker)\n"
          "  u <a> <b>                   voltage between terminals\n"
          "  z <a> <b>                   impedance (loop impedance, continuity) and fault current\n"
          "  riso <a> <b>                insulation resistance (refused while live)\n"
@@ -348,24 +354,36 @@ static bool handle(Sim* sim, char* line) {
     mqtt_client_connect(&out, "iotwin");
     mqtt_client_publish(&out, argv[1], argv[2], strlen(argv[2]));
     mqtt_client_disconnect(&out);
-    for (size_t i = 0; i < out.len; ++i)
-    {
-      printf("%02x", out.buf[i]);
+    if (g_broker != NULL) {
+      ok = mqtt_send_to_broker(out.buf, out.len);
+    } else {
+      for (size_t i = 0; i < out.len; ++i)
+      {
+        printf("%02x", out.buf[i]);
+      }
+      printf("\n");
+      ok = true;
     }
-    printf("\n");
-    ok = true;
   } else if (strcmp(cmd, "mqttevent") == 0 && argc == 4) {
     MqttClientOut out;
     out.len = 0;
     mqtt_client_connect(&out, "iotwin");
-    mqtt_encode_event_publish(out.buf + out.len, sizeof(out.buf) - out.len, argv[1], argv[2], argv[3]);
-    mqtt_client_disconnect(&out);
-    for (size_t i = 0; i < out.len; ++i)
-    {
-      printf("%02x", out.buf[i]);
+    const int ev = mqtt_encode_event_publish(out.buf + out.len, sizeof(out.buf) - out.len, argv[1], argv[2], argv[3]);
+    if (ev < 0) {
+      ok = false;
+    } else {
+      out.len += (size_t)ev;
     }
-    printf("\n");
-    ok = true;
+    if (g_broker != NULL) {
+      ok = mqtt_send_to_broker(out.buf, out.len);
+    } else {
+      for (size_t i = 0; i < out.len; ++i)
+      {
+        printf("%02x", out.buf[i]);
+      }
+      printf("\n");
+      ok = true;
+    }
   } else if (strcmp(cmd, "sub") == 0 && argc == 2) {
 #ifdef IOTWIN_ZENOH
     signal(SIGINT, zenoh_stop_handler);
@@ -483,6 +501,41 @@ static void print_usage(const char* program) {
   print_help();
 }
 
+/** Sends one already-encoded MQTT stream (CONNECT+PUBLISH+DISCONNECT) to the
+ *  broker given by --broker. Returns false when no broker is set or the
+ *  connection/send fails. */
+static bool mqtt_send_to_broker(const uint8_t* data, size_t len) {
+  if (g_broker == NULL) {
+    return false;
+  }
+  const char* colon = strchr(g_broker, ':');
+  if (colon == NULL) {
+    fprintf(stderr, "--broker needs host:port\n");
+    return false;
+  }
+  char host[128];
+  const size_t hl = (size_t)(colon - g_broker);
+  if (hl == 0 || hl >= sizeof(host)) {
+    fprintf(stderr, "--broker needs host:port\n");
+    return false;
+  }
+  memcpy(host, g_broker, hl);
+  host[hl] = '\0';
+  if (!net_init()) {
+    return false;
+  }
+  const net_socket_t s = net_connect_tcp(host, (uint16_t)atoi(colon + 1));
+  if (s == NET_INVALID_SOCKET) {
+    fprintf(stderr, "broker connect failed: %s\n", g_broker);
+    net_cleanup();
+    return false;
+  }
+  const bool ok = net_send_all(s, data, len, 2000) == 0; /* 0 = success */
+  net_close(s);
+  net_cleanup();
+  return ok;
+}
+
 int main(int argc, char** argv) {
   const char* data_dir = "data";
   const char* script = NULL;
@@ -495,6 +548,8 @@ int main(int argc, char** argv) {
       data_dir = argv[++i];
     } else if (strcmp(argv[i], "--script") == 0 && i + 1 < argc) {
       script = argv[++i];
+    } else if (strcmp(argv[i], "--broker") == 0 && i + 1 < argc) {
+      g_broker = argv[++i];
     } else if (argv[i][0] != '-' && installation == NULL) {
       installation = argv[i];
     } else {

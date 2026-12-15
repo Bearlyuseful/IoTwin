@@ -3,10 +3,12 @@
 raw-socket clients and asserts routing, retain and wildcard behaviour."""
 
 import argparse
+import os
 import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 
@@ -75,6 +77,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--bin", required=True)
     ap.add_argument("--port", type=int, default=18412)
+    ap.add_argument("--sim", default=None, help="optional iotwin-sim executable for the --broker step")
+    ap.add_argument("--data", default="data", help="data directory for the --sim step")
     args = ap.parse_args()
 
     broker = subprocess.Popen([f"{args.bin}/mqtt_broker", "--port", str(args.port)],
@@ -110,6 +114,28 @@ def main():
         typ, flags, body = read_packet(c)
         assert typ == 3 and (flags & 8), (typ, flags)  # retained delivery
         assert b"iotwin/events/f2/overheat" in body
+
+        if args.sim:
+            # iotwin-sim --broker publishes a real event packet to the broker.
+            d = socket.create_connection(("127.0.0.1", args.port))
+            d.sendall(connect("d") + subscribe("iotwin/events/#", 3))
+            assert read_packet(d)[0] == 2
+            assert read_packet(d)[0] == 9
+            script_fh = tempfile.NamedTemporaryFile("w", suffix=".sim", delete=False)
+            script_fh.write("mqttevent f1 trip tripped\n")
+            script_fh.close()
+            script = script_fh.name
+            r = subprocess.run([args.sim, "--data", args.data, "--broker",
+                                f"127.0.0.1:{args.port}", "--script", script],
+                               capture_output=True, text=True, timeout=10)
+            assert r.returncode == 0, r.stderr
+            os.unlink(script)
+            # D gets the retained f2/overheat message first, then the live f1/trip.
+            pkt = read_packet(d)
+            assert pkt[0] == 3 and b"iotwin/events/f2/overheat" in pkt[2]
+            typ, flags, body = read_packet(d)
+            assert typ == 3 and b"iotwin/events/f1/trip" in body, (typ, body)
+            d.close()
 
         for s in (a, b, c):
             s.close()
