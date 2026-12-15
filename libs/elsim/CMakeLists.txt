@@ -8,6 +8,7 @@ add_library(iotwin_elsim STATIC
     el_rules.c el_rules.h
     el_state.c el_state.h
     el_training.c el_training.h
+    el_schematic.c el_schematic.h
     el_sparse.c el_sparse.h
     el_generate.c el_generate.h
 )
