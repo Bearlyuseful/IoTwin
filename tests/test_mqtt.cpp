@@ -109,3 +109,28 @@ TEST_CASE("mqtt client stream order")
   REQUIRE(out.buf[out.len - 2] == (MQTT_DISCONNECT << 4));
   REQUIRE(out.len > after_connect);
 }
+
+TEST_CASE("mqtt client stream round trip")
+{
+  MqttClientOut out;
+  out.len = 0;
+  mqtt_client_connect(&out, "ci");
+  mqtt_client_publish(&out, "home/x", "hello", 5);
+  // parse the CONNECT at offset 0
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(out.buf, out.len, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_CONNECT);
+  // skip past it to the PUBLISH
+  const size_t rl = pkt.remaining;
+  size_t i = 1;
+  size_t tmp = rl;
+  while (tmp >= 128) { i++; tmp >>= 7; }
+  i++; /* the remaining-length bytes */
+  i += rl;
+  REQUIRE(mqtt_parse(out.buf + i, out.len - i, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_PUBLISH);
+  const char* topic; size_t tl; const uint8_t* pl; size_t pnl;
+  REQUIRE(mqtt_parse_publish(&pkt, &topic, &tl, &pl, &pnl) == 0);
+  REQUIRE(string_view(topic, tl) == "home/x");
+  REQUIRE(string_view((const char*)pl, pnl) == "hello");
+}
