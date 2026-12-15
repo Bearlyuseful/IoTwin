@@ -125,8 +125,12 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       2. ~~`solves_skipped`~/CLI: `stats`-Kommando in iotwin-sim (Modellgröße +
          Skip-Zähler) + cli_e2e-Abdeckung. ~~perf_suite-Parsing bleibt optional~~
          ✅ erledigt: elsim_bench druckt `solves_skipped`, perf_suite.parse_elsim
-         parst es in den Ergebnissen (verifiziert: 4/5 Steps geskippt).
+         parst es in den Ergebnissen (verifiziert: 4/5 Steps geskippt);
+         CTest `perf_parse` schuetzt den Parser (262/262).
       3. bus_stress_smoke-Flakiness beobachten (RUN_SERIAL bereits gesetzt).
+- [x] **Editor-Guide Event-Feed-HUD + RCD-Button**: `docs/dev/ue-hud.md`
+      (Delegate-Bindung, Farbschema, PressTest, Thermik-Balken). Der BP-Nachbau
+      selbst bleibt Editor-Arbeit.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
