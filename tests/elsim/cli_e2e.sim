@@ -1,0 +1,24 @@
+# iotwin-sim CLI end-to-end script (CTest "cli_e2e"): train, save/load, schematic.
+# The script fails (exit 1) on any unknown command or failed 'expect'.
+
+# Training flow: inject an insulation fault at the lamp circuit, isolate f1,
+# prove dead, fix, restore -> the lamp must be powered again.
+train insulation f1
+expect lamp powered
+
+# save/load round trip: trip f2 with a short, save, clear and re-arm, then
+# load the saved state -> f2 must be tripped again.
+fault socket_kitchen:L socket_kitchen:N
+expect f2 tripped
+save e2e_state.json
+clear
+reset f2
+expect f2 on
+load e2e_state.json
+expect f2 tripped
+
+# Schematic to a file (the command fails the script when writing fails).
+schematic e2e_schematic.svg
+
+# The rule engine runs cleanly after the repair.
+rules

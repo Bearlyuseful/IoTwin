@@ -78,6 +78,9 @@ add_dependencies(iotwin_tests serial_bridge iotwin-bus can_sim can_sensor can_sc
 # Electrical simulation: the demo installation driven by a command script.
 add_test(NAME electrical_demo
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/demo-flat.sim)
+# CLI end-to-end: train flow, save/load round trip, schematic file, rules.
+add_test(NAME cli_e2e
+         COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/cli_e2e.sim)
 # Sparse and dense solver agree on a generated house (exit code 1 otherwise); timings are informative only.
 add_test(NAME electrical_bench_smoke COMMAND elsim_bench --circuits 8 --boxes 3 --steps 20 --dense)
 target_compile_definitions(iotwin_tests PRIVATE
