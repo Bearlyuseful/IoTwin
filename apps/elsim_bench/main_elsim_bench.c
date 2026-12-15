@@ -130,6 +130,7 @@ int main(int argc, char** argv) {
   }
   printf("  %-34s %9lu analyses, %lu factorizations (%lu in %d steady steps)\n", "solver work", m.circuit.analyses,
          m.circuit.factorizations, factorizations - 1, steps);
+  printf("  %-34s %9u\n", "solves_skipped", m.solves_skipped);
 
   int result = 0;
   if (dense) {

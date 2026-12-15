@@ -117,6 +117,9 @@ def parse_elsim(text):
         key = name.strip().lower().replace(" ", "_")[:60]
         microseconds = float(value) * (1000.0 if unit == "ms" else 1.0)
         entry[key + "_us"] = round(microseconds, 1)
+    m = re.search(r"^\s+solves_skipped\s+(\d+)\s*$", text, re.M)
+    if m:
+        entry["solves_skipped"] = int(m.group(1))
     return entry
 
 
