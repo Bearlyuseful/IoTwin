@@ -164,3 +164,78 @@ TEST_CASE("mqtt event publish retained")
   REQUIRE(string_view(topic, tl) == "iotwin/events/F1/trip");
   REQUIRE(string_view((const char*)pl, pnl) == "breaker tripped");
 }
+
+#include "mqtt_broker.h"
+
+TEST_CASE("mqtt topic matching with + and #")
+{
+  REQUIRE(mqtt_topic_matches("iotwin/events/+", "iotwin/events/f1"));
+  REQUIRE(mqtt_topic_matches("iotwin/events/#", "iotwin/events/f1/trip"));
+  REQUIRE(mqtt_topic_matches("iotwin/events/#", "iotwin/events"));
+  REQUIRE(mqtt_topic_matches("a/b", "a/b"));
+  REQUIRE_FALSE(mqtt_topic_matches("a/b", "a/c"));
+  REQUIRE_FALSE(mqtt_topic_matches("a/+", "a/b/c"));
+  REQUIRE_FALSE(mqtt_topic_matches("iotwin/events/+", "iotwin/states/f1"));
+}
+
+TEST_CASE("mqtt broker: connack, route, retain, wildcard")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256], out[512];
+  size_t n, on;
+  MqttPacket p;
+
+  // CONNECT -> CONNACK(accepted)
+  n = (size_t)mqtt_encode_connect(in, sizeof(in), "a", 60);
+  REQUIRE(mqtt_broker_handle(&b, in, n, out, sizeof(out), &on) == 0);
+  REQUIRE(on > 0);
+  REQUIRE(mqtt_parse(out, on, &p) == 0);
+  REQUIRE(p.type == MQTT_CONNACK);
+
+  // A subscribes to iotwin/events/#
+  n = (size_t)mqtt_encode_subscribe(in, sizeof(in), "iotwin/events/#", 7, 0);
+  REQUIRE(mqtt_broker_handle(&b, in, n, out, sizeof(out), &on) == 0);
+  REQUIRE(mqtt_parse(out, on, &p) == 0);
+  REQUIRE(p.type == MQTT_SUBACK);
+  REQUIRE(b.sub_count == 1);
+
+  // B publishes a live message -> A gets it (retain flag clear)
+  const uint8_t msg[] = { 't', 'r', 'i', 'p' };
+  n = (size_t)mqtt_encode_publish(in, sizeof(in), "iotwin/events/f1/trip", msg, sizeof(msg), 0, 0, 0);
+  REQUIRE(mqtt_broker_handle(&b, in, n, out, sizeof(out), &on) == 0);
+  REQUIRE(mqtt_parse(out, on, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBLISH);
+  const char* topic;
+  size_t tl;
+  const uint8_t* payload;
+  size_t pl;
+  REQUIRE(mqtt_parse_publish(&p, &topic, &tl, &payload, &pl) == 0);
+  REQUIRE(string_view(topic, tl) == "iotwin/events/f1/trip");
+  REQUIRE(string_view((const char*)payload, pl) == "trip");
+  REQUIRE((p.flags & 0x08) == 0);
+
+  // B publishes a retained message; a new wildcard subscriber gets it at once
+  n = (size_t)mqtt_encode_publish(in, sizeof(in), "iotwin/events/f2/overheat", msg, sizeof(msg), 0, 1, 0);
+  REQUIRE(mqtt_broker_handle(&b, in, n, out, sizeof(out), &on) == 0);
+  REQUIRE(b.retained_count == 1);
+  n = (size_t)mqtt_encode_subscribe(in, sizeof(in), "iotwin/events/#", 8, 0);
+  REQUIRE(mqtt_broker_handle(&b, in, n, out, sizeof(out), &on) == 0);
+  // out now holds SUBACK + retained PUBLISH; find the PUBLISH
+  bool got_retained = false;
+  size_t off = 0;
+  while (off < on)
+  {
+    MqttPacket q;
+    REQUIRE(mqtt_parse(out + off, on - off, &q) == 0);
+    if (q.type == MQTT_PUBLISH)
+    {
+      REQUIRE(mqtt_parse_publish(&q, &topic, &tl, &payload, &pl) == 0);
+      REQUIRE(string_view(topic, tl) == "iotwin/events/f2/overheat");
+      REQUIRE((q.flags & 0x08) != 0); /* retained flag set on delivery */
+      got_retained = true;
+    }
+    off += 1 + mqtt_remaining_len_bytes(q.remaining) + q.remaining;
+  }
+  REQUIRE(got_retained);
+}

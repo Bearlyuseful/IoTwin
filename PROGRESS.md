@@ -1,11 +1,23 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 7: incremental removal in elsim,
-bus_stress 10/10 beobachtet; 263/263 grün)
+Letzter Durchlauf: 2026-12-15 (Welle 7-8: incremental removal, MQTT-Broker;
+265/265 grün)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
 ## Erledigt
+
+### Welle 8 – MQTT-Broker (2026-12-15)
+- [x] **`libs/mqtt/mqtt_broker.{h,c}`**: minimaler Single-Thread-Broker —
+      `mqtt_broker_handle` pro ein packet: CONNACK, SUBACK + sofortige
+      Retained-Deliveries, geroutete PUBLISHes, PINGRESP. `mqtt_topic_matches`
+      mit +/# (inkl. "sport/# matcht sport"); retained pro Topic gespeichert,
+      neuen Subscribern mit Retain-Flag zugestellt. Kein QoS>0, keine
+      Persistenz, keine Session-State (bewusst klein, umkehrbar).
+      Tests: topic matching + Broker-Flow (route/retain/wildcard),
+      265/265 grün. Doku docs/dev/mqtt.md.
+      Bugs auf dem Weg: encode_* liefern ganzen Packet inkl. Header
+      (Broker düpfelte zweiten Header); Retain-Flag ist Bit 3 (0x08).
 
 ### Welle 7 – Incremental Removal + Flakiness-Beobachtung (2026-12-15)
 - [x] **Incremental topology (C-Seite, PLAN-Offener Punkt):**
