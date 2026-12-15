@@ -92,6 +92,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       L1/L2/L3/PE) mit RatedPowerW/VoltageV/cos-phi; L1 vom Port, L2/L3 offen
       (balancierter Stern toleriert das). Entscheidung: kein drehender Mesh,
       nur Zylinder-Körper; ApplyElectrical entfällt (kein Visuelles nötig).
+- [x] **96-Kreis-Haus** (Welle D, Scale): Generator `tools/gen_big_house.py` →
+      `data/installations/big-house-96.json` (194 Devices, 218 Connections);
+      per CLI verifiziert (96 Kreise, Loads mit 223 V versorgt, Hauptleiter on).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
