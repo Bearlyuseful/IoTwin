@@ -878,6 +878,7 @@ bool el_model_step(ElModel* model, double dt_s) {
     if (!check_protection(model)) {
       model->net_checksum = cs;
       model->net_valid = true;
+      model->solves_skipped++;
       model->time_s += dt_s;
       return true;
     }
