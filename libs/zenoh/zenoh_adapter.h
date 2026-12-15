@@ -30,6 +30,10 @@ typedef void (*ElZenohMsgCb)(const char* key, const char* payload, size_t len, v
  */
 bool el_zenoh_sub(const char* keyexpr, ElZenohMsgCb cb, void* user, volatile int* stop);
 
+/** @brief Publishes @p len bytes under @p keyexpr (peer mode, one-shot session).
+ *  Used by the MQTT->Zenoh bridge direction. Returns false on session/put error. */
+bool el_zenoh_pub(const char* keyexpr, const void* payload, size_t len);
+
 #ifdef __cplusplus
 }
 #endif
