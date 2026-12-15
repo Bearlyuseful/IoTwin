@@ -65,7 +65,7 @@ var searchData=
   ['bspawndemoscene_62',['bSpawnDemoScene',['../classAGM__Simulation.html#a739c440bb49245a78616bea59a6b3d2d',1,'AGM_Simulation']]],
   ['btripped_63',['bTripped',['../structFIoTwinElectricalState.html#a0ed975c6e16abb7ae74f5ea0b9168ddc',1,'FIoTwinElectricalState::bTripped'],['../classABreakerActor.html#ac9403559af0ca5ee8c7b944fde11a37a',1,'ABreakerActor::bTripped']]],
   ['buckets_64',['buckets',['../structLatencyStats.html#ae392ac31131f01c16923f37e0b45395d',1,'LatencyStats']]],
-  ['buf_65',['buf',['../structMqttClientOut.html#a14045f5621c5d2689e3e79b0ae2dc985',1,'MqttClientOut::buf'],['../structOutBuf.html#a670d8bb402536d824c104615fd909e93',1,'OutBuf::buf']]],
+  ['buf_65',['buf',['../structMqttClientOut.html#a14045f5621c5d2689e3e79b0ae2dc985',1,'MqttClientOut::buf'],['../structOutBuf.html#a670d8bb402536d824c104615fd909e93',1,'OutBuf::buf'],['../structPending.html#a95cee73cf3ed2bb19965061367eb8260',1,'Pending::buf']]],
   ['buffer_66',['Buffer',['../structBuffer.html',1,'']]],
   ['buffer_67',['buffer',['../structCanBus.html#ae0f9782f28725267b4f6ee5f0858ac33',1,'CanBus::buffer'],['../structSlcanReader.html#aaf4c84ffa57b9fb3e226772f95765e41',1,'SlcanReader::buffer'],['../structLineReader.html#a0d67cbf25a36558b98fe703e92fd3744',1,'LineReader::buffer']]],
   ['buffers_68',['buffers',['../structElSession.html#ae08c07bd12f66afa50f785de497ab2d1',1,'ElSession']]],

@@ -122,6 +122,7 @@ var annotated_dup =
     [ "PairKey", "structPairKey.html", "structPairKey" ],
     [ "PalRtConfig", "structPalRtConfig.html", "structPalRtConfig" ],
     [ "Parser", "structParser.html", "structParser" ],
+    [ "Pending", "structPending.html", "structPending" ],
     [ "PendingFrame", "structPendingFrame.html", "structPendingFrame" ],
     [ "PowerPath", "structPowerPath.html", "structPowerPath" ],
     [ "PowerReading", "structPowerReading.html", "structPowerReading" ],

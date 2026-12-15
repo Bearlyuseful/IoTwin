@@ -52,6 +52,6 @@ var searchData=
   ['drops_49',['drops',['../structOutBuf.html#a80af8e3c1f35b6d4d7fdccfedda67dec',1,'OutBuf']]],
   ['dtc_5fcount_50',['dtc_count',['../structUdsServerConfig.html#add0f97a300963fd3c7fbd287b5b5d4c2',1,'UdsServerConfig']]],
   ['dtcs_51',['dtcs',['../structUdsServerConfig.html#a5cbe904b2b14f0477222716c62c9ccef',1,'UdsServerConfig::dtcs'],['../structLightEcuDiag.html#adb9d2e5625de28ed4c88543ab5c549ee',1,'LightEcuDiag::dtcs'],['../structGateway.html#a21a777c15b573b20a879f0710fc95aa5',1,'Gateway::dtcs']]],
-  ['due_5fms_52',['due_ms',['../structPendingFrame.html#a1d400e6a9b7af830db067d66986785a1',1,'PendingFrame']]],
+  ['due_5fms_52',['due_ms',['../structPendingFrame.html#a1d400e6a9b7af830db067d66986785a1',1,'PendingFrame::due_ms'],['../structPending.html#ac4798b4103e4ee3d1e07fc7493f8c005',1,'Pending::due_ms']]],
   ['duty_53',['duty',['../structPowerReading.html#a5f9e5ec1f109e968b3383d495eab05be',1,'PowerReading']]]
 ];

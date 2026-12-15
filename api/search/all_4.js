@@ -101,6 +101,6 @@ var searchData=
   ['dtc_5fsupply_98',['DTC_SUPPLY',['../light__ecu__diag_8c.html#a47ae6e75307215f6c370c6790d301317a7c0a668b18415e2cb698d79ebee18d8b',1,'light_ecu_diag.c']]],
   ['dtcinfo_99',['DtcInfo',['../structDtcInfo.html',1,'']]],
   ['dtcs_100',['dtcs',['../structUdsServerConfig.html#a5cbe904b2b14f0477222716c62c9ccef',1,'UdsServerConfig::dtcs'],['../structLightEcuDiag.html#adb9d2e5625de28ed4c88543ab5c549ee',1,'LightEcuDiag::dtcs'],['../structGateway.html#a21a777c15b573b20a879f0710fc95aa5',1,'Gateway::dtcs']]],
-  ['due_5fms_101',['due_ms',['../structPendingFrame.html#a1d400e6a9b7af830db067d66986785a1',1,'PendingFrame']]],
+  ['due_5fms_101',['due_ms',['../structPendingFrame.html#a1d400e6a9b7af830db067d66986785a1',1,'PendingFrame::due_ms'],['../structPending.html#ac4798b4103e4ee3d1e07fc7493f8c005',1,'Pending::due_ms']]],
   ['duty_102',['duty',['../structPowerReading.html#a5f9e5ec1f109e968b3383d495eab05be',1,'PowerReading']]]
 ];

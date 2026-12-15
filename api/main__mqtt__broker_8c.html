@@ -97,9 +97,11 @@ $(function(){initNavTree('main__mqtt__broker_8c.html','',''); });
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;time.h&gt;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:Pending" id="r_Pending"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPending.html">Pending</a></td></tr>
 <tr class="memitem:Client" id="r_Client"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClient.html">Client</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
@@ -107,6 +109,8 @@ Macros</h2></td></tr>
 <tr class="memitem:a0a8f91f93d75a07f0ae45077db45b3eb" id="r_a0a8f91f93d75a07f0ae45077db45b3eb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a8f91f93d75a07f0ae45077db45b3eb">MAX_CLIENTS</a>&#160;&#160;&#160;16</td></tr>
 <tr class="memitem:a291e98f5ecaa99321d0c0d746c43de70" id="r_a291e98f5ecaa99321d0c0d746c43de70"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a291e98f5ecaa99321d0c0d746c43de70">RECV_CAP</a>&#160;&#160;&#160;8192</td></tr>
 <tr class="memitem:a28ff987eeadea04a9fb2f9d7a6cc711c" id="r_a28ff987eeadea04a9fb2f9d7a6cc711c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28ff987eeadea04a9fb2f9d7a6cc711c">SEND_CAP</a>&#160;&#160;&#160;16384</td></tr>
+<tr class="memitem:aa6d6477212b284279d80e0593f3f42af" id="r_aa6d6477212b284279d80e0593f3f42af"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6d6477212b284279d80e0593f3f42af">MAX_PENDING</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:ab45eab0e7b15e704f75209e1c6ca4e2f" id="r_ab45eab0e7b15e704f75209e1c6ca4e2f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab45eab0e7b15e704f75209e1c6ca4e2f">RETRY_MS</a>&#160;&#160;&#160;1000</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -127,6 +131,20 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa6d6477212b284279d80e0593f3f42af" name="aa6d6477212b284279d80e0593f3f42af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6d6477212b284279d80e0593f3f42af">&#9670;&#160;</a></span>MAX_PENDING</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MAX_PENDING&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a291e98f5ecaa99321d0c0d746c43de70" name="a291e98f5ecaa99321d0c0d746c43de70"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a291e98f5ecaa99321d0c0d746c43de70">&#9670;&#160;</a></span>RECV_CAP</h2>
 
@@ -135,6 +153,20 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">#define RECV_CAP&#160;&#160;&#160;8192</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab45eab0e7b15e704f75209e1c6ca4e2f" name="ab45eab0e7b15e704f75209e1c6ca4e2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab45eab0e7b15e704f75209e1c6ca4e2f">&#9670;&#160;</a></span>RETRY_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RETRY_MS&#160;&#160;&#160;1000</td>
         </tr>
       </table>
 </div><div class="memdoc">

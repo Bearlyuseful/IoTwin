@@ -139,6 +139,7 @@ var hierarchy =
     [ "PairKey", "structPairKey.html", null ],
     [ "PalRtConfig", "structPalRtConfig.html", null ],
     [ "Parser", "structParser.html", null ],
+    [ "Pending", "structPending.html", null ],
     [ "PendingFrame", "structPendingFrame.html", null ],
     [ "PowerPath", "structPowerPath.html", null ],
     [ "PowerReading", "structPowerReading.html", null ],
