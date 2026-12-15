@@ -150,6 +150,7 @@ int main(int argc, char** argv) {
         continue;
       }
       int revents = 0;
+      bool hup = false;
       for (size_t j = 1; j < n; j++) {
         if (fds[j].socket == c->sock) {
           revents = fds[j].revents;
@@ -164,12 +165,15 @@ int main(int argc, char** argv) {
           } else if (r < 0) {
             break; /* would block */
           } else {
-            close_client(c);
+            hup = true;
             break;
           }
         }
-        if (c->alive) {
+        if (c->recv_len > 0) {
           process(&broker, c);
+        }
+        if (hup) {
+          close_client(c);
         }
       }
       if (c->alive && (revents & NET_POLL_OUT) && c->send_len > 0) {

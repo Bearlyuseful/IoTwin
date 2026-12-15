@@ -1,11 +1,20 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 7-9: incremental removal, MQTT-Broker
-in-process + über TCP; 266/266 grün)
+Letzter Durchlauf: 2026-12-15 (Welle 7-10: incremental removal, MQTT-Broker
+in-process + TCP, iotwin-sim --broker; 266/266 grün)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
 ## Erledigt
+
+### Welle 10 – iotwin-sim --broker + mqttevent-Fix (2026-12-15)
+- `iotwin-sim --broker host:port`: mqttpub/mqttevent senden CONNECT+PUBLISH+
+  DISCONNECT als echten TCP-Stream an den Broker; Smoke-Test E2E.
+- Bugfix: mqttevent addierte den Return von mqtt_encode_event_publish nie zu
+  `out.len` (Event-Publish fehlte im Stream).
+- Bugfix Broker-App: bei Peer-Close (recv 0) wurden gepufferte Bytes verworfen;
+  jetzt erst process(), dann close().
+- 266/266 ctest grün.
 
 ### Welle 9 – MQTT-Broker über TCP + E2E (2026-12-15)
 - [x] **`mqtt_broker_handle_ex`** mit Liefer-Callback (`MqttDelivery` mit

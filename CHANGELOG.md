@@ -21,6 +21,9 @@
 - **MQTT broker** (`libs/mqtt/mqtt_broker`): minimal single-threaded broker
   (CONNACK/SUBACK/routing/retained, `+`/`#` filters) + tests; docs/dev/mqtt.md.
   TCP app `apps/mqtt_broker` + CTest `mqtt_broker_smoke` (real sockets).
+- **iotwin-sim `--broker host:port`**: mqttpub/mqttevent senden jetzt echte
+  Pakete an einen Broker; E2E im Smoke-Test. Fix: mqttevent addierte den
+  Event-Publish nie zu `out.len`.
 
 ## 0.7.0 - 2026-12-15
 

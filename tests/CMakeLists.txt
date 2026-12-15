@@ -129,7 +129,8 @@ if(Python3_Interpreter_FOUND)
     # TCP broker smoke test (route + retain + wildcard over real sockets).
     add_test(NAME mqtt_broker_smoke
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/mqtt_broker_smoke.py
-                     --bin $<TARGET_FILE_DIR:mqtt_broker>)
+                     --bin $<TARGET_FILE_DIR:mqtt_broker> --sim $<TARGET_FILE:iotwin-sim>
+                     --data ${PROJECT_SOURCE_DIR}/data)
     set_tests_properties(mqtt_broker_smoke PROPERTIES TIMEOUT 60 RUN_SERIAL TRUE)
 else()
     message(STATUS "Python 3 not found - data validation test disabled")
