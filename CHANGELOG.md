@@ -17,7 +17,9 @@
 - **Incremental topology** (`libs/elsim`): `el_model_remove_device`,
   `el_model_remove_connection`, `el_model_remove_cable` — node slots stay
   stable, `plugged_into` is fixed up, cables in use refuse removal;
-  CTest "Incremental removal".
+  CTest "Incremental removal". CLI `remove device|connection|cable <id>`.
+- **MQTT broker** (`libs/mqtt/mqtt_broker`): minimal single-threaded broker
+  (CONNACK/SUBACK/routing/retained, `+`/`#` filters) + tests; docs/dev/mqtt.md.
 
 ## 0.7.0 - 2026-12-15
 

@@ -10,12 +10,22 @@ Minimal MQTT 3.1.1 codec, the start of the transport-agnostic bus layer
 - `mqtt_parse` fills an `MqttPacket` (type, flags, remaining, body);
   `mqtt_parse_publish` extracts topic + payload.
 
+## Broker (`mqtt_broker.h/.c`)
+A minimal single-threaded broker: feed one incoming packet with
+`mqtt_broker_handle(b, in, len, out, cap, &out_len)`, get the response
+packet(s) back (CONNACK, SUBACK + immediate retained deliveries, routed
+PUBLISHes, PINGRESP). Subscriptions with `+`/`#` filters (`mqtt_topic_matches`,
+including the "sport/# matches sport" rule), retained messages stored per
+topic and delivered to new subscribers with the retain flag set. Enough for
+tests and small bridges; no persistence, no QoS > 0, no session state.
+
 ## Tests
 `tests/test_mqtt.cpp` (Catch2, tag-free "MQTT*" cases): remaining-length
 encoding, CONNECT layout, PUBLISH round trip, CONNACK/SUBACK parse, control
-packets. Run: `./build/bin/iotwin_tests "MQTT*"`.
+packets, topic matching, broker route/retain/wildcard flow. Run:
+`./build/bin/iotwin_tests "MQTT*"`.
 
 ## Next
-A client state machine (CONNECT -> CONNACK -> PUBLISH loop) and a broker-free
-loopback test; then wire electrical events (OnElectricalEventCategorized) to a
+A client state machine (CONNECT -> CONNACK -> PUBLISH loop) over a real
+socket; then wire electrical events (OnElectricalEventCategorized) to a
 retained PUBLISH on a per-device topic.
