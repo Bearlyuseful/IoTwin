@@ -85,6 +85,10 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       (z_open/z_put/z_close, z_move/z_loan). Build mit `-DIOTWIN_ZENOH=ON`
       (`build-zenoh/`), 247/247 ctest grün. Zusätzlich CTest `zenoh_smoke`
       (nur bei IOTWIN_ZENOH=ON, ruft el_zenoh_hello auf). C-Fläche steht.
+- [x] **Zenoh-Subscriber**: `el_zenoh_sub(keyexpr, cb, user, stop)` (Peer-Mode,
+      z_declare_subscriber, 20-ms-Poll auf stop) + CLI `--script`-Kommando
+      `sub <keyexpr>`; live verifiziert (publish → sub empfängt Payload).
+      ctest 249/249 (build-zenoh).
 
 ## Probleme / Umgebungs-Hacks
 

@@ -20,7 +20,20 @@
 #include "el_training.h"
 #include "el_schematic.h"
 #ifdef IOTWIN_ZENOH
+#include <signal.h>
+
 #include "zenoh_adapter.h"
+
+#ifdef IOTWIN_ZENOH
+static volatile int g_zenoh_stop = 0;
+static void zenoh_sub_print(const char* key, const char* payload, size_t len, void* user)
+{
+  (void)user;
+  printf("  %s: %.*s\n", key, (int)len, payload);
+  fflush(stdout);
+}
+static void zenoh_stop_handler(int sig) { (void)sig; g_zenoh_stop = 1; }
+#endif
 #endif
 #include "el_install.h"
 #include "elsim.h"
@@ -321,6 +334,15 @@ static bool handle(Sim* sim, char* line) {
 #else
     ok = false;
     printf("  publish needs -DIOTWIN_ZENOH=ON\n");
+#endif
+  } else if (strcmp(cmd, "sub") == 0 && argc == 2) {
+#ifdef IOTWIN_ZENOH
+    signal(SIGINT, zenoh_stop_handler);
+    printf("  subscribing to %s (Ctrl-C to stop)\n", argv[1]);
+    ok = el_zenoh_sub(argv[1], zenoh_sub_print, NULL, &g_zenoh_stop);
+#else
+    ok = false;
+    printf("  sub needs -DIOTWIN_ZENOH=ON\n");
 #endif
   } else if (strcmp(cmd, "save") == 0 && argc == 2) {
     ok = el_state_save_file(m, argv[1]);
