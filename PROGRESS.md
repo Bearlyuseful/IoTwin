@@ -108,7 +108,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **MQTT-Bus-Schicht** (Roadmap 198, Start): `libs/mqtt` – minimaler
       MQTT-3.1.1-Codec (CONNECT/CONNACK/PUBLISH/SUBSCRIBE/SUBACK/PING/DISCONNECT,
       Remaining-Length, Parse) + Client-State-Machine (connect/publish/disconnect)
-      + 7 Catch2-Tests (48 Assertions); ctest 255/255. Doku `docs/dev/mqtt.md`.
+      + Client-State-Machine + Round-Trip-Test; CLI `mqttpub <topic> <payload>`
+      (hex-Stream) + ctest `mqtt_cli`; ctest 257/257. Doku `docs/dev/mqtt.md`.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
