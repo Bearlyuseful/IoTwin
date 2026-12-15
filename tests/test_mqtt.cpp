@@ -134,3 +134,18 @@ TEST_CASE("mqtt client stream round trip")
   REQUIRE(string_view(topic, tl) == "home/x");
   REQUIRE(string_view((const char*)pl, pnl) == "hello");
 }
+
+TEST_CASE("mqtt subscribe round trip")
+{
+  uint8_t buf[64];
+  const int n = mqtt_encode_subscribe(buf, sizeof(buf), "home/+/temp", 9, 0);
+  REQUIRE(n > 0);
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_SUBSCRIBE);
+  // variable header: 2-byte packet id, then topic filter (2-byte len + text), then qos
+  REQUIRE((pkt.body[0] << 8 | pkt.body[1]) == 9);
+  const size_t tlen = (size_t)(pkt.body[2] << 8 | pkt.body[3]);
+  REQUIRE(string_view((const char*)pkt.body + 4, tlen) == "home/+/temp");
+  REQUIRE(pkt.body[4 + tlen] == 0);
+}
