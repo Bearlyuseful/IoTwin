@@ -1,5 +1,7 @@
 var NAVTREEINDEX10 =
 {
+"structLightEcuDiag.html":[1,0,105],
+"structLightEcuDiag.html#a05c3375d853b9632945b6e5db0957d07":[1,0,105,11],
 "structLightEcuDiag.html#a170ef980d33f2c2c33eef0de92215f56":[1,0,105,8],
 "structLightEcuDiag.html#a37c90688f00371d2610807d48d3ce48c":[1,0,105,7],
 "structLightEcuDiag.html#a5c3d8cb270a1375b6fdd8a90021c7134":[1,0,105,15],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "structSparseEntry.html#a075a1414c074ad663586d6171f5da42f":[1,0,141,3],
 "structSparseEntry.html#a0974859c8fef43ea3e412327b10b18dc":[1,0,141,6],
 "structSparseEntry.html#a21b9eb02bb491092695053875f7c2e9f":[1,0,141,5],
-"structSparseEntry.html#a2908942eb7a7d083d54f6d173db4ec25":[1,0,141,7],
-"structSparseEntry.html#a4b7229c1b6e18e2600150ea2bb87ed77":[1,0,141,2],
-"structSparseEntry.html#a554dd34117e813584205b9bede1b89ad":[1,0,141,1]
+"structSparseEntry.html#a2908942eb7a7d083d54f6d173db4ec25":[1,0,141,7]
 };

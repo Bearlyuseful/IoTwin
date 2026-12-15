@@ -1,5 +1,7 @@
 var NAVTREEINDEX11 =
 {
+"structSparseEntry.html#a4b7229c1b6e18e2600150ea2bb87ed77":[1,0,141,2],
+"structSparseEntry.html#a554dd34117e813584205b9bede1b89ad":[1,0,141,1],
 "structSparseEntry.html#a90c9cc5f520bef304fefbb152b640de3":[1,0,141,0],
 "structSparseEntry.html#af72eb7164f0a6c246b012b00ce06da41":[1,0,141,4],
 "structStressClient.html":[1,0,142],

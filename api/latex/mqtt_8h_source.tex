@@ -43,26 +43,27 @@
 \DoxyCodeLine{00040\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_acff8bf95cea08078208877f21b72f375}{mqtt\_encode\_disconnect}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap);}
 \DoxyCodeLine{00041\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a12a99508f249844b4c574578a9adf070}{mqtt\_encode\_subscribe}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ topic\_filter,\ uint16\_t\ packet\_id,\ uint8\_t\ qos);}
 \DoxyCodeLine{00042\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a2b5f6bbf2a0399077da61fd904a5d21e}{mqtt\_encode\_suback}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ uint16\_t\ packet\_id,\ \textcolor{keyword}{const}\ uint8\_t*\ return\_codes,\ \textcolor{keywordtype}{size\_t}\ n);}
-\DoxyCodeLine{00043\ }
-\DoxyCodeLine{00045\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
-\DoxyCodeLine{00046\ \{}
-\DoxyCodeLine{00047\ \ \ uint8\_t\ \mbox{\hyperlink{structMqttClientOut_a14045f5621c5d2689e3e79b0ae2dc985}{buf}}[512];}
-\DoxyCodeLine{00048\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttClientOut_a50d36e8782b1fef10e828ae87b5efd26}{len}};}
-\DoxyCodeLine{00049\ \}\ \mbox{\hyperlink{structMqttClientOut}{MqttClientOut}};}
-\DoxyCodeLine{00050\ }
-\DoxyCodeLine{00051\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a926b80c716221396a092c4b45a8a0af0}{mqtt\_client\_connect}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ client\_id);}
-\DoxyCodeLine{00052\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_ab44e35d993da7f917b28826e4283a7b7}{mqtt\_client\_publish}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ topic,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ payload,\ \textcolor{keywordtype}{size\_t}\ len);}
-\DoxyCodeLine{00053\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a1c8217030e04e6a91cbc14ccfb721b70}{mqtt\_client\_disconnect}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out);}
-\DoxyCodeLine{00054\ }
-\DoxyCodeLine{00056\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_ad8413471165074b00ab0935056795ead}{mqtt\_encode\_event\_publish}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ device\_id,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ kind,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ message);}
-\DoxyCodeLine{00057\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a059d4bc2d0dcee89df58de6a7daacedc}{mqtt\_encode\_ping}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{MqttType}}\ type);}
-\DoxyCodeLine{00058\ }
-\DoxyCodeLine{00059\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a0b39fec21797f23b8af8d7c9584cbf89}{mqtt\_parse}}(\textcolor{keyword}{const}\ uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \mbox{\hyperlink{structMqttPacket}{MqttPacket}}*\ out);}
-\DoxyCodeLine{00060\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a1bd8ab57fa3905e345930fcc6d75a4e8}{mqtt\_parse\_publish}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structMqttPacket}{MqttPacket}}*\ pkt,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**\ topic,\ \textcolor{keywordtype}{size\_t}*\ topic\_len,\ \textcolor{keyword}{const}\ uint8\_t**\ payload,}
-\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}*\ payload\_len);}
-\DoxyCodeLine{00062\ }
-\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{00064\ \}}
-\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00044\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a64f32f4e166c4a94cae1e282a82b06b6}{mqtt\_encode\_puback}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ uint16\_t\ packet\_id);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00048\ \{}
+\DoxyCodeLine{00049\ \ \ uint8\_t\ \mbox{\hyperlink{structMqttClientOut_a14045f5621c5d2689e3e79b0ae2dc985}{buf}}[512];}
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttClientOut_a50d36e8782b1fef10e828ae87b5efd26}{len}};}
+\DoxyCodeLine{00051\ \}\ \mbox{\hyperlink{structMqttClientOut}{MqttClientOut}};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a926b80c716221396a092c4b45a8a0af0}{mqtt\_client\_connect}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ client\_id);}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_ab44e35d993da7f917b28826e4283a7b7}{mqtt\_client\_publish}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ topic,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ payload,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a1c8217030e04e6a91cbc14ccfb721b70}{mqtt\_client\_disconnect}}(\mbox{\hyperlink{structMqttClientOut}{MqttClientOut}}*\ out);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00058\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_ad8413471165074b00ab0935056795ead}{mqtt\_encode\_event\_publish}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ device\_id,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ kind,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ message);}
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a059d4bc2d0dcee89df58de6a7daacedc}{mqtt\_encode\_ping}}(uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ cap,\ \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{MqttType}}\ type);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a0b39fec21797f23b8af8d7c9584cbf89}{mqtt\_parse}}(\textcolor{keyword}{const}\ uint8\_t*\ buf,\ \textcolor{keywordtype}{size\_t}\ len,\ \mbox{\hyperlink{structMqttPacket}{MqttPacket}}*\ out);}
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt_8h_a1bd8ab57fa3905e345930fcc6d75a4e8}{mqtt\_parse\_publish}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structMqttPacket}{MqttPacket}}*\ pkt,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}**\ topic,\ \textcolor{keywordtype}{size\_t}*\ topic\_len,\ \textcolor{keyword}{const}\ uint8\_t**\ payload,}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}*\ payload\_len);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00066\ \}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

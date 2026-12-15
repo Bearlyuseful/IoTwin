@@ -131,6 +131,7 @@ Functions</h2></td></tr>
 <tr class="memitem:acff8bf95cea08078208877f21b72f375" id="r_acff8bf95cea08078208877f21b72f375"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acff8bf95cea08078208877f21b72f375">mqtt_encode_disconnect</a> (uint8_t *buf, size_t cap)</td></tr>
 <tr class="memitem:a12a99508f249844b4c574578a9adf070" id="r_a12a99508f249844b4c574578a9adf070"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12a99508f249844b4c574578a9adf070">mqtt_encode_subscribe</a> (uint8_t *buf, size_t cap, const char *topic_filter, uint16_t packet_id, uint8_t qos)</td></tr>
 <tr class="memitem:a2b5f6bbf2a0399077da61fd904a5d21e" id="r_a2b5f6bbf2a0399077da61fd904a5d21e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b5f6bbf2a0399077da61fd904a5d21e">mqtt_encode_suback</a> (uint8_t *buf, size_t cap, uint16_t packet_id, const uint8_t *return_codes, size_t n)</td></tr>
+<tr class="memitem:a64f32f4e166c4a94cae1e282a82b06b6" id="r_a64f32f4e166c4a94cae1e282a82b06b6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64f32f4e166c4a94cae1e282a82b06b6">mqtt_encode_puback</a> (uint8_t *buf, size_t cap, uint16_t packet_id)</td></tr>
 <tr class="memitem:a926b80c716221396a092c4b45a8a0af0" id="r_a926b80c716221396a092c4b45a8a0af0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a926b80c716221396a092c4b45a8a0af0">mqtt_client_connect</a> (<a class="el" href="structMqttClientOut.html">MqttClientOut</a> *out, const char *client_id)</td></tr>
 <tr class="memitem:ab44e35d993da7f917b28826e4283a7b7" id="r_ab44e35d993da7f917b28826e4283a7b7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab44e35d993da7f917b28826e4283a7b7">mqtt_client_publish</a> (<a class="el" href="structMqttClientOut.html">MqttClientOut</a> *out, const char *topic, const void *payload, size_t len)</td></tr>
 <tr class="memitem:a1c8217030e04e6a91cbc14ccfb721b70" id="r_a1c8217030e04e6a91cbc14ccfb721b70"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c8217030e04e6a91cbc14ccfb721b70">mqtt_client_disconnect</a> (<a class="el" href="structMqttClientOut.html">MqttClientOut</a> *out)</td></tr>
@@ -423,6 +424,33 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64f32f4e166c4a94cae1e282a82b06b6" name="a64f32f4e166c4a94cae1e282a82b06b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64f32f4e166c4a94cae1e282a82b06b6">&#9670;&#160;</a></span>mqtt_encode_puback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mqtt_encode_puback </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>packet_id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>QoS-1 acknowledgement of a PUBLISH (variable header: packet id only). </p>
 
 </div>
 </div>

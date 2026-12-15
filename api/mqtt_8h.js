@@ -23,6 +23,7 @@ var mqtt_8h =
     [ "mqtt_encode_ping", "mqtt_8h.html#a059d4bc2d0dcee89df58de6a7daacedc", null ],
     [ "mqtt_encode_pingreq", "mqtt_8h.html#a3e2e6314de0a5257a8cc563501777433", null ],
     [ "mqtt_encode_pingresp", "mqtt_8h.html#a44737677738d0a72adcd679dfc04630d", null ],
+    [ "mqtt_encode_puback", "mqtt_8h.html#a64f32f4e166c4a94cae1e282a82b06b6", null ],
     [ "mqtt_encode_publish", "mqtt_8h.html#ac45f42dbccda507af2cf2679d5725cbc", null ],
     [ "mqtt_encode_suback", "mqtt_8h.html#a2b5f6bbf2a0399077da61fd904a5d21e", null ],
     [ "mqtt_encode_subscribe", "mqtt_8h.html#a12a99508f249844b4c574578a9adf070", null ],

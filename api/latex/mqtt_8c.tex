@@ -34,6 +34,8 @@ int \mbox{\hyperlink{mqtt_8c_a1c8217030e04e6a91cbc14ccfb721b70}{mqtt\+\_\+client
 \item 
 int \mbox{\hyperlink{mqtt_8c_a2b5f6bbf2a0399077da61fd904a5d21e}{mqtt\+\_\+encode\+\_\+suback}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}return\+\_\+codes, size\+\_\+t n)
 \item 
+int \mbox{\hyperlink{mqtt_8c_a64f32f4e166c4a94cae1e282a82b06b6}{mqtt\+\_\+encode\+\_\+puback}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id)
+\item 
 int \mbox{\hyperlink{mqtt_8c_a059d4bc2d0dcee89df58de6a7daacedc}{mqtt\+\_\+encode\+\_\+ping}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}} type)
 \item 
 int \mbox{\hyperlink{mqtt_8c_a0b39fec21797f23b8af8d7c9584cbf89}{mqtt\+\_\+parse}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len, \mbox{\hyperlink{structMqttPacket}{Mqtt\+Packet}} \texorpdfstring{$\ast$}{*}out)
@@ -109,7 +111,13 @@ Control packets with no variable header (PINGREQ/\+PINGRESP/\+DISCONNECT). \Hype
 {\footnotesize\ttfamily \label{mqtt_8c_a44737677738d0a72adcd679dfc04630d} 
 int mqtt\+\_\+encode\+\_\+pingresp (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
 
-\Hypertarget{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_publish@{mqtt\_encode\_publish}}
+\Hypertarget{mqtt_8c_a64f32f4e166c4a94cae1e282a82b06b6}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_puback@{mqtt\_encode\_puback}}
+\index{mqtt\_encode\_puback@{mqtt\_encode\_puback}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_puback()}{mqtt\_encode\_puback()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a64f32f4e166c4a94cae1e282a82b06b6} 
+int mqtt\+\_\+encode\+\_\+puback (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
+
+Qo\+S-\/1 acknowledgement of a PUBLISH (variable header\+: packet id only). \Hypertarget{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_publish@{mqtt\_encode\_publish}}
 \index{mqtt\_encode\_publish@{mqtt\_encode\_publish}!mqtt.c@{mqtt.c}}
 \doxysubsubsection{\texorpdfstring{mqtt\_encode\_publish()}{mqtt\_encode\_publish()}}
 {\footnotesize\ttfamily \label{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc} 

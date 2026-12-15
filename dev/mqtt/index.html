@@ -1294,8 +1294,10 @@ packets, topic matching, broker route/retain/wildcard flow. Run:
       (DeviceId, Kind, Text) + <code>OnMqttDeviceEvent</code> im Subsystem; Kind =
       Kleinbuchstaben-Kategorie, Topic-Schema wie <code>mqtt_encode_event_publish</code>
       (retained). BP verdrahtet den Publisher.</li>
-<li class="task-list-item"><input type="checkbox" disabled/> Zenoh&lt;-&gt;MQTT bridge.</li>
-<li class="task-list-item"><input type="checkbox" disabled/> QoS &gt; 0.</li>
+<li class="task-list-item"><input type="checkbox" disabled checked/> Zenoh&lt;-&gt;MQTT bridge: <code>apps/zenoh_mqtt_bridge</code> (Keyexpr → MQTT-PUBLISH,
+      IOTWIN_ZENOH-guarded); Reverse-Richtung offen.</li>
+<li>[~] QoS &gt; 0: QoS-1-PUBLISH → PUBACK vom Broker erledigt; QoS 2 und
+      Retransmits offen.</li>
 </ul>
 
 
