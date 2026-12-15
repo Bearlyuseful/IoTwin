@@ -50,6 +50,20 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
    nachtragen und nach denselben Regeln abarbeiten.
 
+### Folgeaufgaben (selbst geplant, 2026-12-15)
+- [x] **CLI-E2E-Test** `tests/elsim/cli_e2e.sim` (CTest `cli_e2e`): train-Flow,
+      save/load-Roundtrip, schematic-Datei, rules. 246/246 grün.
+- [x] **`el_session_model`**-Zugriff (libs/elsim) + Test: Adapter können jetzt
+      rules/faultgen/messungen am laufenden Modell aufrufen.
+- [x] **UE Phase A (Adapter-Fläche)** als Code in
+      `visualizer/Source/IoTwin/Electrical/IoTwinElectricalSubsystem.*`:
+      RunRules, ApplyFault, MeasureVoltage/Impedance/Insulation,
+      SetConnectionOpen, PressTest, GetCableTempC, Event-Kategorie-Enum +
+      zweiter Delegate. Nicht hier kompilierbar (kein UE-Toolchain) —
+      Entscheidung: Code+Review statt Build; umkehrbar per Revert.
+- [ ] UE Phase B (visuelle Sprache: Temp-Ramp, Thermik-Balken, Event-Feed)
+- [ ] Zenoh-Volladapter, sobald zenoh-c verfügbar
+
 ## Probleme / Umgebungs-Hacks
 
 - **2026-12-15 – GCC-Start bricht still ab (STATUS_ENTRYPOINT_NOT_FOUND):**
