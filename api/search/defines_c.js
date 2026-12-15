@@ -10,8 +10,9 @@ var searchData=
   ['max_5ftokens_7',['MAX_TOKENS',['../main__uds__client_8c.html#a09886d6ba96e67553bf3c49ed8ade975',1,'main_uds_client.c']]],
   ['max_5ftrip_5fiterations_8',['MAX_TRIP_ITERATIONS',['../elsim_8c.html#aa6094c815d6c61ae1c5d183ddd905a13',1,'elsim.c']]],
   ['min_5fperiod_5fms_9',['MIN_PERIOD_MS',['../light__ecu__diag_8c.html#a8c0c78e25cf789295f7c17d42a3e271b',1,'light_ecu_diag.c']]],
-  ['mqtt_5fbroker_5fmax_5fretained_10',['MQTT_BROKER_MAX_RETAINED',['../mqtt__broker_8h.html#a9a7014334e9e605a6ad0fa01ed5f9b71',1,'mqtt_broker.h']]],
-  ['mqtt_5fbroker_5fmax_5fsubs_11',['MQTT_BROKER_MAX_SUBS',['../mqtt__broker_8h.html#af41232c474e09c81c457b66a35ade6d6',1,'mqtt_broker.h']]],
-  ['mqtt_5fbroker_5fpayload_5fmax_12',['MQTT_BROKER_PAYLOAD_MAX',['../mqtt__broker_8h.html#a4f2f33e3d7bfd79cae72376821afa26c',1,'mqtt_broker.h']]],
-  ['mqtt_5fbroker_5ftopic_5fmax_13',['MQTT_BROKER_TOPIC_MAX',['../mqtt__broker_8h.html#ad922e100624acd9ed4fd57ef42710cbc',1,'mqtt_broker.h']]]
+  ['mqtt_5fbroker_5fdup_5fslots_10',['MQTT_BROKER_DUP_SLOTS',['../mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994',1,'mqtt_broker.h']]],
+  ['mqtt_5fbroker_5fmax_5fretained_11',['MQTT_BROKER_MAX_RETAINED',['../mqtt__broker_8h.html#a9a7014334e9e605a6ad0fa01ed5f9b71',1,'mqtt_broker.h']]],
+  ['mqtt_5fbroker_5fmax_5fsubs_12',['MQTT_BROKER_MAX_SUBS',['../mqtt__broker_8h.html#af41232c474e09c81c457b66a35ade6d6',1,'mqtt_broker.h']]],
+  ['mqtt_5fbroker_5fpayload_5fmax_13',['MQTT_BROKER_PAYLOAD_MAX',['../mqtt__broker_8h.html#a4f2f33e3d7bfd79cae72376821afa26c',1,'mqtt_broker.h']]],
+  ['mqtt_5fbroker_5ftopic_5fmax_14',['MQTT_BROKER_TOPIC_MAX',['../mqtt__broker_8h.html#ad922e100624acd9ed4fd57ef42710cbc',1,'mqtt_broker.h']]]
 ];

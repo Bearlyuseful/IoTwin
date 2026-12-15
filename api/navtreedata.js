@@ -62,11 +62,11 @@ var NAVTREEINDEX =
 "elsim_8c.html#aadd58facde02955b37e96d98e7c7534c",
 "globals_func_f.html",
 "main__bus_8c.html#a3c04138a5bfe5d72780bb7e82a18e627",
-"scenario_8h.html#a122410968a1869242e79c452431d8808",
-"structCollectCtx.html#a8efbd761803327bf92a256bbce3ef02d",
-"structFCanSignalDef.html#a1618265d14d52812ec1a680e47751e35",
-"structLightEcu.html#a586b43ec34ea02c87c55bd5a72ccf5e0",
-"structSparseCache.html#a1d1cd354ce7f2047c323cdfc41b7aa7c"
+"scenario_8h.html#a093ff8ba04d10549efe317dbc060435d",
+"structCollectCtx.html#a79b2ffbd21fe5c1a1b6554e67155a7b9",
+"structFCanSignalDef.html#a0e0e7767d60dfbefeabdec84576d06fe",
+"structLightEcu.html#a2daad4c84d5329da21825b09a8b86ec0",
+"structSmartSwitch.html#a32dc5b71efa2ca002ca5e5e554498cc0"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

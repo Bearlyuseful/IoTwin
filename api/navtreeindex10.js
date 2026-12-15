@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"structLightEcu.html#a2daad4c84d5329da21825b09a8b86ec0":[1,0,104,15],
 "structLightEcu.html#a586b43ec34ea02c87c55bd5a72ccf5e0":[1,0,104,5],
 "structLightEcu.html#a5de29a874ebf7f6f7ed198f13df44be6":[1,0,104,12],
 "structLightEcu.html#a5ecdeb124ce1e0b8fc9af24ada703609":[1,0,104,0],
@@ -56,10 +57,13 @@ var NAVTREEINDEX10 =
 "structMotorLoad.html#aaef009d1fcedf4ed47c70f61739f7176":[1,0,109,0],
 "structMotorLoad.html#ac1c93d388875d8c49f1af532ea1e80eb":[1,0,109,1],
 "structMqttBroker.html":[1,0,110],
+"structMqttBroker.html#a0ef19465c2381a45e7793814951e74b5":[1,0,110,3],
 "structMqttBroker.html#a28b9d5b6130d46890e953c40d6f62ddb":[1,0,110,1],
-"structMqttBroker.html#a68dc90c08340ab5bb7f8d715883c4e7c":[1,0,110,2],
+"structMqttBroker.html#a42b87a882f470e1c01b6fb605c332b66":[1,0,110,4],
+"structMqttBroker.html#a68dc90c08340ab5bb7f8d715883c4e7c":[1,0,110,5],
 "structMqttBroker.html#a8afe1a4f5e00afeadd08c80c93e536c9":[1,0,110,0],
-"structMqttBroker.html#aebe0e3650306e32ed7965328c173a0c9":[1,0,110,3],
+"structMqttBroker.html#ad708d0da29d2e0054b16f84b1d890f43":[1,0,110,2],
+"structMqttBroker.html#aebe0e3650306e32ed7965328c173a0c9":[1,0,110,6],
 "structMqttBrokerRetained.html":[1,0,111],
 "structMqttBrokerRetained.html#ac936e855e9878b6f5d5f6d7df37b0026":[1,0,111,0],
 "structMqttBrokerRetained.html#acfacdcc5ceb8771a242121229594ee88":[1,0,111,2],
@@ -245,9 +249,5 @@ var NAVTREEINDEX10 =
 "structSlcanReader.html#ad2bf1a48c4604ed9c5148456dc74d050":[1,0,138,1],
 "structSlcanReader.html#ae0b8a9719fdbf00de2c94a4ecb43ee62":[1,0,138,4],
 "structSmartSwitch.html":[1,0,139],
-"structSmartSwitch.html#a07be3a0d405d1acfc3f822f026ec2b69":[1,0,139,1],
-"structSmartSwitch.html#a32dc5b71efa2ca002ca5e5e554498cc0":[1,0,139,0],
-"structSmartSwitch.html#a9fb4c069808496fbdba68a9ecf1bddba":[1,0,139,2],
-"structSmartSwitch.html#afb729f3453975013eac3b9538548baf2":[1,0,139,3],
-"structSparseCache.html":[1,0,140]
+"structSmartSwitch.html#a07be3a0d405d1acfc3f822f026ec2b69":[1,0,139,1]
 };

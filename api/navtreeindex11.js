@@ -1,5 +1,9 @@
 var NAVTREEINDEX11 =
 {
+"structSmartSwitch.html#a32dc5b71efa2ca002ca5e5e554498cc0":[1,0,139,0],
+"structSmartSwitch.html#a9fb4c069808496fbdba68a9ecf1bddba":[1,0,139,2],
+"structSmartSwitch.html#afb729f3453975013eac3b9538548baf2":[1,0,139,3],
+"structSparseCache.html":[1,0,140],
 "structSparseCache.html#a1d1cd354ce7f2047c323cdfc41b7aa7c":[1,0,140,0],
 "structSparseCache.html#a863698618954c1393325dfe0f0221719":[1,0,140,1],
 "structSparseCache.html#a87091876e68b33fc079583b1b5454b59":[1,0,140,2],

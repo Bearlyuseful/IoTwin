@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"structFCanSignalDef.html#a0e0e7767d60dfbefeabdec84576d06fe":[1,0,62,5],
 "structFCanSignalDef.html#a1618265d14d52812ec1a680e47751e35":[1,0,62,0],
 "structFCanSignalDef.html#a338a0235898d474e551b8bf071922f13":[1,0,62,1],
 "structFCanSignalDef.html#a52fcc4a4b6b876c12ed56cb7066a001a":[1,0,62,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "structLightEcu.html#a1521982a750a9b66464f488568029ff3":[1,0,104,9],
 "structLightEcu.html#a158a640c59a8018bc6b2fa1132f59ef5":[1,0,104,6],
 "structLightEcu.html#a20c6979600f3bcb2eb7f0faafbd85dd5":[1,0,104,7],
-"structLightEcu.html#a2418ed2ef6034ea21ae2ef358b7437bb":[1,0,104,16],
-"structLightEcu.html#a2daad4c84d5329da21825b09a8b86ec0":[1,0,104,15]
+"structLightEcu.html#a2418ed2ef6034ea21ae2ef358b7437bb":[1,0,104,16]
 };

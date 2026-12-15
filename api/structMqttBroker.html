@@ -100,6 +100,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a68dc90c08340ab5bb7f8d715883c4e7c" id="r_a68dc90c08340ab5bb7f8d715883c4e7c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68dc90c08340ab5bb7f8d715883c4e7c">sub_count</a></td></tr>
 <tr class="memitem:a8afe1a4f5e00afeadd08c80c93e536c9" id="r_a8afe1a4f5e00afeadd08c80c93e536c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structMqttBrokerRetained.html">MqttBrokerRetained</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8afe1a4f5e00afeadd08c80c93e536c9">retained</a> [<a class="el" href="mqtt__broker_8h.html#a9a7014334e9e605a6ad0fa01ed5f9b71">MQTT_BROKER_MAX_RETAINED</a>]</td></tr>
 <tr class="memitem:a28b9d5b6130d46890e953c40d6f62ddb" id="r_a28b9d5b6130d46890e953c40d6f62ddb"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28b9d5b6130d46890e953c40d6f62ddb">retained_count</a></td></tr>
+<tr class="memitem:ad708d0da29d2e0054b16f84b1d890f43" id="r_ad708d0da29d2e0054b16f84b1d890f43"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad708d0da29d2e0054b16f84b1d890f43">seen_client</a> [<a class="el" href="mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994">MQTT_BROKER_DUP_SLOTS</a>]</td></tr>
+<tr class="memitem:a42b87a882f470e1c01b6fb605c332b66" id="r_a42b87a882f470e1c01b6fb605c332b66"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42b87a882f470e1c01b6fb605c332b66">seen_pid</a> [<a class="el" href="mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994">MQTT_BROKER_DUP_SLOTS</a>]</td></tr>
+<tr class="memitem:a0ef19465c2381a45e7793814951e74b5" id="r_a0ef19465c2381a45e7793814951e74b5"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ef19465c2381a45e7793814951e74b5">seen_next</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a8afe1a4f5e00afeadd08c80c93e536c9" name="a8afe1a4f5e00afeadd08c80c93e536c9"></a>
@@ -124,6 +127,48 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">size_t MqttBroker::retained_count</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad708d0da29d2e0054b16f84b1d890f43" name="ad708d0da29d2e0054b16f84b1d890f43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad708d0da29d2e0054b16f84b1d890f43">&#9670;&#160;</a></span>seen_client</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MqttBroker::seen_client[<a class="el" href="mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994">MQTT_BROKER_DUP_SLOTS</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ef19465c2381a45e7793814951e74b5" name="a0ef19465c2381a45e7793814951e74b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ef19465c2381a45e7793814951e74b5">&#9670;&#160;</a></span>seen_next</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t MqttBroker::seen_next</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a42b87a882f470e1c01b6fb605c332b66" name="a42b87a882f470e1c01b6fb605c332b66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42b87a882f470e1c01b6fb605c332b66">&#9670;&#160;</a></span>seen_pid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t MqttBroker::seen_pid[<a class="el" href="mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994">MQTT_BROKER_DUP_SLOTS</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">

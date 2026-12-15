@@ -4,6 +4,7 @@ var mqtt__broker_8h =
     [ "MqttBrokerRetained", "structMqttBrokerRetained.html", "structMqttBrokerRetained" ],
     [ "MqttBroker", "structMqttBroker.html", "structMqttBroker" ],
     [ "MqttDelivery", "structMqttDelivery.html", "structMqttDelivery" ],
+    [ "MQTT_BROKER_DUP_SLOTS", "mqtt__broker_8h.html#a325f3bb5873a587fa45104cac9ebb994", null ],
     [ "MQTT_BROKER_MAX_RETAINED", "mqtt__broker_8h.html#a9a7014334e9e605a6ad0fa01ed5f9b71", null ],
     [ "MQTT_BROKER_MAX_SUBS", "mqtt__broker_8h.html#af41232c474e09c81c457b66a35ade6d6", null ],
     [ "MQTT_BROKER_PAYLOAD_MAX", "mqtt__broker_8h.html#a4f2f33e3d7bfd79cae72376821afa26c", null ],

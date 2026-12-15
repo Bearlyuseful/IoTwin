@@ -23,6 +23,8 @@ struct \mbox{\hyperlink{structMqttDelivery}{Mqtt\+Delivery}}
 \#define \mbox{\hyperlink{mqtt__broker_8h_ad922e100624acd9ed4fd57ef42710cbc}{MQTT\+\_\+\+BROKER\+\_\+\+TOPIC\+\_\+\+MAX}}~128
 \item 
 \#define \mbox{\hyperlink{mqtt__broker_8h_a4f2f33e3d7bfd79cae72376821afa26c}{MQTT\+\_\+\+BROKER\+\_\+\+PAYLOAD\+\_\+\+MAX}}~256
+\item 
+\#define \mbox{\hyperlink{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}{MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS}}~16 /\texorpdfstring{$\ast$}{*} small ring of (client, packet-\/id) seen for QoS$>$=1 \texorpdfstring{$\ast$}{*}/
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
@@ -40,6 +42,12 @@ int \mbox{\hyperlink{mqtt__broker_8h_ad27f1d1ce7546699b6f4380b1fa014ae}{mqtt\+\_
 \label{doc-define-members}
 \Hypertarget{mqtt__broker_8h_doc-define-members}
 \doxysubsection{Macro Definition Documentation}
+\Hypertarget{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}\index{mqtt\_broker.h@{mqtt\_broker.h}!MQTT\_BROKER\_DUP\_SLOTS@{MQTT\_BROKER\_DUP\_SLOTS}}
+\index{MQTT\_BROKER\_DUP\_SLOTS@{MQTT\_BROKER\_DUP\_SLOTS}!mqtt\_broker.h@{mqtt\_broker.h}}
+\doxysubsubsection{\texorpdfstring{MQTT\_BROKER\_DUP\_SLOTS}{MQTT\_BROKER\_DUP\_SLOTS}}
+{\footnotesize\ttfamily \label{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994} 
+\#define MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS~16 /\texorpdfstring{$\ast$}{*} small ring of (client, packet-\/id) seen for QoS$>$=1 \texorpdfstring{$\ast$}{*}/}
+
 \Hypertarget{mqtt__broker_8h_a9a7014334e9e605a6ad0fa01ed5f9b71}\index{mqtt\_broker.h@{mqtt\_broker.h}!MQTT\_BROKER\_MAX\_RETAINED@{MQTT\_BROKER\_MAX\_RETAINED}}
 \index{MQTT\_BROKER\_MAX\_RETAINED@{MQTT\_BROKER\_MAX\_RETAINED}!mqtt\_broker.h@{mqtt\_broker.h}}
 \doxysubsubsection{\texorpdfstring{MQTT\_BROKER\_MAX\_RETAINED}{MQTT\_BROKER\_MAX\_RETAINED}}

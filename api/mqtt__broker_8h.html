@@ -109,6 +109,7 @@ Macros</h2></td></tr>
 <tr class="memitem:a9a7014334e9e605a6ad0fa01ed5f9b71" id="r_a9a7014334e9e605a6ad0fa01ed5f9b71"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a7014334e9e605a6ad0fa01ed5f9b71">MQTT_BROKER_MAX_RETAINED</a>&#160;&#160;&#160;32</td></tr>
 <tr class="memitem:ad922e100624acd9ed4fd57ef42710cbc" id="r_ad922e100624acd9ed4fd57ef42710cbc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad922e100624acd9ed4fd57ef42710cbc">MQTT_BROKER_TOPIC_MAX</a>&#160;&#160;&#160;128</td></tr>
 <tr class="memitem:a4f2f33e3d7bfd79cae72376821afa26c" id="r_a4f2f33e3d7bfd79cae72376821afa26c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f2f33e3d7bfd79cae72376821afa26c">MQTT_BROKER_PAYLOAD_MAX</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memitem:a325f3bb5873a587fa45104cac9ebb994" id="r_a325f3bb5873a587fa45104cac9ebb994"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a325f3bb5873a587fa45104cac9ebb994">MQTT_BROKER_DUP_SLOTS</a>&#160;&#160;&#160;16 /* small ring of (client, packet-id) seen for QoS&gt;=1 */</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -118,6 +119,20 @@ Functions</h2></td></tr>
 <tr class="memitem:ad27f1d1ce7546699b6f4380b1fa014ae" id="r_ad27f1d1ce7546699b6f4380b1fa014ae"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad27f1d1ce7546699b6f4380b1fa014ae">mqtt_broker_handle_ex</a> (<a class="el" href="structMqttBroker.html">MqttBroker</a> *b, const uint8_t *in, size_t len, int client_id, void *user, int(*deliver)(void *user, const <a class="el" href="structMqttDelivery.html">MqttDelivery</a> *d))</td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a325f3bb5873a587fa45104cac9ebb994" name="a325f3bb5873a587fa45104cac9ebb994"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325f3bb5873a587fa45104cac9ebb994">&#9670;&#160;</a></span>MQTT_BROKER_DUP_SLOTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MQTT_BROKER_DUP_SLOTS&#160;&#160;&#160;16 /* small ring of (client, packet-id) seen for QoS&gt;=1 */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a9a7014334e9e605a6ad0fa01ed5f9b71" name="a9a7014334e9e605a6ad0fa01ed5f9b71"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a7014334e9e605a6ad0fa01ed5f9b71">&#9670;&#160;</a></span>MQTT_BROKER_MAX_RETAINED</h2>
 

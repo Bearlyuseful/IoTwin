@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"structCollectCtx.html#a79b2ffbd21fe5c1a1b6554e67155a7b9":[1,0,30,0],
 "structCollectCtx.html#a8efbd761803327bf92a256bbce3ef02d":[1,0,30,2],
 "structCycleStats.html":[1,0,31],
 "structCycleStats.html#a220391273c377cc23da811f509d74106":[1,0,31,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "structFCanMessageDef.html#a1ed5b8d21d99a34ab4e8839d71ad123d":[1,0,61,0],
 "structFCanMessageDef.html#a5dab95745d2392da55aeb6d72a54578c":[1,0,61,1],
 "structFCanMessageDef.html#a6a611cbebe1e6fabdc2f65ec07e3e293":[1,0,61,4],
-"structFCanSignalDef.html":[1,0,62],
-"structFCanSignalDef.html#a0e0e7767d60dfbefeabdec84576d06fe":[1,0,62,5]
+"structFCanSignalDef.html":[1,0,62]
 };

@@ -14,6 +14,12 @@ size\+\_\+t \mbox{\hyperlink{structMqttBroker_a68dc90c08340ab5bb7f8d715883c4e7c}
 \mbox{\hyperlink{structMqttBrokerRetained}{Mqtt\+Broker\+Retained}} \mbox{\hyperlink{structMqttBroker_a8afe1a4f5e00afeadd08c80c93e536c9}{retained}} \mbox{[}\mbox{\hyperlink{mqtt__broker_8h_a9a7014334e9e605a6ad0fa01ed5f9b71}{MQTT\+\_\+\+BROKER\+\_\+\+MAX\+\_\+\+RETAINED}}\mbox{]}
 \item 
 size\+\_\+t \mbox{\hyperlink{structMqttBroker_a28b9d5b6130d46890e953c40d6f62ddb}{retained\+\_\+count}}
+\item 
+int \mbox{\hyperlink{structMqttBroker_ad708d0da29d2e0054b16f84b1d890f43}{seen\+\_\+client}} \mbox{[}\mbox{\hyperlink{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}{MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS}}\mbox{]}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{structMqttBroker_a42b87a882f470e1c01b6fb605c332b66}{seen\+\_\+pid}} \mbox{[}\mbox{\hyperlink{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}{MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS}}\mbox{]}
+\item 
+size\+\_\+t \mbox{\hyperlink{structMqttBroker_a0ef19465c2381a45e7793814951e74b5}{seen\+\_\+next}}
 \end{DoxyCompactItemize}
 
 
@@ -31,6 +37,24 @@ size\+\_\+t \mbox{\hyperlink{structMqttBroker_a28b9d5b6130d46890e953c40d6f62ddb}
 \doxysubsubsection{\texorpdfstring{retained\_count}{retained\_count}}
 {\footnotesize\ttfamily \label{structMqttBroker_a28b9d5b6130d46890e953c40d6f62ddb} 
 size\+\_\+t Mqtt\+Broker\+::retained\+\_\+count}
+
+\Hypertarget{structMqttBroker_ad708d0da29d2e0054b16f84b1d890f43}\index{MqttBroker@{MqttBroker}!seen\_client@{seen\_client}}
+\index{seen\_client@{seen\_client}!MqttBroker@{MqttBroker}}
+\doxysubsubsection{\texorpdfstring{seen\_client}{seen\_client}}
+{\footnotesize\ttfamily \label{structMqttBroker_ad708d0da29d2e0054b16f84b1d890f43} 
+int Mqtt\+Broker\+::seen\+\_\+client\mbox{[}\mbox{\hyperlink{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}{MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS}}\mbox{]}}
+
+\Hypertarget{structMqttBroker_a0ef19465c2381a45e7793814951e74b5}\index{MqttBroker@{MqttBroker}!seen\_next@{seen\_next}}
+\index{seen\_next@{seen\_next}!MqttBroker@{MqttBroker}}
+\doxysubsubsection{\texorpdfstring{seen\_next}{seen\_next}}
+{\footnotesize\ttfamily \label{structMqttBroker_a0ef19465c2381a45e7793814951e74b5} 
+size\+\_\+t Mqtt\+Broker\+::seen\+\_\+next}
+
+\Hypertarget{structMqttBroker_a42b87a882f470e1c01b6fb605c332b66}\index{MqttBroker@{MqttBroker}!seen\_pid@{seen\_pid}}
+\index{seen\_pid@{seen\_pid}!MqttBroker@{MqttBroker}}
+\doxysubsubsection{\texorpdfstring{seen\_pid}{seen\_pid}}
+{\footnotesize\ttfamily \label{structMqttBroker_a42b87a882f470e1c01b6fb605c332b66} 
+uint16\+\_\+t Mqtt\+Broker\+::seen\+\_\+pid\mbox{[}\mbox{\hyperlink{mqtt__broker_8h_a325f3bb5873a587fa45104cac9ebb994}{MQTT\+\_\+\+BROKER\+\_\+\+DUP\+\_\+\+SLOTS}}\mbox{]}}
 
 \Hypertarget{structMqttBroker_a68dc90c08340ab5bb7f8d715883c4e7c}\index{MqttBroker@{MqttBroker}!sub\_count@{sub\_count}}
 \index{sub\_count@{sub\_count}!MqttBroker@{MqttBroker}}
