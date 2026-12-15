@@ -78,8 +78,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       `third_party/zenoh-c`, nicht committet) + Hand-made `zenoh-c.pc`
       (`third_party/zenoh-pc/`). Adapter auf aktuelle API umgeschrieben
       (z_open/z_put/z_close, z_move/z_loan). Build mit `-DIOTWIN_ZENOH=ON`
-      (`build-zenoh/`), 247/247 ctest grün. Runterladen des Adapters bleibt
-      BP-/App-Seite; C-Fläche steht.
+      (`build-zenoh/`), 247/247 ctest grün. Zusätzlich CTest `zenoh_smoke`
+      (nur bei IOTWIN_ZENOH=ON, ruft el_zenoh_hello auf). C-Fläche steht.
 
 ## Probleme / Umgebungs-Hacks
 
