@@ -109,7 +109,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       MQTT-3.1.1-Codec (CONNECT/CONNACK/PUBLISH/SUBSCRIBE/SUBACK/PING/DISCONNECT,
       Remaining-Length, Parse) + Client-State-Machine (connect/publish/disconnect)
       + Client-State-Machine + Round-Trip-Test; CLI `mqttpub <topic> <payload>`
-      (hex-Stream) + ctest `mqtt_cli`; ctest 257/257. Doku `docs/dev/mqtt.md`.
+      (hex-Stream) + ctest `mqtt_cli`; retained-Event-Helfer
+      `mqtt_encode_event_publish` (Topic `iotwin/events/<device>/<kind>`);
+      ctest 259/259, MQTT 10 Cases/68 Assertions. Doku `docs/dev/mqtt.md`.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
