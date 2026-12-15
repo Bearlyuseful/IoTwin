@@ -281,6 +281,19 @@ switch 0.37 ms and a short circuit 3.5 ms - all within the 10 ms step.
 Sparse and dense results agree to about 3·10⁻¹⁰ (CTest `electrical_bench_smoke`
 checks it).
 
+## Incremental solving
+
+`el_model_step` rebuilds and re-solves the network only when it changed. A
+FNV-1a checksum (`net_checksum` in `ElModel`) covers everything
+`build_and_solve` reads: node count, every connection (terminals, open flag,
+resistance), every fault, and every device parameter/state that shapes the
+network. If the checksum and the dimmer revision match the previous step, the
+stored solution is reused; only heat, cable temperatures and
+`check_protection` still run (a trip forces a full rebuild). Direct writes to
+device fields without `el_model_touch` are therefore seen as well. The counter
+`solves_skipped` reports how many steps reused the solution - useful for
+performance checks of a stable installation.
+
 ## Session interface
 
 `el_session.h` is what every frontend uses ([ADR 0008](../adr/0008-simulation-interface.md)):
