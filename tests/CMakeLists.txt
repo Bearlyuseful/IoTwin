@@ -89,6 +89,10 @@ add_test(NAME electrical_demo
 # CLI end-to-end: train flow, save/load round trip, schematic file, rules.
 add_test(NAME cli_e2e
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/cli_e2e.sim)
+# 96-circuit house (generated): main stays on, lights and a socket are powered.
+add_test(NAME big_house_smoke
+         COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/big_house.sim
+                 ${PROJECT_SOURCE_DIR}/data/installations/big-house-96.json)
 # Sparse and dense solver agree on a generated house (exit code 1 otherwise); timings are informative only.
 add_test(NAME electrical_bench_smoke COMMAND elsim_bench --circuits 8 --boxes 3 --steps 20 --dense)
 target_compile_definitions(iotwin_tests PRIVATE
