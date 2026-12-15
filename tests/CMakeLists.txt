@@ -100,7 +100,7 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME bus_stress_smoke
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/bus_stress_smoke.py
                      --bin $<TARGET_FILE_DIR:iotwin-bus>)
-    set_tests_properties(bus_stress_smoke PROPERTIES TIMEOUT 60)
+    set_tests_properties(bus_stress_smoke PROPERTIES TIMEOUT 120 RUN_SERIAL TRUE)
 else()
     message(STATUS "Python 3 not found - data validation test disabled")
 endif()

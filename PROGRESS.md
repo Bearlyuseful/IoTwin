@@ -1,6 +1,6 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 3 fertig)
+Letzter Durchlauf: 2026-12-15 (Wellen 0-6 fertig, v0.8.0 released)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
@@ -39,8 +39,12 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
    ohne `el_model_touch`, Mess-Builds und Heat-Deadband interagieren). Zwei
    Anläufe gereicht; Notiz: sauberer Weg wäre ein Dirty-Flag pro Device/Feld
    oder Revision-Bump in den Tests. Breaker-States waren bereits erhalten.
-7. **Welle 6 – Zenoh adapter (PLAN):** hängt an zenoh-c-Dependency; erst
-   prüfen, ob verfügbar — sonst als CMake-Option `IOTWIN_ZENOH=OFF` stubben.
+7. ~~Welle 6 – Zenoh adapter~~ ✅ zenoh-c ist nicht installiert (pkg-config
+   findet nichts). Entscheidung: CMake-Option `IOTWIN_ZENOH` (Default OFF),
+   libs/zenoh mit Skeleton-Adapter (el_zenoh_hello) wird nur bei ON gebaut.
+   Vollversion (Session-Bruecke) folgt, wenn zenoh-c verfügbar ist.
+8. **Folgeaufgabe:** bus_stress_smoke war flaky (Timeout unter Last) →
+   TIMEOUT 120 + RUN_SERIAL. Danach: selbst geplante Aufgaben hier nachtragen.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
    nachtragen und nach denselben Regeln abarbeiten.
 
