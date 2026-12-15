@@ -258,6 +258,20 @@ int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8
   return (int)(head + remaining);
 }
 
+int mqtt_encode_puback(uint8_t* buf, size_t cap, uint16_t packet_id)
+{
+  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBACK, 0, 2);
+  if (head < 0)
+  {
+    return -1;
+  }
+  if (put_u16(buf, cap, (size_t)head, packet_id) < 0)
+  {
+    return -1;
+  }
+  return head + 2;
+}
+
 int mqtt_encode_ping(uint8_t* buf, size_t cap, MqttType type)
 {
   return mqtt_fixed_header(buf, cap, type, 0, 0);

@@ -286,3 +286,30 @@ TEST_CASE("mqtt broker handle_ex: owner routing and disconnect")
   REQUIRE(mqtt_broker_handle_ex(&b, in, 2, 1, &c, collect_deliver) == 0);
   REQUIRE(c.len == 0);
 }
+
+TEST_CASE("mqtt broker: QoS 1 publish gets PUBACK")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256];
+  Collect c = {.buf = {0}, .len = 0, .last_client = -1};
+
+  // QoS-1 PUBLISH with packet id 42 from client 1.
+  const int n = mqtt_encode_publish(in, sizeof(in), "t/qos", (const uint8_t*)"x", 1, 1, 0, 42);
+  REQUIRE(n > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  REQUIRE(c.last_client == 1); // ack goes back to the publisher
+  MqttPacket p;
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBACK);
+  REQUIRE(p.remaining == 2);
+  REQUIRE(p.body[0] == 0);
+  REQUIRE(p.body[1] == 42);
+
+  // QoS 0 stays silent (no PUBACK).
+  c.len = 0;
+  const int n0 = mqtt_encode_publish(in, sizeof(in), "t/qos", (const uint8_t*)"x", 1, 0, 0, 0);
+  REQUIRE(n0 > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n0, 1, &c, collect_deliver) == 0);
+  REQUIRE(c.len == 0);
+}

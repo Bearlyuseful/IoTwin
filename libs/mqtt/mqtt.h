@@ -40,6 +40,8 @@ int mqtt_encode_pingresp(uint8_t* buf, size_t cap);
 int mqtt_encode_disconnect(uint8_t* buf, size_t cap);
 int mqtt_encode_subscribe(uint8_t* buf, size_t cap, const char* topic_filter, uint16_t packet_id, uint8_t qos);
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n);
+/** QoS-1 acknowledgement of a PUBLISH (variable header: packet id only). */
+int mqtt_encode_puback(uint8_t* buf, size_t cap, uint16_t packet_id);
 
 /** @brief Append-to-buffer client: builds a CONNECT/PUBLISH/DISCONNECT stream. */
 typedef struct
