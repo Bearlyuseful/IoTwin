@@ -73,6 +73,12 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnElectricalEventCategorized, cons
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnMqttEvent, const FString&, Text,
 	EIoTwinElectricalEventCategory, Category);
 
+/** Per-device variant for retained PUBLISH: DeviceId is the first token of the
+ *  event message, Kind the lower-cased category. Blueprint wires this to a
+ *  publisher on iotwin/events/<DeviceId>/<Kind> (mqtt_encode_event_publish). */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnMqttDeviceEvent, const FString&, DeviceId,
+	const FString&, Kind, const FString&, Text);
+
 /** One rule check result (el_rules.h), as Blueprints see it. */
 USTRUCT(BlueprintType)
 struct FIoTwinRuleResult
@@ -188,6 +194,10 @@ public:
 	/** Mirror of the categorized event for an MQTT bridge (see FOnMqttEvent). */
 	FOnMqttEvent OnMqttEvent;
 
+	/** Same events with device id + kind, for a retained per-device PUBLISH. */
+	UPROPERTY(BlueprintAssignable, Category="IoTwin|Electrical")
+	FOnMqttDeviceEvent OnMqttDeviceEvent;
+
 	/** Runs the installation checks (el_rules); empty RuleId runs all. */
 	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
 	bool RunRules(const FString& RuleId, TArray<FIoTwinRuleResult>& OutResults);
@@ -288,6 +298,7 @@ private:
 
 	/** Event text -> category (keyword match; the core sends free text). */
 	static EIoTwinElectricalEventCategory ClassifyEvent(const FString& Message);
+	static FString CategoryKindName(EIoTwinElectricalEventCategory Category);
 	TArray<FIoTwinElectricalState> States;
 	TMap<TWeakObjectPtr<const UElectricalPortComponent>, FString> PortIds;
 	TArray<TWeakObjectPtr<UObject>> Elements;
