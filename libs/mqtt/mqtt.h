@@ -40,6 +40,17 @@ int mqtt_encode_pingresp(uint8_t* buf, size_t cap);
 int mqtt_encode_disconnect(uint8_t* buf, size_t cap);
 int mqtt_encode_subscribe(uint8_t* buf, size_t cap, const char* topic_filter, uint16_t packet_id, uint8_t qos);
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n);
+
+/** @brief Append-to-buffer client: builds a CONNECT/PUBLISH/DISCONNECT stream. */
+typedef struct
+{
+  uint8_t buf[512];
+  size_t len;
+} MqttClientOut;
+
+int mqtt_client_connect(MqttClientOut* out, const char* client_id);
+int mqtt_client_publish(MqttClientOut* out, const char* topic, const void* payload, size_t len);
+int mqtt_client_disconnect(MqttClientOut* out);
 int mqtt_encode_ping(uint8_t* buf, size_t cap, MqttType type);
 
 int mqtt_parse(const uint8_t* buf, size_t len, MqttPacket* out);

@@ -95,3 +95,17 @@ TEST_CASE("mqtt control packets")
   REQUIRE(mqtt_encode_disconnect(buf, sizeof(buf)) == 2);
   REQUIRE(buf[0] == (MQTT_DISCONNECT << 4));
 }
+
+TEST_CASE("mqtt client stream order")
+{
+  MqttClientOut out;
+  out.len = 0;
+  REQUIRE(mqtt_client_connect(&out, "ci") == 0);
+  REQUIRE(out.buf[0] == (MQTT_CONNECT << 4));
+  const size_t after_connect = out.len;
+  REQUIRE(mqtt_client_publish(&out, "t", "x", 1) == 0);
+  REQUIRE(out.buf[after_connect] == (MQTT_PUBLISH << 4));
+  REQUIRE(mqtt_client_disconnect(&out) == 0);
+  REQUIRE(out.buf[out.len - 2] == (MQTT_DISCONNECT << 4));
+  REQUIRE(out.len > after_connect);
+}
