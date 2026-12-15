@@ -95,6 +95,12 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **96-Kreis-Haus** (Welle D, Scale): Generator `tools/gen_big_house.py` →
       `data/installations/big-house-96.json` (194 Devices, 218 Connections);
       per CLI verifiziert (96 Kreise, Loads mit 223 V versorgt, Hauptleiter on).
+- [x] **JSON→Level-Import** (Welle D): `UIoTwinInstallationImporter::
+      SpawnInstallation(File)` mappt supply/breaker/rcd/fuse/motor/load/switch
+      auf die vorhandenen Aktoren, Kabel zwischen Lamp-/Motor-Ports, Raster
+      2 m. Entscheidung: Sockets/Junctions ohne Actor werden übersprungen
+      (kein Socket-Actor vorhanden); Breaker haben noch keine Ports, daher
+      keine Kabel an ihnen.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
