@@ -212,30 +212,52 @@ int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int clie
       store_retained(b, topic_buf, payload, payload_len);
     }
     const uint8_t qos = (uint8_t)((pkt.flags >> 1) & 0x03);
-    for (size_t s = 0; s < b->sub_count; s++)
+    int duplicate = 0;
+    uint16_t pid = 0;
+    if (qos >= 1)
     {
-      if (mqtt_topic_matches(b->subs[s].topic, topic_buf))
+      const size_t tlen = ((size_t)pkt.body[0] << 8) | pkt.body[1];
+      if (pkt.remaining >= 2 + tlen + 2)
       {
-        const uint8_t dqos = qos < b->subs[s].qos ? qos : b->subs[s].qos; /* min(pub, sub) */
-        if (emit_publish(&e, b->subs[s].owner, topic_buf, payload, payload_len, 0, dqos) < 0)
+        pid = (uint16_t)(((uint16_t)pkt.body[2 + tlen] << 8) | pkt.body[3 + tlen]);
+        for (size_t i = 0; i < MQTT_BROKER_DUP_SLOTS; i++)
         {
-          return -1;
+          if (b->seen_client[i] == client_id && b->seen_pid[i] == pid)
+          {
+            duplicate = 1; /* already routed: retransmission, ack only */
+            break;
+          }
+        }
+        if (!duplicate)
+        {
+          b->seen_client[b->seen_next] = client_id;
+          b->seen_pid[b->seen_next] = pid;
+          b->seen_next = (b->seen_next + 1) % MQTT_BROKER_DUP_SLOTS;
+        }
+      }
+    }
+    if (!duplicate)
+    {
+      for (size_t s = 0; s < b->sub_count; s++)
+      {
+        if (mqtt_topic_matches(b->subs[s].topic, topic_buf))
+        {
+          const uint8_t dqos = qos < b->subs[s].qos ? qos : b->subs[s].qos; /* min(pub, sub) */
+          if (emit_publish(&e, b->subs[s].owner, topic_buf, payload, payload_len, 0, dqos) < 0)
+          {
+            return -1;
+          }
         }
       }
     }
     if (qos >= 1) /* QoS 1: PUBACK, QoS 2: PUBREC (routing already happened) */
     {
-      const size_t tlen = ((size_t)pkt.body[0] << 8) | pkt.body[1];
-      if (pkt.remaining >= 2 + tlen + 2)
+      uint8_t ack[4];
+      const int an = qos == 1 ? mqtt_encode_puback(ack, sizeof(ack), pid)
+                              : mqtt_encode_pubrec(ack, sizeof(ack), pid);
+      if (an > 0 && emit(&e, client_id, ack, (size_t)an) < 0)
       {
-        const uint16_t pid = (uint16_t)(((uint16_t)pkt.body[2 + tlen] << 8) | pkt.body[3 + tlen]);
-        uint8_t ack[4];
-        const int an = qos == 1 ? mqtt_encode_puback(ack, sizeof(ack), pid)
-                                : mqtt_encode_pubrec(ack, sizeof(ack), pid);
-        if (an > 0 && emit(&e, client_id, ack, (size_t)an) < 0)
-        {
-          return -1;
-        }
+        return -1;
       }
     }
     return 0;

@@ -349,6 +349,47 @@ TEST_CASE("mqtt broker: delivery uses min(pub qos, sub qos)")
   REQUIRE(((p.flags >> 1) & 0x03) == 0);
 }
 
+TEST_CASE("mqtt broker: QoS 1 duplicate is acked but not re-routed")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256];
+  Collect c = {.buf = {0}, .len = 0, .last_client = -1};
+
+  int n = mqtt_encode_connect(in, sizeof(in), "c0", 60);
+  REQUIRE(n > 0);
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 0, &c, collect_deliver) == 0);
+  n = mqtt_encode_subscribe(in, sizeof(in), "t/dup", 1, 0);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 0, &c, collect_deliver) == 0);
+
+  // First QoS-1 publish with pid 9: routed to client 0 + PUBACK to client 1.
+  n = mqtt_encode_publish(in, sizeof(in), "t/dup", (const uint8_t*)"x", 1, 1, 0, 9);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  MqttPacket first;
+  REQUIRE(mqtt_parse(c.buf, c.len, &first) == 0);
+  REQUIRE(first.type == MQTT_PUBLISH); // routed PUBLISH came first
+
+  // Retransmission (same client, same pid): only a PUBACK, no second PUBLISH.
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  MqttPacket p;
+  REQUIRE(mqtt_parse(c.buf, c.len, &p) == 0);
+  REQUIRE(p.type == MQTT_PUBACK);
+  REQUIRE(c.len == 4); // exactly one packet
+
+  // Different pid from the same client is routed again.
+  n = mqtt_encode_publish(in, sizeof(in), "t/dup", (const uint8_t*)"y", 1, 1, 0, 10);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, (size_t)n, 1, &c, collect_deliver) == 0);
+  REQUIRE(mqtt_parse(c.buf, c.len, &first) == 0);
+  REQUIRE(first.type == MQTT_PUBLISH);
+}
+
 TEST_CASE("mqtt broker: QoS 2 flow PUBREC/PUBCOMP")
 {
   MqttBroker b;
