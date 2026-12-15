@@ -197,6 +197,30 @@ int mqtt_encode_disconnect(uint8_t* buf, size_t cap)
   return mqtt_fixed_header(buf, cap, MQTT_DISCONNECT, 0, 0);
 }
 
+int mqtt_client_connect(MqttClientOut* out, const char* client_id)
+{
+  const int n = mqtt_encode_connect(out->buf + out->len, sizeof(out->buf) - out->len, client_id, 60);
+  if (n < 0) { return -1; }
+  out->len += (size_t)n;
+  return 0;
+}
+
+int mqtt_client_publish(MqttClientOut* out, const char* topic, const void* payload, size_t len)
+{
+  const int n = mqtt_encode_publish(out->buf + out->len, sizeof(out->buf) - out->len, topic, (const uint8_t*)payload, len, 0, 0, 0);
+  if (n < 0) { return -1; }
+  out->len += (size_t)n;
+  return 0;
+}
+
+int mqtt_client_disconnect(MqttClientOut* out)
+{
+  const int n = mqtt_encode_disconnect(out->buf + out->len, sizeof(out->buf) - out->len);
+  if (n < 0) { return -1; }
+  out->len += (size_t)n;
+  return 0;
+}
+
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n)
 {
   const size_t remaining = 2u + n;
