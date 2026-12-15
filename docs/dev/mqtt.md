@@ -26,6 +26,5 @@ packets, topic matching, broker route/retain/wildcard flow. Run:
 `./build/bin/iotwin_tests "MQTT*"`.
 
 ## Next
-A client state machine (CONNECT -> CONNACK -> PUBLISH loop) over a real
-socket; then wire electrical events (OnElectricalEventCategorized) to a
-retained PUBLISH on a per-device topic.
+Wire electrical events (OnElectricalEventCategorized) to a retained PUBLISH on
+a per-device topic from the UE side; a Zenoh<->MQTT bridge; QoS > 0.
