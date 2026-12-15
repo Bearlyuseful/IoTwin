@@ -12,6 +12,8 @@
 #include "HAL/Runnable.h"
 #include "HAL/RunnableThread.h"
 #include "IoTwin.h"
+#include "el_faultgen.h"
+#include "el_rules.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Systems/ElectricalDeviceComponent.h"
@@ -119,6 +121,8 @@ void UIoTwinElectricalSubsystem::Stop()
 	el_session_destroy(Session);
 	Session = nullptr;
 	DeviceIds.Reset();
+	ConnectionIds.Reset();
+	ConnectionTemps.Reset();
 	States.Reset();
 	PortIds.Reset();
 	Elements.Reset();
@@ -229,6 +233,11 @@ void UIoTwinElectricalSubsystem::Rebuild()
 	{
 		DeviceIds.Add(UTF8_TO_TCHAR(el_session_device_id(Session, i)), static_cast<int32>(i));
 	}
+	const ElModel* Built = el_session_model(Session);
+	for (size_t i = 0; i < ConnectionCount; ++i)
+	{
+		ConnectionIds.Add(UTF8_TO_TCHAR(Built->connections[i].id), static_cast<int32>(i));
+	}
 	States.SetNum(static_cast<int32>(DeviceCount));
 	Runner = new FElectricalSimulationThread(Session, FMath::Max(0.001, static_cast<double>(StepSeconds)));
 	UE_LOG(LogIoTwin, Log, TEXT("Electrical simulation started: %d devices, %d conductors, %d elements, step %.0f ms%s"),
@@ -290,6 +299,11 @@ void UIoTwinElectricalSubsystem::ApplySnapshot()
 			Out.bTripped = (In.flags & EL_STATE_TRIPPED) != 0;
 			Out.bPowered = (In.flags & EL_STATE_POWERED) != 0;
 		}
+		ConnectionTemps.SetNum(static_cast<int32>(Snapshot->connection_count));
+		for (size_t i = 0; i < Snapshot->connection_count; ++i)
+		{
+			ConnectionTemps[i] = static_cast<float>(Snapshot->connection_temp_c[i]);
+		}
 	}
 
 	ElEvent Event;
@@ -313,6 +327,7 @@ void UIoTwinElectricalSubsystem::ApplySnapshot()
 			RecentEvents.RemoveAt(0);
 		}
 		OnElectricalEvent.Broadcast(Text);
+		OnElectricalEventCategorized.Broadcast(Text, ClassifyEvent(Message));
 	}
 
 	for (const TPair<TWeakObjectPtr<const UElectricalPortComponent>, FString>& Port : PortIds)
@@ -423,4 +438,159 @@ int32 UIoTwinElectricalSubsystem::ResetProtection()
 		}
 	}
 	return Count;
+}
+
+EIoTwinElectricalEventCategory UIoTwinElectricalSubsystem::ClassifyEvent(const FString& Message)
+{
+	// The core sends free text; the category is a keyword match so the visual
+	// language can colour events without the core knowing about UE.
+	if (Message.Contains(TEXT("trip"), ESearchCase::IgnoreCase))
+	{
+		return EIoTwinElectricalEventCategory::Trip;
+	}
+	if (Message.Contains(TEXT("overheat"), ESearchCase::IgnoreCase) ||
+		Message.Contains(TEXT("temperature"), ESearchCase::IgnoreCase))
+	{
+		return EIoTwinElectricalEventCategory::Overheat;
+	}
+	if (Message.Contains(TEXT("residual"), ESearchCase::IgnoreCase) ||
+		Message.Contains(TEXT("RCD"), ESearchCase::ExactCase))
+	{
+		return EIoTwinElectricalEventCategory::Residual;
+	}
+	if (Message.Contains(TEXT("fault"), ESearchCase::IgnoreCase))
+	{
+		return EIoTwinElectricalEventCategory::Fault;
+	}
+	return EIoTwinElectricalEventCategory::Info;
+}
+
+bool UIoTwinElectricalSubsystem::RunRules(const FString& RuleId, TArray<FIoTwinRuleResult>& OutResults)
+{
+	OutResults.Reset();
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	ElRuleResult Results[64];
+	const FTCHARToUTF8 Id(*RuleId);
+	const size_t Count = el_rules_run(el_session_model(Session), RuleId.IsEmpty() ? nullptr : Id.Get(), Results, 64);
+	for (size_t i = 0; i < Count; ++i)
+	{
+		FIoTwinRuleResult& Out = OutResults.AddDefaulted_GetRef();
+		Out.Id = UTF8_TO_TCHAR(Results[i].id);
+		Out.Verdict = UTF8_TO_TCHAR(el_rule_verdict_name(Results[i].verdict));
+		Out.Target = UTF8_TO_TCHAR(Results[i].target);
+		Out.Message = UTF8_TO_TCHAR(Results[i].message);
+	}
+	return Count > 0 || RuleId.IsEmpty();
+}
+
+bool UIoTwinElectricalSubsystem::ApplyFault(const FString& Kind, int32 Seed)
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	ElModel* Model = el_session_model(Session);
+	if (Kind.IsEmpty())
+	{
+		ElFaultPlan Plans[3];
+		return el_faultgen_random(Model, static_cast<uint32_t>(FMath::Max(0, Seed)), Plans, 3) > 0;
+	}
+	const FTCHARToUTF8 Name(*Kind);
+	ElFaultKind FaultKind;
+	if (!el_faultgen_kind_from_name(Name.Get(), &FaultKind))
+	{
+		return false;
+	}
+	ElFaultPlan Plan;
+	FMemory::Memset(&Plan, 0, sizeof(Plan));
+	return el_faultgen_apply(Model, FaultKind, &Plan);
+}
+
+bool UIoTwinElectricalSubsystem::MeasureVoltage(const FString& TerminalA, const FString& TerminalB, float& OutVolts)
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	const FTCHARToUTF8 A(*TerminalA);
+	const FTCHARToUTF8 B(*TerminalB);
+	ElPhasor Voltage;
+	if (!el_model_measure_voltage(el_session_model(Session), A.Get(), B.Get(), &Voltage))
+	{
+		return false;
+	}
+	OutVolts = static_cast<float>(FMath::Sqrt(Voltage.re * Voltage.re + Voltage.im * Voltage.im));
+	return true;
+}
+
+bool UIoTwinElectricalSubsystem::MeasureImpedance(const FString& TerminalA, const FString& TerminalB, float& OutOhm,
+	float& OutFaultCurrentA)
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	const FTCHARToUTF8 A(*TerminalA);
+	const FTCHARToUTF8 B(*TerminalB);
+	ElPhasor Impedance;
+	if (!el_model_measure_impedance(el_session_model(Session), A.Get(), B.Get(), &Impedance))
+	{
+		return false;
+	}
+	OutOhm = static_cast<float>(FMath::Sqrt(Impedance.re * Impedance.re + Impedance.im * Impedance.im));
+	// Fault current: supply voltage over the loop impedance (magnitude).
+	OutFaultCurrentA = OutOhm > 0.0f ? 230.0f / OutOhm : 0.0f;
+	return true;
+}
+
+bool UIoTwinElectricalSubsystem::MeasureInsulation(const FString& TerminalA, const FString& TerminalB, float& OutOhm)
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+	const FTCHARToUTF8 A(*TerminalA);
+	const FTCHARToUTF8 B(*TerminalB);
+	double Ohm = 0.0;
+	if (!el_model_measure_insulation(el_session_model(Session), A.Get(), B.Get(), &Ohm))
+	{
+		return false;
+	}
+	OutOhm = static_cast<float>(Ohm);
+	return true;
+}
+
+bool UIoTwinElectricalSubsystem::SetConnectionOpen(const FString& ConnectionId, bool bOpen)
+{
+	return SendCommand(el_command(EL_CMD_SET_OPEN, TCHAR_TO_UTF8(*ConnectionId), nullptr, bOpen ? 1.0 : 0.0));
+}
+
+bool UIoTwinElectricalSubsystem::PressTest(const FString& RcdId)
+{
+	return SendCommand(el_command(EL_CMD_PRESS_TEST, TCHAR_TO_UTF8(*RcdId), nullptr, 0.0));
+}
+
+bool UIoTwinElectricalSubsystem::GetCableTempC(const FString& ConnectionId, float& OutTempC) const
+{
+	const int32* Index = ConnectionIds.Find(ConnectionId);
+	if (Index == nullptr || !ConnectionTemps.IsValidIndex(*Index))
+	{
+		return false;
+	}
+	OutTempC = ConnectionTemps[*Index];
+	return true;
+}
+
+void UIoTwinElectricalSubsystem::GetConnectionTemps(TArray<FString>& OutConnectionIds, TArray<float>& OutTempC) const
+{
+	OutConnectionIds.Reset(ConnectionIds.Num());
+	OutTempC.Reset(ConnectionTemps.Num());
+	for (const TPair<FString, int32>& Pair : ConnectionIds)
+	{
+		OutConnectionIds.Add(Pair.Key);
+		OutTempC.Add(ConnectionTemps.IsValidIndex(Pair.Value) ? ConnectionTemps[Pair.Value] : 0.0f);
+	}
 }

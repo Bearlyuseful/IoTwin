@@ -1,6 +1,8 @@
 # Representing the simulation core in Unreal (plan)
 
-Status: plan (2026-12-11). The electrical core (`libs/elsim`) has grown well
+Status: plan (2026-12-11); Phase A and the cable-temperature slice of Phase B
+are implemented as code (2026-12-15, not yet compiled - no UE toolchain here).
+The electrical core (`libs/elsim`) has grown well
 past what the visualizer shows: fault generator, rule engine, conductor
 heating, IEC 60898-1 trip curves, reactive loads and three-phase motors.
 This document maps every core feature to a representation in Unreal and

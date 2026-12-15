@@ -81,3 +81,6 @@ dist/
 
 # Local UE build config (UnrealBuildTool)
 AppData/
+
+# zenoh-c source checkout (built locally, not vendored)
+third_party/zenoh-c/

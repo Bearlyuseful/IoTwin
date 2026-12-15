@@ -87,6 +87,18 @@ TEST_CASE("Session: snapshot exposes conductor temperatures", "[elsim][session]"
   el_session_destroy(s);
 }
 
+TEST_CASE("Session: el_session_model exposes the running model", "[elsim][session]") {
+  ElModel m;
+  build_dimmed_lamp(m);
+  ElSession* s = el_session_create(&m);
+  REQUIRE(s != nullptr);
+  ElModel* model = el_session_model(s);
+  REQUIRE(model != nullptr);
+  REQUIRE(model->device_count == el_session_device_count(s));
+  REQUIRE(el_model_find_device(model, "lamp") >= 0);
+  el_session_destroy(s);
+}
+
 TEST_CASE("Session: commands in, snapshot and events out", "[elsim][session]") {
   ElModel m;
   build_dimmed_lamp(m);

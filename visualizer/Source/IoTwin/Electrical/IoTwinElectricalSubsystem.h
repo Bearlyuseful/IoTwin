@@ -52,6 +52,42 @@ struct FIoTwinElectricalState
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnElectricalEvent, const FString&, Text);
 
+/** Event category, so the visual language (Phase B) can colour and filter. */
+UENUM(BlueprintType)
+enum class EIoTwinElectricalEventCategory : uint8
+{
+	Info UMETA(DisplayName="Info"),
+	Trip UMETA(DisplayName="Trip"),
+	Overheat UMETA(DisplayName="Overheat"),
+	Residual UMETA(DisplayName="Residual current"),
+	Fault UMETA(DisplayName="Fault")
+};
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnElectricalEventCategorized, const FString&, Text,
+	EIoTwinElectricalEventCategory, Category);
+
+/** One rule check result (el_rules.h), as Blueprints see it. */
+USTRUCT(BlueprintType)
+struct FIoTwinRuleResult
+{
+	GENERATED_BODY()
+
+	/** Rule id, e.g. "breaker-rating". */
+	UPROPERTY(BlueprintReadOnly, Category="IoTwin|Electrical")
+	FString Id;
+
+	/** "pass", "warn", "fail" or "n/a". */
+	UPROPERTY(BlueprintReadOnly, Category="IoTwin|Electrical")
+	FString Verdict;
+
+	/** Device or connection the rule looked at, empty if none. */
+	UPROPERTY(BlueprintReadOnly, Category="IoTwin|Electrical")
+	FString Target;
+
+	UPROPERTY(BlueprintReadOnly, Category="IoTwin|Electrical")
+	FString Message;
+};
+
 /**
  * Runs the electrical simulation core (libs/elsim) for the scene:
  *
@@ -138,6 +174,48 @@ public:
 	UPROPERTY(BlueprintAssignable, Category="IoTwin|Electrical")
 	FOnElectricalEvent OnElectricalEvent;
 
+	/** Same events, with a category (trip/overheat/residual/fault/info). */
+	UPROPERTY(BlueprintAssignable, Category="IoTwin|Electrical")
+	FOnElectricalEventCategorized OnElectricalEventCategorized;
+
+	/** Runs the installation checks (el_rules); empty RuleId runs all. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool RunRules(const FString& RuleId, TArray<FIoTwinRuleResult>& OutResults);
+
+	/** Injects one training fault (el_faultgen). Kind: insulation, short, open-l,
+	 *  open-n, open-pe, wrong-breaker, swap-n-pe, overload; empty = random.
+	 *  Seed >= 0 makes random faults deterministic. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool ApplyFault(const FString& Kind, int32 Seed);
+
+	/** Voltage between two terminals ("device:terminal"), in V. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool MeasureVoltage(const FString& TerminalA, const FString& TerminalB, float& OutVolts);
+
+	/** Loop impedance between two terminals in Ohm and the fault current it implies. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool MeasureImpedance(const FString& TerminalA, const FString& TerminalB, float& OutOhm, float& OutFaultCurrentA);
+
+	/** Insulation resistance in Ohm (refused while the circuit is live). */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool MeasureInsulation(const FString& TerminalA, const FString& TerminalB, float& OutOhm);
+
+	/** Interrupts or restores a conductor by connection id (el_session EL_CMD_SET_OPEN). */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool SetConnectionOpen(const FString& ConnectionId, bool bOpen);
+
+	/** Presses the test button of an RCD. */
+	UFUNCTION(BlueprintCallable, Category="IoTwin|Electrical")
+	bool PressTest(const FString& RcdId);
+
+	/** Cable temperature of a connection in °C (from the snapshot; false if unknown). */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	bool GetCableTempC(const FString& ConnectionId, float& OutTempC) const;
+
+	/** All conductor temperatures (connection id + °C), for HUD and colour ramps. */
+	UFUNCTION(BlueprintPure, Category="IoTwin|Electrical")
+	void GetConnectionTemps(TArray<FString>& OutConnectionIds, TArray<float>& OutTempC) const;
+
 	/** Simulated time per step in s. */
 	UPROPERTY(EditAnywhere, Category="IoTwin|Electrical")
 	float StepSeconds = 0.01f;
@@ -161,6 +239,13 @@ private:
 
 	/** Snapshot index per device id. */
 	TMap<FString, int32> DeviceIds;
+	/** Snapshot index per connection id (cable temperatures). */
+	TMap<FString, int32> ConnectionIds;
+	/** Newest conductor temperatures, indexed like the snapshot. */
+	TArray<float> ConnectionTemps;
+
+	/** Event text -> category (keyword match; the core sends free text). */
+	static EIoTwinElectricalEventCategory ClassifyEvent(const FString& Message);
 	TArray<FIoTwinElectricalState> States;
 	TMap<TWeakObjectPtr<const UElectricalPortComponent>, FString> PortIds;
 	TArray<TWeakObjectPtr<UObject>> Elements;

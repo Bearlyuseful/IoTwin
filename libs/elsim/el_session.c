@@ -114,6 +114,8 @@ double el_session_rated_power(const ElSession* session, size_t index) {
   return index < session->model.device_count ? session->model.devices[index].rated_power_w : 0.0;
 }
 
+ElModel* el_session_model(ElSession* session) { return &session->model; }
+
 /* ------------------------------------------------------------------------- */
 /* Commands (command thread -> simulation thread)                            */
 /* ------------------------------------------------------------------------- */

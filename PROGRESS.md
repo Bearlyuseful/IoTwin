@@ -1,6 +1,6 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 3 fertig)
+Letzter Durchlauf: 2026-12-15 (Wellen 0-6 fertig, v0.8.0 released)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
@@ -39,10 +39,47 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
    ohne `el_model_touch`, Mess-Builds und Heat-Deadband interagieren). Zwei
    Anläufe gereicht; Notiz: sauberer Weg wäre ein Dirty-Flag pro Device/Feld
    oder Revision-Bump in den Tests. Breaker-States waren bereits erhalten.
-7. **Welle 6 – Zenoh adapter (PLAN):** hängt an zenoh-c-Dependency; erst
-   prüfen, ob verfügbar — sonst als CMake-Option `IOTWIN_ZENOH=OFF` stubben.
+7. ~~Welle 6 – Zenoh adapter~~ ✅ zenoh-c ist nicht installiert (pkg-config
+   findet nichts). Entscheidung: CMake-Option `IOTWIN_ZENOH` (Default OFF),
+   libs/zenoh mit Skeleton-Adapter (el_zenoh_hello) wird nur bei ON gebaut.
+   Vollversion (Session-Bruecke) folgt, wenn zenoh-c verfügbar ist.
+8. ~~Folgeaufgabe flaky~~ ✅ bus_stress_smoke TIMEOUT 120 + RUN_SERIAL.
+9. **Bugfix Training-Reachability:** Sprung durch Loads/Motoren falschte
+   Erreichbarkeit (N→L ist kein Draht) → ok=5 statt 1; jetzt nur
+   Supply/Load/Motor skipped, offene Handles trennen. 245/245 grün.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
    nachtragen und nach denselben Regeln abarbeiten.
+
+### Folgeaufgaben (selbst geplant, 2026-12-15)
+- [x] **CLI-E2E-Test** `tests/elsim/cli_e2e.sim` (CTest `cli_e2e`): train-Flow,
+      save/load-Roundtrip, schematic-Datei, rules. 246/246 grün.
+- [x] **`el_session_model`**-Zugriff (libs/elsim) + Test: Adapter können jetzt
+      rules/faultgen/messungen am laufenden Modell aufrufen.
+- [x] **UE Phase A (Adapter-Fläche)** als Code in
+      `visualizer/Source/IoTwin/Electrical/IoTwinElectricalSubsystem.*`:
+      RunRules, ApplyFault, MeasureVoltage/Impedance/Insulation,
+      SetConnectionOpen, PressTest, GetCableTempC, Event-Kategorie-Enum +
+      zweiter Delegate. Nicht hier kompilierbar (kein UE-Toolchain) —
+      Entscheidung: Code+Review statt Build; umkehrbar per Revert.
+- [~] **UE Phase B, Kabel-Temperatur-Slice**: `AElectricalCableActor` kennt
+      jetzt seine Connection-Ids (explizite Ids im Builder), liest die
+      heißeste Ader über `GetCableTempC` und feuert `OnTemperatureChanged`
+      (BlueprintImplementableEvent); Subsystem hat `GetConnectionTemps`.
+      Rest Phase B: Thermik-Balken Schalter/Sicherung, Event-Feed-HUD,
+      RCD-Test-Interaktion (sofort nach erstem UE-Build).
+- [x] **Thermik-Balken**: neue `UHeatBarComponent` (Systems/HeatBarComponent.*) —
+      Farb-Rampe grün→amber→rot + Höhen-Wachstum; am Kabel-Actor eingehängt und
+      in ApplyElectrical mit der heißesten Ader gefüttert. Wiederverwendbar für
+      Schalter/Sicherung später.
+- [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
+      OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
+      im Editor anlegen, kein C++ nötig.
+- [x] **Zenoh-Volladapter**: zenoh-c 1.10.2 aus Source gebaut (Rust via pacman,
+      `third_party/zenoh-c`, nicht committet) + Hand-made `zenoh-c.pc`
+      (`third_party/zenoh-pc/`). Adapter auf aktuelle API umgeschrieben
+      (z_open/z_put/z_close, z_move/z_loan). Build mit `-DIOTWIN_ZENOH=ON`
+      (`build-zenoh/`), 247/247 ctest grün. Runterladen des Adapters bleibt
+      BP-/App-Seite; C-Fläche steht.
 
 ## Probleme / Umgebungs-Hacks
 

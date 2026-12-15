@@ -73,13 +73,15 @@ FString FElectricalModelBuilder::AddCable(const FString& Id, double CrossSection
 	return Clean;
 }
 
-bool FElectricalModelBuilder::Connect(const FString& From, const FString& To, const TCHAR* Role, const FString& Cable)
+bool FElectricalModelBuilder::Connect(const FString& From, const FString& To, const TCHAR* Role, const FString& Cable,
+	const FString& Id)
 {
 	const FTCHARToUTF8 FromText(*From);
 	const FTCHARToUTF8 ToText(*To);
 	const FTCHARToUTF8 RoleText(Role);
 	const FTCHARToUTF8 CableText(*Cable);
-	if (el_model_connect(&Model, nullptr, FromText.Get(), ToText.Get(), RoleText.Get(),
+	const FTCHARToUTF8 IdText(*Id);
+	if (el_model_connect(&Model, Id.IsEmpty() ? nullptr : IdText.Get(), FromText.Get(), ToText.Get(), RoleText.Get(),
 			Cable.IsEmpty() ? nullptr : CableText.Get()) < 0)
 	{
 		++Failures;
