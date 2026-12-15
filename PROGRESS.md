@@ -123,7 +123,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
          Subsystem (Topic-Schema wie `mqtt_encode_event_publish`); BP verdrahtet
          den Publisher. Nicht hier kompilierbar → Code+Review.
       2. ~~`solves_skipped`~/CLI: `stats`-Kommando in iotwin-sim (Modellgröße +
-         Skip-Zähler) + cli_e2e-Abdeckung. perf_suite-Parsing bleibt optional.
+         Skip-Zähler) + cli_e2e-Abdeckung. ~~perf_suite-Parsing bleibt optional~~
+         ✅ erledigt: elsim_bench druckt `solves_skipped`, perf_suite.parse_elsim
+         parst es in den Ergebnissen (verifiziert: 4/5 Steps geskippt).
       3. bus_stress_smoke-Flakiness beobachten (RUN_SERIAL bereits gesetzt).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
@@ -148,6 +150,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   nicht; Ursache offen.
 - **2026-12-15 – bus_stress_smoke flaky:** unter Volllast einmal rot, einzeln
   grün. Nicht gefixt (Timing-Stress).
+- **2026-12-15 – Veraltete Test-Binaries:** cli_e2e/mqtt_cli/mqtt_event schlugen
+  rot, weil `bin/iotwin-sim.exe` vom 11.12. war (nur Teilziele gebaut). Fix:
+  immer volles `cmake --build build/gcc-debug` vor ctest; danach 261/261 grün.
 - **2026-12-15 – Welle 5 zurückgestellt, dann gelöst:** siehe oben; am Ende
   Inhalts-Checksumme statt Revision-Skip, 261/261 grün.
 
