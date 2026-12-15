@@ -11,7 +11,13 @@
 - **CLI `stats`** in iotwin-sim (model size + `solves_skipped`).
 - **UE**: `FOnMqttEvent` delegate on IoTwinElectricalSubsystem (MQTT bridge
   for the event feed); editor guide `docs/dev/ue-hud.md` (event-feed HUD,
-  RCD test button, thermic bars).
+  RCD test button, thermic bars). Plus `FOnMqttDeviceEvent` (DeviceId/Kind/
+  Text) for a retained per-device PUBLISH.
+- **Zenoh↔MQTT bridge**: `apps/zenoh_mqtt_bridge` (keyexpr → MQTT PUBLISH,
+  IOTWIN_ZENOH-guarded; smoke-verified against apps/mqtt_broker).
+- **MQTT QoS**: broker answers QoS-1 PUBLISH with PUBACK, QoS-2 with
+  PUBREC/PUBCOMP; delivery uses min(pub-qos, sub-qos); codec adds
+  mqtt_encode_puback/pubrec/pubrel/pubcomp + tests.
 - **Perf**: elsim_bench prints `solves_skipped`; perf_suite parses it;
   CTest `perf_parse` guards the parser.
 - **Incremental topology** (`libs/elsim`): `el_model_remove_device`,
