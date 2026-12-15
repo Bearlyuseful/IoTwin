@@ -18,6 +18,7 @@ extern "C" {
 typedef struct {
   char topic[MQTT_BROKER_TOPIC_MAX];
   uint8_t qos;
+  int owner; /* connection id that subscribed (see mqtt_broker_handle_ex) */
 } MqttBrokerSub;
 
 typedef struct {
@@ -45,6 +46,21 @@ int mqtt_topic_matches(const char* filter, const char* topic);
  * small. *out_len is the total length written.
  */
 int mqtt_broker_handle(MqttBroker* b, const uint8_t* in, size_t len, uint8_t* out, size_t cap, size_t* out_len);
+
+typedef struct {
+  int client_id;      /* the connection the packet belongs to */
+  const uint8_t* data;
+  size_t len;
+} MqttDelivery;
+
+/**
+ * Like mqtt_broker_handle, but every response packet is handed to deliver()
+ * with its target client id (subscriptions carry an owner). New subscriptions
+ * from client_id are stored with that owner. Returns 0 on success, -1 on a
+ * parse error or if deliver returns nonzero.
+ */
+int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int client_id, void* user,
+                          int (*deliver)(void* user, const MqttDelivery* d));
 
 #ifdef __cplusplus
 }
