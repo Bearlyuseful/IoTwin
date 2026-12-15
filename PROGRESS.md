@@ -79,6 +79,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [x] **Multimeter** (`Systems/MultimeterActor.*`, Welle C): V/Z/Riso zwischen
       zwei "device:terminal"-Sonden; Safety-Gate nach fünf Sicherheitsregeln
       (Z/Riso erst wenn < 50 V = EL_SAFE_VOLTAGE), `OnMeasured`-Event.
+- [x] **Fault-Panel** (`Systems/FaultPanelActor.*`, Welle C): Kind + Seed,
+      `Apply`/`Clear` über Subsystem `ApplyFault`/`ClearFaults`; fester Seed =
+      replizielles Fault.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
