@@ -71,6 +71,11 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       Farb-Rampe grün→amber→rot + Höhen-Wachstum; am Kabel-Actor eingehängt und
       in ApplyElectrical mit der heißesten Ader gefüttert. Wiederverwendbar für
       Schalter/Sicherung später.
+- [x] **Breaker-Aktor** (`Systems/BreakerActor.*`): EL_BREAKER/FUSE/RCD im
+      Modell (Klemmen in/out, rated_current_a aus RatedCurrentA), Thermik-Balken
+      mit vereinfachtem I²-Modell (Aufstieg ~ (I/In)²), Trip-Erkennung mit
+      `TrippedAtS` + `OnTripped`-Event. Entscheidung: kein transient thermisches
+      Modell, nur visuell; Reset läuft über Subsystem `ResetProtection`.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
