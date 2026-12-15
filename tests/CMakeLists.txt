@@ -94,6 +94,8 @@ add_test(NAME cli_e2e
 # MQTT CLI: mqttpub encodes a CONNECT/PUBLISH/DISCONNECT stream (exit 0 = known cmd).
 add_test(NAME mqtt_cli
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/mqtt_cli.sim)
+add_test(NAME mqtt_event
+         COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/mqtt_event.sim)
 # 96-circuit house (generated): main stays on, lights and a socket are powered.
 add_test(NAME big_house_smoke
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/big_house.sim
