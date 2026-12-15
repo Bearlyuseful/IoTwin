@@ -1,0 +1,85 @@
+// IoTwin - tests for the minimal MQTT codec (libs/mqtt).
+#include <catch2/catch_test_macros.hpp>
+
+#include "mqtt.h"
+
+#include <string.h>
+#include <string_view>
+
+using std::string_view;
+
+TEST_CASE("mqtt remaining length encoding")
+{
+  REQUIRE(mqtt_remaining_len_bytes(0) == 1);
+  REQUIRE(mqtt_remaining_len_bytes(127) == 1);
+  REQUIRE(mqtt_remaining_len_bytes(128) == 2);
+  REQUIRE(mqtt_remaining_len_bytes(16383) == 2);
+  REQUIRE(mqtt_remaining_len_bytes(16384) == 3);
+
+  uint8_t buf[8];
+  REQUIRE(mqtt_fixed_header(buf, sizeof(buf), MQTT_PUBLISH, 0, 300) == 3);
+  REQUIRE(buf[0] == (MQTT_PUBLISH << 4));
+  REQUIRE(buf[1] == ((300 & 0x7F) | 0x80)); /* continuation bit set */
+  REQUIRE(buf[2] == (300 >> 7));
+}
+
+TEST_CASE("mqtt connect encodes protocol name and client id")
+{
+  uint8_t buf[64];
+  const int n = mqtt_encode_connect(buf, sizeof(buf), "ci", 60);
+  REQUIRE(n == 1 + 1 + 10 + 2 + 2); /* header + rl + protname/level/flags/keepalive + id len + id */
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_CONNECT);
+  REQUIRE(pkt.remaining == 12u + 2u);
+  REQUIRE(memcmp(pkt.body + 2, "MQTT", 4) == 0); /* after 2-byte name length */
+  REQUIRE(pkt.body[6] == 4);            /* protocol level 3.1.1 */
+  REQUIRE(pkt.body[7] == 0x02);         /* clean session */
+}
+
+TEST_CASE("mqtt publish round trip")
+{
+  uint8_t buf[128];
+  const char payload[] = "{\"t\":21.5}";
+  const int n = mqtt_encode_publish(buf, sizeof(buf), "home/kitchen", (const uint8_t*)payload, sizeof(payload) - 1, 0, 0);
+  REQUIRE(n > 0);
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_PUBLISH);
+  const char* topic;
+  size_t topic_len;
+  const uint8_t* pl;
+  size_t pl_len;
+  REQUIRE(mqtt_parse_publish(&pkt, &topic, &topic_len, &pl, &pl_len) == 0);
+  REQUIRE(string_view(topic, topic_len) == "home/kitchen");
+  REQUIRE(string_view((const char*)pl, pl_len) == string_view(payload, sizeof(payload) - 1));
+}
+
+TEST_CASE("mqtt connack and suback parse")
+{
+  uint8_t buf[16];
+  int n = mqtt_encode_connack(buf, sizeof(buf), 0, 0);
+  REQUIRE(n == 4);
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_CONNACK);
+  REQUIRE(pkt.body[1] == 0); /* accepted */
+
+  const uint8_t codes[] = {0};
+  n = mqtt_encode_suback(buf, sizeof(buf), 7, codes, 1);
+  REQUIRE(n == 5);
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_SUBACK);
+  REQUIRE(pkt.body[0] == 0);
+  REQUIRE(pkt.body[1] == 7); /* packet id */
+  REQUIRE(pkt.body[2] == 0);                     /* granted QoS 0 */
+}
+
+TEST_CASE("mqtt truncated input fails")
+{
+  uint8_t buf[16];
+  const int n = mqtt_encode_publish(buf, sizeof(buf), "a", (const uint8_t*)"bb", 2, 0, 0);
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n - 1, &pkt) == -1);
+  REQUIRE(mqtt_parse(buf, 1, &pkt) == -1);
+}

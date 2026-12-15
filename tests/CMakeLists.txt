@@ -47,6 +47,7 @@ add_executable(iotwin_tests
     test_serial_port.cpp
     test_serial_bridge_e2e.cpp
     test_socketcan.cpp
+    test_mqtt.cpp
 )
 
 target_link_libraries(iotwin_tests PRIVATE
@@ -58,6 +59,7 @@ target_link_libraries(iotwin_tests PRIVATE
     iotwin_json
     iotwin_elsim
     iotwin_gateway_logic
+    iotwin_mqtt
     iotwin_bridge_core
     iotwin_serial
     iotwin_can
