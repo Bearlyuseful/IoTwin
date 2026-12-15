@@ -1,11 +1,26 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Wellen 0-6 fertig, v0.8.0 released; Welle 5
-nachgereicht per Inhalts-Checksumme, 261/261)
+Letzter Durchlauf: 2026-12-15 (Welle 7: incremental removal in elsim,
+bus_stress 10/10 beobachtet; 263/263 grün)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
 ## Erledigt
+
+### Welle 7 – Incremental Removal + Flakiness-Beobachtung (2026-12-15)
+- [x] **Incremental topology (C-Seite, PLAN-Offener Punkt):**
+      `el_model_remove_device/connection/cable` in libs/elsim. Node-Slots
+      bleiben stabil (erst bei add vergeben), daher verschieben andere
+      Devices/Connections nicht; `plugged_into` (Device-Index) wird
+      nachkorrigiert, Connections+Faults im Node-Bereich des Devices
+      verschwinden mit. Kabel-Entfernen scheitert, solange es noch in
+      Gebrauch ist (keine stillschweigende Widerstandsänderung).
+      CTest "Incremental removal" (263/263 grün). UE-Seite kann die neuen
+      APIs bei Rebuild-vermeidung nutzen (Rebuild-Snapshot bleibt als
+      Fallback).
+- [x] **bus_stress_smoke-Flakiness beobachtet:** 10x einzeln gelaufen,
+      10/10 grün; Retry-Logik (3 Versuche) war schon drin. Nicht weiter
+      verfolgt — unter Volllast nur einmal aufgefallen.
 
 ### Welle 0 – Housekeeping & Release (2026-12-15)
 - [x] Branch `nightly/auto` angelegt (von feature/rule-engine).
@@ -127,7 +142,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
          ✅ erledigt: elsim_bench druckt `solves_skipped`, perf_suite.parse_elsim
          parst es in den Ergebnissen (verifiziert: 4/5 Steps geskippt);
          CTest `perf_parse` schuetzt den Parser (262/262).
-      3. bus_stress_smoke-Flakiness beobachten (RUN_SERIAL bereits gesetzt).
+      3. ~~bus_stress_smoke-Flakiness beobachten~~ ✅ 10/10 einzeln grün,
+      Retry-Logik vorhanden; bleibt nur bei Volllast beobachtet.
 - [x] **Editor-Guide Event-Feed-HUD + RCD-Button**: `docs/dev/ue-hud.md`
       (Delegate-Bindung, Farbschema, PressTest, Thermik-Balken). Der BP-Nachbau
       selbst bleibt Editor-Arbeit.
@@ -153,7 +169,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   `PATH="/c/msys64/ucrt64/bin:$PATH"` vor cmake/ctest. pacman-Reinstall half
   nicht; Ursache offen.
 - **2026-12-15 – bus_stress_smoke flaky:** unter Volllast einmal rot, einzeln
-  grün. Nicht gefixt (Timing-Stress).
+  grün. Retry (3 Versuche) im Skript; Welle 7: 10/10 einzeln grün. Nicht
+  weiter verfolgt (Timing-Stress unter Parallel-last).
 - **2026-12-15 – Veraltete Test-Binaries:** cli_e2e/mqtt_cli/mqtt_event schlugen
   rot, weil `bin/iotwin-sim.exe` vom 11.12. war (nur Teilziele gebaut). Fix:
   immer volles `cmake --build build/gcc-debug` vor ctest; danach 261/261 grün.

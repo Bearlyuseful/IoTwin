@@ -436,6 +436,77 @@ void el_model_clear_faults(ElModel* model) {
   model->revision++;
 }
 
+bool el_model_remove_device(ElModel* model, const char* id) {
+  const int index = el_model_find_device(model, id);
+  if (index < 0) {
+    return false;
+  }
+  const ElDevice* d = &model->devices[index];
+  const int lo = d->first_node;
+  const int hi = d->internal_node >= 0
+                     ? d->internal_node + (d->type == EL_SUPPLY ? SUPPLY_INTERNAL_NODES : 1)
+                     : lo + kTerminalCount[d->type];
+  size_t w = 0;
+  for (size_t i = 0; i < model->connection_count; i++) {
+    const ElConnection* k = &model->connections[i];
+    if ((k->a >= lo && k->a < hi) || (k->b >= lo && k->b < hi)) {
+      continue; /* connection leaves with the device */
+    }
+    model->connections[w++] = model->connections[i];
+  }
+  model->connection_count = w;
+  w = 0;
+  for (size_t i = 0; i < model->fault_count; i++) {
+    const ElFault* f = &model->faults[i];
+    if ((f->a >= lo && f->a < hi) || (f->b >= lo && f->b < hi)) {
+      continue;
+    }
+    model->faults[w++] = model->faults[i];
+  }
+  model->fault_count = w;
+  for (size_t i = 0; i < model->device_count; i++) { /* plugged_into is a device index */
+    if (model->devices[i].plugged_into == index) {
+      model->devices[i].plugged_into = -1;
+    } else if (model->devices[i].plugged_into > index) {
+      model->devices[i].plugged_into--;
+    }
+  }
+  memmove(&model->devices[index], &model->devices[index + 1],
+          (model->device_count - (size_t)index - 1) * sizeof(ElDevice));
+  model->device_count--;
+  model->revision++;
+  return true;
+}
+
+bool el_model_remove_connection(ElModel* model, const char* id) {
+  const int index = el_model_find_connection(model, id);
+  if (index < 0) {
+    return false;
+  }
+  memmove(&model->connections[index], &model->connections[index + 1],
+          (model->connection_count - (size_t)index - 1) * sizeof(ElConnection));
+  model->connection_count--;
+  model->revision++;
+  return true;
+}
+
+bool el_model_remove_cable(ElModel* model, const char* id) {
+  const int index = find_cable(model, id);
+  if (index < 0) {
+    return false;
+  }
+  for (size_t i = 0; i < model->connection_count; i++) { /* no silent resistance change */
+    if (model->connections[i].cable == index) {
+      return false;
+    }
+  }
+  memmove(&model->cables[index], &model->cables[index + 1],
+          (model->cable_count - (size_t)index - 1) * sizeof(ElCable));
+  model->cable_count--;
+  model->revision++;
+  return true;
+}
+
 /* ------------------------------------------------------------------------- */
 /* Network                                                                    */
 /* ------------------------------------------------------------------------- */

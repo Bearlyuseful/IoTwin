@@ -14,6 +14,10 @@
   RCD test button, thermic bars).
 - **Perf**: elsim_bench prints `solves_skipped`; perf_suite parses it;
   CTest `perf_parse` guards the parser.
+- **Incremental topology** (`libs/elsim`): `el_model_remove_device`,
+  `el_model_remove_connection`, `el_model_remove_cable` — node slots stay
+  stable, `plugged_into` is fixed up, cables in use refuse removal;
+  CTest "Incremental removal".
 
 ## 0.7.0 - 2026-12-15
 

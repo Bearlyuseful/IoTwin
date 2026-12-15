@@ -522,3 +522,35 @@ TEST_CASE("Incremental step: direct field writes are seen, unchanged networks ke
   REQUIRE(in.m.solves_skipped > skipped_before);
 }
 
+
+TEST_CASE("Incremental removal: devices, connections and cables leave the network without disturbing the rest", "[elsim]") {
+  Installation in(false, false, 2000.0); // no RCD, 2 kW load
+  REQUIRE(el_model_step(&in.m, 0.01));
+  REQUIRE(in.m.device_count == 3);      // supply, f1, load
+  REQUIRE(in.m.connection_count == 4);  // c, n, l, pe
+
+  // A cable in use cannot be removed; once its connections are gone it can.
+  REQUIRE_FALSE(el_model_remove_cable(&in.m, "w1"));
+  REQUIRE(el_model_remove_connection(&in.m, "n"));
+  REQUIRE(el_model_remove_connection(&in.m, "l"));
+  REQUIRE(el_model_remove_connection(&in.m, "pe"));
+  REQUIRE(el_model_remove_cable(&in.m, "w1"));
+
+  // Removing the load leaves the breaker and the supply with their slots and
+  // states; the network stays solvable.
+  REQUIRE(el_model_remove_device(&in.m, "load"));
+  REQUIRE(in.m.device_count == 2);
+  REQUIRE(in.m.connection_count == 1); // only "c" remains
+  REQUIRE(el_model_find_device(&in.m, "f1") >= 0);
+  REQUIRE_FALSE(el_model_remove_device(&in.m, "load")); // already gone
+  REQUIRE(el_model_step(&in.m, 0.01));
+
+  // plugged_into is a device index and follows a removal.
+  const int s1 = el_model_add_device(&in.m, "s1", EL_SOCKET);
+  const int s2 = el_model_add_device(&in.m, "s2", EL_SOCKET);
+  const int l2 = el_model_add_device(&in.m, "l2", EL_LOAD);
+  REQUIRE(el_model_plug(&in.m, "l2", "s2"));
+  REQUIRE(in.m.devices[l2].plugged_into == s2);
+  REQUIRE(el_model_remove_device(&in.m, "s1"));
+  REQUIRE(in.m.devices[l2].plugged_into == s2 - 1);
+}

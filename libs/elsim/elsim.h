@@ -240,6 +240,16 @@ int el_model_add_fault(ElModel* model, const char* a, const char* b, double resi
 /** @brief Interrupts (or restores) a conductor. */
 bool el_model_set_connection_open(ElModel* model, const char* id, bool open);
 void el_model_clear_faults(ElModel* model);
+
+/** @name Removing from the installation (incremental topology) */
+/** Removes a device together with every connection and fault that touches
+ *  its terminals. The node slots of the remaining devices keep their index,
+ *  so breaker states and the cached factorisation of untouched parts stay;
+ *  only the removed slot leaves a (harmless) gap. */
+bool el_model_remove_device(ElModel* model, const char* id);
+bool el_model_remove_connection(ElModel* model, const char* id);
+/** Removes a cable; fails while a connection still uses it. */
+bool el_model_remove_cable(ElModel* model, const char* id);
 /**@}*/
 
 /**
