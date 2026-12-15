@@ -67,174 +67,181 @@
 \DoxyCodeLine{00073\ \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}}(FOnMqttEvent,\ \textcolor{keyword}{const}\ FString\&,\ Text,}
 \DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIoTwinElectricalEventCategory}},\ Category);}
 \DoxyCodeLine{00075\ }
-\DoxyCodeLine{00077\ USTRUCT(BlueprintType)}
-\DoxyCodeLine{00078\ struct\ \mbox{\hyperlink{structFIoTwinRuleResult}{FIoTwinRuleResult}}}
-\DoxyCodeLine{00079\ \{}
-\DoxyCodeLine{00080\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00079\ \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a64075ffdfb79df58edcd2afa50c88854}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams}}(FOnMqttDeviceEvent,\ \textcolor{keyword}{const}\ FString\&,\ DeviceId,}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keyword}{const}\ FString\&,\ Kind,\ \textcolor{keyword}{const}\ FString\&,\ Text);}
 \DoxyCodeLine{00081\ }
-\DoxyCodeLine{00082\ \ \ \ \ }
-\DoxyCodeLine{00083\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00084\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_aa7b9815aa95108eaa9551d0811bd1867}{Id}};}
-\DoxyCodeLine{00085\ }
-\DoxyCodeLine{00087\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00088\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_af0066be5feb2de9caced9ac0d5559c7b}{Verdict}};}
-\DoxyCodeLine{00089\ }
-\DoxyCodeLine{00091\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00092\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_a679e48788347d8917f4dfa1e8e6a05b6}{Target}};}
-\DoxyCodeLine{00093\ }
-\DoxyCodeLine{00094\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00095\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_abfcbea6e4413e5ccce304239ae0876a5}{Message}};}
-\DoxyCodeLine{00096\ \};}
-\DoxyCodeLine{00097\ }
-\DoxyCodeLine{00113\ UCLASS()}
-\DoxyCodeLine{00114\ class\ IOTWIN\_API\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}\ :\ public\ UTickableWorldSubsystem}
-\DoxyCodeLine{00115\ \{}
-\DoxyCodeLine{00116\ \ \ \ \ GENERATED\_BODY()}
-\DoxyCodeLine{00117\ }
-\DoxyCodeLine{00118\ \textcolor{keyword}{public}:}
-\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a5c02e4fa465ecef1ec46079a9d6870f9}{Initialize}}(FSubsystemCollectionBase\&\ Collection)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_af3830254ce6875161f121cd629352401}{Deinitialize}}()\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a10262752ca4df549343ad50903b15e6c}{Tick}}(\textcolor{keywordtype}{float}\ DeltaTime)\ \textcolor{keyword}{override};}
-\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keyword}{virtual}\ TStatId\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a83c09af05dbc588787fcf9e7017833fb}{GetStatId}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00083\ USTRUCT(BlueprintType)}
+\DoxyCodeLine{00084\ struct\ \mbox{\hyperlink{structFIoTwinRuleResult}{FIoTwinRuleResult}}}
+\DoxyCodeLine{00085\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00090\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_aa7b9815aa95108eaa9551d0811bd1867}{Id}};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00093\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00094\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_af0066be5feb2de9caced9ac0d5559c7b}{Verdict}};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00097\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00098\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_a679e48788347d8917f4dfa1e8e6a05b6}{Target}};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00101\ \ \ \ \ FString\ \mbox{\hyperlink{structFIoTwinRuleResult_abfcbea6e4413e5ccce304239ae0876a5}{Message}};}
+\DoxyCodeLine{00102\ \};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00119\ UCLASS()}
+\DoxyCodeLine{00120\ class\ IOTWIN\_API\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}\ :\ public\ UTickableWorldSubsystem}
+\DoxyCodeLine{00121\ \{}
+\DoxyCodeLine{00122\ \ \ \ \ GENERATED\_BODY()}
 \DoxyCodeLine{00123\ }
-\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}*\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a2912b84a98a9bc88cc8b24fe39aad06a}{Get}}(\textcolor{keyword}{const}\ UObject*\ WorldContextObject);}
-\DoxyCodeLine{00125\ }
-\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a65f7391664368aeefda62389c9227f44}{NotifyTopologyChanged}}()\ \{\ bTopologyDirty\ =\ \textcolor{keyword}{true};\ \}}
-\DoxyCodeLine{00128\ }
-\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{bool}\ SendCommand(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElCommand}{ElCommand}}\&\ Command);}
+\DoxyCodeLine{00124\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a5c02e4fa465ecef1ec46079a9d6870f9}{Initialize}}(FSubsystemCollectionBase\&\ Collection)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_af3830254ce6875161f121cd629352401}{Deinitialize}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a10262752ca4df549343ad50903b15e6c}{Tick}}(\textcolor{keywordtype}{float}\ DeltaTime)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keyword}{virtual}\ TStatId\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a83c09af05dbc588787fcf9e7017833fb}{GetStatId}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}*\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a2912b84a98a9bc88cc8b24fe39aad06a}{Get}}(\textcolor{keyword}{const}\ UObject*\ WorldContextObject);}
 \DoxyCodeLine{00131\ }
-\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{bool}\ GetDeviceState(\textcolor{keyword}{const}\ FString\&\ DeviceId,\ \mbox{\hyperlink{structFIoTwinElectricalState}{FIoTwinElectricalState}}\&\ OutState)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a65f7391664368aeefda62389c9227f44}{NotifyTopologyChanged}}()\ \{\ bTopologyDirty\ =\ \textcolor{keyword}{true};\ \}}
 \DoxyCodeLine{00134\ }
-\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{float}\ GetPortVoltage(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{bool}\ SendCommand(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElCommand}{ElCommand}}\&\ Command);}
 \DoxyCodeLine{00137\ }
-\DoxyCodeLine{00138\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00139\ \ \ \ \ bool\ SetDeviceOn(const\ FString\&\ DeviceId,\ \textcolor{keywordtype}{bool}\ bOn);}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{bool}\ GetDeviceState(\textcolor{keyword}{const}\ FString\&\ DeviceId,\ \mbox{\hyperlink{structFIoTwinElectricalState}{FIoTwinElectricalState}}\&\ OutState)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00140\ }
-\DoxyCodeLine{00141\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{bool}\ SetDimmerLevel(const\ FString\&\ DeviceId,\ \textcolor{keywordtype}{float}\ Level);}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{float}\ GetPortVoltage(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port)\ \textcolor{keyword}{const};}
 \DoxyCodeLine{00143\ }
-\DoxyCodeLine{00145\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{bool}\ AddFault(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\ Ohm\ =\ 0.0f);}
-\DoxyCodeLine{00147\ }
-\DoxyCodeLine{00148\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{bool}\ ClearFaults();}
-\DoxyCodeLine{00150\ }
-\DoxyCodeLine{00152\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{bool}\ ToggleShortCircuit(UElectricalPortComponent*\ Port);}
-\DoxyCodeLine{00154\ }
-\DoxyCodeLine{00155\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a544f58e800fc9bdd8cd08030a1f6b27a}{HasShortCircuit}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bShortCircuit;\ \}}
-\DoxyCodeLine{00157\ }
-\DoxyCodeLine{00159\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00160\ \ \ \ \ int32\ ResetProtection();}
-\DoxyCodeLine{00161\ }
-\DoxyCodeLine{00163\ \ \ \ \ FString\ GetPortDeviceId(const\ UElectricalPortComponent*\ Port)\ const;}
-\DoxyCodeLine{00164\ }
-\DoxyCodeLine{00165\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a691a4460cc2c81fd7481dcfc81509315}{IsRunning}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Session\ !=\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00144\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00145\ \ \ \ \ bool\ SetDeviceOn(const\ FString\&\ DeviceId,\ \textcolor{keywordtype}{bool}\ bOn);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{bool}\ SetDimmerLevel(const\ FString\&\ DeviceId,\ \textcolor{keywordtype}{float}\ Level);}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00151\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ AddFault(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\ Ohm\ =\ 0.0f);}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{bool}\ ClearFaults();}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00158\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordtype}{bool}\ ToggleShortCircuit(UElectricalPortComponent*\ Port);}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a544f58e800fc9bdd8cd08030a1f6b27a}{HasShortCircuit}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bShortCircuit;\ \}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00165\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00166\ \ \ \ \ int32\ ResetProtection();}
 \DoxyCodeLine{00167\ }
-\DoxyCodeLine{00169\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00170\ \ \ \ \ double\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_af53623d642f3e547f1445e3efa666e0e}{GetSimulatedTime}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ SimulatedTime;\ \}}
-\DoxyCodeLine{00171\ }
-\DoxyCodeLine{00173\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00174\ \ \ \ \ float\ GetLastStepMicroseconds()\ const;}
-\DoxyCodeLine{00175\ }
-\DoxyCodeLine{00176\ \ \ \ \ int32\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a}{GetDeviceCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ DeviceIds.Num();\ \}}
+\DoxyCodeLine{00169\ \ \ \ \ FString\ GetPortDeviceId(const\ UElectricalPortComponent*\ Port)\ const;}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a691a4460cc2c81fd7481dcfc81509315}{IsRunning}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Session\ !=\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00176\ \ \ \ \ double\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_af53623d642f3e547f1445e3efa666e0e}{GetSimulatedTime}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ SimulatedTime;\ \}}
 \DoxyCodeLine{00177\ }
-\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keyword}{const}\ TArray<FString>\&\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a8e971060f75228ce932fee5b78b07d2d}{GetRecentEvents}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ RecentEvents;\ \}}
-\DoxyCodeLine{00180\ }
-\DoxyCodeLine{00181\ \ \ \ \ UPROPERTY(BlueprintAssignable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00182\ \ \ \ \ FOnElectricalEvent\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a566e2e2ac221fad378b713740b35ba56}{OnElectricalEvent}};}
+\DoxyCodeLine{00179\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00180\ \ \ \ \ float\ GetLastStepMicroseconds()\ const;}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ int32\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a}{GetDeviceCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ DeviceIds.Num();\ \}}
 \DoxyCodeLine{00183\ }
-\DoxyCodeLine{00185\ \ \ \ \ UPROPERTY(BlueprintAssignable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00186\ \ \ \ \ FOnElectricalEventCategorized\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0}{OnElectricalEventCategorized}};}
-\DoxyCodeLine{00187\ }
-\DoxyCodeLine{00189\ \ \ \ \ FOnMqttEvent\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}{OnMqttEvent}};}
-\DoxyCodeLine{00190\ }
-\DoxyCodeLine{00192\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a7e1b0b758e08febce2f7b1900b1901d6}{RunRules}}(const\ FString\&\ RuleId,\ TArray<\mbox{\hyperlink{structFIoTwinRuleResult}{FIoTwinRuleResult}}>\&\ OutResults);}
-\DoxyCodeLine{00194\ }
-\DoxyCodeLine{00198\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a2914d92173c65eb6bb5bad6be27db60f}{ApplyFault}}(const\ FString\&\ Kind,\ int32\ Seed);}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keyword}{const}\ TArray<FString>\&\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a8e971060f75228ce932fee5b78b07d2d}{GetRecentEvents}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ RecentEvents;\ \}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ \ \ \ \ UPROPERTY(BlueprintAssignable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00188\ \ \ \ \ FOnElectricalEvent\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a566e2e2ac221fad378b713740b35ba56}{OnElectricalEvent}};}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00191\ \ \ \ \ UPROPERTY(BlueprintAssignable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00192\ \ \ \ \ FOnElectricalEventCategorized\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0}{OnElectricalEventCategorized}};}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00195\ \ \ \ \ FOnMqttEvent\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}{OnMqttEvent}};}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00198\ \ \ \ \ UPROPERTY(BlueprintAssignable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00199\ \ \ \ \ FOnMqttDeviceEvent\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_acc81081988468e4f791f8f570f0ea8cd}{OnMqttDeviceEvent}};}
 \DoxyCodeLine{00200\ }
-\DoxyCodeLine{00205\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9a632da7385d095f8e0831c90958f2e8}{StartTraining}}(const\ FString\&\ Kind);}
-\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00202\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a7e1b0b758e08febce2f7b1900b1901d6}{RunRules}}(const\ FString\&\ RuleId,\ TArray<\mbox{\hyperlink{structFIoTwinRuleResult}{FIoTwinRuleResult}}>\&\ OutResults);}
+\DoxyCodeLine{00204\ }
 \DoxyCodeLine{00208\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a0e0418a208f2e02f632ab55b40b39ff2}{TrainIsolate}}(const\ FString\&\ BreakerId);}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a2914d92173c65eb6bb5bad6be27db60f}{ApplyFault}}(const\ FString\&\ Kind,\ int32\ Seed);}
 \DoxyCodeLine{00210\ }
-\DoxyCodeLine{00211\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9604e5b37b31242b41b72d47641998d6}{TrainVerify}}(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB);}
-\DoxyCodeLine{00213\ }
-\DoxyCodeLine{00214\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a6004562b6e5ab303ba2215d8aec10fd9}{TrainFix}}();}
-\DoxyCodeLine{00216\ }
-\DoxyCodeLine{00217\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_acc89fff2ad6bceb917314f631cc75752}{TrainRestore}}(const\ FString\&\ BreakerId);}
-\DoxyCodeLine{00219\ }
-\DoxyCodeLine{00221\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00222\ \ \ \ \ int32\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a852a4103c5480ca1a9e58d4011ec6dba}{GetTrainingStage}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bTraining\ ?\ \textcolor{keyword}{static\_cast<}int32\textcolor{keyword}{>}(Training.stage)\ :\ -\/1;\ \}}
+\DoxyCodeLine{00215\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9a632da7385d095f8e0831c90958f2e8}{StartTraining}}(const\ FString\&\ Kind);}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a0e0418a208f2e02f632ab55b40b39ff2}{TrainIsolate}}(const\ FString\&\ BreakerId);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9604e5b37b31242b41b72d47641998d6}{TrainVerify}}(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB);}
 \DoxyCodeLine{00223\ }
-\DoxyCodeLine{00225\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00226\ \ \ \ \ double\ GetTrainingScore()\ const;}
-\DoxyCodeLine{00227\ }
-\DoxyCodeLine{00229\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ GetTrainingRules(TArray<\textcolor{keywordtype}{bool}>\&\ OutRules)\ const;}
-\DoxyCodeLine{00232\ }
-\DoxyCodeLine{00234\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureVoltage(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutVolts);}
-\DoxyCodeLine{00236\ }
-\DoxyCodeLine{00238\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureImpedance(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutOhm,\ \textcolor{keywordtype}{float}\&\ OutFaultCurrentA);}
-\DoxyCodeLine{00240\ }
-\DoxyCodeLine{00242\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureInsulation(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutOhm);}
-\DoxyCodeLine{00244\ }
-\DoxyCodeLine{00246\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordtype}{bool}\ SetConnectionOpen(const\ FString\&\ ConnectionId,\ \textcolor{keywordtype}{bool}\ bOpen);}
-\DoxyCodeLine{00248\ }
-\DoxyCodeLine{00250\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00251\ \ \ \ \ \textcolor{keywordtype}{bool}\ PressTest(const\ FString\&\ RcdId);}
-\DoxyCodeLine{00252\ }
-\DoxyCodeLine{00254\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordtype}{bool}\ GetCableTempC(const\ FString\&\ ConnectionId,\ \textcolor{keywordtype}{float}\&\ OutTempC)\ const;}
-\DoxyCodeLine{00256\ }
-\DoxyCodeLine{00258\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00259\ \ \ \ \ \textcolor{keywordtype}{void}\ GetConnectionTemps(TArray<FString>\&\ OutConnectionIds,\ TArray<\textcolor{keywordtype}{float}>\&\ OutTempC)\ const;}
-\DoxyCodeLine{00260\ }
-\DoxyCodeLine{00262\ \ \ \ \ UPROPERTY(EditAnywhere,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
-\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}{StepSeconds}}\ =\ 0.01f;}
-\DoxyCodeLine{00264\ }
-\DoxyCodeLine{00265\ protected:}
-\DoxyCodeLine{00266\ \ \ \ \ virtual\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ace327255aede39712421587ea8682d71}{DoesSupportWorldType}}(const\ EWorldType::Type\ WorldType)\ const\ override;}
-\DoxyCodeLine{00267\ }
-\DoxyCodeLine{00268\ private:}
-\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordtype}{void}\ Rebuild();}
-\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keywordtype}{void}\ Stop();}
-\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordtype}{void}\ ApplySnapshot();}
-\DoxyCodeLine{00272\ }
-\DoxyCodeLine{00273\ \ \ \ \ \mbox{\hyperlink{structElSession}{ElSession}}*\ Session\ =\ \textcolor{keywordtype}{nullptr};}
-\DoxyCodeLine{00274\ \ \ \ \ \mbox{\hyperlink{classFElectricalSimulationThread}{FElectricalSimulationThread}}*\ Runner\ =\ \textcolor{keywordtype}{nullptr};}
-\DoxyCodeLine{00275\ \ \ \ \ \textcolor{keywordtype}{bool}\ bTopologyDirty\ =\ true;}
-\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keywordtype}{bool}\ bEnabled\ =\ true;}
-\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{bool}\ bShortCircuit\ =\ false;}
-\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keywordtype}{double}\ SimulatedTime\ =\ 0.0;}
-\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{double}\ ShortCircuitAfter\ =\ -\/1.0;}
-\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keywordtype}{double}\ StartTime\ =\ 0.0;}
-\DoxyCodeLine{00281\ }
-\DoxyCodeLine{00283\ \ \ \ \ TMap<FString,\ int32>\ DeviceIds;}
-\DoxyCodeLine{00285\ \ \ \ \ TMap<FString,\ int32>\ ConnectionIds;}
-\DoxyCodeLine{00287\ \ \ \ \ TArray<\textcolor{keywordtype}{float}>\ ConnectionTemps;}
-\DoxyCodeLine{00288\ }
-\DoxyCodeLine{00290\ \ \ \ \ static\ \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIoTwinElectricalEventCategory}}\ ClassifyEvent(const\ FString\&\ Message);}
-\DoxyCodeLine{00291\ \ \ \ \ TArray<\mbox{\hyperlink{structFIoTwinElectricalState}{FIoTwinElectricalState}}>\ States;}
-\DoxyCodeLine{00292\ \ \ \ \ TMap<TWeakObjectPtr<const\ UElectricalPortComponent>,\ FString>\ PortIds;}
-\DoxyCodeLine{00293\ \ \ \ \ TArray<TWeakObjectPtr<UObject>>\ Elements;}
-\DoxyCodeLine{00294\ \ \ \ \ TArray<FString>\ RecentEvents;}
-\DoxyCodeLine{00296\ \ \ \ \ TMap<FString,\ FString>\ DisplayNames;}
-\DoxyCodeLine{00297\ }
-\DoxyCodeLine{00299\ \ \ \ \ \mbox{\hyperlink{structElTraining}{ElTraining}}\ Training;}
-\DoxyCodeLine{00300\ \ \ \ \ \textcolor{keywordtype}{bool}\ bTraining\ =\ false;}
-\DoxyCodeLine{00301\ \};}
+\DoxyCodeLine{00224\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a6004562b6e5ab303ba2215d8aec10fd9}{TrainFix}}();}
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_acc89fff2ad6bceb917314f631cc75752}{TrainRestore}}(const\ FString\&\ BreakerId);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00231\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00232\ \ \ \ \ int32\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a852a4103c5480ca1a9e58d4011ec6dba}{GetTrainingStage}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ bTraining\ ?\ \textcolor{keyword}{static\_cast<}int32\textcolor{keyword}{>}(Training.stage)\ :\ -\/1;\ \}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00235\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00236\ \ \ \ \ double\ GetTrainingScore()\ const;}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00239\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{void}\ GetTrainingRules(TArray<\textcolor{keywordtype}{bool}>\&\ OutRules)\ const;}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00244\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureVoltage(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutVolts);}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00248\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureImpedance(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutOhm,\ \textcolor{keywordtype}{float}\&\ OutFaultCurrentA);}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00252\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordtype}{bool}\ MeasureInsulation(const\ FString\&\ TerminalA,\ const\ FString\&\ TerminalB,\ \textcolor{keywordtype}{float}\&\ OutOhm);}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00256\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keywordtype}{bool}\ SetConnectionOpen(const\ FString\&\ ConnectionId,\ \textcolor{keywordtype}{bool}\ bOpen);}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00260\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordtype}{bool}\ PressTest(const\ FString\&\ RcdId);}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00264\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordtype}{bool}\ GetCableTempC(const\ FString\&\ ConnectionId,\ \textcolor{keywordtype}{float}\&\ OutTempC)\ const;}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00268\ \ \ \ \ UFUNCTION(BlueprintPure,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordtype}{void}\ GetConnectionTemps(TArray<FString>\&\ OutConnectionIds,\ TArray<\textcolor{keywordtype}{float}>\&\ OutTempC)\ const;}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00272\ \ \ \ \ UPROPERTY(EditAnywhere,\ Category=\textcolor{stringliteral}{"{}IoTwin|Electrical"{}})}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}{StepSeconds}}\ =\ 0.01f;}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ protected:}
+\DoxyCodeLine{00276\ \ \ \ \ virtual\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ace327255aede39712421587ea8682d71}{DoesSupportWorldType}}(const\ EWorldType::Type\ WorldType)\ const\ override;}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ private:}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{void}\ Rebuild();}
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{keywordtype}{void}\ Stop();}
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{keywordtype}{void}\ ApplySnapshot();}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \mbox{\hyperlink{structElSession}{ElSession}}*\ Session\ =\ \textcolor{keywordtype}{nullptr};}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{classFElectricalSimulationThread}{FElectricalSimulationThread}}*\ Runner\ =\ \textcolor{keywordtype}{nullptr};}
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{keywordtype}{bool}\ bTopologyDirty\ =\ true;}
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keywordtype}{bool}\ bEnabled\ =\ true;}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keywordtype}{bool}\ bShortCircuit\ =\ false;}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{keywordtype}{double}\ SimulatedTime\ =\ 0.0;}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keywordtype}{double}\ ShortCircuitAfter\ =\ -\/1.0;}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordtype}{double}\ StartTime\ =\ 0.0;}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00293\ \ \ \ \ TMap<FString,\ int32>\ DeviceIds;}
+\DoxyCodeLine{00295\ \ \ \ \ TMap<FString,\ int32>\ ConnectionIds;}
+\DoxyCodeLine{00297\ \ \ \ \ TArray<\textcolor{keywordtype}{float}>\ ConnectionTemps;}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00300\ \ \ \ \ static\ \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIoTwinElectricalEventCategory}}\ ClassifyEvent(const\ FString\&\ Message);}
+\DoxyCodeLine{00301\ \ \ \ \ static\ FString\ CategoryKindName(\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIoTwinElectricalEventCategory}}\ Category);}
+\DoxyCodeLine{00302\ \ \ \ \ TArray<\mbox{\hyperlink{structFIoTwinElectricalState}{FIoTwinElectricalState}}>\ States;}
+\DoxyCodeLine{00303\ \ \ \ \ TMap<TWeakObjectPtr<const\ UElectricalPortComponent>,\ FString>\ PortIds;}
+\DoxyCodeLine{00304\ \ \ \ \ TArray<TWeakObjectPtr<UObject>>\ Elements;}
+\DoxyCodeLine{00305\ \ \ \ \ TArray<FString>\ RecentEvents;}
+\DoxyCodeLine{00307\ \ \ \ \ TMap<FString,\ FString>\ DisplayNames;}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00310\ \ \ \ \ \mbox{\hyperlink{structElTraining}{ElTraining}}\ Training;}
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{keywordtype}{bool}\ bTraining\ =\ false;}
+\DoxyCodeLine{00312\ \};}
 
 \end{DoxyCode}

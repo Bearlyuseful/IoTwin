@@ -41,6 +41,7 @@ var classUIoTwinElectricalSubsystem =
     [ "TrainVerify", "classUIoTwinElectricalSubsystem.html#a9604e5b37b31242b41b72d47641998d6", null ],
     [ "OnElectricalEvent", "classUIoTwinElectricalSubsystem.html#a566e2e2ac221fad378b713740b35ba56", null ],
     [ "OnElectricalEventCategorized", "classUIoTwinElectricalSubsystem.html#a30ebc4d24ff4b80693413620b9223bb0", null ],
+    [ "OnMqttDeviceEvent", "classUIoTwinElectricalSubsystem.html#acc81081988468e4f791f8f570f0ea8cd", null ],
     [ "OnMqttEvent", "classUIoTwinElectricalSubsystem.html#aa32602b713bff3ce61c8dd17f276bcc5", null ],
     [ "StepSeconds", "classUIoTwinElectricalSubsystem.html#aedad85f175a4c0f5f6aac7bd27d41fcb", null ]
 ];

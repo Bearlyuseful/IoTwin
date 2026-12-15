@@ -151,6 +151,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a566e2e2ac221fad378b713740b35ba56" id="r_a566e2e2ac221fad378b713740b35ba56"><td class="memItemLeft" align="right" valign="top">FOnElectricalEvent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a566e2e2ac221fad378b713740b35ba56">OnElectricalEvent</a></td></tr>
 <tr class="memitem:a30ebc4d24ff4b80693413620b9223bb0" id="r_a30ebc4d24ff4b80693413620b9223bb0"><td class="memItemLeft" align="right" valign="top">FOnElectricalEventCategorized&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30ebc4d24ff4b80693413620b9223bb0">OnElectricalEventCategorized</a></td></tr>
 <tr class="memitem:aa32602b713bff3ce61c8dd17f276bcc5" id="r_aa32602b713bff3ce61c8dd17f276bcc5"><td class="memItemLeft" align="right" valign="top">FOnMqttEvent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa32602b713bff3ce61c8dd17f276bcc5">OnMqttEvent</a></td></tr>
+<tr class="memitem:acc81081988468e4f791f8f570f0ea8cd" id="r_acc81081988468e4f791f8f570f0ea8cd"><td class="memItemLeft" align="right" valign="top">FOnMqttDeviceEvent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc81081988468e4f791f8f570f0ea8cd">OnMqttDeviceEvent</a></td></tr>
 <tr class="memitem:aedad85f175a4c0f5f6aac7bd27d41fcb" id="r_aedad85f175a4c0f5f6aac7bd27d41fcb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedad85f175a4c0f5f6aac7bd27d41fcb">StepSeconds</a> = 0.01f</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
@@ -1078,6 +1079,21 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Same events, with a category (trip/overheat/residual/fault/info). </p>
+
+</div>
+</div>
+<a id="acc81081988468e4f791f8f570f0ea8cd" name="acc81081988468e4f791f8f570f0ea8cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc81081988468e4f791f8f570f0ea8cd">&#9670;&#160;</a></span>OnMqttDeviceEvent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FOnMqttDeviceEvent UIoTwinElectricalSubsystem::OnMqttDeviceEvent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Same events with device id + kind, for a retained per-device PUBLISH. </p>
 
 </div>
 </div>

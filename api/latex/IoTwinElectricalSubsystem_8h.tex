@@ -34,6 +34,8 @@ enum class \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945
 \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params}} (FOn\+Electrical\+Event\+Categorized, const FString \&, Text, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}, Category)
 \item 
 \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_ab5ba73f6623f9e081c52b9c8e3fc91d3}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params}} (FOn\+Mqtt\+Event, const FString \&, Text, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}, Category)
+\item 
+\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a64075ffdfb79df58edcd2afa50c88854}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Three\+Params}} (FOn\+Mqtt\+Device\+Event, const FString \&, Device\+Id, const FString \&, Kind, const FString \&, Text)
 \end{DoxyCompactItemize}
 
 
@@ -79,7 +81,13 @@ UMETA&\\
 {\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_a30d481b19f0bd09f547cacb31d134d86} 
 DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+One\+Param (\begin{DoxyParamCaption}\item[{FOn\+Electrical\+Event}]{}{, }\item[{const FString \&}]{}{, }\item[{Text}]{}{}\end{DoxyParamCaption})}
 
-\Hypertarget{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}}
+\Hypertarget{IoTwinElectricalSubsystem_8h_a64075ffdfb79df58edcd2afa50c88854}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams}}
+\index{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}
+\doxysubsubsection{\texorpdfstring{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams()}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_ThreeParams()}}
+{\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_a64075ffdfb79df58edcd2afa50c88854} 
+DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Three\+Params (\begin{DoxyParamCaption}\item[{FOn\+Mqtt\+Device\+Event}]{}{, }\item[{const FString \&}]{}{, }\item[{Device\+Id}]{}{, }\item[{const FString \&}]{}{, }\item[{Kind}]{}{, }\item[{const FString \&}]{}{, }\item[{Text}]{}{}\end{DoxyParamCaption})}
+
+Per-\/device variant for retained PUBLISH\+: Device\+Id is the first token of the event message, Kind the lower-\/cased category. Blueprint wires this to a publisher on iotwin/events/$<$\+Device\+Id$>$/$<$\+Kind$>$ (mqtt\+\_\+encode\+\_\+event\+\_\+publish). \Hypertarget{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}}
 \index{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}
 \doxysubsubsection{\texorpdfstring{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293} 

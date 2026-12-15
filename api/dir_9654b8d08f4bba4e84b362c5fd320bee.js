@@ -12,5 +12,6 @@ var dir_9654b8d08f4bba4e84b362c5fd320bee =
     [ "mqtt_broker", "dir_1efebb98ae3cea88558bdc3dbde369c6.html", "dir_1efebb98ae3cea88558bdc3dbde369c6" ],
     [ "serial_bridge", "dir_2726707c5dcaed11dfb852a33b08ad18.html", "dir_2726707c5dcaed11dfb852a33b08ad18" ],
     [ "socketcan_bridge", "dir_bb7fc9b9f1065fef8eb5ffb2366ec1b6.html", "dir_bb7fc9b9f1065fef8eb5ffb2366ec1b6" ],
-    [ "uds_client", "dir_411bef318b32f909c4eec109f9632cc0.html", "dir_411bef318b32f909c4eec109f9632cc0" ]
+    [ "uds_client", "dir_411bef318b32f909c4eec109f9632cc0.html", "dir_411bef318b32f909c4eec109f9632cc0" ],
+    [ "zenoh_mqtt_bridge", "dir_e337d49552df22f224e97839a0ab0f9b.html", "dir_e337d49552df22f224e97839a0ab0f9b" ]
 ];

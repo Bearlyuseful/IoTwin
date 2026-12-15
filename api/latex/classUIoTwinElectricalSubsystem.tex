@@ -107,6 +107,8 @@ FOn\+Electrical\+Event\+Categorized \mbox{\hyperlink{classUIoTwinElectricalSubsy
 \item 
 FOn\+Mqtt\+Event \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}{On\+Mqtt\+Event}}
 \item 
+FOn\+Mqtt\+Device\+Event \mbox{\hyperlink{classUIoTwinElectricalSubsystem_acc81081988468e4f791f8f570f0ea8cd}{On\+Mqtt\+Device\+Event}}
+\item 
 float \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}{Step\+Seconds}} = 0.\+01f
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Protected Member Functions}
@@ -388,7 +390,13 @@ FOn\+Electrical\+Event UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Electrical\+Eve
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0} 
 FOn\+Electrical\+Event\+Categorized UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Electrical\+Event\+Categorized}
 
-Same events, with a category (trip/overheat/residual/fault/info). \Hypertarget{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!OnMqttEvent@{OnMqttEvent}}
+Same events, with a category (trip/overheat/residual/fault/info). \Hypertarget{classUIoTwinElectricalSubsystem_acc81081988468e4f791f8f570f0ea8cd}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!OnMqttDeviceEvent@{OnMqttDeviceEvent}}
+\index{OnMqttDeviceEvent@{OnMqttDeviceEvent}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{OnMqttDeviceEvent}{OnMqttDeviceEvent}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_acc81081988468e4f791f8f570f0ea8cd} 
+FOn\+Mqtt\+Device\+Event UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Mqtt\+Device\+Event}
+
+Same events with device id + kind, for a retained per-\/device PUBLISH. \Hypertarget{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!OnMqttEvent@{OnMqttEvent}}
 \index{OnMqttEvent@{OnMqttEvent}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{OnMqttEvent}{OnMqttEvent}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5} 

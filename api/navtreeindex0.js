@@ -71,14 +71,15 @@ var NAVTREEINDEX0 =
 "IoTwinElectricalSubsystem_8cpp.html":[2,0,3,0,0,2,5],
 "IoTwinElectricalSubsystem_8h.html":[2,0,3,0,0,2,6],
 "IoTwinElectricalSubsystem_8h.html#a30d481b19f0bd09f547cacb31d134d86":[2,0,3,0,0,2,6,4],
+"IoTwinElectricalSubsystem_8h.html#a64075ffdfb79df58edcd2afa50c88854":[2,0,3,0,0,2,6,5],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40":[2,0,3,0,0,2,6,3],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635":[2,0,3,0,0,2,6,3,0],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635":[2,0,3,0,0,2,6,3,1],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635":[2,0,3,0,0,2,6,3,2],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635":[2,0,3,0,0,2,6,3,3],
 "IoTwinElectricalSubsystem_8h.html#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635":[2,0,3,0,0,2,6,3,4],
-"IoTwinElectricalSubsystem_8h.html#ab5ba73f6623f9e081c52b9c8e3fc91d3":[2,0,3,0,0,2,6,6],
-"IoTwinElectricalSubsystem_8h.html#af4057c00c7ff6ae4c7a3f823a660f293":[2,0,3,0,0,2,6,5],
+"IoTwinElectricalSubsystem_8h.html#ab5ba73f6623f9e081c52b9c8e3fc91d3":[2,0,3,0,0,2,6,7],
+"IoTwinElectricalSubsystem_8h.html#af4057c00c7ff6ae4c7a3f823a660f293":[2,0,3,0,0,2,6,6],
 "IoTwinElectricalSubsystem_8h_source.html":[2,0,3,0,0,2,6],
 "IoTwinHUD_8cpp.html":[2,0,3,0,0,1,2],
 "IoTwinHUD_8h.html":[2,0,3,0,0,1,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "can__bus_8h_source.html":[2,0,2,0,3],
 "can__error_8c.html":[2,0,2,0,4],
 "can__error_8c.html#a0b2d9c10c0e1921332ea9cdc409cd1a0":[2,0,2,0,4,5],
-"can__error_8c.html#a0d132be6733365c24bc3d3d232e32926":[2,0,2,0,4,13],
-"can__error_8c.html#a0dea44ae697b60b6436e994a7e73cdb5":[2,0,2,0,4,4]
+"can__error_8c.html#a0d132be6733365c24bc3d3d232e32926":[2,0,2,0,4,13]
 };

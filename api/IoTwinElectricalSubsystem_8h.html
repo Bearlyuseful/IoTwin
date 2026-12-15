@@ -122,6 +122,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a30d481b19f0bd09f547cacb31d134d86" id="r_a30d481b19f0bd09f547cacb31d134d86"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30d481b19f0bd09f547cacb31d134d86">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</a> (FOnElectricalEvent, const FString &amp;, Text)</td></tr>
 <tr class="memitem:af4057c00c7ff6ae4c7a3f823a660f293" id="r_af4057c00c7ff6ae4c7a3f823a660f293"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4057c00c7ff6ae4c7a3f823a660f293">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams</a> (FOnElectricalEventCategorized, const FString &amp;, Text, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a>, Category)</td></tr>
 <tr class="memitem:ab5ba73f6623f9e081c52b9c8e3fc91d3" id="r_ab5ba73f6623f9e081c52b9c8e3fc91d3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5ba73f6623f9e081c52b9c8e3fc91d3">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams</a> (FOnMqttEvent, const FString &amp;, Text, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a>, Category)</td></tr>
+<tr class="memitem:a64075ffdfb79df58edcd2afa50c88854" id="r_a64075ffdfb79df58edcd2afa50c88854"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64075ffdfb79df58edcd2afa50c88854">DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams</a> (FOnMqttDeviceEvent, const FString &amp;, DeviceId, const FString &amp;, Kind, const FString &amp;, Text)</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a6d2c8f55b7117ca04d9945052950dd40" name="a6d2c8f55b7117ca04d9945052950dd40"></a>
@@ -178,6 +179,53 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64075ffdfb79df58edcd2afa50c88854" name="a64075ffdfb79df58edcd2afa50c88854"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64075ffdfb79df58edcd2afa50c88854">&#9670;&#160;</a></span>DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams </td>
+          <td>(</td>
+          <td class="paramtype">FOnMqttDeviceEvent</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DeviceId</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kind</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Text</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Per-device variant for retained PUBLISH: DeviceId is the first token of the event message, Kind the lower-cased category. Blueprint wires this to a publisher on iotwin/events/&lt;DeviceId&gt;/&lt;Kind&gt; (mqtt_encode_event_publish). </p>
 
 </div>
 </div>

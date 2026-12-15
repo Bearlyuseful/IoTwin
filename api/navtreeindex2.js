@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classFIoTwinBusConnection.html":[1,0,72],
 "classFIoTwinBusConnection.html#a0f6f2545ac96d52e823823ad8fda2822":[1,0,72,4],
 "classFIoTwinBusConnection.html#a1daec294f78dd023123525a59c4f02f3":[1,0,72,0],
 "classFIoTwinBusConnection.html#a34603192e432ff6b7c2987ac01ffc0cb":[1,0,72,1],
@@ -84,15 +85,16 @@ var NAVTREEINDEX2 =
 "classUIoTwinElectricalSubsystem.html#a9604e5b37b31242b41b72d47641998d6":[1,0,151,38],
 "classUIoTwinElectricalSubsystem.html#a9a632da7385d095f8e0831c90958f2e8":[1,0,151,32],
 "classUIoTwinElectricalSubsystem.html#aa0152c5e1669db01fa251f061bfbe5d3":[1,0,151,26],
-"classUIoTwinElectricalSubsystem.html#aa32602b713bff3ce61c8dd17f276bcc5":[1,0,151,41],
+"classUIoTwinElectricalSubsystem.html#aa32602b713bff3ce61c8dd17f276bcc5":[1,0,151,42],
 "classUIoTwinElectricalSubsystem.html#ab08ad0e9ba47852fe5d87ad23f6ce8b1":[1,0,151,22],
 "classUIoTwinElectricalSubsystem.html#abb6eda7a0cec867bcb9844ddcf912fe9":[1,0,151,9],
+"classUIoTwinElectricalSubsystem.html#acc81081988468e4f791f8f570f0ea8cd":[1,0,151,41],
 "classUIoTwinElectricalSubsystem.html#acc89fff2ad6bceb917314f631cc75752":[1,0,151,37],
 "classUIoTwinElectricalSubsystem.html#ace327255aede39712421587ea8682d71":[1,0,151,4],
 "classUIoTwinElectricalSubsystem.html#ada150cb86282ab080af3e33d0b52817e":[1,0,151,25],
 "classUIoTwinElectricalSubsystem.html#ae011de304f5f291b4a9c9f5e5c9608ec":[1,0,151,23],
 "classUIoTwinElectricalSubsystem.html#ae5a65c5a06d6fcd04372651cd587f8d0":[1,0,151,15],
-"classUIoTwinElectricalSubsystem.html#aedad85f175a4c0f5f6aac7bd27d41fcb":[1,0,151,42],
+"classUIoTwinElectricalSubsystem.html#aedad85f175a4c0f5f6aac7bd27d41fcb":[1,0,151,43],
 "classUIoTwinElectricalSubsystem.html#af1b554886f045e5a0f06a9c4680cb5ef":[1,0,151,6],
 "classUIoTwinElectricalSubsystem.html#af3830254ce6875161f121cd629352401":[1,0,151,3],
 "classUIoTwinElectricalSubsystem.html#af53623d642f3e547f1445e3efa666e0e":[1,0,151,13],
@@ -230,6 +232,7 @@ var NAVTREEINDEX2 =
 "dir_d27bd440307dcafc4917f562e465fe41.html":[2,0,2,5],
 "dir_d9ab1039c2d459cbc970e76a91688987.html":[2,0,0,1],
 "dir_d9edf6c004b4a7ff14fe9ae7a92214ee.html":[2,0,1],
+"dir_e337d49552df22f224e97839a0ab0f9b.html":[2,0,0,13],
 "dir_e9bd438d24f42b86a7328459d0a97ef3.html":[2,0,0,5],
 "dir_eacec42126748f741b48fc2fabe212bc.html":[2,0,0,4],
 "dir_f2e695dbbc268d27456ebf97aa184046.html":[2,0,2,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX2 =
 "el__circuit_8c.html#a40a8f8c033fd138ff32757b5239ad30f":[2,0,2,1,1,5],
 "el__circuit_8c.html#a45adc8ec37724e3c0bbd6857034e7095":[2,0,2,1,1,10],
 "el__circuit_8c.html#a4c47c7c49005ad928a0cbf1ed8a07337":[2,0,2,1,1,9],
-"el__circuit_8c.html#a62c7a6f47abdcce85724b320c45b4a50":[2,0,2,1,1,16],
-"el__circuit_8c.html#a677ff6b008cbe1b748037cd3a19c2ab0":[2,0,2,1,1,19],
-"el__circuit_8c.html#a70d6c19633c7e5d90345a6cad44f00dd":[2,0,2,1,1,17],
-"el__circuit_8c.html#a768a15ac6aad2f8ce889490fd5c24b9d":[2,0,2,1,1,13]
+"el__circuit_8c.html#a62c7a6f47abdcce85724b320c45b4a50":[2,0,2,1,1,16]
 };

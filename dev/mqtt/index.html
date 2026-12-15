@@ -1289,8 +1289,14 @@ encoding, CONNECT layout, PUBLISH round trip, CONNACK/SUBACK parse, control
 packets, topic matching, broker route/retain/wildcard flow. Run:
 <code>./build/bin/iotwin_tests "MQTT*"</code>.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
-<p>Wire electrical events (OnElectricalEventCategorized) to a retained PUBLISH on
-a per-device topic from the UE side; a Zenoh&lt;-&gt;MQTT bridge; QoS &gt; 0.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox" disabled checked/> UE retained PUBLISH pro Gerät: Delegate <code>FOnMqttDeviceEvent</code>
+      (DeviceId, Kind, Text) + <code>OnMqttDeviceEvent</code> im Subsystem; Kind =
+      Kleinbuchstaben-Kategorie, Topic-Schema wie <code>mqtt_encode_event_publish</code>
+      (retained). BP verdrahtet den Publisher.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> Zenoh&lt;-&gt;MQTT bridge.</li>
+<li class="task-list-item"><input type="checkbox" disabled/> QoS &gt; 0.</li>
+</ul>
 
 
 
