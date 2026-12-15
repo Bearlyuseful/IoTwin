@@ -105,8 +105,7 @@ static void store_retained(MqttBroker* b, const char* topic, const uint8_t* payl
   if (b->retained_count < MQTT_BROKER_MAX_RETAINED)
   {
     MqttBrokerRetained* r = &b->retained[b->retained_count++];
-    strncpy(r->topic, topic, MQTT_BROKER_TOPIC_MAX - 1);
-    r->topic[MQTT_BROKER_TOPIC_MAX - 1] = '\0';
+    snprintf(r->topic, MQTT_BROKER_TOPIC_MAX, "%s", topic);
     memcpy(r->payload, payload, len < MQTT_BROKER_PAYLOAD_MAX ? len : MQTT_BROKER_PAYLOAD_MAX);
     r->len = len < MQTT_BROKER_PAYLOAD_MAX ? len : MQTT_BROKER_PAYLOAD_MAX;
   }
@@ -163,8 +162,7 @@ int mqtt_broker_handle_ex(MqttBroker* b, const uint8_t* in, size_t len, int clie
       }
       if (!replaced)
       {
-        strncpy(b->subs[b->sub_count].topic, filter, MQTT_BROKER_TOPIC_MAX - 1);
-        b->subs[b->sub_count].topic[MQTT_BROKER_TOPIC_MAX - 1] = '\0';
+        snprintf(b->subs[b->sub_count].topic, MQTT_BROKER_TOPIC_MAX, "%s", filter);
         b->subs[b->sub_count].qos = qos;
         b->subs[b->sub_count].owner = client_id;
         b->sub_count++;

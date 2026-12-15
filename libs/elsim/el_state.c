@@ -146,7 +146,9 @@ bool el_state_load_file(ElModel* model, const char* path, char* err, size_t err_
   char* text = malloc(1u << 20);
   bool ok = false;
   if (text == NULL) {
-    err_size > 0 && snprintf(err, err_size, "out of memory");
+    if (err_size > 0) {
+      snprintf(err, err_size, "out of memory");
+    }
   } else {
     const size_t n = fread(text, 1, (1u << 20) - 1, file);
     text[n] = '\0';

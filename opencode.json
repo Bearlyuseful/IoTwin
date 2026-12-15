@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "lmstudio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LM Studio (local)",
+      "options": {
+        "baseURL": "http://localhost:1234/v1"
+      },
+      "models": {
+        "mistralai/devstral-small-2-2512": {}
+      }
+    }
+  },
+  "model": "lmstudio/mistralai/devstral-small-2-2512",
+  "agent": {
+    "summarize": false
+  }
+}

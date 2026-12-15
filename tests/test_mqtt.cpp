@@ -261,7 +261,6 @@ TEST_CASE("mqtt broker handle_ex: owner routing and disconnect")
   Collect c = {.buf = {0}, .len = 0, .last_client = -1};
 
   // client 0 connects and subscribes to iotwin/x/#
-  MqttPacket p;
   size_t n = mqtt_encode_connect(in, sizeof(in), "c0", 60);
   REQUIRE(n > 0);
   c.len = 0;

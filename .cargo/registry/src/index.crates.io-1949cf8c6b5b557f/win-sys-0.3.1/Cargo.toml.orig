@@ -1,0 +1,32 @@
+[package]
+name = "win-sys"
+description = "Thin Rust wrapper around some Windows native apis"
+version = "0.3.1"
+authors = ["ElasT0ny <elast0ny00@gmail.com>"]
+license = "MIT OR Apache-2.0"
+edition = "2018"
+
+readme = "README.md"
+documentation = "https://docs.rs/win-sys"
+repository = "https://github.com/elast0ny/win-sys"
+keywords = ["windows", "native", "system", "api"]
+categories = [
+    "api-bindings",
+    "os::windows-apis",
+]
+
+[package.metadata.docs.rs]
+# Only build docs on windows machines
+targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]
+
+[dependencies]
+
+[dependencies.windows]
+version = "0.34"
+features = [
+    "Win32_System_Memory",
+    "Win32_Storage_FileSystem",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_SystemServices",
+]
