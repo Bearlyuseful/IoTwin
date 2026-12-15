@@ -166,6 +166,7 @@ TEST_CASE("mqtt event publish retained")
 }
 
 #include "mqtt_broker.h"
+#include <cstring>
 
 TEST_CASE("mqtt topic matching with + and #")
 {
@@ -238,4 +239,51 @@ TEST_CASE("mqtt broker: connack, route, retain, wildcard")
     off += 1 + mqtt_remaining_len_bytes(q.remaining) + q.remaining;
   }
   REQUIRE(got_retained);
+}
+
+namespace {
+struct Collect { uint8_t buf[512]; size_t len; int last_client; };
+int collect_deliver(void* user, const MqttDelivery* d) {
+  Collect* c = (Collect*)user;
+  c->last_client = d->client_id;
+  if (c->len + d->len > sizeof(c->buf)) return -1;
+  memcpy(c->buf + c->len, d->data, d->len);
+  c->len += d->len;
+  return 0;
+}
+} // namespace
+
+TEST_CASE("mqtt broker handle_ex: owner routing and disconnect")
+{
+  MqttBroker b;
+  mqtt_broker_init(&b);
+  uint8_t in[256];
+  Collect c = {.buf = {0}, .len = 0, .last_client = -1};
+
+  // client 0 connects and subscribes to iotwin/x/#
+  MqttPacket p;
+  size_t n = mqtt_encode_connect(in, sizeof(in), "c0", 60);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, n, 0, &c, collect_deliver) == 0);
+  REQUIRE(c.last_client == 0);
+  n = mqtt_encode_subscribe(in, sizeof(in), "iotwin/x/#", 1, 7);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, n, 0, &c, collect_deliver) == 0);
+
+  // client 1 publishes to iotwin/x/a -> routed to client 0 (the subscriber)
+  n = mqtt_encode_publish(in, sizeof(in), "iotwin/x/a", (const uint8_t*)"hi", 2, 0, 0, 0);
+  REQUIRE(n > 0);
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, n, 1, &c, collect_deliver) == 0);
+  REQUIRE(c.last_client == 0);
+  REQUIRE(c.len > 0);
+
+  // DISCONNECT produces no packet
+  in[0] = (uint8_t)(MQTT_DISCONNECT << 4);
+  in[1] = 0;
+  c.len = 0;
+  REQUIRE(mqtt_broker_handle_ex(&b, in, 2, 1, &c, collect_deliver) == 0);
+  REQUIRE(c.len == 0);
 }
