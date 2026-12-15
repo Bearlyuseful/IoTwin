@@ -272,6 +272,30 @@ int mqtt_encode_puback(uint8_t* buf, size_t cap, uint16_t packet_id)
   return head + 2;
 }
 
+int mqtt_encode_pubrec(uint8_t* buf, size_t cap, uint16_t packet_id)
+{
+  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBREC, 0, 2);
+  if (head < 0) { return -1; }
+  if (put_u16(buf, cap, (size_t)head, packet_id) < 0) { return -1; }
+  return head + 2;
+}
+
+int mqtt_encode_pubrel(uint8_t* buf, size_t cap, uint16_t packet_id)
+{
+  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBREL, 0x02, 2);
+  if (head < 0) { return -1; }
+  if (put_u16(buf, cap, (size_t)head, packet_id) < 0) { return -1; }
+  return head + 2;
+}
+
+int mqtt_encode_pubcomp(uint8_t* buf, size_t cap, uint16_t packet_id)
+{
+  const int head = mqtt_fixed_header(buf, cap, MQTT_PUBCOMP, 0, 2);
+  if (head < 0) { return -1; }
+  if (put_u16(buf, cap, (size_t)head, packet_id) < 0) { return -1; }
+  return head + 2;
+}
+
 int mqtt_encode_ping(uint8_t* buf, size_t cap, MqttType type)
 {
   return mqtt_fixed_header(buf, cap, type, 0, 0);

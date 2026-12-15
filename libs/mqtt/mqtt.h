@@ -13,6 +13,9 @@ typedef enum {
   MQTT_CONNACK = 2,
   MQTT_PUBLISH = 3,
   MQTT_PUBACK = 4,
+  MQTT_PUBREC = 5,
+  MQTT_PUBREL = 6,
+  MQTT_PUBCOMP = 7,
   MQTT_SUBSCRIBE = 8,
   MQTT_SUBACK = 9,
   MQTT_PINGREQ = 12,
@@ -42,6 +45,11 @@ int mqtt_encode_subscribe(uint8_t* buf, size_t cap, const char* topic_filter, ui
 int mqtt_encode_suback(uint8_t* buf, size_t cap, uint16_t packet_id, const uint8_t* return_codes, size_t n);
 /** QoS-1 acknowledgement of a PUBLISH (variable header: packet id only). */
 int mqtt_encode_puback(uint8_t* buf, size_t cap, uint16_t packet_id);
+/** QoS-2 flow: PUBREC (receive), PUBREL (release), PUBCOMP (complete).
+ *  PUBREL carries flags 0x02 in the fixed header (MQTT 3.1.1). */
+int mqtt_encode_pubrec(uint8_t* buf, size_t cap, uint16_t packet_id);
+int mqtt_encode_pubrel(uint8_t* buf, size_t cap, uint16_t packet_id);
+int mqtt_encode_pubcomp(uint8_t* buf, size_t cap, uint16_t packet_id);
 
 /** @brief Append-to-buffer client: builds a CONNECT/PUBLISH/DISCONNECT stream. */
 typedef struct

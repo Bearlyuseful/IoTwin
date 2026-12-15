@@ -205,8 +205,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       `net_init()` vor net_connect_tcp. Reverse-Richtung (MQTT→Zenoh) offen.
 - [~] **QoS > 0** (2026-12-15): QoS-1-PUBLISH → Broker sendet PUBACK an den
       Publisher (`mqtt_encode_puback`, Test "QoS 1 publish gets PUBACK",
-      268/268). Offen: QoS 2 (PUBREC/PUBREL/PUBCOMP), Retransmit-Timeouts,
-      Delivery an Subscriber mit min(qos).
+      268/268). QoS 2 folgt: PUBLISH→PUBREC, PUBREL→PUBCOMP (Test
+      "QoS 2 flow PUBREC/PUBCOMP", 269/269). Offen: Retransmit-Timeouts,
+      Delivery an Subscriber mit min(qos), Duplikat-Schutz.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
