@@ -76,6 +76,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       mit vereinfachtem I²-Modell (Aufstieg ~ (I/In)²), Trip-Erkennung mit
       `TrippedAtS` + `OnTripped`-Event. Entscheidung: kein transient thermisches
       Modell, nur visuell; Reset läuft über Subsystem `ResetProtection`.
+- [x] **Multimeter** (`Systems/MultimeterActor.*`, Welle C): V/Z/Riso zwischen
+      zwei "device:terminal"-Sonden; Safety-Gate nach fünf Sicherheitsregeln
+      (Z/Riso erst wenn < 50 V = EL_SAFE_VOLTAGE), `OnMeasured`-Event.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
