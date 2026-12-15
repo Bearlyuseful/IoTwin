@@ -1,0 +1,3904 @@
+{
+  "$schema": "../schema/installation.schema.json",
+  "id": "big-house-96",
+  "name": "Big house: 96 circuits",
+  "description": "Generated scale test.",
+  "cables": [
+    {
+      "id": "w-main",
+      "type": "NYM-J 5x16",
+      "cross_section": 16,
+      "length": 5
+    },
+    {
+      "id": "w-c1",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 11
+    },
+    {
+      "id": "w-c2",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 12
+    },
+    {
+      "id": "w-c3",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 13
+    },
+    {
+      "id": "w-c4",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 14
+    },
+    {
+      "id": "w-c5",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 15
+    },
+    {
+      "id": "w-c6",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 16
+    },
+    {
+      "id": "w-c7",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 17
+    },
+    {
+      "id": "w-c8",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 18
+    },
+    {
+      "id": "w-c9",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 19
+    },
+    {
+      "id": "w-c10",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 20
+    },
+    {
+      "id": "w-c11",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 21
+    },
+    {
+      "id": "w-c12",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 22
+    },
+    {
+      "id": "w-c13",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 23
+    },
+    {
+      "id": "w-c14",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 24
+    },
+    {
+      "id": "w-c15",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 25
+    },
+    {
+      "id": "w-c16",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 26
+    },
+    {
+      "id": "w-c17",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 27
+    },
+    {
+      "id": "w-c18",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 28
+    },
+    {
+      "id": "w-c19",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 29
+    },
+    {
+      "id": "w-c20",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 10
+    },
+    {
+      "id": "w-c21",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 11
+    },
+    {
+      "id": "w-c22",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 12
+    },
+    {
+      "id": "w-c23",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 13
+    },
+    {
+      "id": "w-c24",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 14
+    },
+    {
+      "id": "w-c25",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 15
+    },
+    {
+      "id": "w-c26",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 16
+    },
+    {
+      "id": "w-c27",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 17
+    },
+    {
+      "id": "w-c28",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 18
+    },
+    {
+      "id": "w-c29",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 19
+    },
+    {
+      "id": "w-c30",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 20
+    },
+    {
+      "id": "w-c31",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 21
+    },
+    {
+      "id": "w-c32",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 22
+    },
+    {
+      "id": "w-c33",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 23
+    },
+    {
+      "id": "w-c34",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 24
+    },
+    {
+      "id": "w-c35",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 25
+    },
+    {
+      "id": "w-c36",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 26
+    },
+    {
+      "id": "w-c37",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 27
+    },
+    {
+      "id": "w-c38",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 28
+    },
+    {
+      "id": "w-c39",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 29
+    },
+    {
+      "id": "w-c40",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 10
+    },
+    {
+      "id": "w-c41",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 11
+    },
+    {
+      "id": "w-c42",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 12
+    },
+    {
+      "id": "w-c43",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 13
+    },
+    {
+      "id": "w-c44",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 14
+    },
+    {
+      "id": "w-c45",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 15
+    },
+    {
+      "id": "w-c46",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 16
+    },
+    {
+      "id": "w-c47",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 17
+    },
+    {
+      "id": "w-c48",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 18
+    },
+    {
+      "id": "w-c49",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 19
+    },
+    {
+      "id": "w-c50",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 20
+    },
+    {
+      "id": "w-c51",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 21
+    },
+    {
+      "id": "w-c52",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 22
+    },
+    {
+      "id": "w-c53",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 23
+    },
+    {
+      "id": "w-c54",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 24
+    },
+    {
+      "id": "w-c55",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 25
+    },
+    {
+      "id": "w-c56",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 26
+    },
+    {
+      "id": "w-c57",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 27
+    },
+    {
+      "id": "w-c58",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 28
+    },
+    {
+      "id": "w-c59",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 29
+    },
+    {
+      "id": "w-c60",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 10
+    },
+    {
+      "id": "w-c61",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 11
+    },
+    {
+      "id": "w-c62",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 12
+    },
+    {
+      "id": "w-c63",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 13
+    },
+    {
+      "id": "w-c64",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 14
+    },
+    {
+      "id": "w-c65",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 15
+    },
+    {
+      "id": "w-c66",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 16
+    },
+    {
+      "id": "w-c67",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 17
+    },
+    {
+      "id": "w-c68",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 18
+    },
+    {
+      "id": "w-c69",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 19
+    },
+    {
+      "id": "w-c70",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 20
+    },
+    {
+      "id": "w-c71",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 21
+    },
+    {
+      "id": "w-c72",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 22
+    },
+    {
+      "id": "w-c73",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 23
+    },
+    {
+      "id": "w-c74",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 24
+    },
+    {
+      "id": "w-c75",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 25
+    },
+    {
+      "id": "w-c76",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 26
+    },
+    {
+      "id": "w-c77",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 27
+    },
+    {
+      "id": "w-c78",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 28
+    },
+    {
+      "id": "w-c79",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 29
+    },
+    {
+      "id": "w-c80",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 10
+    },
+    {
+      "id": "w-c81",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 11
+    },
+    {
+      "id": "w-c82",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 12
+    },
+    {
+      "id": "w-c83",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 13
+    },
+    {
+      "id": "w-c84",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 14
+    },
+    {
+      "id": "w-c85",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 15
+    },
+    {
+      "id": "w-c86",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 16
+    },
+    {
+      "id": "w-c87",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 17
+    },
+    {
+      "id": "w-c88",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 18
+    },
+    {
+      "id": "w-c89",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 19
+    },
+    {
+      "id": "w-c90",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 20
+    },
+    {
+      "id": "w-c91",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 21
+    },
+    {
+      "id": "w-c92",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 22
+    },
+    {
+      "id": "w-c93",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 23
+    },
+    {
+      "id": "w-c94",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 24
+    },
+    {
+      "id": "w-c95",
+      "type": "NYM-J 3x1.5",
+      "cross_section": 1.5,
+      "length": 25
+    },
+    {
+      "id": "w-c96",
+      "type": "NYM-J 3x2.5",
+      "cross_section": 2.5,
+      "length": 26
+    }
+  ],
+  "devices": [
+    {
+      "id": "intake",
+      "type": "supply",
+      "label": "House connection",
+      "system": "TN-S",
+      "voltage": 230,
+      "frequency": 50,
+      "loop_impedance": 0.35
+    },
+    {
+      "id": "main",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "Main breaker",
+      "room": "hall"
+    },
+    {
+      "id": "f1",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F1 circuit 1",
+      "room": "room-1"
+    },
+    {
+      "id": "l1",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 1",
+      "room": "room-1"
+    },
+    {
+      "id": "f2",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F2 circuit 2",
+      "room": "room-2"
+    },
+    {
+      "id": "l2",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 2",
+      "room": "room-2"
+    },
+    {
+      "id": "f3",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F3 circuit 3",
+      "room": "room-3"
+    },
+    {
+      "id": "l3",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 3",
+      "room": "room-3"
+    },
+    {
+      "id": "f4",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F4 circuit 4",
+      "room": "room-4"
+    },
+    {
+      "id": "s4",
+      "type": "socket",
+      "label": "Socket 4",
+      "room": "room-4"
+    },
+    {
+      "id": "f5",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F5 circuit 5",
+      "room": "room-5"
+    },
+    {
+      "id": "l5",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 5",
+      "room": "room-5"
+    },
+    {
+      "id": "f6",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F6 circuit 6",
+      "room": "room-6"
+    },
+    {
+      "id": "l6",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 6",
+      "room": "room-6"
+    },
+    {
+      "id": "f7",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F7 circuit 7",
+      "room": "room-7"
+    },
+    {
+      "id": "l7",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 7",
+      "room": "room-7"
+    },
+    {
+      "id": "f8",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F8 circuit 8",
+      "room": "room-8"
+    },
+    {
+      "id": "s8",
+      "type": "socket",
+      "label": "Socket 8",
+      "room": "room-8"
+    },
+    {
+      "id": "f9",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F9 circuit 9",
+      "room": "room-9"
+    },
+    {
+      "id": "l9",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 9",
+      "room": "room-9"
+    },
+    {
+      "id": "f10",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F10 circuit 10",
+      "room": "room-10"
+    },
+    {
+      "id": "l10",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 10",
+      "room": "room-10"
+    },
+    {
+      "id": "f11",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F11 circuit 11",
+      "room": "room-11"
+    },
+    {
+      "id": "l11",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 11",
+      "room": "room-11"
+    },
+    {
+      "id": "f12",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F12 circuit 12",
+      "room": "room-0"
+    },
+    {
+      "id": "s12",
+      "type": "socket",
+      "label": "Socket 12",
+      "room": "room-0"
+    },
+    {
+      "id": "f13",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F13 circuit 13",
+      "room": "room-1"
+    },
+    {
+      "id": "l13",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 13",
+      "room": "room-1"
+    },
+    {
+      "id": "f14",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F14 circuit 14",
+      "room": "room-2"
+    },
+    {
+      "id": "l14",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 14",
+      "room": "room-2"
+    },
+    {
+      "id": "f15",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F15 circuit 15",
+      "room": "room-3"
+    },
+    {
+      "id": "l15",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 15",
+      "room": "room-3"
+    },
+    {
+      "id": "f16",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F16 circuit 16",
+      "room": "room-4"
+    },
+    {
+      "id": "s16",
+      "type": "socket",
+      "label": "Socket 16",
+      "room": "room-4"
+    },
+    {
+      "id": "f17",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F17 circuit 17",
+      "room": "room-5"
+    },
+    {
+      "id": "l17",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 17",
+      "room": "room-5"
+    },
+    {
+      "id": "f18",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F18 circuit 18",
+      "room": "room-6"
+    },
+    {
+      "id": "l18",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 18",
+      "room": "room-6"
+    },
+    {
+      "id": "f19",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F19 circuit 19",
+      "room": "room-7"
+    },
+    {
+      "id": "l19",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 19",
+      "room": "room-7"
+    },
+    {
+      "id": "f20",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F20 circuit 20",
+      "room": "room-8"
+    },
+    {
+      "id": "s20",
+      "type": "socket",
+      "label": "Socket 20",
+      "room": "room-8"
+    },
+    {
+      "id": "f21",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F21 circuit 21",
+      "room": "room-9"
+    },
+    {
+      "id": "l21",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 21",
+      "room": "room-9"
+    },
+    {
+      "id": "f22",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F22 circuit 22",
+      "room": "room-10"
+    },
+    {
+      "id": "l22",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 22",
+      "room": "room-10"
+    },
+    {
+      "id": "f23",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F23 circuit 23",
+      "room": "room-11"
+    },
+    {
+      "id": "l23",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 23",
+      "room": "room-11"
+    },
+    {
+      "id": "f24",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F24 circuit 24",
+      "room": "room-0"
+    },
+    {
+      "id": "s24",
+      "type": "socket",
+      "label": "Socket 24",
+      "room": "room-0"
+    },
+    {
+      "id": "f25",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F25 circuit 25",
+      "room": "room-1"
+    },
+    {
+      "id": "l25",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 25",
+      "room": "room-1"
+    },
+    {
+      "id": "f26",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F26 circuit 26",
+      "room": "room-2"
+    },
+    {
+      "id": "l26",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 26",
+      "room": "room-2"
+    },
+    {
+      "id": "f27",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F27 circuit 27",
+      "room": "room-3"
+    },
+    {
+      "id": "l27",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 27",
+      "room": "room-3"
+    },
+    {
+      "id": "f28",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F28 circuit 28",
+      "room": "room-4"
+    },
+    {
+      "id": "s28",
+      "type": "socket",
+      "label": "Socket 28",
+      "room": "room-4"
+    },
+    {
+      "id": "f29",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F29 circuit 29",
+      "room": "room-5"
+    },
+    {
+      "id": "l29",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 29",
+      "room": "room-5"
+    },
+    {
+      "id": "f30",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F30 circuit 30",
+      "room": "room-6"
+    },
+    {
+      "id": "l30",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 30",
+      "room": "room-6"
+    },
+    {
+      "id": "f31",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F31 circuit 31",
+      "room": "room-7"
+    },
+    {
+      "id": "l31",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 31",
+      "room": "room-7"
+    },
+    {
+      "id": "f32",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F32 circuit 32",
+      "room": "room-8"
+    },
+    {
+      "id": "s32",
+      "type": "socket",
+      "label": "Socket 32",
+      "room": "room-8"
+    },
+    {
+      "id": "f33",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F33 circuit 33",
+      "room": "room-9"
+    },
+    {
+      "id": "l33",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 33",
+      "room": "room-9"
+    },
+    {
+      "id": "f34",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F34 circuit 34",
+      "room": "room-10"
+    },
+    {
+      "id": "l34",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 34",
+      "room": "room-10"
+    },
+    {
+      "id": "f35",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F35 circuit 35",
+      "room": "room-11"
+    },
+    {
+      "id": "l35",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 35",
+      "room": "room-11"
+    },
+    {
+      "id": "f36",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F36 circuit 36",
+      "room": "room-0"
+    },
+    {
+      "id": "s36",
+      "type": "socket",
+      "label": "Socket 36",
+      "room": "room-0"
+    },
+    {
+      "id": "f37",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F37 circuit 37",
+      "room": "room-1"
+    },
+    {
+      "id": "l37",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 37",
+      "room": "room-1"
+    },
+    {
+      "id": "f38",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F38 circuit 38",
+      "room": "room-2"
+    },
+    {
+      "id": "l38",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 38",
+      "room": "room-2"
+    },
+    {
+      "id": "f39",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F39 circuit 39",
+      "room": "room-3"
+    },
+    {
+      "id": "l39",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 39",
+      "room": "room-3"
+    },
+    {
+      "id": "f40",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F40 circuit 40",
+      "room": "room-4"
+    },
+    {
+      "id": "s40",
+      "type": "socket",
+      "label": "Socket 40",
+      "room": "room-4"
+    },
+    {
+      "id": "f41",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F41 circuit 41",
+      "room": "room-5"
+    },
+    {
+      "id": "l41",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 41",
+      "room": "room-5"
+    },
+    {
+      "id": "f42",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F42 circuit 42",
+      "room": "room-6"
+    },
+    {
+      "id": "l42",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 42",
+      "room": "room-6"
+    },
+    {
+      "id": "f43",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F43 circuit 43",
+      "room": "room-7"
+    },
+    {
+      "id": "l43",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 43",
+      "room": "room-7"
+    },
+    {
+      "id": "f44",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F44 circuit 44",
+      "room": "room-8"
+    },
+    {
+      "id": "s44",
+      "type": "socket",
+      "label": "Socket 44",
+      "room": "room-8"
+    },
+    {
+      "id": "f45",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F45 circuit 45",
+      "room": "room-9"
+    },
+    {
+      "id": "l45",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 45",
+      "room": "room-9"
+    },
+    {
+      "id": "f46",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F46 circuit 46",
+      "room": "room-10"
+    },
+    {
+      "id": "l46",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 46",
+      "room": "room-10"
+    },
+    {
+      "id": "f47",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F47 circuit 47",
+      "room": "room-11"
+    },
+    {
+      "id": "l47",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 47",
+      "room": "room-11"
+    },
+    {
+      "id": "f48",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F48 circuit 48",
+      "room": "room-0"
+    },
+    {
+      "id": "s48",
+      "type": "socket",
+      "label": "Socket 48",
+      "room": "room-0"
+    },
+    {
+      "id": "f49",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F49 circuit 49",
+      "room": "room-1"
+    },
+    {
+      "id": "l49",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 49",
+      "room": "room-1"
+    },
+    {
+      "id": "f50",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F50 circuit 50",
+      "room": "room-2"
+    },
+    {
+      "id": "l50",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 50",
+      "room": "room-2"
+    },
+    {
+      "id": "f51",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F51 circuit 51",
+      "room": "room-3"
+    },
+    {
+      "id": "l51",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 51",
+      "room": "room-3"
+    },
+    {
+      "id": "f52",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F52 circuit 52",
+      "room": "room-4"
+    },
+    {
+      "id": "s52",
+      "type": "socket",
+      "label": "Socket 52",
+      "room": "room-4"
+    },
+    {
+      "id": "f53",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F53 circuit 53",
+      "room": "room-5"
+    },
+    {
+      "id": "l53",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 53",
+      "room": "room-5"
+    },
+    {
+      "id": "f54",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F54 circuit 54",
+      "room": "room-6"
+    },
+    {
+      "id": "l54",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 54",
+      "room": "room-6"
+    },
+    {
+      "id": "f55",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F55 circuit 55",
+      "room": "room-7"
+    },
+    {
+      "id": "l55",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 55",
+      "room": "room-7"
+    },
+    {
+      "id": "f56",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F56 circuit 56",
+      "room": "room-8"
+    },
+    {
+      "id": "s56",
+      "type": "socket",
+      "label": "Socket 56",
+      "room": "room-8"
+    },
+    {
+      "id": "f57",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F57 circuit 57",
+      "room": "room-9"
+    },
+    {
+      "id": "l57",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 57",
+      "room": "room-9"
+    },
+    {
+      "id": "f58",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F58 circuit 58",
+      "room": "room-10"
+    },
+    {
+      "id": "l58",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 58",
+      "room": "room-10"
+    },
+    {
+      "id": "f59",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F59 circuit 59",
+      "room": "room-11"
+    },
+    {
+      "id": "l59",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 59",
+      "room": "room-11"
+    },
+    {
+      "id": "f60",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F60 circuit 60",
+      "room": "room-0"
+    },
+    {
+      "id": "s60",
+      "type": "socket",
+      "label": "Socket 60",
+      "room": "room-0"
+    },
+    {
+      "id": "f61",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F61 circuit 61",
+      "room": "room-1"
+    },
+    {
+      "id": "l61",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 61",
+      "room": "room-1"
+    },
+    {
+      "id": "f62",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F62 circuit 62",
+      "room": "room-2"
+    },
+    {
+      "id": "l62",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 62",
+      "room": "room-2"
+    },
+    {
+      "id": "f63",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F63 circuit 63",
+      "room": "room-3"
+    },
+    {
+      "id": "l63",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 63",
+      "room": "room-3"
+    },
+    {
+      "id": "f64",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F64 circuit 64",
+      "room": "room-4"
+    },
+    {
+      "id": "s64",
+      "type": "socket",
+      "label": "Socket 64",
+      "room": "room-4"
+    },
+    {
+      "id": "f65",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F65 circuit 65",
+      "room": "room-5"
+    },
+    {
+      "id": "l65",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 65",
+      "room": "room-5"
+    },
+    {
+      "id": "f66",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F66 circuit 66",
+      "room": "room-6"
+    },
+    {
+      "id": "l66",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 66",
+      "room": "room-6"
+    },
+    {
+      "id": "f67",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F67 circuit 67",
+      "room": "room-7"
+    },
+    {
+      "id": "l67",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 67",
+      "room": "room-7"
+    },
+    {
+      "id": "f68",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F68 circuit 68",
+      "room": "room-8"
+    },
+    {
+      "id": "s68",
+      "type": "socket",
+      "label": "Socket 68",
+      "room": "room-8"
+    },
+    {
+      "id": "f69",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F69 circuit 69",
+      "room": "room-9"
+    },
+    {
+      "id": "l69",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 69",
+      "room": "room-9"
+    },
+    {
+      "id": "f70",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F70 circuit 70",
+      "room": "room-10"
+    },
+    {
+      "id": "l70",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 70",
+      "room": "room-10"
+    },
+    {
+      "id": "f71",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F71 circuit 71",
+      "room": "room-11"
+    },
+    {
+      "id": "l71",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 71",
+      "room": "room-11"
+    },
+    {
+      "id": "f72",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F72 circuit 72",
+      "room": "room-0"
+    },
+    {
+      "id": "s72",
+      "type": "socket",
+      "label": "Socket 72",
+      "room": "room-0"
+    },
+    {
+      "id": "f73",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F73 circuit 73",
+      "room": "room-1"
+    },
+    {
+      "id": "l73",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 73",
+      "room": "room-1"
+    },
+    {
+      "id": "f74",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F74 circuit 74",
+      "room": "room-2"
+    },
+    {
+      "id": "l74",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 74",
+      "room": "room-2"
+    },
+    {
+      "id": "f75",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F75 circuit 75",
+      "room": "room-3"
+    },
+    {
+      "id": "l75",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 75",
+      "room": "room-3"
+    },
+    {
+      "id": "f76",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F76 circuit 76",
+      "room": "room-4"
+    },
+    {
+      "id": "s76",
+      "type": "socket",
+      "label": "Socket 76",
+      "room": "room-4"
+    },
+    {
+      "id": "f77",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F77 circuit 77",
+      "room": "room-5"
+    },
+    {
+      "id": "l77",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 77",
+      "room": "room-5"
+    },
+    {
+      "id": "f78",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F78 circuit 78",
+      "room": "room-6"
+    },
+    {
+      "id": "l78",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 78",
+      "room": "room-6"
+    },
+    {
+      "id": "f79",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F79 circuit 79",
+      "room": "room-7"
+    },
+    {
+      "id": "l79",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 79",
+      "room": "room-7"
+    },
+    {
+      "id": "f80",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F80 circuit 80",
+      "room": "room-8"
+    },
+    {
+      "id": "s80",
+      "type": "socket",
+      "label": "Socket 80",
+      "room": "room-8"
+    },
+    {
+      "id": "f81",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F81 circuit 81",
+      "room": "room-9"
+    },
+    {
+      "id": "l81",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 81",
+      "room": "room-9"
+    },
+    {
+      "id": "f82",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F82 circuit 82",
+      "room": "room-10"
+    },
+    {
+      "id": "l82",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 82",
+      "room": "room-10"
+    },
+    {
+      "id": "f83",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F83 circuit 83",
+      "room": "room-11"
+    },
+    {
+      "id": "l83",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 83",
+      "room": "room-11"
+    },
+    {
+      "id": "f84",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F84 circuit 84",
+      "room": "room-0"
+    },
+    {
+      "id": "s84",
+      "type": "socket",
+      "label": "Socket 84",
+      "room": "room-0"
+    },
+    {
+      "id": "f85",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F85 circuit 85",
+      "room": "room-1"
+    },
+    {
+      "id": "l85",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 85",
+      "room": "room-1"
+    },
+    {
+      "id": "f86",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F86 circuit 86",
+      "room": "room-2"
+    },
+    {
+      "id": "l86",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 86",
+      "room": "room-2"
+    },
+    {
+      "id": "f87",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F87 circuit 87",
+      "room": "room-3"
+    },
+    {
+      "id": "l87",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 87",
+      "room": "room-3"
+    },
+    {
+      "id": "f88",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F88 circuit 88",
+      "room": "room-4"
+    },
+    {
+      "id": "s88",
+      "type": "socket",
+      "label": "Socket 88",
+      "room": "room-4"
+    },
+    {
+      "id": "f89",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F89 circuit 89",
+      "room": "room-5"
+    },
+    {
+      "id": "l89",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 89",
+      "room": "room-5"
+    },
+    {
+      "id": "f90",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F90 circuit 90",
+      "room": "room-6"
+    },
+    {
+      "id": "l90",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 90",
+      "room": "room-6"
+    },
+    {
+      "id": "f91",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F91 circuit 91",
+      "room": "room-7"
+    },
+    {
+      "id": "l91",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 91",
+      "room": "room-7"
+    },
+    {
+      "id": "f92",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F92 circuit 92",
+      "room": "room-8"
+    },
+    {
+      "id": "s92",
+      "type": "socket",
+      "label": "Socket 92",
+      "room": "room-8"
+    },
+    {
+      "id": "f93",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F93 circuit 93",
+      "room": "room-9"
+    },
+    {
+      "id": "l93",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 93",
+      "room": "room-9"
+    },
+    {
+      "id": "f94",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F94 circuit 94",
+      "room": "room-10"
+    },
+    {
+      "id": "l94",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 94",
+      "room": "room-10"
+    },
+    {
+      "id": "f95",
+      "type": "breaker",
+      "component": "generic.mcb-b10",
+      "label": "F95 circuit 95",
+      "room": "room-11"
+    },
+    {
+      "id": "l95",
+      "type": "load",
+      "component": "generic.lamp-60w",
+      "label": "Light 95",
+      "room": "room-11"
+    },
+    {
+      "id": "f96",
+      "type": "breaker",
+      "component": "generic.mcb-b16",
+      "label": "F96 circuit 96",
+      "room": "room-0"
+    },
+    {
+      "id": "s96",
+      "type": "socket",
+      "label": "Socket 96",
+      "room": "room-0"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-main-l",
+      "from": "intake:L1",
+      "to": "main:in",
+      "role": "L"
+    },
+    {
+      "id": "c1-feed",
+      "from": "main:out",
+      "to": "f1:in",
+      "role": "L"
+    },
+    {
+      "id": "c1-l",
+      "from": "f1:out",
+      "to": "l1:L",
+      "role": "L",
+      "cable": "w-c1"
+    },
+    {
+      "id": "c1-n",
+      "from": "intake:N",
+      "to": "l1:N",
+      "role": "N"
+    },
+    {
+      "id": "c2-feed",
+      "from": "main:out",
+      "to": "f2:in",
+      "role": "L"
+    },
+    {
+      "id": "c2-l",
+      "from": "f2:out",
+      "to": "l2:L",
+      "role": "L",
+      "cable": "w-c2"
+    },
+    {
+      "id": "c2-n",
+      "from": "intake:N",
+      "to": "l2:N",
+      "role": "N"
+    },
+    {
+      "id": "c3-feed",
+      "from": "main:out",
+      "to": "f3:in",
+      "role": "L"
+    },
+    {
+      "id": "c3-l",
+      "from": "f3:out",
+      "to": "l3:L",
+      "role": "L",
+      "cable": "w-c3"
+    },
+    {
+      "id": "c3-n",
+      "from": "intake:N",
+      "to": "l3:N",
+      "role": "N"
+    },
+    {
+      "id": "c4-feed",
+      "from": "main:out",
+      "to": "f4:in",
+      "role": "L"
+    },
+    {
+      "id": "c4-l",
+      "from": "f4:out",
+      "to": "s4:L",
+      "role": "L",
+      "cable": "w-c4"
+    },
+    {
+      "id": "c4-n",
+      "from": "intake:N",
+      "to": "s4:N",
+      "role": "N"
+    },
+    {
+      "id": "c4-pe",
+      "from": "intake:PE",
+      "to": "s4:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c5-feed",
+      "from": "main:out",
+      "to": "f5:in",
+      "role": "L"
+    },
+    {
+      "id": "c5-l",
+      "from": "f5:out",
+      "to": "l5:L",
+      "role": "L",
+      "cable": "w-c5"
+    },
+    {
+      "id": "c5-n",
+      "from": "intake:N",
+      "to": "l5:N",
+      "role": "N"
+    },
+    {
+      "id": "c6-feed",
+      "from": "main:out",
+      "to": "f6:in",
+      "role": "L"
+    },
+    {
+      "id": "c6-l",
+      "from": "f6:out",
+      "to": "l6:L",
+      "role": "L",
+      "cable": "w-c6"
+    },
+    {
+      "id": "c6-n",
+      "from": "intake:N",
+      "to": "l6:N",
+      "role": "N"
+    },
+    {
+      "id": "c7-feed",
+      "from": "main:out",
+      "to": "f7:in",
+      "role": "L"
+    },
+    {
+      "id": "c7-l",
+      "from": "f7:out",
+      "to": "l7:L",
+      "role": "L",
+      "cable": "w-c7"
+    },
+    {
+      "id": "c7-n",
+      "from": "intake:N",
+      "to": "l7:N",
+      "role": "N"
+    },
+    {
+      "id": "c8-feed",
+      "from": "main:out",
+      "to": "f8:in",
+      "role": "L"
+    },
+    {
+      "id": "c8-l",
+      "from": "f8:out",
+      "to": "s8:L",
+      "role": "L",
+      "cable": "w-c8"
+    },
+    {
+      "id": "c8-n",
+      "from": "intake:N",
+      "to": "s8:N",
+      "role": "N"
+    },
+    {
+      "id": "c8-pe",
+      "from": "intake:PE",
+      "to": "s8:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c9-feed",
+      "from": "main:out",
+      "to": "f9:in",
+      "role": "L"
+    },
+    {
+      "id": "c9-l",
+      "from": "f9:out",
+      "to": "l9:L",
+      "role": "L",
+      "cable": "w-c9"
+    },
+    {
+      "id": "c9-n",
+      "from": "intake:N",
+      "to": "l9:N",
+      "role": "N"
+    },
+    {
+      "id": "c10-feed",
+      "from": "main:out",
+      "to": "f10:in",
+      "role": "L"
+    },
+    {
+      "id": "c10-l",
+      "from": "f10:out",
+      "to": "l10:L",
+      "role": "L",
+      "cable": "w-c10"
+    },
+    {
+      "id": "c10-n",
+      "from": "intake:N",
+      "to": "l10:N",
+      "role": "N"
+    },
+    {
+      "id": "c11-feed",
+      "from": "main:out",
+      "to": "f11:in",
+      "role": "L"
+    },
+    {
+      "id": "c11-l",
+      "from": "f11:out",
+      "to": "l11:L",
+      "role": "L",
+      "cable": "w-c11"
+    },
+    {
+      "id": "c11-n",
+      "from": "intake:N",
+      "to": "l11:N",
+      "role": "N"
+    },
+    {
+      "id": "c12-feed",
+      "from": "main:out",
+      "to": "f12:in",
+      "role": "L"
+    },
+    {
+      "id": "c12-l",
+      "from": "f12:out",
+      "to": "s12:L",
+      "role": "L",
+      "cable": "w-c12"
+    },
+    {
+      "id": "c12-n",
+      "from": "intake:N",
+      "to": "s12:N",
+      "role": "N"
+    },
+    {
+      "id": "c12-pe",
+      "from": "intake:PE",
+      "to": "s12:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c13-feed",
+      "from": "main:out",
+      "to": "f13:in",
+      "role": "L"
+    },
+    {
+      "id": "c13-l",
+      "from": "f13:out",
+      "to": "l13:L",
+      "role": "L",
+      "cable": "w-c13"
+    },
+    {
+      "id": "c13-n",
+      "from": "intake:N",
+      "to": "l13:N",
+      "role": "N"
+    },
+    {
+      "id": "c14-feed",
+      "from": "main:out",
+      "to": "f14:in",
+      "role": "L"
+    },
+    {
+      "id": "c14-l",
+      "from": "f14:out",
+      "to": "l14:L",
+      "role": "L",
+      "cable": "w-c14"
+    },
+    {
+      "id": "c14-n",
+      "from": "intake:N",
+      "to": "l14:N",
+      "role": "N"
+    },
+    {
+      "id": "c15-feed",
+      "from": "main:out",
+      "to": "f15:in",
+      "role": "L"
+    },
+    {
+      "id": "c15-l",
+      "from": "f15:out",
+      "to": "l15:L",
+      "role": "L",
+      "cable": "w-c15"
+    },
+    {
+      "id": "c15-n",
+      "from": "intake:N",
+      "to": "l15:N",
+      "role": "N"
+    },
+    {
+      "id": "c16-feed",
+      "from": "main:out",
+      "to": "f16:in",
+      "role": "L"
+    },
+    {
+      "id": "c16-l",
+      "from": "f16:out",
+      "to": "s16:L",
+      "role": "L",
+      "cable": "w-c16"
+    },
+    {
+      "id": "c16-n",
+      "from": "intake:N",
+      "to": "s16:N",
+      "role": "N"
+    },
+    {
+      "id": "c16-pe",
+      "from": "intake:PE",
+      "to": "s16:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c17-feed",
+      "from": "main:out",
+      "to": "f17:in",
+      "role": "L"
+    },
+    {
+      "id": "c17-l",
+      "from": "f17:out",
+      "to": "l17:L",
+      "role": "L",
+      "cable": "w-c17"
+    },
+    {
+      "id": "c17-n",
+      "from": "intake:N",
+      "to": "l17:N",
+      "role": "N"
+    },
+    {
+      "id": "c18-feed",
+      "from": "main:out",
+      "to": "f18:in",
+      "role": "L"
+    },
+    {
+      "id": "c18-l",
+      "from": "f18:out",
+      "to": "l18:L",
+      "role": "L",
+      "cable": "w-c18"
+    },
+    {
+      "id": "c18-n",
+      "from": "intake:N",
+      "to": "l18:N",
+      "role": "N"
+    },
+    {
+      "id": "c19-feed",
+      "from": "main:out",
+      "to": "f19:in",
+      "role": "L"
+    },
+    {
+      "id": "c19-l",
+      "from": "f19:out",
+      "to": "l19:L",
+      "role": "L",
+      "cable": "w-c19"
+    },
+    {
+      "id": "c19-n",
+      "from": "intake:N",
+      "to": "l19:N",
+      "role": "N"
+    },
+    {
+      "id": "c20-feed",
+      "from": "main:out",
+      "to": "f20:in",
+      "role": "L"
+    },
+    {
+      "id": "c20-l",
+      "from": "f20:out",
+      "to": "s20:L",
+      "role": "L",
+      "cable": "w-c20"
+    },
+    {
+      "id": "c20-n",
+      "from": "intake:N",
+      "to": "s20:N",
+      "role": "N"
+    },
+    {
+      "id": "c20-pe",
+      "from": "intake:PE",
+      "to": "s20:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c21-feed",
+      "from": "main:out",
+      "to": "f21:in",
+      "role": "L"
+    },
+    {
+      "id": "c21-l",
+      "from": "f21:out",
+      "to": "l21:L",
+      "role": "L",
+      "cable": "w-c21"
+    },
+    {
+      "id": "c21-n",
+      "from": "intake:N",
+      "to": "l21:N",
+      "role": "N"
+    },
+    {
+      "id": "c22-feed",
+      "from": "main:out",
+      "to": "f22:in",
+      "role": "L"
+    },
+    {
+      "id": "c22-l",
+      "from": "f22:out",
+      "to": "l22:L",
+      "role": "L",
+      "cable": "w-c22"
+    },
+    {
+      "id": "c22-n",
+      "from": "intake:N",
+      "to": "l22:N",
+      "role": "N"
+    },
+    {
+      "id": "c23-feed",
+      "from": "main:out",
+      "to": "f23:in",
+      "role": "L"
+    },
+    {
+      "id": "c23-l",
+      "from": "f23:out",
+      "to": "l23:L",
+      "role": "L",
+      "cable": "w-c23"
+    },
+    {
+      "id": "c23-n",
+      "from": "intake:N",
+      "to": "l23:N",
+      "role": "N"
+    },
+    {
+      "id": "c24-feed",
+      "from": "main:out",
+      "to": "f24:in",
+      "role": "L"
+    },
+    {
+      "id": "c24-l",
+      "from": "f24:out",
+      "to": "s24:L",
+      "role": "L",
+      "cable": "w-c24"
+    },
+    {
+      "id": "c24-n",
+      "from": "intake:N",
+      "to": "s24:N",
+      "role": "N"
+    },
+    {
+      "id": "c24-pe",
+      "from": "intake:PE",
+      "to": "s24:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c25-feed",
+      "from": "main:out",
+      "to": "f25:in",
+      "role": "L"
+    },
+    {
+      "id": "c25-l",
+      "from": "f25:out",
+      "to": "l25:L",
+      "role": "L",
+      "cable": "w-c25"
+    },
+    {
+      "id": "c25-n",
+      "from": "intake:N",
+      "to": "l25:N",
+      "role": "N"
+    },
+    {
+      "id": "c26-feed",
+      "from": "main:out",
+      "to": "f26:in",
+      "role": "L"
+    },
+    {
+      "id": "c26-l",
+      "from": "f26:out",
+      "to": "l26:L",
+      "role": "L",
+      "cable": "w-c26"
+    },
+    {
+      "id": "c26-n",
+      "from": "intake:N",
+      "to": "l26:N",
+      "role": "N"
+    },
+    {
+      "id": "c27-feed",
+      "from": "main:out",
+      "to": "f27:in",
+      "role": "L"
+    },
+    {
+      "id": "c27-l",
+      "from": "f27:out",
+      "to": "l27:L",
+      "role": "L",
+      "cable": "w-c27"
+    },
+    {
+      "id": "c27-n",
+      "from": "intake:N",
+      "to": "l27:N",
+      "role": "N"
+    },
+    {
+      "id": "c28-feed",
+      "from": "main:out",
+      "to": "f28:in",
+      "role": "L"
+    },
+    {
+      "id": "c28-l",
+      "from": "f28:out",
+      "to": "s28:L",
+      "role": "L",
+      "cable": "w-c28"
+    },
+    {
+      "id": "c28-n",
+      "from": "intake:N",
+      "to": "s28:N",
+      "role": "N"
+    },
+    {
+      "id": "c28-pe",
+      "from": "intake:PE",
+      "to": "s28:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c29-feed",
+      "from": "main:out",
+      "to": "f29:in",
+      "role": "L"
+    },
+    {
+      "id": "c29-l",
+      "from": "f29:out",
+      "to": "l29:L",
+      "role": "L",
+      "cable": "w-c29"
+    },
+    {
+      "id": "c29-n",
+      "from": "intake:N",
+      "to": "l29:N",
+      "role": "N"
+    },
+    {
+      "id": "c30-feed",
+      "from": "main:out",
+      "to": "f30:in",
+      "role": "L"
+    },
+    {
+      "id": "c30-l",
+      "from": "f30:out",
+      "to": "l30:L",
+      "role": "L",
+      "cable": "w-c30"
+    },
+    {
+      "id": "c30-n",
+      "from": "intake:N",
+      "to": "l30:N",
+      "role": "N"
+    },
+    {
+      "id": "c31-feed",
+      "from": "main:out",
+      "to": "f31:in",
+      "role": "L"
+    },
+    {
+      "id": "c31-l",
+      "from": "f31:out",
+      "to": "l31:L",
+      "role": "L",
+      "cable": "w-c31"
+    },
+    {
+      "id": "c31-n",
+      "from": "intake:N",
+      "to": "l31:N",
+      "role": "N"
+    },
+    {
+      "id": "c32-feed",
+      "from": "main:out",
+      "to": "f32:in",
+      "role": "L"
+    },
+    {
+      "id": "c32-l",
+      "from": "f32:out",
+      "to": "s32:L",
+      "role": "L",
+      "cable": "w-c32"
+    },
+    {
+      "id": "c32-n",
+      "from": "intake:N",
+      "to": "s32:N",
+      "role": "N"
+    },
+    {
+      "id": "c32-pe",
+      "from": "intake:PE",
+      "to": "s32:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c33-feed",
+      "from": "main:out",
+      "to": "f33:in",
+      "role": "L"
+    },
+    {
+      "id": "c33-l",
+      "from": "f33:out",
+      "to": "l33:L",
+      "role": "L",
+      "cable": "w-c33"
+    },
+    {
+      "id": "c33-n",
+      "from": "intake:N",
+      "to": "l33:N",
+      "role": "N"
+    },
+    {
+      "id": "c34-feed",
+      "from": "main:out",
+      "to": "f34:in",
+      "role": "L"
+    },
+    {
+      "id": "c34-l",
+      "from": "f34:out",
+      "to": "l34:L",
+      "role": "L",
+      "cable": "w-c34"
+    },
+    {
+      "id": "c34-n",
+      "from": "intake:N",
+      "to": "l34:N",
+      "role": "N"
+    },
+    {
+      "id": "c35-feed",
+      "from": "main:out",
+      "to": "f35:in",
+      "role": "L"
+    },
+    {
+      "id": "c35-l",
+      "from": "f35:out",
+      "to": "l35:L",
+      "role": "L",
+      "cable": "w-c35"
+    },
+    {
+      "id": "c35-n",
+      "from": "intake:N",
+      "to": "l35:N",
+      "role": "N"
+    },
+    {
+      "id": "c36-feed",
+      "from": "main:out",
+      "to": "f36:in",
+      "role": "L"
+    },
+    {
+      "id": "c36-l",
+      "from": "f36:out",
+      "to": "s36:L",
+      "role": "L",
+      "cable": "w-c36"
+    },
+    {
+      "id": "c36-n",
+      "from": "intake:N",
+      "to": "s36:N",
+      "role": "N"
+    },
+    {
+      "id": "c36-pe",
+      "from": "intake:PE",
+      "to": "s36:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c37-feed",
+      "from": "main:out",
+      "to": "f37:in",
+      "role": "L"
+    },
+    {
+      "id": "c37-l",
+      "from": "f37:out",
+      "to": "l37:L",
+      "role": "L",
+      "cable": "w-c37"
+    },
+    {
+      "id": "c37-n",
+      "from": "intake:N",
+      "to": "l37:N",
+      "role": "N"
+    },
+    {
+      "id": "c38-feed",
+      "from": "main:out",
+      "to": "f38:in",
+      "role": "L"
+    },
+    {
+      "id": "c38-l",
+      "from": "f38:out",
+      "to": "l38:L",
+      "role": "L",
+      "cable": "w-c38"
+    },
+    {
+      "id": "c38-n",
+      "from": "intake:N",
+      "to": "l38:N",
+      "role": "N"
+    },
+    {
+      "id": "c39-feed",
+      "from": "main:out",
+      "to": "f39:in",
+      "role": "L"
+    },
+    {
+      "id": "c39-l",
+      "from": "f39:out",
+      "to": "l39:L",
+      "role": "L",
+      "cable": "w-c39"
+    },
+    {
+      "id": "c39-n",
+      "from": "intake:N",
+      "to": "l39:N",
+      "role": "N"
+    },
+    {
+      "id": "c40-feed",
+      "from": "main:out",
+      "to": "f40:in",
+      "role": "L"
+    },
+    {
+      "id": "c40-l",
+      "from": "f40:out",
+      "to": "s40:L",
+      "role": "L",
+      "cable": "w-c40"
+    },
+    {
+      "id": "c40-n",
+      "from": "intake:N",
+      "to": "s40:N",
+      "role": "N"
+    },
+    {
+      "id": "c40-pe",
+      "from": "intake:PE",
+      "to": "s40:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c41-feed",
+      "from": "main:out",
+      "to": "f41:in",
+      "role": "L"
+    },
+    {
+      "id": "c41-l",
+      "from": "f41:out",
+      "to": "l41:L",
+      "role": "L",
+      "cable": "w-c41"
+    },
+    {
+      "id": "c41-n",
+      "from": "intake:N",
+      "to": "l41:N",
+      "role": "N"
+    },
+    {
+      "id": "c42-feed",
+      "from": "main:out",
+      "to": "f42:in",
+      "role": "L"
+    },
+    {
+      "id": "c42-l",
+      "from": "f42:out",
+      "to": "l42:L",
+      "role": "L",
+      "cable": "w-c42"
+    },
+    {
+      "id": "c42-n",
+      "from": "intake:N",
+      "to": "l42:N",
+      "role": "N"
+    },
+    {
+      "id": "c43-feed",
+      "from": "main:out",
+      "to": "f43:in",
+      "role": "L"
+    },
+    {
+      "id": "c43-l",
+      "from": "f43:out",
+      "to": "l43:L",
+      "role": "L",
+      "cable": "w-c43"
+    },
+    {
+      "id": "c43-n",
+      "from": "intake:N",
+      "to": "l43:N",
+      "role": "N"
+    },
+    {
+      "id": "c44-feed",
+      "from": "main:out",
+      "to": "f44:in",
+      "role": "L"
+    },
+    {
+      "id": "c44-l",
+      "from": "f44:out",
+      "to": "s44:L",
+      "role": "L",
+      "cable": "w-c44"
+    },
+    {
+      "id": "c44-n",
+      "from": "intake:N",
+      "to": "s44:N",
+      "role": "N"
+    },
+    {
+      "id": "c44-pe",
+      "from": "intake:PE",
+      "to": "s44:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c45-feed",
+      "from": "main:out",
+      "to": "f45:in",
+      "role": "L"
+    },
+    {
+      "id": "c45-l",
+      "from": "f45:out",
+      "to": "l45:L",
+      "role": "L",
+      "cable": "w-c45"
+    },
+    {
+      "id": "c45-n",
+      "from": "intake:N",
+      "to": "l45:N",
+      "role": "N"
+    },
+    {
+      "id": "c46-feed",
+      "from": "main:out",
+      "to": "f46:in",
+      "role": "L"
+    },
+    {
+      "id": "c46-l",
+      "from": "f46:out",
+      "to": "l46:L",
+      "role": "L",
+      "cable": "w-c46"
+    },
+    {
+      "id": "c46-n",
+      "from": "intake:N",
+      "to": "l46:N",
+      "role": "N"
+    },
+    {
+      "id": "c47-feed",
+      "from": "main:out",
+      "to": "f47:in",
+      "role": "L"
+    },
+    {
+      "id": "c47-l",
+      "from": "f47:out",
+      "to": "l47:L",
+      "role": "L",
+      "cable": "w-c47"
+    },
+    {
+      "id": "c47-n",
+      "from": "intake:N",
+      "to": "l47:N",
+      "role": "N"
+    },
+    {
+      "id": "c48-feed",
+      "from": "main:out",
+      "to": "f48:in",
+      "role": "L"
+    },
+    {
+      "id": "c48-l",
+      "from": "f48:out",
+      "to": "s48:L",
+      "role": "L",
+      "cable": "w-c48"
+    },
+    {
+      "id": "c48-n",
+      "from": "intake:N",
+      "to": "s48:N",
+      "role": "N"
+    },
+    {
+      "id": "c48-pe",
+      "from": "intake:PE",
+      "to": "s48:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c49-feed",
+      "from": "main:out",
+      "to": "f49:in",
+      "role": "L"
+    },
+    {
+      "id": "c49-l",
+      "from": "f49:out",
+      "to": "l49:L",
+      "role": "L",
+      "cable": "w-c49"
+    },
+    {
+      "id": "c49-n",
+      "from": "intake:N",
+      "to": "l49:N",
+      "role": "N"
+    },
+    {
+      "id": "c50-feed",
+      "from": "main:out",
+      "to": "f50:in",
+      "role": "L"
+    },
+    {
+      "id": "c50-l",
+      "from": "f50:out",
+      "to": "l50:L",
+      "role": "L",
+      "cable": "w-c50"
+    },
+    {
+      "id": "c50-n",
+      "from": "intake:N",
+      "to": "l50:N",
+      "role": "N"
+    },
+    {
+      "id": "c51-feed",
+      "from": "main:out",
+      "to": "f51:in",
+      "role": "L"
+    },
+    {
+      "id": "c51-l",
+      "from": "f51:out",
+      "to": "l51:L",
+      "role": "L",
+      "cable": "w-c51"
+    },
+    {
+      "id": "c51-n",
+      "from": "intake:N",
+      "to": "l51:N",
+      "role": "N"
+    },
+    {
+      "id": "c52-feed",
+      "from": "main:out",
+      "to": "f52:in",
+      "role": "L"
+    },
+    {
+      "id": "c52-l",
+      "from": "f52:out",
+      "to": "s52:L",
+      "role": "L",
+      "cable": "w-c52"
+    },
+    {
+      "id": "c52-n",
+      "from": "intake:N",
+      "to": "s52:N",
+      "role": "N"
+    },
+    {
+      "id": "c52-pe",
+      "from": "intake:PE",
+      "to": "s52:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c53-feed",
+      "from": "main:out",
+      "to": "f53:in",
+      "role": "L"
+    },
+    {
+      "id": "c53-l",
+      "from": "f53:out",
+      "to": "l53:L",
+      "role": "L",
+      "cable": "w-c53"
+    },
+    {
+      "id": "c53-n",
+      "from": "intake:N",
+      "to": "l53:N",
+      "role": "N"
+    },
+    {
+      "id": "c54-feed",
+      "from": "main:out",
+      "to": "f54:in",
+      "role": "L"
+    },
+    {
+      "id": "c54-l",
+      "from": "f54:out",
+      "to": "l54:L",
+      "role": "L",
+      "cable": "w-c54"
+    },
+    {
+      "id": "c54-n",
+      "from": "intake:N",
+      "to": "l54:N",
+      "role": "N"
+    },
+    {
+      "id": "c55-feed",
+      "from": "main:out",
+      "to": "f55:in",
+      "role": "L"
+    },
+    {
+      "id": "c55-l",
+      "from": "f55:out",
+      "to": "l55:L",
+      "role": "L",
+      "cable": "w-c55"
+    },
+    {
+      "id": "c55-n",
+      "from": "intake:N",
+      "to": "l55:N",
+      "role": "N"
+    },
+    {
+      "id": "c56-feed",
+      "from": "main:out",
+      "to": "f56:in",
+      "role": "L"
+    },
+    {
+      "id": "c56-l",
+      "from": "f56:out",
+      "to": "s56:L",
+      "role": "L",
+      "cable": "w-c56"
+    },
+    {
+      "id": "c56-n",
+      "from": "intake:N",
+      "to": "s56:N",
+      "role": "N"
+    },
+    {
+      "id": "c56-pe",
+      "from": "intake:PE",
+      "to": "s56:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c57-feed",
+      "from": "main:out",
+      "to": "f57:in",
+      "role": "L"
+    },
+    {
+      "id": "c57-l",
+      "from": "f57:out",
+      "to": "l57:L",
+      "role": "L",
+      "cable": "w-c57"
+    },
+    {
+      "id": "c57-n",
+      "from": "intake:N",
+      "to": "l57:N",
+      "role": "N"
+    },
+    {
+      "id": "c58-feed",
+      "from": "main:out",
+      "to": "f58:in",
+      "role": "L"
+    },
+    {
+      "id": "c58-l",
+      "from": "f58:out",
+      "to": "l58:L",
+      "role": "L",
+      "cable": "w-c58"
+    },
+    {
+      "id": "c58-n",
+      "from": "intake:N",
+      "to": "l58:N",
+      "role": "N"
+    },
+    {
+      "id": "c59-feed",
+      "from": "main:out",
+      "to": "f59:in",
+      "role": "L"
+    },
+    {
+      "id": "c59-l",
+      "from": "f59:out",
+      "to": "l59:L",
+      "role": "L",
+      "cable": "w-c59"
+    },
+    {
+      "id": "c59-n",
+      "from": "intake:N",
+      "to": "l59:N",
+      "role": "N"
+    },
+    {
+      "id": "c60-feed",
+      "from": "main:out",
+      "to": "f60:in",
+      "role": "L"
+    },
+    {
+      "id": "c60-l",
+      "from": "f60:out",
+      "to": "s60:L",
+      "role": "L",
+      "cable": "w-c60"
+    },
+    {
+      "id": "c60-n",
+      "from": "intake:N",
+      "to": "s60:N",
+      "role": "N"
+    },
+    {
+      "id": "c60-pe",
+      "from": "intake:PE",
+      "to": "s60:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c61-feed",
+      "from": "main:out",
+      "to": "f61:in",
+      "role": "L"
+    },
+    {
+      "id": "c61-l",
+      "from": "f61:out",
+      "to": "l61:L",
+      "role": "L",
+      "cable": "w-c61"
+    },
+    {
+      "id": "c61-n",
+      "from": "intake:N",
+      "to": "l61:N",
+      "role": "N"
+    },
+    {
+      "id": "c62-feed",
+      "from": "main:out",
+      "to": "f62:in",
+      "role": "L"
+    },
+    {
+      "id": "c62-l",
+      "from": "f62:out",
+      "to": "l62:L",
+      "role": "L",
+      "cable": "w-c62"
+    },
+    {
+      "id": "c62-n",
+      "from": "intake:N",
+      "to": "l62:N",
+      "role": "N"
+    },
+    {
+      "id": "c63-feed",
+      "from": "main:out",
+      "to": "f63:in",
+      "role": "L"
+    },
+    {
+      "id": "c63-l",
+      "from": "f63:out",
+      "to": "l63:L",
+      "role": "L",
+      "cable": "w-c63"
+    },
+    {
+      "id": "c63-n",
+      "from": "intake:N",
+      "to": "l63:N",
+      "role": "N"
+    },
+    {
+      "id": "c64-feed",
+      "from": "main:out",
+      "to": "f64:in",
+      "role": "L"
+    },
+    {
+      "id": "c64-l",
+      "from": "f64:out",
+      "to": "s64:L",
+      "role": "L",
+      "cable": "w-c64"
+    },
+    {
+      "id": "c64-n",
+      "from": "intake:N",
+      "to": "s64:N",
+      "role": "N"
+    },
+    {
+      "id": "c64-pe",
+      "from": "intake:PE",
+      "to": "s64:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c65-feed",
+      "from": "main:out",
+      "to": "f65:in",
+      "role": "L"
+    },
+    {
+      "id": "c65-l",
+      "from": "f65:out",
+      "to": "l65:L",
+      "role": "L",
+      "cable": "w-c65"
+    },
+    {
+      "id": "c65-n",
+      "from": "intake:N",
+      "to": "l65:N",
+      "role": "N"
+    },
+    {
+      "id": "c66-feed",
+      "from": "main:out",
+      "to": "f66:in",
+      "role": "L"
+    },
+    {
+      "id": "c66-l",
+      "from": "f66:out",
+      "to": "l66:L",
+      "role": "L",
+      "cable": "w-c66"
+    },
+    {
+      "id": "c66-n",
+      "from": "intake:N",
+      "to": "l66:N",
+      "role": "N"
+    },
+    {
+      "id": "c67-feed",
+      "from": "main:out",
+      "to": "f67:in",
+      "role": "L"
+    },
+    {
+      "id": "c67-l",
+      "from": "f67:out",
+      "to": "l67:L",
+      "role": "L",
+      "cable": "w-c67"
+    },
+    {
+      "id": "c67-n",
+      "from": "intake:N",
+      "to": "l67:N",
+      "role": "N"
+    },
+    {
+      "id": "c68-feed",
+      "from": "main:out",
+      "to": "f68:in",
+      "role": "L"
+    },
+    {
+      "id": "c68-l",
+      "from": "f68:out",
+      "to": "s68:L",
+      "role": "L",
+      "cable": "w-c68"
+    },
+    {
+      "id": "c68-n",
+      "from": "intake:N",
+      "to": "s68:N",
+      "role": "N"
+    },
+    {
+      "id": "c68-pe",
+      "from": "intake:PE",
+      "to": "s68:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c69-feed",
+      "from": "main:out",
+      "to": "f69:in",
+      "role": "L"
+    },
+    {
+      "id": "c69-l",
+      "from": "f69:out",
+      "to": "l69:L",
+      "role": "L",
+      "cable": "w-c69"
+    },
+    {
+      "id": "c69-n",
+      "from": "intake:N",
+      "to": "l69:N",
+      "role": "N"
+    },
+    {
+      "id": "c70-feed",
+      "from": "main:out",
+      "to": "f70:in",
+      "role": "L"
+    },
+    {
+      "id": "c70-l",
+      "from": "f70:out",
+      "to": "l70:L",
+      "role": "L",
+      "cable": "w-c70"
+    },
+    {
+      "id": "c70-n",
+      "from": "intake:N",
+      "to": "l70:N",
+      "role": "N"
+    },
+    {
+      "id": "c71-feed",
+      "from": "main:out",
+      "to": "f71:in",
+      "role": "L"
+    },
+    {
+      "id": "c71-l",
+      "from": "f71:out",
+      "to": "l71:L",
+      "role": "L",
+      "cable": "w-c71"
+    },
+    {
+      "id": "c71-n",
+      "from": "intake:N",
+      "to": "l71:N",
+      "role": "N"
+    },
+    {
+      "id": "c72-feed",
+      "from": "main:out",
+      "to": "f72:in",
+      "role": "L"
+    },
+    {
+      "id": "c72-l",
+      "from": "f72:out",
+      "to": "s72:L",
+      "role": "L",
+      "cable": "w-c72"
+    },
+    {
+      "id": "c72-n",
+      "from": "intake:N",
+      "to": "s72:N",
+      "role": "N"
+    },
+    {
+      "id": "c72-pe",
+      "from": "intake:PE",
+      "to": "s72:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c73-feed",
+      "from": "main:out",
+      "to": "f73:in",
+      "role": "L"
+    },
+    {
+      "id": "c73-l",
+      "from": "f73:out",
+      "to": "l73:L",
+      "role": "L",
+      "cable": "w-c73"
+    },
+    {
+      "id": "c73-n",
+      "from": "intake:N",
+      "to": "l73:N",
+      "role": "N"
+    },
+    {
+      "id": "c74-feed",
+      "from": "main:out",
+      "to": "f74:in",
+      "role": "L"
+    },
+    {
+      "id": "c74-l",
+      "from": "f74:out",
+      "to": "l74:L",
+      "role": "L",
+      "cable": "w-c74"
+    },
+    {
+      "id": "c74-n",
+      "from": "intake:N",
+      "to": "l74:N",
+      "role": "N"
+    },
+    {
+      "id": "c75-feed",
+      "from": "main:out",
+      "to": "f75:in",
+      "role": "L"
+    },
+    {
+      "id": "c75-l",
+      "from": "f75:out",
+      "to": "l75:L",
+      "role": "L",
+      "cable": "w-c75"
+    },
+    {
+      "id": "c75-n",
+      "from": "intake:N",
+      "to": "l75:N",
+      "role": "N"
+    },
+    {
+      "id": "c76-feed",
+      "from": "main:out",
+      "to": "f76:in",
+      "role": "L"
+    },
+    {
+      "id": "c76-l",
+      "from": "f76:out",
+      "to": "s76:L",
+      "role": "L",
+      "cable": "w-c76"
+    },
+    {
+      "id": "c76-n",
+      "from": "intake:N",
+      "to": "s76:N",
+      "role": "N"
+    },
+    {
+      "id": "c76-pe",
+      "from": "intake:PE",
+      "to": "s76:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c77-feed",
+      "from": "main:out",
+      "to": "f77:in",
+      "role": "L"
+    },
+    {
+      "id": "c77-l",
+      "from": "f77:out",
+      "to": "l77:L",
+      "role": "L",
+      "cable": "w-c77"
+    },
+    {
+      "id": "c77-n",
+      "from": "intake:N",
+      "to": "l77:N",
+      "role": "N"
+    },
+    {
+      "id": "c78-feed",
+      "from": "main:out",
+      "to": "f78:in",
+      "role": "L"
+    },
+    {
+      "id": "c78-l",
+      "from": "f78:out",
+      "to": "l78:L",
+      "role": "L",
+      "cable": "w-c78"
+    },
+    {
+      "id": "c78-n",
+      "from": "intake:N",
+      "to": "l78:N",
+      "role": "N"
+    },
+    {
+      "id": "c79-feed",
+      "from": "main:out",
+      "to": "f79:in",
+      "role": "L"
+    },
+    {
+      "id": "c79-l",
+      "from": "f79:out",
+      "to": "l79:L",
+      "role": "L",
+      "cable": "w-c79"
+    },
+    {
+      "id": "c79-n",
+      "from": "intake:N",
+      "to": "l79:N",
+      "role": "N"
+    },
+    {
+      "id": "c80-feed",
+      "from": "main:out",
+      "to": "f80:in",
+      "role": "L"
+    },
+    {
+      "id": "c80-l",
+      "from": "f80:out",
+      "to": "s80:L",
+      "role": "L",
+      "cable": "w-c80"
+    },
+    {
+      "id": "c80-n",
+      "from": "intake:N",
+      "to": "s80:N",
+      "role": "N"
+    },
+    {
+      "id": "c80-pe",
+      "from": "intake:PE",
+      "to": "s80:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c81-feed",
+      "from": "main:out",
+      "to": "f81:in",
+      "role": "L"
+    },
+    {
+      "id": "c81-l",
+      "from": "f81:out",
+      "to": "l81:L",
+      "role": "L",
+      "cable": "w-c81"
+    },
+    {
+      "id": "c81-n",
+      "from": "intake:N",
+      "to": "l81:N",
+      "role": "N"
+    },
+    {
+      "id": "c82-feed",
+      "from": "main:out",
+      "to": "f82:in",
+      "role": "L"
+    },
+    {
+      "id": "c82-l",
+      "from": "f82:out",
+      "to": "l82:L",
+      "role": "L",
+      "cable": "w-c82"
+    },
+    {
+      "id": "c82-n",
+      "from": "intake:N",
+      "to": "l82:N",
+      "role": "N"
+    },
+    {
+      "id": "c83-feed",
+      "from": "main:out",
+      "to": "f83:in",
+      "role": "L"
+    },
+    {
+      "id": "c83-l",
+      "from": "f83:out",
+      "to": "l83:L",
+      "role": "L",
+      "cable": "w-c83"
+    },
+    {
+      "id": "c83-n",
+      "from": "intake:N",
+      "to": "l83:N",
+      "role": "N"
+    },
+    {
+      "id": "c84-feed",
+      "from": "main:out",
+      "to": "f84:in",
+      "role": "L"
+    },
+    {
+      "id": "c84-l",
+      "from": "f84:out",
+      "to": "s84:L",
+      "role": "L",
+      "cable": "w-c84"
+    },
+    {
+      "id": "c84-n",
+      "from": "intake:N",
+      "to": "s84:N",
+      "role": "N"
+    },
+    {
+      "id": "c84-pe",
+      "from": "intake:PE",
+      "to": "s84:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c85-feed",
+      "from": "main:out",
+      "to": "f85:in",
+      "role": "L"
+    },
+    {
+      "id": "c85-l",
+      "from": "f85:out",
+      "to": "l85:L",
+      "role": "L",
+      "cable": "w-c85"
+    },
+    {
+      "id": "c85-n",
+      "from": "intake:N",
+      "to": "l85:N",
+      "role": "N"
+    },
+    {
+      "id": "c86-feed",
+      "from": "main:out",
+      "to": "f86:in",
+      "role": "L"
+    },
+    {
+      "id": "c86-l",
+      "from": "f86:out",
+      "to": "l86:L",
+      "role": "L",
+      "cable": "w-c86"
+    },
+    {
+      "id": "c86-n",
+      "from": "intake:N",
+      "to": "l86:N",
+      "role": "N"
+    },
+    {
+      "id": "c87-feed",
+      "from": "main:out",
+      "to": "f87:in",
+      "role": "L"
+    },
+    {
+      "id": "c87-l",
+      "from": "f87:out",
+      "to": "l87:L",
+      "role": "L",
+      "cable": "w-c87"
+    },
+    {
+      "id": "c87-n",
+      "from": "intake:N",
+      "to": "l87:N",
+      "role": "N"
+    },
+    {
+      "id": "c88-feed",
+      "from": "main:out",
+      "to": "f88:in",
+      "role": "L"
+    },
+    {
+      "id": "c88-l",
+      "from": "f88:out",
+      "to": "s88:L",
+      "role": "L",
+      "cable": "w-c88"
+    },
+    {
+      "id": "c88-n",
+      "from": "intake:N",
+      "to": "s88:N",
+      "role": "N"
+    },
+    {
+      "id": "c88-pe",
+      "from": "intake:PE",
+      "to": "s88:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c89-feed",
+      "from": "main:out",
+      "to": "f89:in",
+      "role": "L"
+    },
+    {
+      "id": "c89-l",
+      "from": "f89:out",
+      "to": "l89:L",
+      "role": "L",
+      "cable": "w-c89"
+    },
+    {
+      "id": "c89-n",
+      "from": "intake:N",
+      "to": "l89:N",
+      "role": "N"
+    },
+    {
+      "id": "c90-feed",
+      "from": "main:out",
+      "to": "f90:in",
+      "role": "L"
+    },
+    {
+      "id": "c90-l",
+      "from": "f90:out",
+      "to": "l90:L",
+      "role": "L",
+      "cable": "w-c90"
+    },
+    {
+      "id": "c90-n",
+      "from": "intake:N",
+      "to": "l90:N",
+      "role": "N"
+    },
+    {
+      "id": "c91-feed",
+      "from": "main:out",
+      "to": "f91:in",
+      "role": "L"
+    },
+    {
+      "id": "c91-l",
+      "from": "f91:out",
+      "to": "l91:L",
+      "role": "L",
+      "cable": "w-c91"
+    },
+    {
+      "id": "c91-n",
+      "from": "intake:N",
+      "to": "l91:N",
+      "role": "N"
+    },
+    {
+      "id": "c92-feed",
+      "from": "main:out",
+      "to": "f92:in",
+      "role": "L"
+    },
+    {
+      "id": "c92-l",
+      "from": "f92:out",
+      "to": "s92:L",
+      "role": "L",
+      "cable": "w-c92"
+    },
+    {
+      "id": "c92-n",
+      "from": "intake:N",
+      "to": "s92:N",
+      "role": "N"
+    },
+    {
+      "id": "c92-pe",
+      "from": "intake:PE",
+      "to": "s92:PE",
+      "role": "PE"
+    },
+    {
+      "id": "c93-feed",
+      "from": "main:out",
+      "to": "f93:in",
+      "role": "L"
+    },
+    {
+      "id": "c93-l",
+      "from": "f93:out",
+      "to": "l93:L",
+      "role": "L",
+      "cable": "w-c93"
+    },
+    {
+      "id": "c93-n",
+      "from": "intake:N",
+      "to": "l93:N",
+      "role": "N"
+    },
+    {
+      "id": "c94-feed",
+      "from": "main:out",
+      "to": "f94:in",
+      "role": "L"
+    },
+    {
+      "id": "c94-l",
+      "from": "f94:out",
+      "to": "l94:L",
+      "role": "L",
+      "cable": "w-c94"
+    },
+    {
+      "id": "c94-n",
+      "from": "intake:N",
+      "to": "l94:N",
+      "role": "N"
+    },
+    {
+      "id": "c95-feed",
+      "from": "main:out",
+      "to": "f95:in",
+      "role": "L"
+    },
+    {
+      "id": "c95-l",
+      "from": "f95:out",
+      "to": "l95:L",
+      "role": "L",
+      "cable": "w-c95"
+    },
+    {
+      "id": "c95-n",
+      "from": "intake:N",
+      "to": "l95:N",
+      "role": "N"
+    },
+    {
+      "id": "c96-feed",
+      "from": "main:out",
+      "to": "f96:in",
+      "role": "L"
+    },
+    {
+      "id": "c96-l",
+      "from": "f96:out",
+      "to": "s96:L",
+      "role": "L",
+      "cable": "w-c96"
+    },
+    {
+      "id": "c96-n",
+      "from": "intake:N",
+      "to": "s96:N",
+      "role": "N"
+    },
+    {
+      "id": "c96-pe",
+      "from": "intake:PE",
+      "to": "s96:PE",
+      "role": "PE"
+    }
+  ]
+}
