@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### New
+- **Incremental solving** (`libs/elsim`): `el_model_step` reuses the last
+  solution when an FNV-1a content checksum over all solver inputs is
+  unchanged (also for direct field writes without `el_model_touch`); only
+  heating/temperature and protection checks keep running. New counter
+  `solves_skipped`.
+- **CLI `stats`** in iotwin-sim (model size + `solves_skipped`).
+- **UE**: `FOnMqttEvent` delegate on IoTwinElectricalSubsystem (MQTT bridge
+  for the event feed); editor guide `docs/dev/ue-hud.md` (event-feed HUD,
+  RCD test button, thermic bars).
+- **Perf**: elsim_bench prints `solves_skipped`; perf_suite parses it;
+  CTest `perf_parse` guards the parser.
+
 ## 0.7.0 - 2026-12-15
 
 Rule engine for the electrician-training product line
