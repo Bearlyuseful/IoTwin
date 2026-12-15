@@ -119,9 +119,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       CLI `mqttevent <device> <kind> <msg>`; ctest 260/260, MQTT 10 Cases/68
       Assertions. Doku `docs/dev/mqtt.md`.
 - [ ] **Nächste Aufgaben (geplant):**
-      1. UE-Events an MQTT binden: im Subsystem nach `push_event`-Kategorie
-         `mqtt_encode_event_publish`-Aufruf (nur falls UE-seitig ein MQTT-Client
-         hängt; hier nicht kompilierbar → Code+Review).
+      1. ~~UE-Events an MQTT binden~~ ✅ Delegate `FOnMqttEvent` + Broadcast im
+         Subsystem (Topic-Schema wie `mqtt_encode_event_publish`); BP verdrahtet
+         den Publisher. Nicht hier kompilierbar → Code+Review.
       2. `solves_skipped` in `tools/perf_suite.py` auswerten (Stabilitäts-Check).
       3. bus_stress_smoke-Flakiness beobachten (RUN_SERIAL bereits gesetzt).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
