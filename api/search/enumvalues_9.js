@@ -13,7 +13,10 @@ var searchData=
   ['mqtt_5fpingreq_10',['MQTT_PINGREQ',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70cafb8fdeaa8feaa9265546c1aa4c33cd08',1,'mqtt.h']]],
   ['mqtt_5fpingresp_11',['MQTT_PINGRESP',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca93656ddd2e5a5aba54f5430de96f874d',1,'mqtt.h']]],
   ['mqtt_5fpuback_12',['MQTT_PUBACK',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca530724f0af07f52c192c3333cf4189c8',1,'mqtt.h']]],
-  ['mqtt_5fpublish_13',['MQTT_PUBLISH',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca18f5c91ee58e3c7af217a99d06bce38a',1,'mqtt.h']]],
-  ['mqtt_5fsuback_14',['MQTT_SUBACK',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70caae8442410eba50f8c08726d9559c64f1',1,'mqtt.h']]],
-  ['mqtt_5fsubscribe_15',['MQTT_SUBSCRIBE',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7',1,'mqtt.h']]]
+  ['mqtt_5fpubcomp_13',['MQTT_PUBCOMP',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca662d4e5c69c8f7fccdeee219bfb1fa52',1,'mqtt.h']]],
+  ['mqtt_5fpublish_14',['MQTT_PUBLISH',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca18f5c91ee58e3c7af217a99d06bce38a',1,'mqtt.h']]],
+  ['mqtt_5fpubrec_15',['MQTT_PUBREC',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca627a4c2b33ff5536e302a452c51d4af9',1,'mqtt.h']]],
+  ['mqtt_5fpubrel_16',['MQTT_PUBREL',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca7b1e6b3912039b898cfad55e424e1e8f',1,'mqtt.h']]],
+  ['mqtt_5fsuback_17',['MQTT_SUBACK',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70caae8442410eba50f8c08726d9559c64f1',1,'mqtt.h']]],
+  ['mqtt_5fsubscribe_18',['MQTT_SUBSCRIBE',['../mqtt_8h.html#af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7',1,'mqtt.h']]]
 ];

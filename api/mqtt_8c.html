@@ -113,6 +113,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a1c8217030e04e6a91cbc14ccfb721b70" id="r_a1c8217030e04e6a91cbc14ccfb721b70"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c8217030e04e6a91cbc14ccfb721b70">mqtt_client_disconnect</a> (<a class="el" href="structMqttClientOut.html">MqttClientOut</a> *out)</td></tr>
 <tr class="memitem:a2b5f6bbf2a0399077da61fd904a5d21e" id="r_a2b5f6bbf2a0399077da61fd904a5d21e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b5f6bbf2a0399077da61fd904a5d21e">mqtt_encode_suback</a> (uint8_t *buf, size_t cap, uint16_t packet_id, const uint8_t *return_codes, size_t n)</td></tr>
 <tr class="memitem:a64f32f4e166c4a94cae1e282a82b06b6" id="r_a64f32f4e166c4a94cae1e282a82b06b6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64f32f4e166c4a94cae1e282a82b06b6">mqtt_encode_puback</a> (uint8_t *buf, size_t cap, uint16_t packet_id)</td></tr>
+<tr class="memitem:a21d9ce6592cffde9ee240dfbfc705a96" id="r_a21d9ce6592cffde9ee240dfbfc705a96"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21d9ce6592cffde9ee240dfbfc705a96">mqtt_encode_pubrec</a> (uint8_t *buf, size_t cap, uint16_t packet_id)</td></tr>
+<tr class="memitem:ab87a6715ac88f82008600b3017c84170" id="r_ab87a6715ac88f82008600b3017c84170"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab87a6715ac88f82008600b3017c84170">mqtt_encode_pubrel</a> (uint8_t *buf, size_t cap, uint16_t packet_id)</td></tr>
+<tr class="memitem:a84781977c091696f31ff12640afd1520" id="r_a84781977c091696f31ff12640afd1520"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84781977c091696f31ff12640afd1520">mqtt_encode_pubcomp</a> (uint8_t *buf, size_t cap, uint16_t packet_id)</td></tr>
 <tr class="memitem:a059d4bc2d0dcee89df58de6a7daacedc" id="r_a059d4bc2d0dcee89df58de6a7daacedc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a059d4bc2d0dcee89df58de6a7daacedc">mqtt_encode_ping</a> (uint8_t *buf, size_t cap, <a class="el" href="mqtt_8h.html#af493e21bbe77301de9216bcaff14d70c">MqttType</a> type)</td></tr>
 <tr class="memitem:a0b39fec21797f23b8af8d7c9584cbf89" id="r_a0b39fec21797f23b8af8d7c9584cbf89"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b39fec21797f23b8af8d7c9584cbf89">mqtt_parse</a> (const uint8_t *buf, size_t len, <a class="el" href="structMqttPacket.html">MqttPacket</a> *out)</td></tr>
 <tr class="memitem:a1bd8ab57fa3905e345930fcc6d75a4e8" id="r_a1bd8ab57fa3905e345930fcc6d75a4e8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bd8ab57fa3905e345930fcc6d75a4e8">mqtt_parse_publish</a> (const <a class="el" href="structMqttPacket.html">MqttPacket</a> *pkt, const char **topic, size_t *topic_len, const uint8_t **payload, size_t *payload_len)</td></tr>
@@ -404,6 +407,32 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a84781977c091696f31ff12640afd1520" name="a84781977c091696f31ff12640afd1520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84781977c091696f31ff12640afd1520">&#9670;&#160;</a></span>mqtt_encode_pubcomp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mqtt_encode_pubcomp </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>packet_id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac45f42dbccda507af2cf2679d5725cbc" name="ac45f42dbccda507af2cf2679d5725cbc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac45f42dbccda507af2cf2679d5725cbc">&#9670;&#160;</a></span>mqtt_encode_publish()</h2>
 
@@ -444,6 +473,59 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>retain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>packet_id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21d9ce6592cffde9ee240dfbfc705a96" name="a21d9ce6592cffde9ee240dfbfc705a96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21d9ce6592cffde9ee240dfbfc705a96">&#9670;&#160;</a></span>mqtt_encode_pubrec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mqtt_encode_pubrec </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cap</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>packet_id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>QoS-2 flow: PUBREC (receive), PUBREL (release), PUBCOMP (complete). PUBREL carries flags 0x02 in the fixed header (MQTT 3.1.1). </p>
+
+</div>
+</div>
+<a id="ab87a6715ac88f82008600b3017c84170" name="ab87a6715ac88f82008600b3017c84170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab87a6715ac88f82008600b3017c84170">&#9670;&#160;</a></span>mqtt_encode_pubrel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mqtt_encode_pubrel </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cap</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

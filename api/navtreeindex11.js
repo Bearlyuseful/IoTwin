@@ -1,5 +1,14 @@
 var NAVTREEINDEX11 =
 {
+"structSparseCache.html#a1d1cd354ce7f2047c323cdfc41b7aa7c":[1,0,140,0],
+"structSparseCache.html#a863698618954c1393325dfe0f0221719":[1,0,140,1],
+"structSparseCache.html#a87091876e68b33fc079583b1b5454b59":[1,0,140,2],
+"structSparseCache.html#adb0f42e33f77af950491a6f36f65fc5d":[1,0,140,3],
+"structSparseEntry.html":[1,0,141],
+"structSparseEntry.html#a075a1414c074ad663586d6171f5da42f":[1,0,141,3],
+"structSparseEntry.html#a0974859c8fef43ea3e412327b10b18dc":[1,0,141,6],
+"structSparseEntry.html#a21b9eb02bb491092695053875f7c2e9f":[1,0,141,5],
+"structSparseEntry.html#a2908942eb7a7d083d54f6d173db4ec25":[1,0,141,7],
 "structSparseEntry.html#a4b7229c1b6e18e2600150ea2bb87ed77":[1,0,141,2],
 "structSparseEntry.html#a554dd34117e813584205b9bede1b89ad":[1,0,141,1],
 "structSparseEntry.html#a90c9cc5f520bef304fefbb152b640de3":[1,0,141,0],

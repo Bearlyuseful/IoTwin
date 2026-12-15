@@ -18,12 +18,15 @@ enum \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}} \{
 , \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca18f5c91ee58e3c7af217a99d06bce38a}{MQTT\+\_\+\+PUBLISH}} = 3
 , \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca530724f0af07f52c192c3333cf4189c8}{MQTT\+\_\+\+PUBACK}} = 4
 , \newline
-\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7}{MQTT\+\_\+\+SUBSCRIBE}} = 8
-, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70caae8442410eba50f8c08726d9559c64f1}{MQTT\+\_\+\+SUBACK}} = 9
+\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca627a4c2b33ff5536e302a452c51d4af9}{MQTT\+\_\+\+PUBREC}} = 5
+, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7b1e6b3912039b898cfad55e424e1e8f}{MQTT\+\_\+\+PUBREL}} = 6
+, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca662d4e5c69c8f7fccdeee219bfb1fa52}{MQTT\+\_\+\+PUBCOMP}} = 7
+, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7}{MQTT\+\_\+\+SUBSCRIBE}} = 8
+, \newline
+\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70caae8442410eba50f8c08726d9559c64f1}{MQTT\+\_\+\+SUBACK}} = 9
 , \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70cafb8fdeaa8feaa9265546c1aa4c33cd08}{MQTT\+\_\+\+PINGREQ}} = 12
 , \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca93656ddd2e5a5aba54f5430de96f874d}{MQTT\+\_\+\+PINGRESP}} = 13
-, \newline
-\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca247d31e0fa0c828dfc7e7d2d22ca18b2}{MQTT\+\_\+\+DISCONNECT}} = 14
+, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca247d31e0fa0c828dfc7e7d2d22ca18b2}{MQTT\+\_\+\+DISCONNECT}} = 14
  \}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
@@ -50,6 +53,12 @@ int \mbox{\hyperlink{mqtt_8h_a12a99508f249844b4c574578a9adf070}{mqtt\+\_\+encode
 int \mbox{\hyperlink{mqtt_8h_a2b5f6bbf2a0399077da61fd904a5d21e}{mqtt\+\_\+encode\+\_\+suback}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}return\+\_\+codes, size\+\_\+t n)
 \item 
 int \mbox{\hyperlink{mqtt_8h_a64f32f4e166c4a94cae1e282a82b06b6}{mqtt\+\_\+encode\+\_\+puback}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id)
+\item 
+int \mbox{\hyperlink{mqtt_8h_a21d9ce6592cffde9ee240dfbfc705a96}{mqtt\+\_\+encode\+\_\+pubrec}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id)
+\item 
+int \mbox{\hyperlink{mqtt_8h_ab87a6715ac88f82008600b3017c84170}{mqtt\+\_\+encode\+\_\+pubrel}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id)
+\item 
+int \mbox{\hyperlink{mqtt_8h_a84781977c091696f31ff12640afd1520}{mqtt\+\_\+encode\+\_\+pubcomp}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id)
 \item 
 int \mbox{\hyperlink{mqtt_8h_a926b80c716221396a092c4b45a8a0af0}{mqtt\+\_\+client\+\_\+connect}} (\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}out, const char \texorpdfstring{$\ast$}{*}client\+\_\+id)
 \item 
@@ -91,6 +100,18 @@ MQTT\+\_\+\+PUBLISH&\\
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{MQTT\_PUBACK@{MQTT\_PUBACK}!mqtt.h@{mqtt.h}}\index{mqtt.h@{mqtt.h}!MQTT\_PUBACK@{MQTT\_PUBACK}}}\Hypertarget{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca530724f0af07f52c192c3333cf4189c8}\label{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca530724f0af07f52c192c3333cf4189c8} 
 MQTT\+\_\+\+PUBACK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MQTT\_PUBREC@{MQTT\_PUBREC}!mqtt.h@{mqtt.h}}\index{mqtt.h@{mqtt.h}!MQTT\_PUBREC@{MQTT\_PUBREC}}}\Hypertarget{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca627a4c2b33ff5536e302a452c51d4af9}\label{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca627a4c2b33ff5536e302a452c51d4af9} 
+MQTT\+\_\+\+PUBREC&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MQTT\_PUBREL@{MQTT\_PUBREL}!mqtt.h@{mqtt.h}}\index{mqtt.h@{mqtt.h}!MQTT\_PUBREL@{MQTT\_PUBREL}}}\Hypertarget{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7b1e6b3912039b898cfad55e424e1e8f}\label{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7b1e6b3912039b898cfad55e424e1e8f} 
+MQTT\+\_\+\+PUBREL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MQTT\_PUBCOMP@{MQTT\_PUBCOMP}!mqtt.h@{mqtt.h}}\index{mqtt.h@{mqtt.h}!MQTT\_PUBCOMP@{MQTT\_PUBCOMP}}}\Hypertarget{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca662d4e5c69c8f7fccdeee219bfb1fa52}\label{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca662d4e5c69c8f7fccdeee219bfb1fa52} 
+MQTT\+\_\+\+PUBCOMP&\\
 \hline
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{MQTT\_SUBSCRIBE@{MQTT\_SUBSCRIBE}!mqtt.h@{mqtt.h}}\index{mqtt.h@{mqtt.h}!MQTT\_SUBSCRIBE@{MQTT\_SUBSCRIBE}}}\Hypertarget{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7}\label{mqtt_8h_af493e21bbe77301de9216bcaff14d70ca7dd20d5d68728190c8c1050599b562f7} 
@@ -189,11 +210,29 @@ int mqtt\+\_\+encode\+\_\+pingresp (\begin{DoxyParamCaption}\item[{uint8\+\_\+t 
 {\footnotesize\ttfamily \label{mqtt_8h_a64f32f4e166c4a94cae1e282a82b06b6} 
 int mqtt\+\_\+encode\+\_\+puback (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
 
-Qo\+S-\/1 acknowledgement of a PUBLISH (variable header\+: packet id only). \Hypertarget{mqtt_8h_ac45f42dbccda507af2cf2679d5725cbc}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_publish@{mqtt\_encode\_publish}}
+Qo\+S-\/1 acknowledgement of a PUBLISH (variable header\+: packet id only). \Hypertarget{mqtt_8h_a84781977c091696f31ff12640afd1520}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_pubcomp@{mqtt\_encode\_pubcomp}}
+\index{mqtt\_encode\_pubcomp@{mqtt\_encode\_pubcomp}!mqtt.h@{mqtt.h}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_pubcomp()}{mqtt\_encode\_pubcomp()}}
+{\footnotesize\ttfamily \label{mqtt_8h_a84781977c091696f31ff12640afd1520} 
+int mqtt\+\_\+encode\+\_\+pubcomp (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8h_ac45f42dbccda507af2cf2679d5725cbc}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_publish@{mqtt\_encode\_publish}}
 \index{mqtt\_encode\_publish@{mqtt\_encode\_publish}!mqtt.h@{mqtt.h}}
 \doxysubsubsection{\texorpdfstring{mqtt\_encode\_publish()}{mqtt\_encode\_publish()}}
 {\footnotesize\ttfamily \label{mqtt_8h_ac45f42dbccda507af2cf2679d5725cbc} 
 int mqtt\+\_\+encode\+\_\+publish (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{topic}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t}]{len}{, }\item[{uint8\+\_\+t}]{qos}{, }\item[{int}]{retain}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8h_a21d9ce6592cffde9ee240dfbfc705a96}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_pubrec@{mqtt\_encode\_pubrec}}
+\index{mqtt\_encode\_pubrec@{mqtt\_encode\_pubrec}!mqtt.h@{mqtt.h}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_pubrec()}{mqtt\_encode\_pubrec()}}
+{\footnotesize\ttfamily \label{mqtt_8h_a21d9ce6592cffde9ee240dfbfc705a96} 
+int mqtt\+\_\+encode\+\_\+pubrec (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
+
+Qo\+S-\/2 flow\+: PUBREC (receive), PUBREL (release), PUBCOMP (complete). PUBREL carries flags 0x02 in the fixed header (MQTT 3.\+1.\+1). \Hypertarget{mqtt_8h_ab87a6715ac88f82008600b3017c84170}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_pubrel@{mqtt\_encode\_pubrel}}
+\index{mqtt\_encode\_pubrel@{mqtt\_encode\_pubrel}!mqtt.h@{mqtt.h}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_pubrel()}{mqtt\_encode\_pubrel()}}
+{\footnotesize\ttfamily \label{mqtt_8h_ab87a6715ac88f82008600b3017c84170} 
+int mqtt\+\_\+encode\+\_\+pubrel (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
 
 \Hypertarget{mqtt_8h_a2b5f6bbf2a0399077da61fd904a5d21e}\index{mqtt.h@{mqtt.h}!mqtt\_encode\_suback@{mqtt\_encode\_suback}}
 \index{mqtt\_encode\_suback@{mqtt\_encode\_suback}!mqtt.h@{mqtt.h}}
