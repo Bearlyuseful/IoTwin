@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+
 #include <string.h>
 
 #include "el_rules.h"
@@ -103,8 +104,8 @@ static bool reaches(const ElModel* model, int start, const int* targets, size_t 
     }
     for (size_t d = 0; d < model->device_count; d++) {
       const ElDevice* dev = &model->devices[d];
-      if (dev->type == EL_SUPPLY) {
-        continue; /* the source's terminals are separate nodes, not a jumper */
+      if (dev->type == EL_SUPPLY || dev->type == EL_LOAD || dev->type == EL_MOTOR) {
+        continue; /* source and consumers are not jumpers: N to L is no wire */
       }
       if ((dev->type == EL_BREAKER || dev->type == EL_FUSE || dev->type == EL_RCD || dev->type == EL_SWITCH ||
            dev->type == EL_DIMMER) &&
