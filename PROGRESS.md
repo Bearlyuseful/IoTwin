@@ -122,7 +122,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       1. ~~UE-Events an MQTT binden~~ ✅ Delegate `FOnMqttEvent` + Broadcast im
          Subsystem (Topic-Schema wie `mqtt_encode_event_publish`); BP verdrahtet
          den Publisher. Nicht hier kompilierbar → Code+Review.
-      2. `solves_skipped` in `tools/perf_suite.py` auswerten (Stabilitäts-Check).
+      2. ~~`solves_skipped`~/CLI: `stats`-Kommando in iotwin-sim (Modellgröße +
+         Skip-Zähler) + cli_e2e-Abdeckung. perf_suite-Parsing bleibt optional.
       3. bus_stress_smoke-Flakiness beobachten (RUN_SERIAL bereits gesetzt).
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
