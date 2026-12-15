@@ -52,6 +52,8 @@ typedef struct {
   char target[EL_ID_MAX];        /**< device or connection id the fault was applied to */
   double value;                  /**< fault resistance (Ohm), breaker rating (A),
                                       added power (W) or 0 */
+  double original;               /**< value before the fault (wrong-breaker: the
+                                      rating the breaker had), 0 if not applicable */
 } ElFaultPlan;
 
 /** @name Names */

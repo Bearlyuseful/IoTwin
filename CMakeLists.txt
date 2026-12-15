@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(IoTwin VERSION 0.7.0 LANGUAGES C CXX)
+project(IoTwin VERSION 0.8.0 LANGUAGES C CXX)
 
 # GCC is the reference toolchain: natively on Linux (incl. PREEMPT_RT targets)
 # and MSYS2 / MinGW-w64 on Windows (best effort, see docs/adr/0003).
@@ -40,6 +40,10 @@ endif()
 # Enable testing globally
 include(CTest)
 
+option(IOTWIN_ZENOH "Build the Zenoh adapter (needs zenoh-c, ADR 0008)" OFF)
+if(IOTWIN_ZENOH)
+    add_subdirectory(libs/zenoh)
+endif()
 add_subdirectory(libs)
 add_subdirectory(apps)
 if(BUILD_TESTING)

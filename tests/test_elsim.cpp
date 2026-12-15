@@ -478,3 +478,24 @@ TEST_CASE("Loader: the demo flat from data/ with components", "[elsim]") {
   CHECK(std::string(error).find("component 'nope' not found") != std::string::npos);
   el_model_free(&m);
 }
+
+TEST_CASE("Fault elements keep their slots: adding or removing a fault does not shift device elements", "[elsim]") {
+  ElModel m{};
+  el_model_init(&m);
+  char error[160] = {0};
+  REQUIRE(el_load_installation(&m, IOTWIN_DATA_DIR "/installations/demo-flat.json", IOTWIN_DATA_DIR "/components",
+                               error, sizeof(error)));
+  REQUIRE(el_model_step(&m, 0.01));
+  const int lamp_before = m.devices[el_model_find_device(&m, "lamp")].element[0];
+  const int conn_before = m.connections[0].element;
+  REQUIRE(el_model_add_fault(&m, "kettle:L", "kettle:N", 0.01, "short") >= 0);
+  REQUIRE(el_model_step(&m, 0.01));
+  REQUIRE(m.devices[el_model_find_device(&m, "lamp")].element[0] == lamp_before);
+  REQUIRE(m.connections[0].element == conn_before);
+  el_model_clear_faults(&m);
+  REQUIRE(el_model_step(&m, 0.01));
+  REQUIRE(m.devices[el_model_find_device(&m, "lamp")].element[0] == lamp_before);
+  REQUIRE(m.connections[0].element == conn_before);
+  el_model_free(&m);
+}
+

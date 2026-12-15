@@ -1,6 +1,6 @@
 # PROGRESS — autonomer Abarbeitungslauf (nightly/auto)
 
-Letzter Durchlauf: 2026-12-15 (Welle 0)
+Letzter Durchlauf: 2026-12-15 (Welle 3 fertig)
 Branch: `nightly/auto` (ab `feature/rule-engine` @ 400926b). Regeln: commit nach
 jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 
@@ -13,27 +13,47 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       erledigt den offenen Punkt "roadmap status line says v0.1.0").
 - [x] `docs/dev/ue-representation.md` committet (wird von PLAN.md verlinkt).
 - [x] PROGRESS.md angelegt und committet.
-- [ ] CHANGELOG "Unreleased" → v0.7.0, Version-Bump, Tag, Merge nach main, Push.
+- [x] CHANGELOG "Unreleased" → v0.7.0, Version-Bump (CMake+package.ps1),
+      Tag v0.7.0, Merge nightly/auto → main (--no-ff), Push von main,
+      nightly/auto und Tag v0.7.0 — alle ok (Credentials funktionieren).
 
 ## Offene Punkte (Reihenfolge = Arbeitsreihenfolge)
 
-1. **Welle 0 Rest:** Release v0.7.0 (CHANGELOG, CMakeLists/package.ps1 Version,
-   Tag v0.7.0, Merge nightly/auto → main, Push von main/nightly/auto/Tag).
-2. **Welle 1 – Saving/Loading a house (PLAN, elsim):** Installation +
-   Schutzgerät-Zustände serialisieren (`el_save`/`el_load`), CLI
-   `iotwin-sim save|load`, CTest.
-3. **Welle 2 – Faultgen-Reservierung (PLAN):** Faults reservieren Elemente,
-   damit neue Faults die Topologie/Ordering nicht ändern.
-4. **Welle 3 – Training flow (PLAN, Produkt 3):** five safety rules,
-   messen, fixen, assessment — Lib + CLI + Tests.
-5. **Welle 4 – Schematic aus Installationsbeschreibung (PLAN):**
-   z. B. `iotwin-sim schematic` (SVG/Graphviz-Text), CTest.
-6. **Welle 5 – Incremental topology changes (PLAN):** rebuild statt full,
-   Breaker-States erhalten. (Schwieriger; nach 3 Versuchen notieren.)
+1. ~~Welle 0~~ ✅ erledigt (v0.7.0 getaggt und gepusht, main gemergt).
+2. ~~Welle 1 – Saving/Loading~~ ✅ `el_state_save_json/load_json/save_file/
+   load_file` (libs/elsim/el_state.c), CLI `iotwin-sim save|load <file>`,
+   tests/test_state.cpp (4 Fälle), ctest 238/238.
+3. ~~Welle 2 – Faultgen-Reservierung~~ ✅ `EL_FAULT_RESERVE` (16) feste
+   Fault-Element-Slots in `build_and_solve`; Indizes von Connections/Devices
+   bleiben stabil, gecachte Faktorisierung überlebt. Test in test_elsim.cpp.
+4. ~~Welle 3 – Training flow~~ ✅ `el_training` (libs/elsim/el_training.c):
+   fünf Sicherheitsregeln als Stufen ISOLATE→VERIFY→FIX→RESTORE, Score 0..100,
+   `ElFaultPlan.original` (wrong-breaker), CLI `iotwin-sim train <kind> <breaker>`,
+   tests/test_training.cpp (3 Fälle). Entscheidung: Reachability nur über
+   L-Terminals (N/PE bus-seitig geteilt); Supply springt nicht durch, offene
+   Handles trennen.
+5. ~~Welle 4 – Schematic~~ ✅ `el_schematic_svg(_file)` (libs/elsim/
+   el_schematic.c), CLI `iotwin-sim schematic [file]`, tests/test_schematic.cpp.
+6. ~~Welle 5 – Incremental topology~~ ⚠️ zurückgestellt: Skip-Rebuild bei
+   unveränderter Revision brach 7 Tests (Tests schreiben Device-Felder direkt
+   ohne `el_model_touch`, Mess-Builds und Heat-Deadband interagieren). Zwei
+   Anläufe gereicht; Notiz: sauberer Weg wäre ein Dirty-Flag pro Device/Feld
+   oder Revision-Bump in den Tests. Breaker-States waren bereits erhalten.
 7. **Welle 6 – Zenoh adapter (PLAN):** hängt an zenoh-c-Dependency; erst
    prüfen, ob verfügbar — sonst als CMake-Option `IOTWIN_ZENOH=OFF` stubben.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
    nachtragen und nach denselben Regeln abarbeiten.
+
+## Probleme / Umgebungs-Hacks
+
+- **2026-12-15 – GCC-Start bricht still ab (STATUS_ENTRYPOINT_NOT_FOUND):**
+  Git for Windows' `mingw64/bin`-DLLs werden vor ucrt64 geladen. Workaround:
+  `PATH="/c/msys64/ucrt64/bin:$PATH"` vor cmake/ctest. pacman-Reinstall half
+  nicht; Ursache offen.
+- **2026-12-15 – bus_stress_smoke flaky:** unter Volllast einmal rot, einzeln
+  grün. Nicht gefixt (Timing-Stress).
+- **2026-12-15 – Welle 5 zurückgestellt:** siehe oben; elsim.c/elsim.h auf
+  v0.7.0-Stand zurückgesetzt, Incremental-Test entfernt.
 
 ## Entscheidungen (mit Begründung)
 
@@ -49,8 +69,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   heating, faultgen, rule engine) wird **v0.7.0**; v0.6.0 ist bereits
   getaggt und deckt E2/Sensored ab.
 - **2026-12-15 – Merge-Strategie:** ohne gh-Login direkt git-merge
-  nightly/auto → main + Push; falls Push scheitert, Stand auf
-  nightly/auto halten und in PROGRESS notieren.
+  nightly/auto → main + Push; hat geklappt (main, nightly/auto, v0.7.0
+  sind auf origin).
+- **2026-12-15 – Build-Umgebung:** cc1.exe starb mit
+  STATUS_ENTRYPOINT_NOT_FOUND, weil Git-for-Windows' mingw64-DLLs
+  (libgcc_s, libwinpthread, …) vor ucrt64 geladen wurden. Fix: jeden
+  Build/ctest mit `PATH="/c/msys64/ucrt64/bin:$PATH"` aufrufen.
+  Pacman-Reinstall hat nicht geholfen, PATH-Reihenfolge war die Ursache.
 
 ## Probleme
 

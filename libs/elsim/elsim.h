@@ -43,6 +43,11 @@ extern "C" {
 #define EL_ID_MAX 48
 #define EL_TEXT_MAX 112
 #define EL_MAX_EVENTS 64
+/** Fault elements get fixed circuit slots up to this count, so adding or
+ *  removing a fault does not shift the element indices of connections and
+ *  devices and the sparse solver keeps its cached factorisation. Faults
+ *  beyond this count are appended as before (indices may shift then). */
+#define EL_FAULT_RESERVE 16
 #define EL_MAX_TERMINALS 5
 
 /** Copper at 20 °C in Ohm mm^2 / m. */
