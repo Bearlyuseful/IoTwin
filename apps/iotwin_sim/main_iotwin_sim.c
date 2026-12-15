@@ -53,6 +53,7 @@ typedef struct {
 static void print_help(void) {
   printf("Commands:\n"
          "  state                       all devices: state, voltage, current, power\n"
+         "  stats                       model size and incremental-solve counter\n"
          "  on <id> | off <id>          switch, breaker or RCD handle, appliance switch\n"
          "  reset <id>                  re-arm a breaker/RCD, replace a fuse\n"
          "  test <rcd>                  press the RCD test button\n"
@@ -247,6 +248,9 @@ static bool handle(Sim* sim, char* line) {
     print_help();
   } else if (strcmp(cmd, "state") == 0 || strcmp(cmd, "s") == 0) {
     print_state(sim);
+  } else if (strcmp(cmd, "stats") == 0) {
+    printf("devices %zu  connections %zu  faults %zu  t=%.2fs  solves_skipped %u\n", m->device_count,
+           m->connection_count, m->fault_count, m->time_s, m->solves_skipped);
   } else if ((strcmp(cmd, "on") == 0 || strcmp(cmd, "off") == 0) && argc == 2) {
     ok = el_model_set_on(m, argv[1], cmd[1] == 'n');
     if (ok) {
