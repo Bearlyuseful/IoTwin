@@ -17,6 +17,13 @@ expect f2 on
 load e2e_state.json
 expect f2 tripped
 
+# Incremental removal: drop the lamp's PE connection and the kettle device;
+# the rest of the installation keeps working (f1/f2 stay armed, lamp on).
+remove connection light-pe
+remove device kettle
+expect lamp powered
+expect f1 on
+
 # Schematic to a file (the command fails the script when writing fails).
 schematic e2e_schematic.svg
 

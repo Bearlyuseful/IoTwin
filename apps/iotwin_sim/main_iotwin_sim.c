@@ -73,6 +73,7 @@ static void print_help(void) {
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
+         "  remove device|connection|cable <id>\n"
          "  u <a> <b>                   voltage between terminals\n"
          "  z <a> <b>                   impedance (loop impedance, continuity) and fault current\n"
          "  riso <a> <b>                insulation resistance (refused while live)\n"
@@ -410,6 +411,19 @@ static bool handle(Sim* sim, char* line) {
     }
   } else if (strcmp(cmd, "unplug") == 0 && argc == 2) {
     ok = el_model_plug(m, argv[1], NULL);
+    if (ok) {
+      run(sim, SETTLE_S);
+    }
+  } else if (strcmp(cmd, "remove") == 0 && argc == 3) {
+    if (strcmp(argv[1], "device") == 0) {
+      ok = el_model_remove_device(m, argv[2]);
+    } else if (strcmp(argv[1], "connection") == 0) {
+      ok = el_model_remove_connection(m, argv[2]);
+    } else if (strcmp(argv[1], "cable") == 0) {
+      ok = el_model_remove_cable(m, argv[2]);
+    } else {
+      ok = false;
+    }
     if (ok) {
       run(sim, SETTLE_S);
     }
