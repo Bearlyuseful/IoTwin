@@ -51,6 +51,9 @@ typedef struct
 int mqtt_client_connect(MqttClientOut* out, const char* client_id);
 int mqtt_client_publish(MqttClientOut* out, const char* topic, const void* payload, size_t len);
 int mqtt_client_disconnect(MqttClientOut* out);
+
+/** @brief Retained PUBLISH for one electrical event: topic iotwin/events/<device>/<kind>. */
+int mqtt_encode_event_publish(uint8_t* buf, size_t cap, const char* device_id, const char* kind, const char* message);
 int mqtt_encode_ping(uint8_t* buf, size_t cap, MqttType type);
 
 int mqtt_parse(const uint8_t* buf, size_t len, MqttPacket* out);

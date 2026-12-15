@@ -149,3 +149,18 @@ TEST_CASE("mqtt subscribe round trip")
   REQUIRE(string_view((const char*)pkt.body + 4, tlen) == "home/+/temp");
   REQUIRE(pkt.body[4 + tlen] == 0);
 }
+
+TEST_CASE("mqtt event publish retained")
+{
+  uint8_t buf[128];
+  const int n = mqtt_encode_event_publish(buf, sizeof(buf), "F1", "trip", "breaker tripped");
+  REQUIRE(n > 0);
+  MqttPacket pkt;
+  REQUIRE(mqtt_parse(buf, (size_t)n, &pkt) == 0);
+  REQUIRE(pkt.type == MQTT_PUBLISH);
+  REQUIRE((pkt.flags & 8) != 0); /* retain */
+  const char* topic; size_t tl; const uint8_t* pl; size_t pnl;
+  REQUIRE(mqtt_parse_publish(&pkt, &topic, &tl, &pl, &pnl) == 0);
+  REQUIRE(string_view(topic, tl) == "iotwin/events/F1/trip");
+  REQUIRE(string_view((const char*)pl, pnl) == "breaker tripped");
+}

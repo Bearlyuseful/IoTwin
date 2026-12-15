@@ -1,6 +1,7 @@
 // IoTwin - minimal MQTT 3.1.1 codec: see mqtt.h.
 #include "mqtt.h"
 
+#include <stdio.h>
 #include <string.h>
 
 size_t mqtt_remaining_len_bytes(uint32_t value)
@@ -211,6 +212,17 @@ int mqtt_client_publish(MqttClientOut* out, const char* topic, const void* paylo
   if (n < 0) { return -1; }
   out->len += (size_t)n;
   return 0;
+}
+
+int mqtt_encode_event_publish(uint8_t* buf, size_t cap, const char* device_id, const char* kind, const char* message)
+{
+  if (device_id == NULL || kind == NULL || message == NULL)
+  {
+    return -1;
+  }
+  char topic[128];
+  snprintf(topic, sizeof(topic), "iotwin/events/%s/%s", device_id, kind);
+  return mqtt_encode_publish(buf, cap, topic, (const uint8_t*)message, strlen(message), 0, 1, 0);
 }
 
 int mqtt_client_disconnect(MqttClientOut* out)
