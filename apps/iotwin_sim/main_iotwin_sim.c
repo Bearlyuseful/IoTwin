@@ -19,6 +19,7 @@
 #include "el_state.h"
 #include "el_training.h"
 #include "el_schematic.h"
+#include "mqtt.h"
 #ifdef IOTWIN_ZENOH
 #include <signal.h>
 
@@ -336,6 +337,18 @@ static bool handle(Sim* sim, char* line) {
     ok = false;
     printf("  publish needs -DIOTWIN_ZENOH=ON\n");
 #endif
+  } else if (strcmp(cmd, "mqttpub") == 0 && argc == 3) {
+    MqttClientOut out;
+    out.len = 0;
+    mqtt_client_connect(&out, "iotwin");
+    mqtt_client_publish(&out, argv[1], argv[2], strlen(argv[2]));
+    mqtt_client_disconnect(&out);
+    for (size_t i = 0; i < out.len; ++i)
+    {
+      printf("%02x", out.buf[i]);
+    }
+    printf("\n");
+    ok = true;
   } else if (strcmp(cmd, "sub") == 0 && argc == 2) {
 #ifdef IOTWIN_ZENOH
     signal(SIGINT, zenoh_stop_handler);

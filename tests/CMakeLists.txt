@@ -91,6 +91,9 @@ add_test(NAME electrical_demo
 # CLI end-to-end: train flow, save/load round trip, schematic file, rules.
 add_test(NAME cli_e2e
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/cli_e2e.sim)
+# MQTT CLI: mqttpub encodes a CONNECT/PUBLISH/DISCONNECT stream (exit 0 = known cmd).
+add_test(NAME mqtt_cli
+         COMMAND iotwin-sim --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/mqtt_cli.sim)
 # 96-circuit house (generated): main stays on, lights and a socket are powered.
 add_test(NAME big_house_smoke
          COMMAND iotwin-sim --data ${PROJECT_SOURCE_DIR}/data --script ${CMAKE_CURRENT_SOURCE_DIR}/elsim/big_house.sim
