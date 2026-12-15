@@ -510,11 +510,15 @@ TEST_CASE("Incremental step: direct field writes are seen, unchanged networks ke
   REQUIRE(el_model_step(&in.m, 0.01));
   // Not exactly 2x: the cable drop grows with the current.
   REQUIRE(in.m.devices[load].current_a == Approx(i_before * 2.0).margin(i_before * 0.06));
-  // Steps without any change keep the stored solution stable.
+  // Steps without any change keep the stored solution stable and are skipped.
   const double i_stable = in.m.devices[load].current_a;
+  const unsigned skipped_before = in.m.solves_skipped;
   for (int k = 0; k < 5; k++) {
     REQUIRE(el_model_step(&in.m, 0.01));
   }
   REQUIRE(in.m.devices[load].current_a == Approx(i_stable).margin(i_stable * 1e-6));
+  // At least one of the five was skipped; the heating deadband may force a
+  // rebuild when a warm cable's resistance moves past 0.01 K.
+  REQUIRE(in.m.solves_skipped > skipped_before);
 }
 
