@@ -32,10 +32,13 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
    tests/test_training.cpp (3 Fälle). Entscheidung: Reachability nur über
    L-Terminals (N/PE bus-seitig geteilt); Supply springt nicht durch, offene
    Handles trennen.
-5. **Welle 4 – Schematic aus Installationsbeschreibung (PLAN):**
-   z. B. `iotwin-sim schematic` (SVG/Graphviz-Text), CTest.
-6. **Welle 5 – Incremental topology changes (PLAN):** rebuild statt full,
-   Breaker-States erhalten. (Schwieriger; nach 3 Versuchen notieren.)
+5. ~~Welle 4 – Schematic~~ ✅ `el_schematic_svg(_file)` (libs/elsim/
+   el_schematic.c), CLI `iotwin-sim schematic [file]`, tests/test_schematic.cpp.
+6. ~~Welle 5 – Incremental topology~~ ⚠️ zurückgestellt: Skip-Rebuild bei
+   unveränderter Revision brach 7 Tests (Tests schreiben Device-Felder direkt
+   ohne `el_model_touch`, Mess-Builds und Heat-Deadband interagieren). Zwei
+   Anläufe gereicht; Notiz: sauberer Weg wäre ein Dirty-Flag pro Device/Feld
+   oder Revision-Bump in den Tests. Breaker-States waren bereits erhalten.
 7. **Welle 6 – Zenoh adapter (PLAN):** hängt an zenoh-c-Dependency; erst
    prüfen, ob verfügbar — sonst als CMake-Option `IOTWIN_ZENOH=OFF` stubben.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
@@ -49,6 +52,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
   nicht; Ursache offen.
 - **2026-12-15 – bus_stress_smoke flaky:** unter Volllast einmal rot, einzeln
   grün. Nicht gefixt (Timing-Stress).
+- **2026-12-15 – Welle 5 zurückgestellt:** siehe oben; elsim.c/elsim.h auf
+  v0.7.0-Stand zurückgesetzt, Incremental-Test entfernt.
 
 ## Entscheidungen (mit Begründung)
 

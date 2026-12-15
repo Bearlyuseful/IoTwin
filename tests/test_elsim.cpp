@@ -498,3 +498,4 @@ TEST_CASE("Fault elements keep their slots: adding or removing a fault does not 
   REQUIRE(m.connections[0].element == conn_before);
   el_model_free(&m);
 }
+
