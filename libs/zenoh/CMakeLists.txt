@@ -7,4 +7,5 @@ pkg_check_modules(ZENOH REQUIRED zenoh-c)
 
 add_library(iotwin_zenoh STATIC zenoh_adapter.c zenoh_adapter.h)
 target_include_directories(iotwin_zenoh PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${ZENOH_INCLUDE_DIRS})
-target_link_libraries(iotwin_zenoh PUBLIC iotwin_elsim ${ZENOH_LIBRARIES})
+target_link_directories(iotwin_zenoh PUBLIC ${ZENOH_LIBRARY_DIRS})
+target_link_libraries(iotwin_zenoh PUBLIC iotwin_elsim ${ZENOH_LIBRARIES} iphlpapi ws2_32 mswsock userenv bcrypt)
