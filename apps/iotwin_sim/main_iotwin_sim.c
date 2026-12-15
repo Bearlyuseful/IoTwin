@@ -349,6 +349,18 @@ static bool handle(Sim* sim, char* line) {
     }
     printf("\n");
     ok = true;
+  } else if (strcmp(cmd, "mqttevent") == 0 && argc == 4) {
+    MqttClientOut out;
+    out.len = 0;
+    mqtt_client_connect(&out, "iotwin");
+    mqtt_encode_event_publish(out.buf + out.len, sizeof(out.buf) - out.len, argv[1], argv[2], argv[3]);
+    mqtt_client_disconnect(&out);
+    for (size_t i = 0; i < out.len; ++i)
+    {
+      printf("%02x", out.buf[i]);
+    }
+    printf("\n");
+    ok = true;
   } else if (strcmp(cmd, "sub") == 0 && argc == 2) {
 #ifdef IOTWIN_ZENOH
     signal(SIGINT, zenoh_stop_handler);
