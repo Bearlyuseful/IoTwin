@@ -173,8 +173,13 @@ a deterministic PRNG — **the same seed always produces the same faults**, so
 generated scenarios repeat exactly. CLI: `iotwin-sim faultgen <kind>|random [seed]`.
 
 The generator injects the fault; the rule engine below is how a trainee (or
-an automated assessment) finds it — the guided training flow (isolation,
-measuring, fixing) is the next step in the electrician-training product line.
+an automated assessment) finds it. The guided training flow is implemented in
+`el_training` (libs/elsim/el_training.c): the five safety rules become stages
+ISOLATE → VERIFY (prove dead, < EL_SAFE_VOLTAGE) → FIX → RESTORE, with a
+0..100 score; `ElFaultPlan.original` carries the pre-fault breaker rating so
+a wrong-breaker fault is fixed by restoring it. Reachability for "which
+breaker feeds the fault" skips supply, loads and motors (N-to-L is no wire)
+and open handles. CLI: `iotwin-sim train <kind> <breaker>`.
 
 The tests (`tests/test_elsim.cpp`, `tests/elsim/demo-flat.sim`) check exactly
 the lessons a trainee should learn, for example:
@@ -228,6 +233,9 @@ iotwin-sim [--data DIR] [--script FILE] [installation.json]
 | `plug <load> <socket>`, `unplug <load>` | appliances |
 | `u`, `z`, `riso <a> <b>` | measurements |
 | `wait <ms>` | let time pass (every change already lets 200 ms pass) |
+| `save <file>` / `load <file>` | runtime state round trip (see `el_state`) |
+| `train <kind> <breaker>` | training flow: inject, isolate, prove dead, fix, restore |
+| `schematic [file]` | SVG schematic of the installation (see `el_schematic`) |
 | `expect <id> powered/unpowered/tripped/on/off`, `expect u/z <a> <b> <min> <max>` | checks for scripts |
 
 With `--script` the exit code is 1 if an `expect` fails (CTest `electrical_demo`).
