@@ -34,6 +34,41 @@ bool el_zenoh_hello(const char* mode, const char* keyexpr, const char* hello)
 	return put >= 0;
 }
 
+bool el_zenoh_pub(const char* keyexpr, const void* payload, size_t len)
+{
+	if (keyexpr == NULL || (payload == NULL && len > 0))
+	{
+		return false;
+	}
+	/* One-shot peer session; payload is copied to the stack because the
+	 * zenoh-c API used here only offers static-buffer bytes. Cap 4 KiB. */
+	unsigned char buf[4096];
+	if (len > sizeof(buf))
+	{
+		return false;
+	}
+	memcpy(buf, payload, len);
+
+	z_owned_config_t config;
+	z_config_default(&config);
+
+	z_owned_session_t session;
+	if (z_open(&session, z_move(config), NULL) < 0)
+	{
+		return false;
+	}
+
+	z_view_keyexpr_t key;
+	z_view_keyexpr_from_str(&key, keyexpr);
+
+	z_owned_bytes_t bytes;
+	z_bytes_from_static_buf(&bytes, buf, len);
+
+	const int32_t put = z_put(z_loan(session), z_loan(key), z_move(bytes), NULL);
+	z_close(z_loan(session), NULL);
+	return put >= 0;
+}
+
 struct ZenohSubCtx
 {
 	ElZenohMsgCb cb;

@@ -31,6 +31,6 @@ packets, topic matching, broker route/retain/wildcard flow. Run:
       Kleinbuchstaben-Kategorie, Topic-Schema wie `mqtt_encode_event_publish`
       (retained). BP verdrahtet den Publisher.
 - [x] Zenoh<->MQTT bridge: `apps/zenoh_mqtt_bridge` (Keyexpr → MQTT-PUBLISH,
-      IOTWIN_ZENOH-guarded); Reverse-Richtung offen.
+      IOTWIN_ZENOH-guarded); Rückrichtung `--to-zenoh --filter` via el_zenoh_pub.
 - [~] QoS > 0: QoS-1 → PUBACK und QoS-2 → PUBREC/PUBCOMP erledigt;
       Retransmits/Duplikat-Schutz offen.

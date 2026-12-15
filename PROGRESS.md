@@ -202,7 +202,8 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       (`--keyexpr --mqtt host:port [--topic prefix]`), leitet Zenoh-Samples
       als MQTT-PUBLISH (QoS 0) weiter; IOTWIN_ZENOH-guarded; Smoke: CONNECT +
       Subscribe gegen lokalen Broker ok. Bug auf dem Weg: fehlendes
-      `net_init()` vor net_connect_tcp. Reverse-Richtung (MQTT→Zenoh) offen.
+      `net_init()` vor net_connect_tcp. Reverse-Richtung erledigt: `el_zenoh_pub`
+      (4-KiB-Cap, One-Shot) + `--to-zenoh --filter` im Bridge-App; Smoke ok.
 - [~] **QoS > 0** (2026-12-15): QoS-1-PUBLISH → Broker sendet PUBACK an den
       Publisher (`mqtt_encode_puback`, Test "QoS 1 publish gets PUBACK",
       268/268). QoS 2 folgt: PUBLISH→PUBREC, PUBREL→PUBCOMP (Test
