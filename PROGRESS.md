@@ -43,8 +43,10 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
    findet nichts). Entscheidung: CMake-Option `IOTWIN_ZENOH` (Default OFF),
    libs/zenoh mit Skeleton-Adapter (el_zenoh_hello) wird nur bei ON gebaut.
    Vollversion (Session-Bruecke) folgt, wenn zenoh-c verfügbar ist.
-8. **Folgeaufgabe:** bus_stress_smoke war flaky (Timeout unter Last) →
-   TIMEOUT 120 + RUN_SERIAL. Danach: selbst geplante Aufgaben hier nachtragen.
+8. ~~Folgeaufgabe flaky~~ ✅ bus_stress_smoke TIMEOUT 120 + RUN_SERIAL.
+9. **Bugfix Training-Reachability:** Sprung durch Loads/Motoren falschte
+   Erreichbarkeit (N→L ist kein Draht) → ok=5 statt 1; jetzt nur
+   Supply/Load/Motor skipped, offene Handles trennen. 245/245 grün.
 8. Danach: selbst geplante Folgeaufgaben (Bugs/Tests/Doku/Refactoring) hier
    nachtragen und nach denselben Regeln abarbeiten.
 
