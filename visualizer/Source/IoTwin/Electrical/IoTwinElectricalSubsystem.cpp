@@ -347,7 +347,9 @@ void UIoTwinElectricalSubsystem::ApplySnapshot()
 			RecentEvents.RemoveAt(0);
 		}
 		OnElectricalEvent.Broadcast(Text);
-		OnElectricalEventCategorized.Broadcast(Text, ClassifyEvent(Message));
+		const EIoTwinElectricalEventCategory Category = ClassifyEvent(Message);
+		OnElectricalEventCategorized.Broadcast(Text, Category);
+		OnMqttEvent.Broadcast(Text, Category);
 	}
 
 	for (const TPair<TWeakObjectPtr<const UElectricalPortComponent>, FString>& Port : PortIds)
