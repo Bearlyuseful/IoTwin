@@ -94,6 +94,12 @@ $(function(){initNavTree('structClient.html','','structClient-members'); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
+<tr class="memitem:a9f5619a67863f578a20cf8e0dc029a9e" id="r_a9f5619a67863f578a20cf8e0dc029a9e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f5619a67863f578a20cf8e0dc029a9e">sock</a></td></tr>
+<tr class="memitem:a620bb9417ca3fadd010d1856b0a4e8f6" id="r_a620bb9417ca3fadd010d1856b0a4e8f6"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a620bb9417ca3fadd010d1856b0a4e8f6">recv_buf</a> [<a class="el" href="main__mqtt__broker_8c.html#a291e98f5ecaa99321d0c0d746c43de70">RECV_CAP</a>]</td></tr>
+<tr class="memitem:a772786b3829ab394cab5b015fd38f2fd" id="r_a772786b3829ab394cab5b015fd38f2fd"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a772786b3829ab394cab5b015fd38f2fd">recv_len</a></td></tr>
+<tr class="memitem:ac9f1bd717342c511d227c1b679384d7a" id="r_ac9f1bd717342c511d227c1b679384d7a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9f1bd717342c511d227c1b679384d7a">send_buf</a> [<a class="el" href="main__mqtt__broker_8c.html#a28ff987eeadea04a9fb2f9d7a6cc711c">SEND_CAP</a>]</td></tr>
+<tr class="memitem:a4992ffe9d1089b57efe37fa2fc7b7519" id="r_a4992ffe9d1089b57efe37fa2fc7b7519"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4992ffe9d1089b57efe37fa2fc7b7519">send_len</a></td></tr>
+<tr class="memitem:a70250e1c6ec447e42d7a373f87711870" id="r_a70250e1c6ec447e42d7a373f87711870"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70250e1c6ec447e42d7a373f87711870">alive</a></td></tr>
 <tr class="memitem:a400a3b63f787ae901582063ffcdcb871" id="r_a400a3b63f787ae901582063ffcdcb871"><td class="memItemLeft" align="right" valign="top"><a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a400a3b63f787ae901582063ffcdcb871">socket</a></td></tr>
 <tr class="memitem:acc71ae32b95c79846dd382bd4d7bac33" id="r_acc71ae32b95c79846dd382bd4d7bac33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structLineReader.html">LineReader</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc71ae32b95c79846dd382bd4d7bac33">reader</a></td></tr>
 <tr class="memitem:aa26582638e96cfe287e6daa179453a81" id="r_aa26582638e96cfe287e6daa179453a81"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structIsoTpLink.html">IsoTpLink</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa26582638e96cfe287e6daa179453a81">link</a></td></tr>
@@ -104,6 +110,20 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0fd96d740e1afc4b4aecefbd0079b0a0" id="r_a0fd96d740e1afc4b4aecefbd0079b0a0"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fd96d740e1afc4b4aecefbd0079b0a0">last_request_ms</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a70250e1c6ec447e42d7a373f87711870" name="a70250e1c6ec447e42d7a373f87711870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70250e1c6ec447e42d7a373f87711870">&#9670;&#160;</a></span>alive</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Client::alive</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a08b03c5d223cc24875e10b9e0fd6414a" name="a08b03c5d223cc24875e10b9e0fd6414a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a08b03c5d223cc24875e10b9e0fd6414a">&#9670;&#160;</a></span>connection_lost</h2>
 
@@ -160,6 +180,34 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a620bb9417ca3fadd010d1856b0a4e8f6" name="a620bb9417ca3fadd010d1856b0a4e8f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a620bb9417ca3fadd010d1856b0a4e8f6">&#9670;&#160;</a></span>recv_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Client::recv_buf[<a class="el" href="main__mqtt__broker_8c.html#a291e98f5ecaa99321d0c0d746c43de70">RECV_CAP</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a772786b3829ab394cab5b015fd38f2fd" name="a772786b3829ab394cab5b015fd38f2fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a772786b3829ab394cab5b015fd38f2fd">&#9670;&#160;</a></span>recv_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Client::recv_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="accdea550ec252c411f1b1bd614b43469" name="accdea550ec252c411f1b1bd614b43469"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#accdea550ec252c411f1b1bd614b43469">&#9670;&#160;</a></span>rx_buffer</h2>
 
@@ -174,6 +222,34 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ac9f1bd717342c511d227c1b679384d7a" name="ac9f1bd717342c511d227c1b679384d7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9f1bd717342c511d227c1b679384d7a">&#9670;&#160;</a></span>send_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Client::send_buf[<a class="el" href="main__mqtt__broker_8c.html#a28ff987eeadea04a9fb2f9d7a6cc711c">SEND_CAP</a>]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4992ffe9d1089b57efe37fa2fc7b7519" name="a4992ffe9d1089b57efe37fa2fc7b7519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4992ffe9d1089b57efe37fa2fc7b7519">&#9670;&#160;</a></span>send_len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Client::send_len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a49e357bde7a920baa3d2dbfdd6117ca4" name="a49e357bde7a920baa3d2dbfdd6117ca4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a49e357bde7a920baa3d2dbfdd6117ca4">&#9670;&#160;</a></span>session</h2>
 
@@ -182,6 +258,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">uint8_t Client::session</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9f5619a67863f578a20cf8e0dc029a9e" name="a9f5619a67863f578a20cf8e0dc029a9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f5619a67863f578a20cf8e0dc029a9e">&#9670;&#160;</a></span>sock</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="net_8h.html#ac55f128edf45073869b140a7daf019ce">net_socket_t</a> Client::sock</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -216,7 +306,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>apps/mqtt_broker/<a class="el" href="main__mqtt__broker_8c.html">main_mqtt_broker.c</a></li>
 <li>apps/uds_client/<a class="el" href="main__uds__client_8c.html">main_uds_client.c</a></li>
 </ul>
 </div><!-- contents -->

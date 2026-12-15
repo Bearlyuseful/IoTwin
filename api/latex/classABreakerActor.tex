@@ -1,0 +1,165 @@
+\doxysection{ABreaker\+Actor Class Reference}
+\hypertarget{classABreakerActor}{}\label{classABreakerActor}\index{ABreakerActor@{ABreakerActor}}
+
+
+{\ttfamily \#include $<$Breaker\+Actor.\+h$>$}
+
+Inheritance diagram for ABreaker\+Actor\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classABreakerActor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classABreakerActor_a120d1de0e4d4c482f448ee0511563e82}{ABreaker\+Actor}} ()
+\item 
+void \mbox{\hyperlink{classABreakerActor_a30f8ef3865b939511ef3bf1ad39948ec}{On\+Tripped}} (float CurrentA)
+\item 
+virtual void \mbox{\hyperlink{classABreakerActor_a899c7cbb09ec4c2e4669d6b408c778e7}{Describe\+Electrical}} (\mbox{\hyperlink{classFElectricalModelBuilder}{FElectrical\+Model\+Builder}} \&Builder) override
+\item 
+virtual void \mbox{\hyperlink{classABreakerActor_a861d847823353924160c5c98a9682388}{Apply\+Electrical}} (const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&Simulation) override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+UScene\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classABreakerActor_a24964c7415be19cf513b0fe1269bc169}{Root}}
+\item 
+UStatic\+Mesh\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classABreakerActor_a38f6b439308a2f194eabe9df5d3576ff}{Body}}
+\item 
+UHeat\+Bar\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classABreakerActor_a9e0fc072698bf1d964defdfcda27ed86}{Heat\+Bar}}
+\item 
+TEnum\+As\+Byte$<$ \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{El\+Device\+Type}} $>$ \mbox{\hyperlink{classABreakerActor_ad16fd1ed39dd431b6cd9a24a13b48776}{Device\+Type}} = \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a5c08f8a6faf9cd13d761ce6fa400b7d9}{EL\+\_\+\+BREAKER}}
+\item 
+FString \mbox{\hyperlink{classABreakerActor_a15f440880add6e6ace17624b1cfb87b5}{Breaker\+Id}}
+\item 
+float \mbox{\hyperlink{classABreakerActor_a6b1ae6d8cace582fdadc3ab1abc0f44d}{Rated\+CurrentA}} = 16.\+0f
+\item 
+float \mbox{\hyperlink{classABreakerActor_a0d641ccbe87ba880aee0c4fec578bf1b}{AmbientC}} = 20.\+0f
+\item 
+float \mbox{\hyperlink{classABreakerActor_a25962e5508c9af081dcd69d3f7c1901f}{Full\+Load\+RiseC}} = 60.\+0f
+\item 
+bool \mbox{\hyperlink{classABreakerActor_ac9403559af0ca5ee8c7b944fde11a37a}{b\+Tripped}} = false
+\item 
+float \mbox{\hyperlink{classABreakerActor_a97b7a2ef617e953b551fcb0ca0e67b29}{Tripped\+AtS}} = -\/1.\+0f
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Digital twin of a circuit breaker, fuse or RCD (Phase B\+: breaker thermal bar
+\begin{DoxyItemize}
+\item trip time). It adds an EL\+\_\+\+BREAKER/\+EL\+\_\+\+FUSE/\+EL\+\_\+\+RCD device to the electrical model (terminals "{}in"{}/"{}out"{}, wire them with cables) and every frame feeds the thermal bar with a simplified I\texorpdfstring{$^\wedge$}{\string^}2 heating model and watches the trip state of the simulation. 
+\end{DoxyItemize}
+
+\label{doc-constructors}
+\Hypertarget{classABreakerActor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classABreakerActor_a120d1de0e4d4c482f448ee0511563e82}\index{ABreakerActor@{ABreakerActor}!ABreakerActor@{ABreakerActor}}
+\index{ABreakerActor@{ABreakerActor}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{ABreakerActor()}{ABreakerActor()}}
+{\footnotesize\ttfamily \label{classABreakerActor_a120d1de0e4d4c482f448ee0511563e82} 
+ABreaker\+Actor\+::\+ABreaker\+Actor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classABreakerActor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classABreakerActor_a861d847823353924160c5c98a9682388}\index{ABreakerActor@{ABreakerActor}!ApplyElectrical@{ApplyElectrical}}
+\index{ApplyElectrical@{ApplyElectrical}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{ApplyElectrical()}{ApplyElectrical()}}
+{\footnotesize\ttfamily \label{classABreakerActor_a861d847823353924160c5c98a9682388} 
+void ABreaker\+Actor\+::\+Apply\+Electrical (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&}]{Simulation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classIElectricalElement_a6bab038e29705a8fdac3960d7d2c229d}{IElectrical\+Element}}.
+
+\Hypertarget{classABreakerActor_a899c7cbb09ec4c2e4669d6b408c778e7}\index{ABreakerActor@{ABreakerActor}!DescribeElectrical@{DescribeElectrical}}
+\index{DescribeElectrical@{DescribeElectrical}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{DescribeElectrical()}{DescribeElectrical()}}
+{\footnotesize\ttfamily \label{classABreakerActor_a899c7cbb09ec4c2e4669d6b408c778e7} 
+void ABreaker\+Actor\+::\+Describe\+Electrical (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classFElectricalModelBuilder}{FElectrical\+Model\+Builder}} \&}]{Builder}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classIElectricalElement_a105c29291eb0200efd15d0b67c6e69ce}{IElectrical\+Element}}.
+
+\Hypertarget{classABreakerActor_a30f8ef3865b939511ef3bf1ad39948ec}\index{ABreakerActor@{ABreakerActor}!OnTripped@{OnTripped}}
+\index{OnTripped@{OnTripped}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{OnTripped()}{OnTripped()}}
+{\footnotesize\ttfamily \label{classABreakerActor_a30f8ef3865b939511ef3bf1ad39948ec} 
+void ABreaker\+Actor\+::\+On\+Tripped (\begin{DoxyParamCaption}\item[{float}]{CurrentA}{}\end{DoxyParamCaption})}
+
+Fires when the breaker trips (or a fuse blows), with the current at that moment. 
+
+\label{doc-variable-members}
+\Hypertarget{classABreakerActor_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classABreakerActor_a0d641ccbe87ba880aee0c4fec578bf1b}\index{ABreakerActor@{ABreakerActor}!AmbientC@{AmbientC}}
+\index{AmbientC@{AmbientC}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{AmbientC}{AmbientC}}
+{\footnotesize\ttfamily \label{classABreakerActor_a0d641ccbe87ba880aee0c4fec578bf1b} 
+float ABreaker\+Actor\+::\+AmbientC = 20.\+0f}
+
+Ambient temperature of the thermal bar (°C). \Hypertarget{classABreakerActor_a38f6b439308a2f194eabe9df5d3576ff}\index{ABreakerActor@{ABreakerActor}!Body@{Body}}
+\index{Body@{Body}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{Body}{Body}}
+{\footnotesize\ttfamily \label{classABreakerActor_a38f6b439308a2f194eabe9df5d3576ff} 
+UStatic\+Mesh\+Component\texorpdfstring{$\ast$}{*} ABreaker\+Actor\+::\+Body}
+
+\Hypertarget{classABreakerActor_a15f440880add6e6ace17624b1cfb87b5}\index{ABreakerActor@{ABreakerActor}!BreakerId@{BreakerId}}
+\index{BreakerId@{BreakerId}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{BreakerId}{BreakerId}}
+{\footnotesize\ttfamily \label{classABreakerActor_a15f440880add6e6ace17624b1cfb87b5} 
+FString ABreaker\+Actor\+::\+Breaker\+Id}
+
+Device id in the electrical model; empty = generated from the actor name. \Hypertarget{classABreakerActor_ac9403559af0ca5ee8c7b944fde11a37a}\index{ABreakerActor@{ABreakerActor}!bTripped@{bTripped}}
+\index{bTripped@{bTripped}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{bTripped}{bTripped}}
+{\footnotesize\ttfamily \label{classABreakerActor_ac9403559af0ca5ee8c7b944fde11a37a} 
+bool ABreaker\+Actor\+::b\+Tripped = false}
+
+True while the simulation reports the breaker tripped / fuse blown. \Hypertarget{classABreakerActor_ad16fd1ed39dd431b6cd9a24a13b48776}\index{ABreakerActor@{ABreakerActor}!DeviceType@{DeviceType}}
+\index{DeviceType@{DeviceType}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{DeviceType}{DeviceType}}
+{\footnotesize\ttfamily \label{classABreakerActor_ad16fd1ed39dd431b6cd9a24a13b48776} 
+TEnum\+As\+Byte$<$\mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{El\+Device\+Type}}$>$ ABreaker\+Actor\+::\+Device\+Type = \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a5c08f8a6faf9cd13d761ce6fa400b7d9}{EL\+\_\+\+BREAKER}}}
+
+Device type in the electrical model. \Hypertarget{classABreakerActor_a25962e5508c9af081dcd69d3f7c1901f}\index{ABreakerActor@{ABreakerActor}!FullLoadRiseC@{FullLoadRiseC}}
+\index{FullLoadRiseC@{FullLoadRiseC}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{FullLoadRiseC}{FullLoadRiseC}}
+{\footnotesize\ttfamily \label{classABreakerActor_a25962e5508c9af081dcd69d3f7c1901f} 
+float ABreaker\+Actor\+::\+Full\+Load\+RiseC = 60.\+0f}
+
+Temperature rise (K) of the bar at full load current (I = In). \Hypertarget{classABreakerActor_a9e0fc072698bf1d964defdfcda27ed86}\index{ABreakerActor@{ABreakerActor}!HeatBar@{HeatBar}}
+\index{HeatBar@{HeatBar}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{HeatBar}{HeatBar}}
+{\footnotesize\ttfamily \label{classABreakerActor_a9e0fc072698bf1d964defdfcda27ed86} 
+UHeat\+Bar\+Component\texorpdfstring{$\ast$}{*} ABreaker\+Actor\+::\+Heat\+Bar}
+
+\Hypertarget{classABreakerActor_a6b1ae6d8cace582fdadc3ab1abc0f44d}\index{ABreakerActor@{ABreakerActor}!RatedCurrentA@{RatedCurrentA}}
+\index{RatedCurrentA@{RatedCurrentA}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{RatedCurrentA}{RatedCurrentA}}
+{\footnotesize\ttfamily \label{classABreakerActor_a6b1ae6d8cace582fdadc3ab1abc0f44d} 
+float ABreaker\+Actor\+::\+Rated\+CurrentA = 16.\+0f}
+
+Rated current In (A)\+: drives the thermal bar (full rise at I = In). \Hypertarget{classABreakerActor_a24964c7415be19cf513b0fe1269bc169}\index{ABreakerActor@{ABreakerActor}!Root@{Root}}
+\index{Root@{Root}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{Root}{Root}}
+{\footnotesize\ttfamily \label{classABreakerActor_a24964c7415be19cf513b0fe1269bc169} 
+UScene\+Component\texorpdfstring{$\ast$}{*} ABreaker\+Actor\+::\+Root}
+
+\Hypertarget{classABreakerActor_a97b7a2ef617e953b551fcb0ca0e67b29}\index{ABreakerActor@{ABreakerActor}!TrippedAtS@{TrippedAtS}}
+\index{TrippedAtS@{TrippedAtS}!ABreakerActor@{ABreakerActor}}
+\doxysubsubsection{\texorpdfstring{TrippedAtS}{TrippedAtS}}
+{\footnotesize\ttfamily \label{classABreakerActor_a97b7a2ef617e953b551fcb0ca0e67b29} 
+float ABreaker\+Actor\+::\+Tripped\+AtS = -\/1.\+0f}
+
+Simulated time (s) the breaker tripped at; -\/1 while closed. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{BreakerActor_8h}{Breaker\+Actor.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{BreakerActor_8cpp}{Breaker\+Actor.\+cpp}}\end{DoxyCompactItemize}

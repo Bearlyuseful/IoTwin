@@ -1,0 +1,82 @@
+\doxysection{ARule\+Inspector\+Actor Class Reference}
+\hypertarget{classARuleInspectorActor}{}\label{classARuleInspectorActor}\index{ARuleInspectorActor@{ARuleInspectorActor}}
+
+
+{\ttfamily \#include $<$Rule\+Inspector\+Actor.\+h$>$}
+
+Inheritance diagram for ARule\+Inspector\+Actor\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classARuleInspectorActor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classARuleInspectorActor_a8ad6a5b098c166afe0358b401bd822dd}{ARule\+Inspector\+Actor}} ()
+\item 
+bool \mbox{\hyperlink{classARuleInspectorActor_ae7d4da318e4085acea5dae70f77f1f1b}{Run}} (const FString \&Rule\+Id=FString())
+\item 
+void \mbox{\hyperlink{classARuleInspectorActor_a021cbf6d2cce74c8feb534a9cc764f98}{On\+Rules\+Run}} (bool b\+Ok)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+UScene\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classARuleInspectorActor_a3272c216a22a9336b0f4c3d316fa88b8}{Root}}
+\item 
+TArray$<$ \mbox{\hyperlink{structFIoTwinRuleResult}{FIo\+Twin\+Rule\+Result}} $>$ \mbox{\hyperlink{classARuleInspectorActor_a6cfd4cdd2ee58398d5912b978ce70694}{Results}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Rule inspector (Phase C). Runs the installation checks (el\+\_\+rules via the subsystem) and keeps the verdicts for a HUD/inspector widget\+: rule id, pass/ fail, message. Click-\/to-\/focus is editor-\/side (select the device by id). 
+
+\label{doc-constructors}
+\Hypertarget{classARuleInspectorActor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classARuleInspectorActor_a8ad6a5b098c166afe0358b401bd822dd}\index{ARuleInspectorActor@{ARuleInspectorActor}!ARuleInspectorActor@{ARuleInspectorActor}}
+\index{ARuleInspectorActor@{ARuleInspectorActor}!ARuleInspectorActor@{ARuleInspectorActor}}
+\doxysubsubsection{\texorpdfstring{ARuleInspectorActor()}{ARuleInspectorActor()}}
+{\footnotesize\ttfamily \label{classARuleInspectorActor_a8ad6a5b098c166afe0358b401bd822dd} 
+ARule\+Inspector\+Actor\+::\+ARule\+Inspector\+Actor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classARuleInspectorActor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classARuleInspectorActor_a021cbf6d2cce74c8feb534a9cc764f98}\index{ARuleInspectorActor@{ARuleInspectorActor}!OnRulesRun@{OnRulesRun}}
+\index{OnRulesRun@{OnRulesRun}!ARuleInspectorActor@{ARuleInspectorActor}}
+\doxysubsubsection{\texorpdfstring{OnRulesRun()}{OnRulesRun()}}
+{\footnotesize\ttfamily \label{classARuleInspectorActor_a021cbf6d2cce74c8feb534a9cc764f98} 
+void ARule\+Inspector\+Actor\+::\+On\+Rules\+Run (\begin{DoxyParamCaption}\item[{bool}]{b\+Ok}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classARuleInspectorActor_ae7d4da318e4085acea5dae70f77f1f1b}\index{ARuleInspectorActor@{ARuleInspectorActor}!Run@{Run}}
+\index{Run@{Run}!ARuleInspectorActor@{ARuleInspectorActor}}
+\doxysubsubsection{\texorpdfstring{Run()}{Run()}}
+{\footnotesize\ttfamily \label{classARuleInspectorActor_ae7d4da318e4085acea5dae70f77f1f1b} 
+bool ARule\+Inspector\+Actor\+::\+Run (\begin{DoxyParamCaption}\item[{const FString \&}]{Rule\+Id}{ = {\ttfamily FString()}}\end{DoxyParamCaption})}
+
+Empty Rule\+Id runs all rules; otherwise only that one (e.\+g. "{}breaker-\/rating"{}). 
+
+\label{doc-variable-members}
+\Hypertarget{classARuleInspectorActor_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classARuleInspectorActor_a6cfd4cdd2ee58398d5912b978ce70694}\index{ARuleInspectorActor@{ARuleInspectorActor}!Results@{Results}}
+\index{Results@{Results}!ARuleInspectorActor@{ARuleInspectorActor}}
+\doxysubsubsection{\texorpdfstring{Results}{Results}}
+{\footnotesize\ttfamily \label{classARuleInspectorActor_a6cfd4cdd2ee58398d5912b978ce70694} 
+TArray$<$\mbox{\hyperlink{structFIoTwinRuleResult}{FIo\+Twin\+Rule\+Result}}$>$ ARule\+Inspector\+Actor\+::\+Results}
+
+Verdicts of the last \doxylink{classARuleInspectorActor_ae7d4da318e4085acea5dae70f77f1f1b}{Run()} call, in rule order. \Hypertarget{classARuleInspectorActor_a3272c216a22a9336b0f4c3d316fa88b8}\index{ARuleInspectorActor@{ARuleInspectorActor}!Root@{Root}}
+\index{Root@{Root}!ARuleInspectorActor@{ARuleInspectorActor}}
+\doxysubsubsection{\texorpdfstring{Root}{Root}}
+{\footnotesize\ttfamily \label{classARuleInspectorActor_a3272c216a22a9336b0f4c3d316fa88b8} 
+UScene\+Component\texorpdfstring{$\ast$}{*} ARule\+Inspector\+Actor\+::\+Root}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{RuleInspectorActor_8h}{Rule\+Inspector\+Actor.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{RuleInspectorActor_8cpp}{Rule\+Inspector\+Actor.\+cpp}}\end{DoxyCompactItemize}

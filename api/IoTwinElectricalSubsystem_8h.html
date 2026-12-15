@@ -94,6 +94,7 @@ $(function(){initNavTree('IoTwinElectricalSubsystem_8h.html','',''); });
 <div class="textblock"><code>#include &quot;CoreMinimal.h&quot;</code><br />
 <code>#include &quot;Subsystems/WorldSubsystem.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="el__session_8h_source.html">el_session.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="el__training_8h_source.html">el_training.h</a>&quot;</code><br />
 <code>#include &quot;IoTwinElectricalSubsystem.generated.h&quot;</code><br />
 </div>
 <p><a href="IoTwinElectricalSubsystem_8h_source.html">Go to the source code of this file.</a></p>
@@ -101,12 +102,58 @@ $(function(){initNavTree('IoTwinElectricalSubsystem_8h.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:FIoTwinElectricalState" id="r_FIoTwinElectricalState"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFIoTwinElectricalState.html">FIoTwinElectricalState</a></td></tr>
+<tr class="memitem:FIoTwinRuleResult" id="r_FIoTwinRuleResult"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structFIoTwinRuleResult.html">FIoTwinRuleResult</a></td></tr>
 <tr class="memitem:UIoTwinElectricalSubsystem" id="r_UIoTwinElectricalSubsystem"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classUIoTwinElectricalSubsystem.html">UIoTwinElectricalSubsystem</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a6d2c8f55b7117ca04d9945052950dd40" id="r_a6d2c8f55b7117ca04d9945052950dd40"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a> : uint8 { <br />
+&#160;&#160;<a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635">UMETA</a> =(DisplayName="Info")
+, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635">UMETA</a> =(DisplayName="Trip")
+, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635">UMETA</a> =(DisplayName="Overheat")
+, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635">UMETA</a> =(DisplayName="Residual current")
+, <br />
+&#160;&#160;<a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635">UMETA</a> =(DisplayName="Fault")
+<br />
+ }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a30d481b19f0bd09f547cacb31d134d86" id="r_a30d481b19f0bd09f547cacb31d134d86"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30d481b19f0bd09f547cacb31d134d86">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</a> (FOnElectricalEvent, const FString &amp;, Text)</td></tr>
+<tr class="memitem:af4057c00c7ff6ae4c7a3f823a660f293" id="r_af4057c00c7ff6ae4c7a3f823a660f293"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4057c00c7ff6ae4c7a3f823a660f293">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams</a> (FOnElectricalEventCategorized, const FString &amp;, Text, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a>, Category)</td></tr>
+<tr class="memitem:ab5ba73f6623f9e081c52b9c8e3fc91d3" id="r_ab5ba73f6623f9e081c52b9c8e3fc91d3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5ba73f6623f9e081c52b9c8e3fc91d3">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams</a> (FOnMqttEvent, const FString &amp;, Text, <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a>, Category)</td></tr>
 </table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a6d2c8f55b7117ca04d9945052950dd40" name="a6d2c8f55b7117ca04d9945052950dd40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d2c8f55b7117ca04d9945052950dd40">&#9670;&#160;</a></span>EIoTwinElectricalEventCategory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a> : uint8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Event category, so the visual language (Phase B) can colour and filter. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635" name="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635"></a>UMETA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635" name="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635"></a>UMETA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635" name="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635"></a>UMETA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635" name="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635"></a>UMETA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635" name="a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635"></a>UMETA&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a30d481b19f0bd09f547cacb31d134d86" name="a30d481b19f0bd09f547cacb31d134d86"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a30d481b19f0bd09f547cacb31d134d86">&#9670;&#160;</a></span>DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam()</h2>
@@ -131,6 +178,79 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4057c00c7ff6ae4c7a3f823a660f293" name="af4057c00c7ff6ae4c7a3f823a660f293"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4057c00c7ff6ae4c7a3f823a660f293">&#9670;&#160;</a></span>DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams </td>
+          <td>(</td>
+          <td class="paramtype">FOnElectricalEventCategorized</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Text</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Category</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab5ba73f6623f9e081c52b9c8e3fc91d3" name="ab5ba73f6623f9e081c52b9c8e3fc91d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5ba73f6623f9e081c52b9c8e3fc91d3">&#9670;&#160;</a></span>DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams </td>
+          <td>(</td>
+          <td class="paramtype">FOnMqttEvent</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Text</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a6d2c8f55b7117ca04d9945052950dd40">EIoTwinElectricalEventCategory</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Category</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Same as OnElectricalEventCategorized, for an MQTT bridge: Blueprint can wire this to a publisher on iotwin/events/&lt;device&gt;/&lt;category&gt; (the topic scheme of mqtt_encode_event_publish in libs/mqtt). </p>
 
 </div>
 </div>

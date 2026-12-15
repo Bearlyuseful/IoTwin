@@ -1,0 +1,26 @@
+\doxysection{Io\+Twin\+Installation\+Importer.\+h}
+\hypertarget{IoTwinInstallationImporter_8h_source}{}\label{IoTwinInstallationImporter_8h_source}\index{visualizer/Source/IoTwin/Electrical/IoTwinInstallationImporter.h@{visualizer/Source/IoTwin/Electrical/IoTwinInstallationImporter.h}}
+\mbox{\hyperlink{IoTwinInstallationImporter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ spawn\ a\ level\ from\ an\ installation\ JSON\ (Phase\ D:\ scale).}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}CoreMinimal.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}Kismet/BlueprintFunctionLibrary.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}IoTwinInstallationImporter.generated.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00018\ UCLASS()}
+\DoxyCodeLine{00019\ class\ IOTWIN\_API\ \mbox{\hyperlink{classUIoTwinInstallationImporter}{UIoTwinInstallationImporter}}\ :\ public\ UBlueprintFunctionLibrary}
+\DoxyCodeLine{00020\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Import"{}})}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{static}\ int32\ \mbox{\hyperlink{classUIoTwinInstallationImporter_a6fe7d830e92fa83005ab6093dc878c70}{SpawnInstallation}}(UWorld*\ World,\ \textcolor{keyword}{const}\ FString\&\ Json);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}IoTwin|Import"{}})}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ int32\ \mbox{\hyperlink{classUIoTwinInstallationImporter_aa6548a45049fe451801d90e4cf8761c1}{SpawnInstallationFile}}(UWorld*\ World,\ \textcolor{keyword}{const}\ FString\&\ FilePath);}
+\DoxyCodeLine{00031\ \};}
+
+\end{DoxyCode}

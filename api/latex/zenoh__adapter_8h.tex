@@ -1,0 +1,62 @@
+\doxysection{libs/zenoh/zenoh\+\_\+adapter.h File Reference}
+\hypertarget{zenoh__adapter_8h}{}\label{zenoh__adapter_8h}\index{libs/zenoh/zenoh\_adapter.h@{libs/zenoh/zenoh\_adapter.h}}
+
+
+Zenoh adapter for the simulation session (ADR 0008), skeleton.  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{El\+Zenoh\+Msg\+Cb}}) (const char \texorpdfstring{$\ast$}{*}key, const char \texorpdfstring{$\ast$}{*}payload, size\+\_\+t len, void \texorpdfstring{$\ast$}{*}user)
+\begin{DoxyCompactList}\small\item\em Message callback of el\+\_\+zenoh\+\_\+sub\+: key and payload (not NUL-\/terminated). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{zenoh__adapter_8h_a77c252c3399b5630e124128df3239283}{el\+\_\+zenoh\+\_\+hello}} (const char \texorpdfstring{$\ast$}{*}mode, const char \texorpdfstring{$\ast$}{*}keyexpr, const char \texorpdfstring{$\ast$}{*}hello)
+\begin{DoxyCompactList}\small\item\em Opens a Zenoh session at {\ttfamily mode} ("{}p"{}/"{}c"{}) and publishes {\ttfamily hello} under {\ttfamily keyexpr}. Returns false when the session cannot be opened. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb}{el\+\_\+zenoh\+\_\+sub}} (const char \texorpdfstring{$\ast$}{*}keyexpr, \mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{El\+Zenoh\+Msg\+Cb}} cb, void \texorpdfstring{$\ast$}{*}user, volatile int \texorpdfstring{$\ast$}{*}stop)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Zenoh adapter for the simulation session (ADR 0008), skeleton. 
+
+Publishes session snapshots under a key expression so a remote viewer (Unreal, a PREEMPT\+\_\+\+RT board) can subscribe. Built only with -\/DIOTWIN\+\_\+\+ZENOH=ON; zenoh-\/c must be installed (pkg-\/config zenoh-\/c). 
+
+\label{doc-typedef-members}
+\Hypertarget{zenoh__adapter_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}\index{zenoh\_adapter.h@{zenoh\_adapter.h}!ElZenohMsgCb@{ElZenohMsgCb}}
+\index{ElZenohMsgCb@{ElZenohMsgCb}!zenoh\_adapter.h@{zenoh\_adapter.h}}
+\doxysubsubsection{\texorpdfstring{ElZenohMsgCb}{ElZenohMsgCb}}
+{\footnotesize\ttfamily \label{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd} 
+typedef void(\texorpdfstring{$\ast$}{*} El\+Zenoh\+Msg\+Cb) (const char \texorpdfstring{$\ast$}{*}key, const char \texorpdfstring{$\ast$}{*}payload, size\+\_\+t len, void \texorpdfstring{$\ast$}{*}user)}
+
+
+
+Message callback of el\+\_\+zenoh\+\_\+sub\+: key and payload (not NUL-\/terminated). 
+
+
+
+\label{doc-func-members}
+\Hypertarget{zenoh__adapter_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{zenoh__adapter_8h_a77c252c3399b5630e124128df3239283}\index{zenoh\_adapter.h@{zenoh\_adapter.h}!el\_zenoh\_hello@{el\_zenoh\_hello}}
+\index{el\_zenoh\_hello@{el\_zenoh\_hello}!zenoh\_adapter.h@{zenoh\_adapter.h}}
+\doxysubsubsection{\texorpdfstring{el\_zenoh\_hello()}{el\_zenoh\_hello()}}
+{\footnotesize\ttfamily \label{zenoh__adapter_8h_a77c252c3399b5630e124128df3239283} 
+bool el\+\_\+zenoh\+\_\+hello (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{mode}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{keyexpr}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{hello}{}\end{DoxyParamCaption})}
+
+
+
+Opens a Zenoh session at {\ttfamily mode} ("{}p"{}/"{}c"{}) and publishes {\ttfamily hello} under {\ttfamily keyexpr}. Returns false when the session cannot be opened. 
+
+\Hypertarget{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb}\index{zenoh\_adapter.h@{zenoh\_adapter.h}!el\_zenoh\_sub@{el\_zenoh\_sub}}
+\index{el\_zenoh\_sub@{el\_zenoh\_sub}!zenoh\_adapter.h@{zenoh\_adapter.h}}
+\doxysubsubsection{\texorpdfstring{el\_zenoh\_sub()}{el\_zenoh\_sub()}}
+{\footnotesize\ttfamily \label{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb} 
+bool el\+\_\+zenoh\+\_\+sub (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{keyexpr}{, }\item[{\mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{El\+Zenoh\+Msg\+Cb}}}]{cb}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user}{, }\item[{volatile int \texorpdfstring{$\ast$}{*}}]{stop}{}\end{DoxyParamCaption})}
+
+Subscribes to {\ttfamily keyexpr} in peer mode and calls {\ttfamily cb} for every sample until \texorpdfstring{$\ast$}{*}stop != 0 (checked every 20 ms), then closes the session. Returns false if the session or the subscriber could not be declared. 

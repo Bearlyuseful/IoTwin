@@ -15,7 +15,7 @@ FString \mbox{\hyperlink{classFElectricalModelBuilder_a1a98954a471a84d957fce01b3
 \item 
 FString \mbox{\hyperlink{classFElectricalModelBuilder_ad521e80f562951aba6e0b8275a7650ad}{Add\+Cable}} (const FString \&Id, double Cross\+Section\+Mm2, double LengthM)
 \item 
-bool \mbox{\hyperlink{classFElectricalModelBuilder_a4409912898a9d0505370ef180059fab6}{Connect}} (const FString \&From, const FString \&To, const TCHAR \texorpdfstring{$\ast$}{*}Role, const FString \&Cable=FString())
+bool \mbox{\hyperlink{classFElectricalModelBuilder_af112647b00645938b930efed45232b40}{Connect}} (const FString \&From, const FString \&To, const TCHAR \texorpdfstring{$\ast$}{*}Role, const FString \&Cable=FString(), const FString \&Id=FString())
 \item 
 bool \mbox{\hyperlink{classFElectricalModelBuilder_a1b31f5f7d662e3797ce972ced8c04926}{Connect\+To\+Port}} (const FString \&Device, const UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}Port, const FString \&Cable=FString())
 \item 
@@ -77,13 +77,13 @@ FString FElectrical\+Model\+Builder\+::\+Add\+Port (\begin{DoxyParamCaption}\ite
 {\footnotesize\ttfamily \label{classFElectricalModelBuilder_a8db884a811987f0b6c61a5bf6996153f} 
 void FElectrical\+Model\+Builder\+::\+Claim\+Wire (\begin{DoxyParamCaption}\item[{const UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}}]{A}{, }\item[{const UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}}]{B}{}\end{DoxyParamCaption})}
 
-The wire between A and B is described by the caller (e.\+g. as a cable), not as a short link. \Hypertarget{classFElectricalModelBuilder_a4409912898a9d0505370ef180059fab6}\index{FElectricalModelBuilder@{FElectricalModelBuilder}!Connect@{Connect}}
+The wire between A and B is described by the caller (e.\+g. as a cable), not as a short link. \Hypertarget{classFElectricalModelBuilder_af112647b00645938b930efed45232b40}\index{FElectricalModelBuilder@{FElectricalModelBuilder}!Connect@{Connect}}
 \index{Connect@{Connect}!FElectricalModelBuilder@{FElectricalModelBuilder}}
 \doxysubsubsection{\texorpdfstring{Connect()}{Connect()}}
-{\footnotesize\ttfamily \label{classFElectricalModelBuilder_a4409912898a9d0505370ef180059fab6} 
-bool FElectrical\+Model\+Builder\+::\+Connect (\begin{DoxyParamCaption}\item[{const FString \&}]{From}{, }\item[{const FString \&}]{To}{, }\item[{const TCHAR \texorpdfstring{$\ast$}{*}}]{Role}{, }\item[{const FString \&}]{Cable}{ = {\ttfamily FString()}}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classFElectricalModelBuilder_af112647b00645938b930efed45232b40} 
+bool FElectrical\+Model\+Builder\+::\+Connect (\begin{DoxyParamCaption}\item[{const FString \&}]{From}{, }\item[{const FString \&}]{To}{, }\item[{const TCHAR \texorpdfstring{$\ast$}{*}}]{Role}{, }\item[{const FString \&}]{Cable}{ = {\ttfamily FString()}, }\item[{const FString \&}]{Id}{ = {\ttfamily FString()}}\end{DoxyParamCaption})}
 
-Conductor between two terminals ("{}device\+:terminal"{}); Cable empty = short internal link. \Hypertarget{classFElectricalModelBuilder_a1b31f5f7d662e3797ce972ced8c04926}\index{FElectricalModelBuilder@{FElectricalModelBuilder}!ConnectToPort@{ConnectToPort}}
+Conductor between two terminals ("{}device\+:terminal"{}); Cable empty = short internal link. Id empty = generated ("{}c$<$\+N$>$"{}); an explicit id lets the owner find the connection later. \Hypertarget{classFElectricalModelBuilder_a1b31f5f7d662e3797ce972ced8c04926}\index{FElectricalModelBuilder@{FElectricalModelBuilder}!ConnectToPort@{ConnectToPort}}
 \index{ConnectToPort@{ConnectToPort}!FElectricalModelBuilder@{FElectricalModelBuilder}}
 \doxysubsubsection{\texorpdfstring{ConnectToPort()}{ConnectToPort()}}
 {\footnotesize\ttfamily \label{classFElectricalModelBuilder_a1b31f5f7d662e3797ce972ced8c04926} 

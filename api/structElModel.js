@@ -15,7 +15,10 @@ var structElModel =
     [ "faults", "structElModel.html#a39a26ae9a001afca12107e9390c3c106", null ],
     [ "id", "structElModel.html#ade705d0860566984eae3f6a1f3941620", null ],
     [ "name", "structElModel.html#adb139da1deeb8a453dcc4f19d35bda78", null ],
+    [ "net_checksum", "structElModel.html#a62770dedd1f3f3506759d7a5cb984dd8", null ],
+    [ "net_valid", "structElModel.html#abf609fc0f395c6a32451578138a1bca9", null ],
     [ "node_count", "structElModel.html#aa743b299f44fabd5d08a438317e4034f", null ],
     [ "revision", "structElModel.html#a25f148570c659bdb56caaea7a63c596f", null ],
+    [ "solves_skipped", "structElModel.html#ae4a891265a21d0695ef3cacfa0ff84cc", null ],
     [ "time_s", "structElModel.html#a1fa4c2bbcc8ecb7cbce923845b740934", null ]
 ];

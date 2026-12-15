@@ -123,6 +123,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abb6eda7a0cec867bcb9844ddcf912fe9" id="r_abb6eda7a0cec867bcb9844ddcf912fe9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb6eda7a0cec867bcb9844ddcf912fe9">GetLastStepMicroseconds</a> () const</td></tr>
 <tr class="memitem:a5cc3de216d99848b109be2ceea4cd02a" id="r_a5cc3de216d99848b109be2ceea4cd02a"><td class="memItemLeft" align="right" valign="top">int32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cc3de216d99848b109be2ceea4cd02a">GetDeviceCount</a> () const</td></tr>
 <tr class="memitem:a8e971060f75228ce932fee5b78b07d2d" id="r_a8e971060f75228ce932fee5b78b07d2d"><td class="memItemLeft" align="right" valign="top">const TArray&lt; FString &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e971060f75228ce932fee5b78b07d2d">GetRecentEvents</a> () const</td></tr>
+<tr class="memitem:a7e1b0b758e08febce2f7b1900b1901d6" id="r_a7e1b0b758e08febce2f7b1900b1901d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e1b0b758e08febce2f7b1900b1901d6">RunRules</a> (const FString &amp;RuleId, TArray&lt; <a class="el" href="structFIoTwinRuleResult.html">FIoTwinRuleResult</a> &gt; &amp;OutResults)</td></tr>
+<tr class="memitem:a2914d92173c65eb6bb5bad6be27db60f" id="r_a2914d92173c65eb6bb5bad6be27db60f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2914d92173c65eb6bb5bad6be27db60f">ApplyFault</a> (const FString &amp;Kind, int32 Seed)</td></tr>
+<tr class="memitem:ae011de304f5f291b4a9c9f5e5c9608ec" id="r_ae011de304f5f291b4a9c9f5e5c9608ec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae011de304f5f291b4a9c9f5e5c9608ec">MeasureVoltage</a> (const FString &amp;TerminalA, const FString &amp;TerminalB, float &amp;OutVolts)</td></tr>
+<tr class="memitem:a898d74d4cf36866933a8d9795463e78d" id="r_a898d74d4cf36866933a8d9795463e78d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a898d74d4cf36866933a8d9795463e78d">MeasureImpedance</a> (const FString &amp;TerminalA, const FString &amp;TerminalB, float &amp;OutOhm, float &amp;OutFaultCurrentA)</td></tr>
+<tr class="memitem:ab08ad0e9ba47852fe5d87ad23f6ce8b1" id="r_ab08ad0e9ba47852fe5d87ad23f6ce8b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab08ad0e9ba47852fe5d87ad23f6ce8b1">MeasureInsulation</a> (const FString &amp;TerminalA, const FString &amp;TerminalB, float &amp;OutOhm)</td></tr>
+<tr class="memitem:a4636c6effd27eb563ac72640af7218e7" id="r_a4636c6effd27eb563ac72640af7218e7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4636c6effd27eb563ac72640af7218e7">SetConnectionOpen</a> (const FString &amp;ConnectionId, bool bOpen)</td></tr>
+<tr class="memitem:ada150cb86282ab080af3e33d0b52817e" id="r_ada150cb86282ab080af3e33d0b52817e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada150cb86282ab080af3e33d0b52817e">PressTest</a> (const FString &amp;RcdId)</td></tr>
+<tr class="memitem:a58f3387a434ae531a62f1f71ee6b0db8" id="r_a58f3387a434ae531a62f1f71ee6b0db8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58f3387a434ae531a62f1f71ee6b0db8">GetCableTempC</a> (const FString &amp;ConnectionId, float &amp;OutTempC) const</td></tr>
+<tr class="memitem:af1b554886f045e5a0f06a9c4680cb5ef" id="r_af1b554886f045e5a0f06a9c4680cb5ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1b554886f045e5a0f06a9c4680cb5ef">GetConnectionTemps</a> (TArray&lt; FString &gt; &amp;OutConnectionIds, TArray&lt; float &gt; &amp;OutTempC) const</td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Training flow (five safety rules, el_training)</div></td></tr>
+<tr class="memitem:a9a632da7385d095f8e0831c90958f2e8" id="r_a9a632da7385d095f8e0831c90958f2e8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a632da7385d095f8e0831c90958f2e8">StartTraining</a> (const FString &amp;Kind)</td></tr>
+<tr class="memitem:a0e0418a208f2e02f632ab55b40b39ff2" id="r_a0e0418a208f2e02f632ab55b40b39ff2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e0418a208f2e02f632ab55b40b39ff2">TrainIsolate</a> (const FString &amp;BreakerId)</td></tr>
+<tr class="memitem:a9604e5b37b31242b41b72d47641998d6" id="r_a9604e5b37b31242b41b72d47641998d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9604e5b37b31242b41b72d47641998d6">TrainVerify</a> (const FString &amp;TerminalA, const FString &amp;TerminalB)</td></tr>
+<tr class="memitem:a6004562b6e5ab303ba2215d8aec10fd9" id="r_a6004562b6e5ab303ba2215d8aec10fd9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6004562b6e5ab303ba2215d8aec10fd9">TrainFix</a> ()</td></tr>
+<tr class="memitem:acc89fff2ad6bceb917314f631cc75752" id="r_acc89fff2ad6bceb917314f631cc75752"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc89fff2ad6bceb917314f631cc75752">TrainRestore</a> (const FString &amp;BreakerId)</td></tr>
+<tr class="memitem:a852a4103c5480ca1a9e58d4011ec6dba" id="r_a852a4103c5480ca1a9e58d4011ec6dba"><td class="memItemLeft" align="right" valign="top">int32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a852a4103c5480ca1a9e58d4011ec6dba">GetTrainingStage</a> () const</td></tr>
+<tr class="memitem:a64a64e8e34bd6cadde6eb1748b772969" id="r_a64a64e8e34bd6cadde6eb1748b772969"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64a64e8e34bd6cadde6eb1748b772969">GetTrainingScore</a> () const</td></tr>
+<tr class="memitem:ae5a65c5a06d6fcd04372651cd587f8d0" id="r_ae5a65c5a06d6fcd04372651cd587f8d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5a65c5a06d6fcd04372651cd587f8d0">GetTrainingRules</a> (TArray&lt; bool &gt; &amp;OutRules) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -131,6 +149,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a566e2e2ac221fad378b713740b35ba56" id="r_a566e2e2ac221fad378b713740b35ba56"><td class="memItemLeft" align="right" valign="top">FOnElectricalEvent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a566e2e2ac221fad378b713740b35ba56">OnElectricalEvent</a></td></tr>
+<tr class="memitem:a30ebc4d24ff4b80693413620b9223bb0" id="r_a30ebc4d24ff4b80693413620b9223bb0"><td class="memItemLeft" align="right" valign="top">FOnElectricalEventCategorized&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30ebc4d24ff4b80693413620b9223bb0">OnElectricalEventCategorized</a></td></tr>
+<tr class="memitem:aa32602b713bff3ce61c8dd17f276bcc5" id="r_aa32602b713bff3ce61c8dd17f276bcc5"><td class="memItemLeft" align="right" valign="top">FOnMqttEvent&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa32602b713bff3ce61c8dd17f276bcc5">OnMqttEvent</a></td></tr>
 <tr class="memitem:aedad85f175a4c0f5f6aac7bd27d41fcb" id="r_aedad85f175a4c0f5f6aac7bd27d41fcb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedad85f175a4c0f5f6aac7bd27d41fcb">StepSeconds</a> = 0.01f</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
@@ -170,6 +190,28 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Impedance between two terminals ("device:terminal"), 0 Ohm = short circuit. </p>
+
+</div>
+</div>
+<a id="a2914d92173c65eb6bb5bad6be27db60f" name="a2914d92173c65eb6bb5bad6be27db60f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2914d92173c65eb6bb5bad6be27db60f">&#9670;&#160;</a></span>ApplyFault()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::ApplyFault </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32</td>          <td class="paramname"><span class="paramname"><em>Seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Injects one training fault (el_faultgen). Kind: insulation, short, open-l, open-n, open-pe, wrong-breaker, swap-n-pe, overload; empty = random. Seed &gt;= 0 makes random faults deterministic. </p>
 
 </div>
 </div>
@@ -262,6 +304,50 @@ Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a58f3387a434ae531a62f1f71ee6b0db8" name="a58f3387a434ae531a62f1f71ee6b0db8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58f3387a434ae531a62f1f71ee6b0db8">&#9670;&#160;</a></span>GetCableTempC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::GetCableTempC </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>ConnectionId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;</td>          <td class="paramname"><span class="paramname"><em>OutTempC</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cable temperature of a connection in °C (from the snapshot; false if unknown). </p>
+
+</div>
+</div>
+<a id="af1b554886f045e5a0f06a9c4680cb5ef" name="af1b554886f045e5a0f06a9c4680cb5ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1b554886f045e5a0f06a9c4680cb5ef">&#9670;&#160;</a></span>GetConnectionTemps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void UIoTwinElectricalSubsystem::GetConnectionTemps </td>
+          <td>(</td>
+          <td class="paramtype">TArray&lt; FString &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>OutConnectionIds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TArray&lt; float &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>OutTempC</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>All conductor temperatures (connection id + °C), for HUD and colour ramps. </p>
 
 </div>
 </div>
@@ -443,6 +529,68 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ae5a65c5a06d6fcd04372651cd587f8d0" name="ae5a65c5a06d6fcd04372651cd587f8d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5a65c5a06d6fcd04372651cd587f8d0">&#9670;&#160;</a></span>GetTrainingRules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void UIoTwinElectricalSubsystem::GetTrainingRules </td>
+          <td>(</td>
+          <td class="paramtype">TArray&lt; bool &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>OutRules</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The five safety rules proven so far, in order. </p>
+
+</div>
+</div>
+<a id="a64a64e8e34bd6cadde6eb1748b772969" name="a64a64e8e34bd6cadde6eb1748b772969"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a64e8e34bd6cadde6eb1748b772969">&#9670;&#160;</a></span>GetTrainingScore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double UIoTwinElectricalSubsystem::GetTrainingScore </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>0..100: 20 per completed stage, 100 when done and no rule fails. </p>
+
+</div>
+</div>
+<a id="a852a4103c5480ca1a9e58d4011ec6dba" name="a852a4103c5480ca1a9e58d4011ec6dba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a852a4103c5480ca1a9e58d4011ec6dba">&#9670;&#160;</a></span>GetTrainingStage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32 UIoTwinElectricalSubsystem::GetTrainingStage </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Current stage 0..4 (isolate, verify, fix, restore, done), -1 if none. </p>
+
+</div>
+</div>
 <a id="a544f58e800fc9bdd8cd08030a1f6b27a" name="a544f58e800fc9bdd8cd08030a1f6b27a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a544f58e800fc9bdd8cd08030a1f6b27a">&#9670;&#160;</a></span>HasShortCircuit()</h2>
 
@@ -518,6 +666,92 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a898d74d4cf36866933a8d9795463e78d" name="a898d74d4cf36866933a8d9795463e78d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a898d74d4cf36866933a8d9795463e78d">&#9670;&#160;</a></span>MeasureImpedance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::MeasureImpedance </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;</td>          <td class="paramname"><span class="paramname"><em>OutOhm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;</td>          <td class="paramname"><span class="paramname"><em>OutFaultCurrentA</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Loop impedance between two terminals in Ohm and the fault current it implies. </p>
+
+</div>
+</div>
+<a id="ab08ad0e9ba47852fe5d87ad23f6ce8b1" name="ab08ad0e9ba47852fe5d87ad23f6ce8b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab08ad0e9ba47852fe5d87ad23f6ce8b1">&#9670;&#160;</a></span>MeasureInsulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::MeasureInsulation </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;</td>          <td class="paramname"><span class="paramname"><em>OutOhm</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Insulation resistance in Ohm (refused while the circuit is live). </p>
+
+</div>
+</div>
+<a id="ae011de304f5f291b4a9c9f5e5c9608ec" name="ae011de304f5f291b4a9c9f5e5c9608ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae011de304f5f291b4a9c9f5e5c9608ec">&#9670;&#160;</a></span>MeasureVoltage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::MeasureVoltage </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;</td>          <td class="paramname"><span class="paramname"><em>OutVolts</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Voltage between two terminals ("device:terminal"), in V. </p>
+
+</div>
+</div>
 <a id="a65f7391664368aeefda62389c9227f44" name="a65f7391664368aeefda62389c9227f44"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a65f7391664368aeefda62389c9227f44">&#9670;&#160;</a></span>NotifyTopologyChanged()</h2>
 
@@ -544,6 +778,24 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ada150cb86282ab080af3e33d0b52817e" name="ada150cb86282ab080af3e33d0b52817e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada150cb86282ab080af3e33d0b52817e">&#9670;&#160;</a></span>PressTest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::PressTest </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>RcdId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Presses the test button of an RCD. </p>
+
+</div>
+</div>
 <a id="aa0152c5e1669db01fa251f061bfbe5d3" name="aa0152c5e1669db01fa251f061bfbe5d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0152c5e1669db01fa251f061bfbe5d3">&#9670;&#160;</a></span>ResetProtection()</h2>
 
@@ -562,6 +814,28 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a7e1b0b758e08febce2f7b1900b1901d6" name="a7e1b0b758e08febce2f7b1900b1901d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e1b0b758e08febce2f7b1900b1901d6">&#9670;&#160;</a></span>RunRules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::RunRules </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>RuleId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TArray&lt; <a class="el" href="structFIoTwinRuleResult.html">FIoTwinRuleResult</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>OutResults</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Runs the installation checks (el_rules); empty RuleId runs all. </p>
+
+</div>
+</div>
 <a id="a01615be7602720e745a4b5e34a9d8203" name="a01615be7602720e745a4b5e34a9d8203"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a01615be7602720e745a4b5e34a9d8203">&#9670;&#160;</a></span>SendCommand()</h2>
 
@@ -577,6 +851,28 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Queues a command for the next simulation step. </p>
+
+</div>
+</div>
+<a id="a4636c6effd27eb563ac72640af7218e7" name="a4636c6effd27eb563ac72640af7218e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4636c6effd27eb563ac72640af7218e7">&#9670;&#160;</a></span>SetConnectionOpen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::SetConnectionOpen </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>ConnectionId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bOpen</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Interrupts or restores a conductor by connection id (el_session EL_CMD_SET_OPEN). </p>
 
 </div>
 </div>
@@ -619,6 +915,24 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9a632da7385d095f8e0831c90958f2e8" name="a9a632da7385d095f8e0831c90958f2e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a632da7385d095f8e0831c90958f2e8">&#9670;&#160;</a></span>StartTraining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::StartTraining </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Starts the flow with a fault of <code class="param">Kind</code> (empty = insulation). Then isolate/verify/fix/restore in order; the score is 20 per stage. </p>
 
 </div>
 </div>
@@ -665,6 +979,78 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a6004562b6e5ab303ba2215d8aec10fd9" name="a6004562b6e5ab303ba2215d8aec10fd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6004562b6e5ab303ba2215d8aec10fd9">&#9670;&#160;</a></span>TrainFix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::TrainFix </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e0418a208f2e02f632ab55b40b39ff2" name="a0e0418a208f2e02f632ab55b40b39ff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e0418a208f2e02f632ab55b40b39ff2">&#9670;&#160;</a></span>TrainIsolate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::TrainIsolate </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>BreakerId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acc89fff2ad6bceb917314f631cc75752" name="acc89fff2ad6bceb917314f631cc75752"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc89fff2ad6bceb917314f631cc75752">&#9670;&#160;</a></span>TrainRestore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::TrainRestore </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>BreakerId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9604e5b37b31242b41b72d47641998d6" name="a9604e5b37b31242b41b72d47641998d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9604e5b37b31242b41b72d47641998d6">&#9670;&#160;</a></span>TrainVerify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool UIoTwinElectricalSubsystem::TrainVerify </td>
+          <td>(</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>TerminalB</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a566e2e2ac221fad378b713740b35ba56" name="a566e2e2ac221fad378b713740b35ba56"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a566e2e2ac221fad378b713740b35ba56">&#9670;&#160;</a></span>OnElectricalEvent</h2>
@@ -677,6 +1063,36 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a30ebc4d24ff4b80693413620b9223bb0" name="a30ebc4d24ff4b80693413620b9223bb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30ebc4d24ff4b80693413620b9223bb0">&#9670;&#160;</a></span>OnElectricalEventCategorized</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FOnElectricalEventCategorized UIoTwinElectricalSubsystem::OnElectricalEventCategorized</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Same events, with a category (trip/overheat/residual/fault/info). </p>
+
+</div>
+</div>
+<a id="aa32602b713bff3ce61c8dd17f276bcc5" name="aa32602b713bff3ce61c8dd17f276bcc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa32602b713bff3ce61c8dd17f276bcc5">&#9670;&#160;</a></span>OnMqttEvent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">FOnMqttEvent UIoTwinElectricalSubsystem::OnMqttEvent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mirror of the categorized event for an MQTT bridge (see FOnMqttEvent). </p>
 
 </div>
 </div>

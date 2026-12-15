@@ -1,0 +1,95 @@
+\doxysection{libs/elsim/el\+\_\+schematic.c File Reference}
+\hypertarget{el__schematic_8c}{}\label{el__schematic_8c}\index{libs/elsim/el\_schematic.c@{libs/elsim/el\_schematic.c}}
+{\ttfamily \#include "{}el\+\_\+schematic.\+h"{}}\newline
+{\ttfamily \#include $<$stdarg.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_a96869cd6eadc978215b2a157fc0075fc}{SCHEM\+\_\+\+COLS}}~4
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_a19c522bbd779895f12cef391c08f00bb}{SCHEM\+\_\+W}}~150
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_a50db1a15b3ec7b905f5b695d164d82b0}{SCHEM\+\_\+H}}~90
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_ac9c783f612c26c9c777c975d4c35ddf3}{SCHEM\+\_\+\+BOX\+\_\+W}}~120
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_a252917dbfda8e47c146915c35a002359}{SCHEM\+\_\+\+BOX\+\_\+H}}~36
+\item 
+\#define \mbox{\hyperlink{el__schematic_8c_a1c37db4d090ce29e0fa496310978d791}{SCHEM\+\_\+\+MARGIN}}~40
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{el__schematic_8c_a2381335331f1c1f60db5207ec0995882}{el\+\_\+schematic\+\_\+svg}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, char \texorpdfstring{$\ast$}{*}out, size\+\_\+t out\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Writes the SVG into {\ttfamily out}; false when the buffer is too small. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__schematic_8c_aaa8f3bcc25691b770bdd6319d0ba40d9}{el\+\_\+schematic\+\_\+svg\+\_\+file}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Writes the SVG to {\ttfamily path}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{el__schematic_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{el__schematic_8c_a252917dbfda8e47c146915c35a002359}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_BOX\_H@{SCHEM\_BOX\_H}}
+\index{SCHEM\_BOX\_H@{SCHEM\_BOX\_H}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_BOX\_H}{SCHEM\_BOX\_H}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a252917dbfda8e47c146915c35a002359} 
+\#define SCHEM\+\_\+\+BOX\+\_\+H~36}
+
+\Hypertarget{el__schematic_8c_ac9c783f612c26c9c777c975d4c35ddf3}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_BOX\_W@{SCHEM\_BOX\_W}}
+\index{SCHEM\_BOX\_W@{SCHEM\_BOX\_W}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_BOX\_W}{SCHEM\_BOX\_W}}
+{\footnotesize\ttfamily \label{el__schematic_8c_ac9c783f612c26c9c777c975d4c35ddf3} 
+\#define SCHEM\+\_\+\+BOX\+\_\+W~120}
+
+\Hypertarget{el__schematic_8c_a96869cd6eadc978215b2a157fc0075fc}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_COLS@{SCHEM\_COLS}}
+\index{SCHEM\_COLS@{SCHEM\_COLS}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_COLS}{SCHEM\_COLS}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a96869cd6eadc978215b2a157fc0075fc} 
+\#define SCHEM\+\_\+\+COLS~4}
+
+\Hypertarget{el__schematic_8c_a50db1a15b3ec7b905f5b695d164d82b0}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_H@{SCHEM\_H}}
+\index{SCHEM\_H@{SCHEM\_H}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_H}{SCHEM\_H}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a50db1a15b3ec7b905f5b695d164d82b0} 
+\#define SCHEM\+\_\+H~90}
+
+\Hypertarget{el__schematic_8c_a1c37db4d090ce29e0fa496310978d791}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_MARGIN@{SCHEM\_MARGIN}}
+\index{SCHEM\_MARGIN@{SCHEM\_MARGIN}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_MARGIN}{SCHEM\_MARGIN}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a1c37db4d090ce29e0fa496310978d791} 
+\#define SCHEM\+\_\+\+MARGIN~40}
+
+\Hypertarget{el__schematic_8c_a19c522bbd779895f12cef391c08f00bb}\index{el\_schematic.c@{el\_schematic.c}!SCHEM\_W@{SCHEM\_W}}
+\index{SCHEM\_W@{SCHEM\_W}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{SCHEM\_W}{SCHEM\_W}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a19c522bbd779895f12cef391c08f00bb} 
+\#define SCHEM\+\_\+W~150}
+
+
+
+\label{doc-func-members}
+\Hypertarget{el__schematic_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__schematic_8c_a2381335331f1c1f60db5207ec0995882}\index{el\_schematic.c@{el\_schematic.c}!el\_schematic\_svg@{el\_schematic\_svg}}
+\index{el\_schematic\_svg@{el\_schematic\_svg}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{el\_schematic\_svg()}{el\_schematic\_svg()}}
+{\footnotesize\ttfamily \label{el__schematic_8c_a2381335331f1c1f60db5207ec0995882} 
+bool el\+\_\+schematic\+\_\+svg (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{out\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Writes the SVG into {\ttfamily out}; false when the buffer is too small. 
+
+\Hypertarget{el__schematic_8c_aaa8f3bcc25691b770bdd6319d0ba40d9}\index{el\_schematic.c@{el\_schematic.c}!el\_schematic\_svg\_file@{el\_schematic\_svg\_file}}
+\index{el\_schematic\_svg\_file@{el\_schematic\_svg\_file}!el\_schematic.c@{el\_schematic.c}}
+\doxysubsubsection{\texorpdfstring{el\_schematic\_svg\_file()}{el\_schematic\_svg\_file()}}
+{\footnotesize\ttfamily \label{el__schematic_8c_aaa8f3bcc25691b770bdd6319d0ba40d9} 
+bool el\+\_\+schematic\+\_\+svg\+\_\+file (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Writes the SVG to {\ttfamily path}. 
+

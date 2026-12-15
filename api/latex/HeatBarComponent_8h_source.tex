@@ -1,0 +1,39 @@
+\doxysection{Heat\+Bar\+Component.\+h}
+\hypertarget{HeatBarComponent_8h_source}{}\label{HeatBarComponent_8h_source}\index{visualizer/Source/IoTwin/Systems/HeatBarComponent.h@{visualizer/Source/IoTwin/Systems/HeatBarComponent.h}}
+\mbox{\hyperlink{HeatBarComponent_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ reusable\ thermal\ bar:\ a\ small\ bar\ whose\ colour\ and\ height\ track\ a\ temperature.}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}Components/StaticMeshComponent.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}HeatBarComponent.generated.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ UCLASS(ClassGroup=(\mbox{\hyperlink{classIoTwin}{IoTwin}}),\ meta=(BlueprintSpawnableComponent))}
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }IOTWIN\_API\ UHeatBarComponent\ :\ \textcolor{keyword}{public}\ UStaticMeshComponent}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ public:}
+\DoxyCodeLine{00019\ \ \ \ \ UHeatBarComponent();}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00022\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}HeatBar"{}})}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{float}\ TemperatureC\ =\ 20.0f;}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00026\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}HeatBar"{}},\ meta=(ClampMin=30.0))}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{float}\ FullHeatC\ =\ 90.0f;}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00030\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}HeatBar"{}},\ meta=(ClampMin=1.0))}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ FullHeightCm\ =\ 12.0f;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00034\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}HeatBar"{}})}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ Refresh();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}HeatBar"{}})}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ SetTemperature(\textcolor{keywordtype}{float}\ NewTempC);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ protected:}
+\DoxyCodeLine{00042\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ BeginPlay()\ override;}
+\DoxyCodeLine{00043\ \};}
+
+\end{DoxyCode}

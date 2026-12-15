@@ -107,11 +107,12 @@ Inheritance diagram for AElectricalCableActor:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1e5fe5ec72bdc6ffb909e8fe49e177f6" id="r_a1e5fe5ec72bdc6ffb909e8fe49e177f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e5fe5ec72bdc6ffb909e8fe49e177f6">AElectricalCableActor</a> ()</td></tr>
 <tr class="memitem:a0c791863ea4e75872815f093e7eb7202" id="r_a0c791863ea4e75872815f093e7eb7202"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c791863ea4e75872815f093e7eb7202">GetLengthMeters</a> () const</td></tr>
+<tr class="memitem:acaae779a5efff9ae8bd5157bdbe90ae8" id="r_acaae779a5efff9ae8bd5157bdbe90ae8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acaae779a5efff9ae8bd5157bdbe90ae8">GetSimulatedTempC</a> () const</td></tr>
 <tr class="memitem:a8a403d8801bb4335e4e22ae3c10da692" id="r_a8a403d8801bb4335e4e22ae3c10da692"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a403d8801bb4335e4e22ae3c10da692">DescribeElectrical</a> (<a class="el" href="classFElectricalModelBuilder.html">FElectricalModelBuilder</a> &amp;Builder) override</td></tr>
+<tr class="memitem:aa4fece82d42faad6d9e6a98384682eed" id="r_aa4fece82d42faad6d9e6a98384682eed"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4fece82d42faad6d9e6a98384682eed">ApplyElectrical</a> (const <a class="el" href="classUIoTwinElectricalSubsystem.html">UIoTwinElectricalSubsystem</a> &amp;Simulation) override</td></tr>
+<tr class="memitem:a115d8e7eb93d780e5bb45682e8316380" id="r_a115d8e7eb93d780e5bb45682e8316380"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a115d8e7eb93d780e5bb45682e8316380">OnTemperatureChanged</a> (float TempC)</td></tr>
 <tr class="memitem:aecd164719faf96e7ae1216c44b003c92" id="r_aecd164719faf96e7ae1216c44b003c92"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecd164719faf96e7ae1216c44b003c92">ConnectBetween</a> (UElectricalPortComponent *A, UElectricalPortComponent *B)</td></tr>
 <tr class="memitem:afa3c0bc685f87a3732b09d34f97f99ca" id="r_afa3c0bc685f87a3732b09d34f97f99ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa3c0bc685f87a3732b09d34f97f99ca">RefreshCable</a> ()</td></tr>
-<tr class="inherit_header pub_methods_classIElectricalElement"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classIElectricalElement')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classIElectricalElement.html">IElectricalElement</a></td></tr>
-<tr class="memitem:a6bab038e29705a8fdac3960d7d2c229d inherit pub_methods_classIElectricalElement" id="r_a6bab038e29705a8fdac3960d7d2c229d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIElectricalElement.html#a6bab038e29705a8fdac3960d7d2c229d">ApplyElectrical</a> (const <a class="el" href="classUIoTwinElectricalSubsystem.html">UIoTwinElectricalSubsystem</a> &amp;Simulation)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -119,6 +120,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a412eaad48daf53f2d0ad77a3097f8b0d" id="r_a412eaad48daf53f2d0ad77a3097f8b0d"><td class="memItemLeft" align="right" valign="top">UElectricalPortComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a412eaad48daf53f2d0ad77a3097f8b0d">EndA</a></td></tr>
 <tr class="memitem:ac17cf8b2d87dff21de85c0bb74b62447" id="r_ac17cf8b2d87dff21de85c0bb74b62447"><td class="memItemLeft" align="right" valign="top">UElectricalPortComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac17cf8b2d87dff21de85c0bb74b62447">EndB</a></td></tr>
 <tr class="memitem:ab3ee251eb08417c5d86ea604c0cb9b0e" id="r_ab3ee251eb08417c5d86ea604c0cb9b0e"><td class="memItemLeft" align="right" valign="top">UCableComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3ee251eb08417c5d86ea604c0cb9b0e">CableMesh</a></td></tr>
+<tr class="memitem:a1d16d613b1ff3b1452b63c5a24a8e8b0" id="r_a1d16d613b1ff3b1452b63c5a24a8e8b0"><td class="memItemLeft" align="right" valign="top">UHeatBarComponent *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d16d613b1ff3b1452b63c5a24a8e8b0">HeatBar</a></td></tr>
 <tr class="memitem:a09c790e63245ff3e39cedd72b2837b45" id="r_a09c790e63245ff3e39cedd72b2837b45"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09c790e63245ff3e39cedd72b2837b45">Slack</a> = 1.15f</td></tr>
 <tr class="memitem:aa695a8802daabac35760c7521e00b051" id="r_aa695a8802daabac35760c7521e00b051"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa695a8802daabac35760c7521e00b051">CrossSection</a> = 1.5f</td></tr>
 </table><table class="memberdecls">
@@ -147,6 +149,33 @@ Protected Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aa4fece82d42faad6d9e6a98384682eed" name="aa4fece82d42faad6d9e6a98384682eed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4fece82d42faad6d9e6a98384682eed">&#9670;&#160;</a></span>ApplyElectrical()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AElectricalCableActor::ApplyElectrical </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classUIoTwinElectricalSubsystem.html">UIoTwinElectricalSubsystem</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>Simulation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented from <a class="el" href="classIElectricalElement.html#a6bab038e29705a8fdac3960d7d2c229d">IElectricalElement</a>.</p>
+
+</div>
+</div>
 <a id="aecd164719faf96e7ae1216c44b003c92" name="aecd164719faf96e7ae1216c44b003c92"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecd164719faf96e7ae1216c44b003c92">&#9670;&#160;</a></span>ConnectBetween()</h2>
 
@@ -214,6 +243,32 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="acaae779a5efff9ae8bd5157bdbe90ae8" name="acaae779a5efff9ae8bd5157bdbe90ae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaae779a5efff9ae8bd5157bdbe90ae8">&#9670;&#160;</a></span>GetSimulatedTempC()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float AElectricalCableActor::GetSimulatedTempC </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Conductor temperature in °C (newest snapshot; ambient while unsolved). </p>
+
+</div>
+</div>
 <a id="a3a880086aa16f27ea49d33120753be5e" name="a3a880086aa16f27ea49d33120753be5e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3a880086aa16f27ea49d33120753be5e">&#9670;&#160;</a></span>OnConstruction()</h2>
 
@@ -236,6 +291,24 @@ Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a115d8e7eb93d780e5bb45682e8316380" name="a115d8e7eb93d780e5bb45682e8316380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a115d8e7eb93d780e5bb45682e8316380">&#9670;&#160;</a></span>OnTemperatureChanged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AElectricalCableActor::OnTemperatureChanged </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>TempC</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The cable temperature changed (Phase B: colour ramp, emissive above 60 °C). </p>
 
 </div>
 </div>
@@ -313,6 +386,21 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d16d613b1ff3b1452b63c5a24a8e8b0" name="a1d16d613b1ff3b1452b63c5a24a8e8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d16d613b1ff3b1452b63c5a24a8e8b0">&#9670;&#160;</a></span>HeatBar</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UHeatBarComponent* AElectricalCableActor::HeatBar</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Phase B thermal bar: colour/height track the hottest conductor. </p>
 
 </div>
 </div>

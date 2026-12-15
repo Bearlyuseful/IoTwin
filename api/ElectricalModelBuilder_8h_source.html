@@ -125,35 +125,36 @@ $(function(){initNavTree('ElectricalModelBuilder_8h_source.html','',''); });
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    FString AddCable(<span class="keyword">const</span> FString&amp; Id, <span class="keywordtype">double</span> CrossSectionMm2, <span class="keywordtype">double</span> LengthM);</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">bool</span> Connect(<span class="keyword">const</span> FString&amp; From, <span class="keyword">const</span> FString&amp; To, <span class="keyword">const</span> TCHAR* Role, <span class="keyword">const</span> FString&amp; Cable = FString());</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">bool</span> ConnectToPort(<span class="keyword">const</span> FString&amp; Device, <span class="keyword">const</span> UElectricalPortComponent* Port, <span class="keyword">const</span> FString&amp; Cable = FString());</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    FString PortId(<span class="keyword">const</span> UElectricalPortComponent* Port) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">void</span> ClaimWire(<span class="keyword">const</span> UElectricalPortComponent* A, <span class="keyword">const</span> UElectricalPortComponent* B);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="comment">// Used by the subsystem.</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    FString AddPort(<span class="keyword">const</span> UElectricalPortComponent* Port);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">bool</span> IsWireClaimed(<span class="keyword">const</span> UElectricalPortComponent* A, <span class="keyword">const</span> UElectricalPortComponent* B) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">   59</a></span>    int32 <a class="code hl_function" href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">GetFailures</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> Failures; }</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">static</span> FString SanitizeId(<span class="keyword">const</span> FString&amp; Id);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_struct" href="structElModel.html">ElModel</a>&amp; Model;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    TMap&lt;const UElectricalPortComponent*, FString&gt; Ports;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    TSet&lt;TPair&lt;const UElectricalPortComponent*, const UElectricalPortComponent*&gt;&gt; ClaimedWires;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    int32 Failures = 0;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    int32 Counter = 0;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">bool</span> Connect(<span class="keyword">const</span> FString&amp; From, <span class="keyword">const</span> FString&amp; To, <span class="keyword">const</span> TCHAR* Role, <span class="keyword">const</span> FString&amp; Cable = FString(),</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keyword">const</span> FString&amp; Id = FString());</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">bool</span> ConnectToPort(<span class="keyword">const</span> FString&amp; Device, <span class="keyword">const</span> UElectricalPortComponent* Port, <span class="keyword">const</span> FString&amp; Cable = FString());</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    FString PortId(<span class="keyword">const</span> UElectricalPortComponent* Port) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">void</span> ClaimWire(<span class="keyword">const</span> UElectricalPortComponent* A, <span class="keyword">const</span> UElectricalPortComponent* B);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="comment">// Used by the subsystem.</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    FString AddPort(<span class="keyword">const</span> UElectricalPortComponent* Port);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">bool</span> IsWireClaimed(<span class="keyword">const</span> UElectricalPortComponent* A, <span class="keyword">const</span> UElectricalPortComponent* B) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">   61</a></span>    int32 <a class="code hl_function" href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">GetFailures</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> Failures; }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">static</span> FString SanitizeId(<span class="keyword">const</span> FString&amp; Id);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <a class="code hl_struct" href="structElModel.html">ElModel</a>&amp; Model;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    TMap&lt;const UElectricalPortComponent*, FString&gt; Ports;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    TSet&lt;TPair&lt;const UElectricalPortComponent*, const UElectricalPortComponent*&gt;&gt; ClaimedWires;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    int32 Failures = 0;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    int32 Counter = 0;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
 </div>
-<div class="ttc" id="aclassFElectricalModelBuilder_html_a4d50d1d64d1c31a9372e5eb0a050e89d"><div class="ttname"><a href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">FElectricalModelBuilder::GetFailures</a></div><div class="ttdeci">int32 GetFailures() const</div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:59</div></div>
+<div class="ttc" id="aclassFElectricalModelBuilder_html_a4d50d1d64d1c31a9372e5eb0a050e89d"><div class="ttname"><a href="classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d">FElectricalModelBuilder::GetFailures</a></div><div class="ttdeci">int32 GetFailures() const</div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:61</div></div>
 <div class="ttc" id="aclassFElectricalModelBuilder_html_a8399483c141c2105ac4258e72a24ae61"><div class="ttname"><a href="classFElectricalModelBuilder.html#a8399483c141c2105ac4258e72a24ae61">FElectricalModelBuilder::FElectricalModelBuilder</a></div><div class="ttdeci">FElectricalModelBuilder(ElModel &amp;InModel)</div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:33</div></div>
 <div class="ttc" id="aelsim_8h_html"><div class="ttname"><a href="elsim_8h.html">elsim.h</a></div><div class="ttdoc">Electrical installation of a house: model, time steps, protection, measurements.</div></div>
-<div class="ttc" id="aelsim_8h_html_a80059183db089c9f33dcabaf5cb941d0"><div class="ttname"><a href="elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0">ElDeviceType</a></div><div class="ttdeci">ElDeviceType</div><div class="ttdef"><b>Definition</b> elsim.h:66</div></div>
-<div class="ttc" id="astructElDevice_html"><div class="ttname"><a href="structElDevice.html">ElDevice</a></div><div class="ttdef"><b>Definition</b> elsim.h:82</div></div>
-<div class="ttc" id="astructElModel_html"><div class="ttname"><a href="structElModel.html">ElModel</a></div><div class="ttdef"><b>Definition</b> elsim.h:168</div></div>
+<div class="ttc" id="aelsim_8h_html_a80059183db089c9f33dcabaf5cb941d0"><div class="ttname"><a href="elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0">ElDeviceType</a></div><div class="ttdeci">ElDeviceType</div><div class="ttdef"><b>Definition</b> elsim.h:71</div></div>
+<div class="ttc" id="astructElDevice_html"><div class="ttname"><a href="structElDevice.html">ElDevice</a></div><div class="ttdef"><b>Definition</b> elsim.h:87</div></div>
+<div class="ttc" id="astructElModel_html"><div class="ttname"><a href="structElModel.html">ElModel</a></div><div class="ttdef"><b>Definition</b> elsim.h:173</div></div>
 <div class="ttc" id="astructFElectricalDeviceRef_html"><div class="ttname"><a href="structFElectricalDeviceRef.html">FElectricalDeviceRef</a></div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:16</div></div>
 <div class="ttc" id="astructFElectricalDeviceRef_html_a24653e7e3dbe8aad5c4f118b477a8f56"><div class="ttname"><a href="structFElectricalDeviceRef.html#a24653e7e3dbe8aad5c4f118b477a8f56">FElectricalDeviceRef::operator*</a></div><div class="ttdeci">ElDevice &amp; operator*() const</div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:21</div></div>
 <div class="ttc" id="astructFElectricalDeviceRef_html_a60477cf2a38905a9513d566e0bc8ff63"><div class="ttname"><a href="structFElectricalDeviceRef.html#a60477cf2a38905a9513d566e0bc8ff63">FElectricalDeviceRef::Model</a></div><div class="ttdeci">ElModel * Model</div><div class="ttdef"><b>Definition</b> ElectricalModelBuilder.h:17</div></div>

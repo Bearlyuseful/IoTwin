@@ -54,7 +54,45 @@ float \mbox{\hyperlink{classUIoTwinElectricalSubsystem_abb6eda7a0cec867bcb9844dd
 int32 \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a}{Get\+Device\+Count}} () const
 \item 
 const TArray$<$ FString $>$ \& \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a8e971060f75228ce932fee5b78b07d2d}{Get\+Recent\+Events}} () const
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a7e1b0b758e08febce2f7b1900b1901d6}{Run\+Rules}} (const FString \&Rule\+Id, TArray$<$ \mbox{\hyperlink{structFIoTwinRuleResult}{FIo\+Twin\+Rule\+Result}} $>$ \&Out\+Results)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a2914d92173c65eb6bb5bad6be27db60f}{Apply\+Fault}} (const FString \&Kind, int32 Seed)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ae011de304f5f291b4a9c9f5e5c9608ec}{Measure\+Voltage}} (const FString \&TerminalA, const FString \&TerminalB, float \&Out\+Volts)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a898d74d4cf36866933a8d9795463e78d}{Measure\+Impedance}} (const FString \&TerminalA, const FString \&TerminalB, float \&Out\+Ohm, float \&Out\+Fault\+CurrentA)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ab08ad0e9ba47852fe5d87ad23f6ce8b1}{Measure\+Insulation}} (const FString \&TerminalA, const FString \&TerminalB, float \&Out\+Ohm)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a4636c6effd27eb563ac72640af7218e7}{Set\+Connection\+Open}} (const FString \&Connection\+Id, bool b\+Open)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ada150cb86282ab080af3e33d0b52817e}{Press\+Test}} (const FString \&Rcd\+Id)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a58f3387a434ae531a62f1f71ee6b0db8}{Get\+Cable\+TempC}} (const FString \&Connection\+Id, float \&Out\+TempC) const
+\item 
+void \mbox{\hyperlink{classUIoTwinElectricalSubsystem_af1b554886f045e5a0f06a9c4680cb5ef}{Get\+Connection\+Temps}} (TArray$<$ FString $>$ \&Out\+Connection\+Ids, TArray$<$ float $>$ \&Out\+TempC) const
 \end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Training flow (five safety rules, el\+\_\+training)}\par
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9a632da7385d095f8e0831c90958f2e8}{Start\+Training}} (const FString \&Kind)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a0e0418a208f2e02f632ab55b40b39ff2}{Train\+Isolate}} (const FString \&Breaker\+Id)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a9604e5b37b31242b41b72d47641998d6}{Train\+Verify}} (const FString \&TerminalA, const FString \&TerminalB)
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a6004562b6e5ab303ba2215d8aec10fd9}{Train\+Fix}} ()
+\item 
+bool \mbox{\hyperlink{classUIoTwinElectricalSubsystem_acc89fff2ad6bceb917314f631cc75752}{Train\+Restore}} (const FString \&Breaker\+Id)
+\item 
+int32 \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a852a4103c5480ca1a9e58d4011ec6dba}{Get\+Training\+Stage}} () const
+\item 
+double \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a64a64e8e34bd6cadde6eb1748b772969}{Get\+Training\+Score}} () const
+\item 
+void \mbox{\hyperlink{classUIoTwinElectricalSubsystem_ae5a65c5a06d6fcd04372651cd587f8d0}{Get\+Training\+Rules}} (TArray$<$ bool $>$ \&Out\+Rules) const
+\end{DoxyCompactItemize}
+\end{Indent}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -64,6 +102,10 @@ static \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+
 \begin{DoxyCompactItemize}
 \item 
 FOn\+Electrical\+Event \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a566e2e2ac221fad378b713740b35ba56}{On\+Electrical\+Event}}
+\item 
+FOn\+Electrical\+Event\+Categorized \mbox{\hyperlink{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0}{On\+Electrical\+Event\+Categorized}}
+\item 
+FOn\+Mqtt\+Event \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}{On\+Mqtt\+Event}}
 \item 
 float \mbox{\hyperlink{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}{Step\+Seconds}} = 0.\+01f
 \end{DoxyCompactItemize}
@@ -95,7 +137,13 @@ Unreal owns the topology, the simulator every electrical value. -\/Io\+Twin\+Ele
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a939b7d181021a75c8dd9ab268be15535} 
 bool UIo\+Twin\+Electrical\+Subsystem\+::\+Add\+Fault (\begin{DoxyParamCaption}\item[{const FString \&}]{TerminalA}{, }\item[{const FString \&}]{TerminalB}{, }\item[{float}]{Ohm}{ = {\ttfamily 0.0f}}\end{DoxyParamCaption})}
 
-Impedance between two terminals ("{}device\+:terminal"{}), 0 Ohm = short circuit. \Hypertarget{classUIoTwinElectricalSubsystem_a86be4e477cfcbc0b9d972daf0cfa20f7}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!ClearFaults@{ClearFaults}}
+Impedance between two terminals ("{}device\+:terminal"{}), 0 Ohm = short circuit. \Hypertarget{classUIoTwinElectricalSubsystem_a2914d92173c65eb6bb5bad6be27db60f}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!ApplyFault@{ApplyFault}}
+\index{ApplyFault@{ApplyFault}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{ApplyFault()}{ApplyFault()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a2914d92173c65eb6bb5bad6be27db60f} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Apply\+Fault (\begin{DoxyParamCaption}\item[{const FString \&}]{Kind}{, }\item[{int32}]{Seed}{}\end{DoxyParamCaption})}
+
+Injects one training fault (el\+\_\+faultgen). Kind\+: insulation, short, open-\/l, open-\/n, open-\/pe, wrong-\/breaker, swap-\/n-\/pe, overload; empty = random. Seed \texorpdfstring{$>$}{>}= 0 makes random faults deterministic. \Hypertarget{classUIoTwinElectricalSubsystem_a86be4e477cfcbc0b9d972daf0cfa20f7}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!ClearFaults@{ClearFaults}}
 \index{ClearFaults@{ClearFaults}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{ClearFaults()}{ClearFaults()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a86be4e477cfcbc0b9d972daf0cfa20f7} 
@@ -119,7 +167,19 @@ bool UIo\+Twin\+Electrical\+Subsystem\+::\+Does\+Support\+World\+Type (\begin{Do
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a2912b84a98a9bc88cc8b24fe39aad06a} 
 \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \texorpdfstring{$\ast$}{*} UIo\+Twin\+Electrical\+Subsystem\+::\+Get (\begin{DoxyParamCaption}\item[{const UObject \texorpdfstring{$\ast$}{*}}]{World\+Context\+Object}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
 
-\Hypertarget{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetDeviceCount@{GetDeviceCount}}
+\Hypertarget{classUIoTwinElectricalSubsystem_a58f3387a434ae531a62f1f71ee6b0db8}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetCableTempC@{GetCableTempC}}
+\index{GetCableTempC@{GetCableTempC}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetCableTempC()}{GetCableTempC()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a58f3387a434ae531a62f1f71ee6b0db8} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Cable\+TempC (\begin{DoxyParamCaption}\item[{const FString \&}]{Connection\+Id}{, }\item[{float \&}]{Out\+TempC}{}\end{DoxyParamCaption}) const}
+
+Cable temperature of a connection in °C (from the snapshot; false if unknown). \Hypertarget{classUIoTwinElectricalSubsystem_af1b554886f045e5a0f06a9c4680cb5ef}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetConnectionTemps@{GetConnectionTemps}}
+\index{GetConnectionTemps@{GetConnectionTemps}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetConnectionTemps()}{GetConnectionTemps()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_af1b554886f045e5a0f06a9c4680cb5ef} 
+void UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Connection\+Temps (\begin{DoxyParamCaption}\item[{TArray$<$ FString $>$ \&}]{Out\+Connection\+Ids}{, }\item[{TArray$<$ float $>$ \&}]{Out\+TempC}{}\end{DoxyParamCaption}) const}
+
+All conductor temperatures (connection id + °C), for HUD and colour ramps. \Hypertarget{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetDeviceCount@{GetDeviceCount}}
 \index{GetDeviceCount@{GetDeviceCount}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{GetDeviceCount()}{GetDeviceCount()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a5cc3de216d99848b109be2ceea4cd02a} 
@@ -167,7 +227,25 @@ Simulated time in s. \Hypertarget{classUIoTwinElectricalSubsystem_a83c09af05dbc5
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a83c09af05dbc588787fcf9e7017833fb} 
 TStat\+Id UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Stat\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
 
-\Hypertarget{classUIoTwinElectricalSubsystem_a544f58e800fc9bdd8cd08030a1f6b27a}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!HasShortCircuit@{HasShortCircuit}}
+\Hypertarget{classUIoTwinElectricalSubsystem_ae5a65c5a06d6fcd04372651cd587f8d0}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetTrainingRules@{GetTrainingRules}}
+\index{GetTrainingRules@{GetTrainingRules}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetTrainingRules()}{GetTrainingRules()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_ae5a65c5a06d6fcd04372651cd587f8d0} 
+void UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Training\+Rules (\begin{DoxyParamCaption}\item[{TArray$<$ bool $>$ \&}]{Out\+Rules}{}\end{DoxyParamCaption}) const}
+
+The five safety rules proven so far, in order. \Hypertarget{classUIoTwinElectricalSubsystem_a64a64e8e34bd6cadde6eb1748b772969}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetTrainingScore@{GetTrainingScore}}
+\index{GetTrainingScore@{GetTrainingScore}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetTrainingScore()}{GetTrainingScore()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a64a64e8e34bd6cadde6eb1748b772969} 
+double UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Training\+Score (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+0..100\+: 20 per completed stage, 100 when done and no rule fails. \Hypertarget{classUIoTwinElectricalSubsystem_a852a4103c5480ca1a9e58d4011ec6dba}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!GetTrainingStage@{GetTrainingStage}}
+\index{GetTrainingStage@{GetTrainingStage}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{GetTrainingStage()}{GetTrainingStage()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a852a4103c5480ca1a9e58d4011ec6dba} 
+int32 UIo\+Twin\+Electrical\+Subsystem\+::\+Get\+Training\+Stage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Current stage 0..4 (isolate, verify, fix, restore, done), -\/1 if none. \Hypertarget{classUIoTwinElectricalSubsystem_a544f58e800fc9bdd8cd08030a1f6b27a}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!HasShortCircuit@{HasShortCircuit}}
 \index{HasShortCircuit@{HasShortCircuit}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{HasShortCircuit()}{HasShortCircuit()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a544f58e800fc9bdd8cd08030a1f6b27a} 
@@ -185,25 +263,61 @@ void UIo\+Twin\+Electrical\+Subsystem\+::\+Initialize (\begin{DoxyParamCaption}\
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a691a4460cc2c81fd7481dcfc81509315} 
 bool UIo\+Twin\+Electrical\+Subsystem\+::\+Is\+Running (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
 
-\Hypertarget{classUIoTwinElectricalSubsystem_a65f7391664368aeefda62389c9227f44}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!NotifyTopologyChanged@{NotifyTopologyChanged}}
+\Hypertarget{classUIoTwinElectricalSubsystem_a898d74d4cf36866933a8d9795463e78d}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!MeasureImpedance@{MeasureImpedance}}
+\index{MeasureImpedance@{MeasureImpedance}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{MeasureImpedance()}{MeasureImpedance()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a898d74d4cf36866933a8d9795463e78d} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Measure\+Impedance (\begin{DoxyParamCaption}\item[{const FString \&}]{TerminalA}{, }\item[{const FString \&}]{TerminalB}{, }\item[{float \&}]{Out\+Ohm}{, }\item[{float \&}]{Out\+Fault\+CurrentA}{}\end{DoxyParamCaption})}
+
+Loop impedance between two terminals in Ohm and the fault current it implies. \Hypertarget{classUIoTwinElectricalSubsystem_ab08ad0e9ba47852fe5d87ad23f6ce8b1}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!MeasureInsulation@{MeasureInsulation}}
+\index{MeasureInsulation@{MeasureInsulation}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{MeasureInsulation()}{MeasureInsulation()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_ab08ad0e9ba47852fe5d87ad23f6ce8b1} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Measure\+Insulation (\begin{DoxyParamCaption}\item[{const FString \&}]{TerminalA}{, }\item[{const FString \&}]{TerminalB}{, }\item[{float \&}]{Out\+Ohm}{}\end{DoxyParamCaption})}
+
+Insulation resistance in Ohm (refused while the circuit is live). \Hypertarget{classUIoTwinElectricalSubsystem_ae011de304f5f291b4a9c9f5e5c9608ec}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!MeasureVoltage@{MeasureVoltage}}
+\index{MeasureVoltage@{MeasureVoltage}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{MeasureVoltage()}{MeasureVoltage()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_ae011de304f5f291b4a9c9f5e5c9608ec} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Measure\+Voltage (\begin{DoxyParamCaption}\item[{const FString \&}]{TerminalA}{, }\item[{const FString \&}]{TerminalB}{, }\item[{float \&}]{Out\+Volts}{}\end{DoxyParamCaption})}
+
+Voltage between two terminals ("{}device\+:terminal"{}), in V. \Hypertarget{classUIoTwinElectricalSubsystem_a65f7391664368aeefda62389c9227f44}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!NotifyTopologyChanged@{NotifyTopologyChanged}}
 \index{NotifyTopologyChanged@{NotifyTopologyChanged}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{NotifyTopologyChanged()}{NotifyTopologyChanged()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a65f7391664368aeefda62389c9227f44} 
 void UIo\+Twin\+Electrical\+Subsystem\+::\+Notify\+Topology\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
 
-The wiring changed\+: the model is rebuilt in the next frame (electrical state starts fresh). \Hypertarget{classUIoTwinElectricalSubsystem_aa0152c5e1669db01fa251f061bfbe5d3}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!ResetProtection@{ResetProtection}}
+The wiring changed\+: the model is rebuilt in the next frame (electrical state starts fresh). \Hypertarget{classUIoTwinElectricalSubsystem_ada150cb86282ab080af3e33d0b52817e}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!PressTest@{PressTest}}
+\index{PressTest@{PressTest}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{PressTest()}{PressTest()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_ada150cb86282ab080af3e33d0b52817e} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Press\+Test (\begin{DoxyParamCaption}\item[{const FString \&}]{Rcd\+Id}{}\end{DoxyParamCaption})}
+
+Presses the test button of an RCD. \Hypertarget{classUIoTwinElectricalSubsystem_aa0152c5e1669db01fa251f061bfbe5d3}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!ResetProtection@{ResetProtection}}
 \index{ResetProtection@{ResetProtection}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{ResetProtection()}{ResetProtection()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_aa0152c5e1669db01fa251f061bfbe5d3} 
 int32 UIo\+Twin\+Electrical\+Subsystem\+::\+Reset\+Protection (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
-Re-\/arms every tripped breaker/\+RCD and replaces blown fuses. \Hypertarget{classUIoTwinElectricalSubsystem_a01615be7602720e745a4b5e34a9d8203}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!SendCommand@{SendCommand}}
+Re-\/arms every tripped breaker/\+RCD and replaces blown fuses. \Hypertarget{classUIoTwinElectricalSubsystem_a7e1b0b758e08febce2f7b1900b1901d6}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!RunRules@{RunRules}}
+\index{RunRules@{RunRules}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{RunRules()}{RunRules()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a7e1b0b758e08febce2f7b1900b1901d6} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Run\+Rules (\begin{DoxyParamCaption}\item[{const FString \&}]{Rule\+Id}{, }\item[{TArray$<$ \mbox{\hyperlink{structFIoTwinRuleResult}{FIo\+Twin\+Rule\+Result}} $>$ \&}]{Out\+Results}{}\end{DoxyParamCaption})}
+
+Runs the installation checks (el\+\_\+rules); empty Rule\+Id runs all. \Hypertarget{classUIoTwinElectricalSubsystem_a01615be7602720e745a4b5e34a9d8203}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!SendCommand@{SendCommand}}
 \index{SendCommand@{SendCommand}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{SendCommand()}{SendCommand()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a01615be7602720e745a4b5e34a9d8203} 
 bool UIo\+Twin\+Electrical\+Subsystem\+::\+Send\+Command (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElCommand}{El\+Command}} \&}]{Command}{}\end{DoxyParamCaption})}
 
-Queues a command for the next simulation step. \Hypertarget{classUIoTwinElectricalSubsystem_a6f6405a552493ea624609af660072f06}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!SetDeviceOn@{SetDeviceOn}}
+Queues a command for the next simulation step. \Hypertarget{classUIoTwinElectricalSubsystem_a4636c6effd27eb563ac72640af7218e7}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!SetConnectionOpen@{SetConnectionOpen}}
+\index{SetConnectionOpen@{SetConnectionOpen}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{SetConnectionOpen()}{SetConnectionOpen()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a4636c6effd27eb563ac72640af7218e7} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Set\+Connection\+Open (\begin{DoxyParamCaption}\item[{const FString \&}]{Connection\+Id}{, }\item[{bool}]{b\+Open}{}\end{DoxyParamCaption})}
+
+Interrupts or restores a conductor by connection id (el\+\_\+session EL\+\_\+\+CMD\+\_\+\+SET\+\_\+\+OPEN). \Hypertarget{classUIoTwinElectricalSubsystem_a6f6405a552493ea624609af660072f06}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!SetDeviceOn@{SetDeviceOn}}
 \index{SetDeviceOn@{SetDeviceOn}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{SetDeviceOn()}{SetDeviceOn()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a6f6405a552493ea624609af660072f06} 
@@ -215,7 +329,13 @@ bool UIo\+Twin\+Electrical\+Subsystem\+::\+Set\+Device\+On (\begin{DoxyParamCapt
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_af749f1426104408a4bdfb618894d0a1b} 
 bool UIo\+Twin\+Electrical\+Subsystem\+::\+Set\+Dimmer\+Level (\begin{DoxyParamCaption}\item[{const FString \&}]{Device\+Id}{, }\item[{float}]{Level}{}\end{DoxyParamCaption})}
 
-\Hypertarget{classUIoTwinElectricalSubsystem_a10262752ca4df549343ad50903b15e6c}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!Tick@{Tick}}
+\Hypertarget{classUIoTwinElectricalSubsystem_a9a632da7385d095f8e0831c90958f2e8}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!StartTraining@{StartTraining}}
+\index{StartTraining@{StartTraining}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{StartTraining()}{StartTraining()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a9a632da7385d095f8e0831c90958f2e8} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Start\+Training (\begin{DoxyParamCaption}\item[{const FString \&}]{Kind}{}\end{DoxyParamCaption})}
+
+Starts the flow with a fault of {\ttfamily Kind} (empty = insulation). Then isolate/verify/fix/restore in order; the score is 20 per stage. \Hypertarget{classUIoTwinElectricalSubsystem_a10262752ca4df549343ad50903b15e6c}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!Tick@{Tick}}
 \index{Tick@{Tick}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{Tick()}{Tick()}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a10262752ca4df549343ad50903b15e6c} 
@@ -227,7 +347,31 @@ void UIo\+Twin\+Electrical\+Subsystem\+::\+Tick (\begin{DoxyParamCaption}\item[{
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a2de75bd9bcbdab6d6ba4d5c66acce044} 
 bool UIo\+Twin\+Electrical\+Subsystem\+::\+Toggle\+Short\+Circuit (\begin{DoxyParamCaption}\item[{UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}}]{Port}{}\end{DoxyParamCaption})}
 
-Short circuit L-\/N at a port, or removes all faults if one was set this way. 
+Short circuit L-\/N at a port, or removes all faults if one was set this way. \Hypertarget{classUIoTwinElectricalSubsystem_a6004562b6e5ab303ba2215d8aec10fd9}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!TrainFix@{TrainFix}}
+\index{TrainFix@{TrainFix}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{TrainFix()}{TrainFix()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a6004562b6e5ab303ba2215d8aec10fd9} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Train\+Fix (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classUIoTwinElectricalSubsystem_a0e0418a208f2e02f632ab55b40b39ff2}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!TrainIsolate@{TrainIsolate}}
+\index{TrainIsolate@{TrainIsolate}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{TrainIsolate()}{TrainIsolate()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a0e0418a208f2e02f632ab55b40b39ff2} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Train\+Isolate (\begin{DoxyParamCaption}\item[{const FString \&}]{Breaker\+Id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classUIoTwinElectricalSubsystem_acc89fff2ad6bceb917314f631cc75752}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!TrainRestore@{TrainRestore}}
+\index{TrainRestore@{TrainRestore}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{TrainRestore()}{TrainRestore()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_acc89fff2ad6bceb917314f631cc75752} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Train\+Restore (\begin{DoxyParamCaption}\item[{const FString \&}]{Breaker\+Id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classUIoTwinElectricalSubsystem_a9604e5b37b31242b41b72d47641998d6}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!TrainVerify@{TrainVerify}}
+\index{TrainVerify@{TrainVerify}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{TrainVerify()}{TrainVerify()}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a9604e5b37b31242b41b72d47641998d6} 
+bool UIo\+Twin\+Electrical\+Subsystem\+::\+Train\+Verify (\begin{DoxyParamCaption}\item[{const FString \&}]{TerminalA}{, }\item[{const FString \&}]{TerminalB}{}\end{DoxyParamCaption})}
+
+
 
 \label{doc-variable-members}
 \Hypertarget{classUIoTwinElectricalSubsystem_doc-variable-members}
@@ -238,7 +382,19 @@ Short circuit L-\/N at a port, or removes all faults if one was set this way.
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a566e2e2ac221fad378b713740b35ba56} 
 FOn\+Electrical\+Event UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Electrical\+Event}
 
-\Hypertarget{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!StepSeconds@{StepSeconds}}
+\Hypertarget{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!OnElectricalEventCategorized@{OnElectricalEventCategorized}}
+\index{OnElectricalEventCategorized@{OnElectricalEventCategorized}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{OnElectricalEventCategorized}{OnElectricalEventCategorized}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_a30ebc4d24ff4b80693413620b9223bb0} 
+FOn\+Electrical\+Event\+Categorized UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Electrical\+Event\+Categorized}
+
+Same events, with a category (trip/overheat/residual/fault/info). \Hypertarget{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!OnMqttEvent@{OnMqttEvent}}
+\index{OnMqttEvent@{OnMqttEvent}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
+\doxysubsubsection{\texorpdfstring{OnMqttEvent}{OnMqttEvent}}
+{\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_aa32602b713bff3ce61c8dd17f276bcc5} 
+FOn\+Mqtt\+Event UIo\+Twin\+Electrical\+Subsystem\+::\+On\+Mqtt\+Event}
+
+Mirror of the categorized event for an MQTT bridge (see FOn\+Mqtt\+Event). \Hypertarget{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb}\index{UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}!StepSeconds@{StepSeconds}}
 \index{StepSeconds@{StepSeconds}!UIoTwinElectricalSubsystem@{UIoTwinElectricalSubsystem}}
 \doxysubsubsection{\texorpdfstring{StepSeconds}{StepSeconds}}
 {\footnotesize\ttfamily \label{classUIoTwinElectricalSubsystem_aedad85f175a4c0f5f6aac7bd27d41fcb} 

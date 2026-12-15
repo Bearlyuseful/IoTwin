@@ -33,27 +33,28 @@
 \DoxyCodeLine{00040\ }
 \DoxyCodeLine{00042\ \ \ \ \ FString\ AddCable(\textcolor{keyword}{const}\ FString\&\ Id,\ \textcolor{keywordtype}{double}\ CrossSectionMm2,\ \textcolor{keywordtype}{double}\ LengthM);}
 \DoxyCodeLine{00043\ }
-\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ Connect(\textcolor{keyword}{const}\ FString\&\ From,\ \textcolor{keyword}{const}\ FString\&\ To,\ \textcolor{keyword}{const}\ TCHAR*\ Role,\ \textcolor{keyword}{const}\ FString\&\ Cable\ =\ FString());}
-\DoxyCodeLine{00046\ }
-\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ ConnectToPort(\textcolor{keyword}{const}\ FString\&\ Device,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ Port,\ \textcolor{keyword}{const}\ FString\&\ Cable\ =\ FString());}
-\DoxyCodeLine{00049\ }
-\DoxyCodeLine{00051\ \ \ \ \ FString\ PortId(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00052\ }
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ ClaimWire(\textcolor{keyword}{const}\ UElectricalPortComponent*\ A,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ B);}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ the\ subsystem.}}
-\DoxyCodeLine{00057\ \ \ \ \ FString\ AddPort(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port);}
-\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ IsWireClaimed(\textcolor{keyword}{const}\ UElectricalPortComponent*\ A,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ B)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00059\ \ \ \ \ int32\ \mbox{\hyperlink{classFElectricalModelBuilder_a4d50d1d64d1c31a9372e5eb0a050e89d}{GetFailures}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Failures;\ \}}
-\DoxyCodeLine{00060\ }
-\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{static}\ FString\ SanitizeId(\textcolor{keyword}{const}\ FString\&\ Id);}
-\DoxyCodeLine{00063\ }
-\DoxyCodeLine{00064\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00065\ \ \ \ \ \mbox{\hyperlink{structElModel}{ElModel}}\&\ Model;}
-\DoxyCodeLine{00066\ \ \ \ \ TMap<const\ UElectricalPortComponent*,\ FString>\ Ports;}
-\DoxyCodeLine{00067\ \ \ \ \ TSet<TPair<const\ UElectricalPortComponent*,\ const\ UElectricalPortComponent*>>\ ClaimedWires;}
-\DoxyCodeLine{00068\ \ \ \ \ int32\ Failures\ =\ 0;}
-\DoxyCodeLine{00069\ \ \ \ \ int32\ Counter\ =\ 0;}
-\DoxyCodeLine{00070\ \};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ Connect(\textcolor{keyword}{const}\ FString\&\ From,\ \textcolor{keyword}{const}\ FString\&\ To,\ \textcolor{keyword}{const}\ TCHAR*\ Role,\ \textcolor{keyword}{const}\ FString\&\ Cable\ =\ FString(),}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ FString\&\ Id\ =\ FString());}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ ConnectToPort(\textcolor{keyword}{const}\ FString\&\ Device,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ Port,\ \textcolor{keyword}{const}\ FString\&\ Cable\ =\ FString());}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ \ \ \ \ FString\ PortId(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ ClaimWire(\textcolor{keyword}{const}\ UElectricalPortComponent*\ A,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ B);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ the\ subsystem.}}
+\DoxyCodeLine{00059\ \ \ \ \ FString\ AddPort(\textcolor{keyword}{const}\ UElectricalPortComponent*\ Port);}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{bool}\ IsWireClaimed(\textcolor{keyword}{const}\ UElectricalPortComponent*\ A,\ \textcolor{keyword}{const}\ UElectricalPortComponent*\ B)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00061\ \ \ \ \ int32\ \mbox{\hyperlink{classFElectricalModelBuilder_a4d50d1d64d1c31a9372e5eb0a050e89d}{GetFailures}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Failures;\ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{static}\ FString\ SanitizeId(\textcolor{keyword}{const}\ FString\&\ Id);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00067\ \ \ \ \ \mbox{\hyperlink{structElModel}{ElModel}}\&\ Model;}
+\DoxyCodeLine{00068\ \ \ \ \ TMap<const\ UElectricalPortComponent*,\ FString>\ Ports;}
+\DoxyCodeLine{00069\ \ \ \ \ TSet<TPair<const\ UElectricalPortComponent*,\ const\ UElectricalPortComponent*>>\ ClaimedWires;}
+\DoxyCodeLine{00070\ \ \ \ \ int32\ Failures\ =\ 0;}
+\DoxyCodeLine{00071\ \ \ \ \ int32\ Counter\ =\ 0;}
+\DoxyCodeLine{00072\ \};}
 
 \end{DoxyCode}

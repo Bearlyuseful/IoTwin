@@ -32,6 +32,8 @@ struct \mbox{\hyperlink{structElModel}{El\+Model}}
 \item 
 \#define \mbox{\hyperlink{elsim_8h_a1c57264ca5a0f5f57668147517a038b7}{EL\+\_\+\+MAX\+\_\+\+EVENTS}}~64
 \item 
+\#define \mbox{\hyperlink{elsim_8h_a86d89ddd41d9ef3b6cd9362f7ed02aee}{EL\+\_\+\+FAULT\+\_\+\+RESERVE}}~16
+\item 
 \#define \mbox{\hyperlink{elsim_8h_a4b3fb4becf42f710a135bf09e183b5c3}{EL\+\_\+\+MAX\+\_\+\+TERMINALS}}~5
 \item 
 \#define \mbox{\hyperlink{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe}{EL\+\_\+\+COPPER\+\_\+\+RESISTIVITY}}~0.\+0178
@@ -137,6 +139,16 @@ bool \mbox{\hyperlink{elsim_8h_a158f6aa26b17484ae9b4c9637ca0b43e}{el\+\_\+model\
 void \mbox{\hyperlink{elsim_8h_a77ba76faa9ceda6dc982462de7b089a3}{el\+\_\+model\+\_\+clear\+\_\+faults}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model)
 \end{DoxyCompactItemize}
 \end{Indent}
+\begin{Indent}\textbf{ Removing from the installation (incremental topology)}\par
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{elsim_8h_a7fd3d832a0ff24935fd4f132cef83135}{el\+\_\+model\+\_\+remove\+\_\+device}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}id)
+\item 
+bool \mbox{\hyperlink{elsim_8h_a12fa175c0bb148e5fca9f4730f6b5c04}{el\+\_\+model\+\_\+remove\+\_\+connection}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}id)
+\item 
+bool \mbox{\hyperlink{elsim_8h_a2d2481cab47d6d382325cb423e13fa44}{el\+\_\+model\+\_\+remove\+\_\+cable}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}id)
+\end{DoxyCompactItemize}
+\end{Indent}
 \begin{Indent}\textbf{ Measurements (no time passes)}\par
 \begin{DoxyCompactItemize}
 \item 
@@ -194,7 +206,13 @@ Temperature coefficient of copper (1/K)\+: R(\+T) = R(20 °C) \texorpdfstring{$\
 {\footnotesize\ttfamily \label{elsim_8h_a4e2a20b4f87a060dd28cf448b33c9efe} 
 \#define EL\+\_\+\+COPPER\+\_\+\+RESISTIVITY~0.\+0178}
 
-Copper at 20 °C in Ohm mm\texorpdfstring{$^\wedge$}{\string^}2 / m. \Hypertarget{elsim_8h_a713bc251729b43fd9922d91fff8009c8}\index{elsim.h@{elsim.h}!EL\_ID\_MAX@{EL\_ID\_MAX}}
+Copper at 20 °C in Ohm mm\texorpdfstring{$^\wedge$}{\string^}2 / m. \Hypertarget{elsim_8h_a86d89ddd41d9ef3b6cd9362f7ed02aee}\index{elsim.h@{elsim.h}!EL\_FAULT\_RESERVE@{EL\_FAULT\_RESERVE}}
+\index{EL\_FAULT\_RESERVE@{EL\_FAULT\_RESERVE}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{EL\_FAULT\_RESERVE}{EL\_FAULT\_RESERVE}}
+{\footnotesize\ttfamily \label{elsim_8h_a86d89ddd41d9ef3b6cd9362f7ed02aee} 
+\#define EL\+\_\+\+FAULT\+\_\+\+RESERVE~16}
+
+Fault elements get fixed circuit slots up to this count, so adding or removing a fault does not shift the element indices of connections and devices and the sparse solver keeps its cached factorisation. Faults beyond this count are appended as before (indices may shift then). \Hypertarget{elsim_8h_a713bc251729b43fd9922d91fff8009c8}\index{elsim.h@{elsim.h}!EL\_ID\_MAX@{EL\_ID\_MAX}}
 \index{EL\_ID\_MAX@{EL\_ID\_MAX}!elsim.h@{elsim.h}}
 \doxysubsubsection{\texorpdfstring{EL\_ID\_MAX}{EL\_ID\_MAX}}
 {\footnotesize\ttfamily \label{elsim_8h_a713bc251729b43fd9922d91fff8009c8} 
@@ -469,7 +487,25 @@ bool el\+\_\+model\+\_\+press\+\_\+test (\begin{DoxyParamCaption}\item[{\mbox{\h
 
 Presses the test button of an RCD for one step. 
 
-\Hypertarget{elsim_8h_a7d6e6daed5801cde90d825cedde34fde}\index{elsim.h@{elsim.h}!el\_model\_reset@{el\_model\_reset}}
+\Hypertarget{elsim_8h_a2d2481cab47d6d382325cb423e13fa44}\index{elsim.h@{elsim.h}!el\_model\_remove\_cable@{el\_model\_remove\_cable}}
+\index{el\_model\_remove\_cable@{el\_model\_remove\_cable}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{el\_model\_remove\_cable()}{el\_model\_remove\_cable()}}
+{\footnotesize\ttfamily \label{elsim_8h_a2d2481cab47d6d382325cb423e13fa44} 
+bool el\+\_\+model\+\_\+remove\+\_\+cable (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{id}{}\end{DoxyParamCaption})}
+
+Removes a cable; fails while a connection still uses it. \Hypertarget{elsim_8h_a12fa175c0bb148e5fca9f4730f6b5c04}\index{elsim.h@{elsim.h}!el\_model\_remove\_connection@{el\_model\_remove\_connection}}
+\index{el\_model\_remove\_connection@{el\_model\_remove\_connection}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{el\_model\_remove\_connection()}{el\_model\_remove\_connection()}}
+{\footnotesize\ttfamily \label{elsim_8h_a12fa175c0bb148e5fca9f4730f6b5c04} 
+bool el\+\_\+model\+\_\+remove\+\_\+connection (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{elsim_8h_a7fd3d832a0ff24935fd4f132cef83135}\index{elsim.h@{elsim.h}!el\_model\_remove\_device@{el\_model\_remove\_device}}
+\index{el\_model\_remove\_device@{el\_model\_remove\_device}!elsim.h@{elsim.h}}
+\doxysubsubsection{\texorpdfstring{el\_model\_remove\_device()}{el\_model\_remove\_device()}}
+{\footnotesize\ttfamily \label{elsim_8h_a7fd3d832a0ff24935fd4f132cef83135} 
+bool el\+\_\+model\+\_\+remove\+\_\+device (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{id}{}\end{DoxyParamCaption})}
+
+Removes a device together with every connection and fault that touches its terminals. The node slots of the remaining devices keep their index, so breaker states and the cached factorisation of untouched parts stay; only the removed slot leaves a (harmless) gap. \Hypertarget{elsim_8h_a7d6e6daed5801cde90d825cedde34fde}\index{elsim.h@{elsim.h}!el\_model\_reset@{el\_model\_reset}}
 \index{el\_model\_reset@{el\_model\_reset}!elsim.h@{elsim.h}}
 \doxysubsubsection{\texorpdfstring{el\_model\_reset()}{el\_model\_reset()}}
 {\footnotesize\ttfamily \label{elsim_8h_a7d6e6daed5801cde90d825cedde34fde} 

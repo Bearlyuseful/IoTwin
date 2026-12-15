@@ -1,0 +1,47 @@
+\doxysection{libs/elsim/el\+\_\+schematic.h File Reference}
+\hypertarget{el__schematic_8h}{}\label{el__schematic_8h}\index{libs/elsim/el\_schematic.h@{libs/elsim/el\_schematic.h}}
+
+
+A simple SVG schematic of an installation (training product 4).  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include "{}elsim.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{el__schematic_8h_a2381335331f1c1f60db5207ec0995882}{el\+\_\+schematic\+\_\+svg}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, char \texorpdfstring{$\ast$}{*}out, size\+\_\+t out\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Writes the SVG into {\ttfamily out}; false when the buffer is too small. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__schematic_8h_aaa8f3bcc25691b770bdd6319d0ba40d9}{el\+\_\+schematic\+\_\+svg\+\_\+file}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Writes the SVG to {\ttfamily path}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A simple SVG schematic of an installation (training product 4). 
+
+Devices become labelled boxes in a grid, their terminals small circles on the box edge, connections polylines (cables dashed). The layout is deterministic\+: the same installation always yields the same picture. 
+
+\label{doc-func-members}
+\Hypertarget{el__schematic_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__schematic_8h_a2381335331f1c1f60db5207ec0995882}\index{el\_schematic.h@{el\_schematic.h}!el\_schematic\_svg@{el\_schematic\_svg}}
+\index{el\_schematic\_svg@{el\_schematic\_svg}!el\_schematic.h@{el\_schematic.h}}
+\doxysubsubsection{\texorpdfstring{el\_schematic\_svg()}{el\_schematic\_svg()}}
+{\footnotesize\ttfamily \label{el__schematic_8h_a2381335331f1c1f60db5207ec0995882} 
+bool el\+\_\+schematic\+\_\+svg (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{out\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Writes the SVG into {\ttfamily out}; false when the buffer is too small. 
+
+\Hypertarget{el__schematic_8h_aaa8f3bcc25691b770bdd6319d0ba40d9}\index{el\_schematic.h@{el\_schematic.h}!el\_schematic\_svg\_file@{el\_schematic\_svg\_file}}
+\index{el\_schematic\_svg\_file@{el\_schematic\_svg\_file}!el\_schematic.h@{el\_schematic.h}}
+\doxysubsubsection{\texorpdfstring{el\_schematic\_svg\_file()}{el\_schematic\_svg\_file()}}
+{\footnotesize\ttfamily \label{el__schematic_8h_aaa8f3bcc25691b770bdd6319d0ba40d9} 
+bool el\+\_\+schematic\+\_\+svg\+\_\+file (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Writes the SVG to {\ttfamily path}. 
+

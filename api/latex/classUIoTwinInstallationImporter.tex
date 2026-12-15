@@ -1,0 +1,48 @@
+\doxysection{UIo\+Twin\+Installation\+Importer Class Reference}
+\hypertarget{classUIoTwinInstallationImporter}{}\label{classUIoTwinInstallationImporter}\index{UIoTwinInstallationImporter@{UIoTwinInstallationImporter}}
+
+
+{\ttfamily \#include $<$Io\+Twin\+Installation\+Importer.\+h$>$}
+
+Inheritance diagram for UIo\+Twin\+Installation\+Importer\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classUIoTwinInstallationImporter}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int32 \mbox{\hyperlink{classUIoTwinInstallationImporter_a6fe7d830e92fa83005ab6093dc878c70}{Spawn\+Installation}} (UWorld \texorpdfstring{$\ast$}{*}World, const FString \&Json)
+\item 
+static int32 \mbox{\hyperlink{classUIoTwinInstallationImporter_aa6548a45049fe451801d90e4cf8761c1}{Spawn\+Installation\+File}} (UWorld \texorpdfstring{$\ast$}{*}World, const FString \&File\+Path)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Imports an installation JSON (same format as the CLI, e.\+g. data/installations/big-\/house-\/96.\+json) into a level\+: every device becomes the actor that matches its type (supply -\/\texorpdfstring{$>$}{>} Power\+Source\+Actor, breaker -\/\texorpdfstring{$>$}{>} Breaker\+Actor, motor -\/\texorpdfstring{$>$}{>} Motor\+Actor, load -\/\texorpdfstring{$>$}{>} Lamp\+Actor, switch -\/\texorpdfstring{$>$}{>} Wall\+Switch\+Actor) and every cable connection becomes an \doxylink{classAElectricalCableActor}{AElectrical\+Cable\+Actor} between the two ports. Devices without an actor (sockets, junctions) are skipped with a warning. Positions\+: a simple row per room, 2 m apart. 
+
+\label{doc-func-members}
+\Hypertarget{classUIoTwinInstallationImporter_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classUIoTwinInstallationImporter_a6fe7d830e92fa83005ab6093dc878c70}\index{UIoTwinInstallationImporter@{UIoTwinInstallationImporter}!SpawnInstallation@{SpawnInstallation}}
+\index{SpawnInstallation@{SpawnInstallation}!UIoTwinInstallationImporter@{UIoTwinInstallationImporter}}
+\doxysubsubsection{\texorpdfstring{SpawnInstallation()}{SpawnInstallation()}}
+{\footnotesize\ttfamily \label{classUIoTwinInstallationImporter_a6fe7d830e92fa83005ab6093dc878c70} 
+int32 UIo\+Twin\+Installation\+Importer\+::\+Spawn\+Installation (\begin{DoxyParamCaption}\item[{UWorld \texorpdfstring{$\ast$}{*}}]{World}{, }\item[{const FString \&}]{Json}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyReturn}{Returns}
+Number of actors spawned; -\/1 on parse error. 
+\end{DoxyReturn}
+\Hypertarget{classUIoTwinInstallationImporter_aa6548a45049fe451801d90e4cf8761c1}\index{UIoTwinInstallationImporter@{UIoTwinInstallationImporter}!SpawnInstallationFile@{SpawnInstallationFile}}
+\index{SpawnInstallationFile@{SpawnInstallationFile}!UIoTwinInstallationImporter@{UIoTwinInstallationImporter}}
+\doxysubsubsection{\texorpdfstring{SpawnInstallationFile()}{SpawnInstallationFile()}}
+{\footnotesize\ttfamily \label{classUIoTwinInstallationImporter_aa6548a45049fe451801d90e4cf8761c1} 
+int32 UIo\+Twin\+Installation\+Importer\+::\+Spawn\+Installation\+File (\begin{DoxyParamCaption}\item[{UWorld \texorpdfstring{$\ast$}{*}}]{World}{, }\item[{const FString \&}]{File\+Path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Same, reading the file from disk. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinInstallationImporter_8h}{Io\+Twin\+Installation\+Importer.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinInstallationImporter_8cpp}{Io\+Twin\+Installation\+Importer.\+cpp}}\end{DoxyCompactItemize}

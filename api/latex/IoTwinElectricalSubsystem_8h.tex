@@ -3,19 +3,71 @@
 {\ttfamily \#include "{}Core\+Minimal.\+h"{}}\newline
 {\ttfamily \#include "{}Subsystems/\+World\+Subsystem.\+h"{}}\newline
 {\ttfamily \#include "{}el\+\_\+session.\+h"{}}\newline
+{\ttfamily \#include "{}el\+\_\+training.\+h"{}}\newline
 {\ttfamily \#include "{}Io\+Twin\+Electrical\+Subsystem.\+generated.\+h"{}}\newline
 \doxysubsubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structFIoTwinElectricalState}{FIo\+Twin\+Electrical\+State}}
 \item 
+struct \mbox{\hyperlink{structFIoTwinRuleResult}{FIo\+Twin\+Rule\+Result}}
+\item 
 class \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}} \+: uint8 \{ \newline
+\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}} =(Display\+Name="{}\+Info"{})
+, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}} =(Display\+Name="{}\+Trip"{})
+, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}} =(Display\+Name="{}\+Overheat"{})
+, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}} =(Display\+Name="{}\+Residual current"{})
+, \newline
+\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}} =(Display\+Name="{}\+Fault"{})
+ \}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a30d481b19f0bd09f547cacb31d134d86}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+One\+Param}} (FOn\+Electrical\+Event, const FString \&, Text)
+\item 
+\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params}} (FOn\+Electrical\+Event\+Categorized, const FString \&, Text, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}, Category)
+\item 
+\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_ab5ba73f6623f9e081c52b9c8e3fc91d3}{DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params}} (FOn\+Mqtt\+Event, const FString \&, Text, \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}, Category)
 \end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{IoTwinElectricalSubsystem_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!EIoTwinElectricalEventCategory@{EIoTwinElectricalEventCategory}}
+\index{EIoTwinElectricalEventCategory@{EIoTwinElectricalEventCategory}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}
+\doxysubsubsection{\texorpdfstring{EIoTwinElectricalEventCategory}{EIoTwinElectricalEventCategory}}
+{\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40} 
+enum class \mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}} \+: uint8\hspace{0.3cm}{\ttfamily [strong]}}
+
+Event category, so the visual language (Phase B) can colour and filter. \begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UMETA@{UMETA}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!UMETA@{UMETA}}}\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}\label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635} 
+UMETA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UMETA@{UMETA}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!UMETA@{UMETA}}}\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}\label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635} 
+UMETA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UMETA@{UMETA}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!UMETA@{UMETA}}}\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}\label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635} 
+UMETA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UMETA@{UMETA}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!UMETA@{UMETA}}}\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}\label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635} 
+UMETA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UMETA@{UMETA}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!UMETA@{UMETA}}}\Hypertarget{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635}\label{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40aa3f80d8f0f1b4ffa8c475f5d60ea5635} 
+UMETA&\\
+\hline
+
+\end{DoxyEnumFields}
 
 
 \label{doc-func-members}
@@ -27,3 +79,16 @@ class \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+S
 {\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_a30d481b19f0bd09f547cacb31d134d86} 
 DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+One\+Param (\begin{DoxyParamCaption}\item[{FOn\+Electrical\+Event}]{}{, }\item[{const FString \&}]{}{, }\item[{Text}]{}{}\end{DoxyParamCaption})}
 
+\Hypertarget{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}}
+\index{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}
+\doxysubsubsection{\texorpdfstring{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_af4057c00c7ff6ae4c7a3f823a660f293} 
+DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params (\begin{DoxyParamCaption}\item[{FOn\+Electrical\+Event\+Categorized}]{}{, }\item[{const FString \&}]{}{, }\item[{Text}]{}{, }\item[{\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}}]{}{, }\item[{Category}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{IoTwinElectricalSubsystem_8h_ab5ba73f6623f9e081c52b9c8e3fc91d3}\index{IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}!DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}}
+\index{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams@{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams}!IoTwinElectricalSubsystem.h@{IoTwinElectricalSubsystem.h}}
+\doxysubsubsection{\texorpdfstring{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}{DECLARE\_DYNAMIC\_MULTICAST\_DELEGATE\_TwoParams()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{IoTwinElectricalSubsystem_8h_ab5ba73f6623f9e081c52b9c8e3fc91d3} 
+DECLARE\+\_\+\+DYNAMIC\+\_\+\+MULTICAST\+\_\+\+DELEGATE\+\_\+\+Two\+Params (\begin{DoxyParamCaption}\item[{FOn\+Mqtt\+Event}]{}{, }\item[{const FString \&}]{}{, }\item[{Text}]{}{, }\item[{\mbox{\hyperlink{IoTwinElectricalSubsystem_8h_a6d2c8f55b7117ca04d9945052950dd40}{EIo\+Twin\+Electrical\+Event\+Category}}}]{}{, }\item[{Category}]{}{}\end{DoxyParamCaption})}
+
+Same as On\+Electrical\+Event\+Categorized, for an MQTT bridge\+: Blueprint can wire this to a publisher on iotwin/events/$<$device$>$/$<$category$>$ (the topic scheme of mqtt\+\_\+encode\+\_\+event\+\_\+publish in libs/mqtt). 

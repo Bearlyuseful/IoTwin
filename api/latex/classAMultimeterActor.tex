@@ -1,0 +1,146 @@
+\doxysection{AMultimeter\+Actor Class Reference}
+\hypertarget{classAMultimeterActor}{}\label{classAMultimeterActor}\index{AMultimeterActor@{AMultimeterActor}}
+
+
+{\ttfamily \#include $<$Multimeter\+Actor.\+h$>$}
+
+Inheritance diagram for AMultimeter\+Actor\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classAMultimeterActor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAMultimeterActor_aad10e2a4961f666d5421a9f0c004969f}{AMultimeter\+Actor}} ()
+\item 
+void \mbox{\hyperlink{classAMultimeterActor_a99ed6954b416030babb0cc5a9e813ed7}{On\+Measured}} (bool b\+Ok)
+\item 
+bool \mbox{\hyperlink{classAMultimeterActor_acd127153a534bfca103ef66a160acbcb}{Measure}} ()
+\item 
+bool \mbox{\hyperlink{classAMultimeterActor_a1fc6ace72feef766a5fb8a167c4b3025}{Check\+Safety}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+UScene\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAMultimeterActor_a772b8f929f1444b1475ac793a3a66296}{Root}}
+\item 
+UStatic\+Mesh\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAMultimeterActor_a4e00925844febd39e4a70f626f3c3862}{Body}}
+\item 
+FString \mbox{\hyperlink{classAMultimeterActor_aaaae026e18b89236d2a8f323e78cc575}{ProbeA}}
+\item 
+FString \mbox{\hyperlink{classAMultimeterActor_ade8ce7d6ae59a8ace19096735679b590}{ProbeB}}
+\item 
+\mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0}{EIo\+Twin\+Measure\+Mode}} \mbox{\hyperlink{classAMultimeterActor_a7646920e38bec54619343caa3ec1a079}{Mode}} = EIo\+Twin\+Measure\+Mode\+::\+Volts
+\item 
+float \mbox{\hyperlink{classAMultimeterActor_a4031f11c52c090b6b233d037fb08f52e}{Last\+Value}} = 0.\+0f
+\item 
+float \mbox{\hyperlink{classAMultimeterActor_a97952a5f2e47e57fe56d6e6b655494d4}{Last\+Fault\+CurrentA}} = 0.\+0f
+\item 
+bool \mbox{\hyperlink{classAMultimeterActor_acf076b98a3dbc0db581519a68da47b6c}{b\+Safe\+To\+Measure}} = false
+\item 
+FString \mbox{\hyperlink{classAMultimeterActor_a7739bf9f6696aa52e5566eb1cd086e12}{Last\+Error}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Training multimeter (Phase C). Probe terminals are "{}device\+:terminal"{} strings (same form as the CLI). Z and Riso are gated by the five safety rules\+: the circuit under test must be isolated and proved dead (\texorpdfstring{$<$}{<} EL\+\_\+\+SAFE\+\_\+\+VOLTAGE = 50 V) before the measurement runs; Volts always works and sets the gate state. 
+
+\label{doc-constructors}
+\Hypertarget{classAMultimeterActor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAMultimeterActor_aad10e2a4961f666d5421a9f0c004969f}\index{AMultimeterActor@{AMultimeterActor}!AMultimeterActor@{AMultimeterActor}}
+\index{AMultimeterActor@{AMultimeterActor}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{AMultimeterActor()}{AMultimeterActor()}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_aad10e2a4961f666d5421a9f0c004969f} 
+AMultimeter\+Actor\+::\+AMultimeter\+Actor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classAMultimeterActor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAMultimeterActor_a1fc6ace72feef766a5fb8a167c4b3025}\index{AMultimeterActor@{AMultimeterActor}!CheckSafety@{CheckSafety}}
+\index{CheckSafety@{CheckSafety}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{CheckSafety()}{CheckSafety()}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a1fc6ace72feef766a5fb8a167c4b3025} 
+bool AMultimeter\+Actor\+::\+Check\+Safety (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Re-\/checks the gate\+: measures V between the probes, sets b\+Safe\+To\+Measure. \Hypertarget{classAMultimeterActor_acd127153a534bfca103ef66a160acbcb}\index{AMultimeterActor@{AMultimeterActor}!Measure@{Measure}}
+\index{Measure@{Measure}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{Measure()}{Measure()}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_acd127153a534bfca103ef66a160acbcb} 
+bool AMultimeter\+Actor\+::\+Measure (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Runs the measurement according to Mode; Z/\+Riso need b\+Safe\+To\+Measure. \Hypertarget{classAMultimeterActor_a99ed6954b416030babb0cc5a9e813ed7}\index{AMultimeterActor@{AMultimeterActor}!OnMeasured@{OnMeasured}}
+\index{OnMeasured@{OnMeasured}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{OnMeasured()}{OnMeasured()}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a99ed6954b416030babb0cc5a9e813ed7} 
+void AMultimeter\+Actor\+::\+On\+Measured (\begin{DoxyParamCaption}\item[{bool}]{b\+Ok}{}\end{DoxyParamCaption})}
+
+Fires after every \doxylink{classAMultimeterActor_acd127153a534bfca103ef66a160acbcb}{Measure()} attempt, success or not. 
+
+\label{doc-variable-members}
+\Hypertarget{classAMultimeterActor_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classAMultimeterActor_a4e00925844febd39e4a70f626f3c3862}\index{AMultimeterActor@{AMultimeterActor}!Body@{Body}}
+\index{Body@{Body}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{Body}{Body}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a4e00925844febd39e4a70f626f3c3862} 
+UStatic\+Mesh\+Component\texorpdfstring{$\ast$}{*} AMultimeter\+Actor\+::\+Body}
+
+\Hypertarget{classAMultimeterActor_acf076b98a3dbc0db581519a68da47b6c}\index{AMultimeterActor@{AMultimeterActor}!bSafeToMeasure@{bSafeToMeasure}}
+\index{bSafeToMeasure@{bSafeToMeasure}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{bSafeToMeasure}{bSafeToMeasure}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_acf076b98a3dbc0db581519a68da47b6c} 
+bool AMultimeter\+Actor\+::b\+Safe\+To\+Measure = false}
+
+True while the probed circuit is proved dead (\texorpdfstring{$<$}{<} 50 V)\+: Z/\+Riso allowed. \Hypertarget{classAMultimeterActor_a7739bf9f6696aa52e5566eb1cd086e12}\index{AMultimeterActor@{AMultimeterActor}!LastError@{LastError}}
+\index{LastError@{LastError}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{LastError}{LastError}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a7739bf9f6696aa52e5566eb1cd086e12} 
+FString AMultimeter\+Actor\+::\+Last\+Error}
+
+Last failure, e.\+g. "{}not safe to measure"{} or "{}unknown terminal"{}. \Hypertarget{classAMultimeterActor_a97952a5f2e47e57fe56d6e6b655494d4}\index{AMultimeterActor@{AMultimeterActor}!LastFaultCurrentA@{LastFaultCurrentA}}
+\index{LastFaultCurrentA@{LastFaultCurrentA}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{LastFaultCurrentA}{LastFaultCurrentA}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a97952a5f2e47e57fe56d6e6b655494d4} 
+float AMultimeter\+Actor\+::\+Last\+Fault\+CurrentA = 0.\+0f}
+
+Fault current of the last Z measurement (A). \Hypertarget{classAMultimeterActor_a4031f11c52c090b6b233d037fb08f52e}\index{AMultimeterActor@{AMultimeterActor}!LastValue@{LastValue}}
+\index{LastValue@{LastValue}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{LastValue}{LastValue}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a4031f11c52c090b6b233d037fb08f52e} 
+float AMultimeter\+Actor\+::\+Last\+Value = 0.\+0f}
+
+Last reading; Ohm for Z/\+Riso, volts for V. \Hypertarget{classAMultimeterActor_a7646920e38bec54619343caa3ec1a079}\index{AMultimeterActor@{AMultimeterActor}!Mode@{Mode}}
+\index{Mode@{Mode}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{Mode}{Mode}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a7646920e38bec54619343caa3ec1a079} 
+\mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0}{EIo\+Twin\+Measure\+Mode}} AMultimeter\+Actor\+::\+Mode = EIo\+Twin\+Measure\+Mode\+::\+Volts}
+
+\Hypertarget{classAMultimeterActor_aaaae026e18b89236d2a8f323e78cc575}\index{AMultimeterActor@{AMultimeterActor}!ProbeA@{ProbeA}}
+\index{ProbeA@{ProbeA}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{ProbeA}{ProbeA}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_aaaae026e18b89236d2a8f323e78cc575} 
+FString AMultimeter\+Actor\+::\+ProbeA}
+
+Probe A terminal, "{}device\+:terminal"{} (e.\+g. "{}socket-\/1\+:\+L"{}). \Hypertarget{classAMultimeterActor_ade8ce7d6ae59a8ace19096735679b590}\index{AMultimeterActor@{AMultimeterActor}!ProbeB@{ProbeB}}
+\index{ProbeB@{ProbeB}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{ProbeB}{ProbeB}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_ade8ce7d6ae59a8ace19096735679b590} 
+FString AMultimeter\+Actor\+::\+ProbeB}
+
+Probe B terminal, "{}device\+:terminal"{}. \Hypertarget{classAMultimeterActor_a772b8f929f1444b1475ac793a3a66296}\index{AMultimeterActor@{AMultimeterActor}!Root@{Root}}
+\index{Root@{Root}!AMultimeterActor@{AMultimeterActor}}
+\doxysubsubsection{\texorpdfstring{Root}{Root}}
+{\footnotesize\ttfamily \label{classAMultimeterActor_a772b8f929f1444b1475ac793a3a66296} 
+UScene\+Component\texorpdfstring{$\ast$}{*} AMultimeter\+Actor\+::\+Root}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MultimeterActor_8h}{Multimeter\+Actor.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MultimeterActor_8cpp}{Multimeter\+Actor.\+cpp}}\end{DoxyCompactItemize}

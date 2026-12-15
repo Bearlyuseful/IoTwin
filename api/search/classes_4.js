@@ -17,5 +17,7 @@ var searchData=
   ['elruleresult_14',['ElRuleResult',['../structElRuleResult.html',1,'']]],
   ['elsession_15',['ElSession',['../structElSession.html',1,'']]],
   ['elsnapshot_16',['ElSnapshot',['../structElSnapshot.html',1,'']]],
-  ['elsparse_17',['ElSparse',['../structElSparse.html',1,'']]]
+  ['elsparse_17',['ElSparse',['../structElSparse.html',1,'']]],
+  ['eltraining_18',['ElTraining',['../structElTraining.html',1,'']]],
+  ['emitctx_19',['EmitCtx',['../structEmitCtx.html',1,'']]]
 ];

@@ -1,0 +1,27 @@
+\doxysection{zenoh\+\_\+adapter.\+h}
+\hypertarget{zenoh__adapter_8h_source}{}\label{zenoh__adapter_8h_source}\index{libs/zenoh/zenoh\_adapter.h@{libs/zenoh/zenoh\_adapter.h}}
+\mbox{\hyperlink{zenoh__adapter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_ZENOH\_ADAPTER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_ZENOH\_ADAPTER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{zenoh__adapter_8h_a77c252c3399b5630e124128df3239283}{el\_zenoh\_hello}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ mode,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ keyexpr,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ hello);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{ElZenohMsgCb}})(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ payload,\ \textcolor{keywordtype}{size\_t}\ len,\ \textcolor{keywordtype}{void}*\ user);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{zenoh__adapter_8h_a070bcc489ea036411afa6d28eb8b28fb}{el\_zenoh\_sub}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ keyexpr,\ \mbox{\hyperlink{zenoh__adapter_8h_acaa5de049a3e6314b681c7741fed91bd}{ElZenohMsgCb}}\ cb,\ \textcolor{keywordtype}{void}*\ user,\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{int}*\ stop);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00034\ \}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_ZENOH\_ADAPTER\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

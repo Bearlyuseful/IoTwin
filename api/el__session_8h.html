@@ -157,6 +157,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a73ce2da8a8b16062adf3debf1649f5cb" id="r_a73ce2da8a8b16062adf3debf1649f5cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0">ElDeviceType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73ce2da8a8b16062adf3debf1649f5cb">el_session_device_type</a> (const <a class="el" href="structElSession.html">ElSession</a> *session, size_t index)</td></tr>
 <tr class="memitem:a3c6f0cf45420c2c3495d2bab5c72958b" id="r_a3c6f0cf45420c2c3495d2bab5c72958b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c6f0cf45420c2c3495d2bab5c72958b">el_session_rated_power</a> (const <a class="el" href="structElSession.html">ElSession</a> *session, size_t index)</td></tr>
 <tr class="memdesc:a3c6f0cf45420c2c3495d2bab5c72958b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rated power of a load (W) - a fixed parameter.  <br /></td></tr>
+<tr class="memitem:a35a229d86cadf86ea7d8abfdddbf2b01" id="r_a35a229d86cadf86ea7d8abfdddbf2b01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structElModel.html">ElModel</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35a229d86cadf86ea7d8abfdddbf2b01">el_session_model</a> (<a class="el" href="structElSession.html">ElSession</a> *session)</td></tr>
+<tr class="memdesc:a35a229d86cadf86ea7d8abfdddbf2b01"><td class="mdescLeft">&#160;</td><td class="mdescRight">The model the session runs (rules, faultgen, measurements).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Transport-independent interface of the electrical simulation (ADR 0008). </p>
@@ -439,6 +441,26 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a35a229d86cadf86ea7d8abfdddbf2b01" name="a35a229d86cadf86ea7d8abfdddbf2b01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a229d86cadf86ea7d8abfdddbf2b01">&#9670;&#160;</a></span>el_session_model()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structElModel.html">ElModel</a> * el_session_model </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structElSession.html">ElSession</a> *</td>          <td class="paramname"><span class="paramname"><em>session</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The model the session runs (rules, faultgen, measurements). </p>
+<p>Callers outside the simulation thread must not step the model while a step runs; reading it between steps is fine. </p>
 
 </div>
 </div>

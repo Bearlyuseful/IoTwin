@@ -1,0 +1,79 @@
+\doxysection{libs/elsim/el\+\_\+state.h File Reference}
+\hypertarget{el__state_8h}{}\label{el__state_8h}\index{libs/elsim/el\_state.h@{libs/elsim/el\_state.h}}
+
+
+Saving and loading the runtime state of an installation (PLAN\+: "{}saving        and loading a house"{}).  
+
+
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include "{}elsim.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{el__state_8h_a8f24a898afff47be7f58ecad8c0254e9}{el\+\_\+state\+\_\+save\+\_\+json}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, char \texorpdfstring{$\ast$}{*}out, size\+\_\+t out\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Serialises the runtime state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__state_8h_aef9ba927e0b48a43d9574fc561bde5d9}{el\+\_\+state\+\_\+load\+\_\+json}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}text, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em Applies a state saved by el\+\_\+state\+\_\+save\+\_\+json to a model of the same installation. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__state_8h_a058ff372a0a5d1d719af3b1820872aec}{el\+\_\+state\+\_\+save\+\_\+file}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em el\+\_\+state\+\_\+save\+\_\+json to a file (created/overwritten). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__state_8h_a8af7e1d72955a63c880fed758bf57c95}{el\+\_\+state\+\_\+load\+\_\+file}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const char \texorpdfstring{$\ast$}{*}path, char \texorpdfstring{$\ast$}{*}err, size\+\_\+t err\+\_\+size)
+\begin{DoxyCompactList}\small\item\em el\+\_\+state\+\_\+load\+\_\+json from a file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Saving and loading the runtime state of an installation (PLAN\+: "{}saving        and loading a house"{}). 
+
+The installation itself (topology, devices, cables) comes from its data file (\doxylink{el__install_8h}{el\+\_\+install.\+h}); the state file stores only what el\+\_\+model\+\_\+step changes\+: breaker/fuse/\+RCD trips, switch and dimmer positions, the thermal state of every cable and interrupted conductors, plus the simulation time. State entries are matched by id, so a state loads into a model built from the same installation file; unknown ids are skipped.
+
+Format\+: one JSON object, "{}format"{}\+: "{}iotwin-\/state-\/1"{}. 
+
+\label{doc-func-members}
+\Hypertarget{el__state_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__state_8h_a8af7e1d72955a63c880fed758bf57c95}\index{el\_state.h@{el\_state.h}!el\_state\_load\_file@{el\_state\_load\_file}}
+\index{el\_state\_load\_file@{el\_state\_load\_file}!el\_state.h@{el\_state.h}}
+\doxysubsubsection{\texorpdfstring{el\_state\_load\_file()}{el\_state\_load\_file()}}
+{\footnotesize\ttfamily \label{el__state_8h_a8af7e1d72955a63c880fed758bf57c95} 
+bool el\+\_\+state\+\_\+load\+\_\+file (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+el\+\_\+state\+\_\+load\+\_\+json from a file. 
+
+\Hypertarget{el__state_8h_aef9ba927e0b48a43d9574fc561bde5d9}\index{el\_state.h@{el\_state.h}!el\_state\_load\_json@{el\_state\_load\_json}}
+\index{el\_state\_load\_json@{el\_state\_load\_json}!el\_state.h@{el\_state.h}}
+\doxysubsubsection{\texorpdfstring{el\_state\_load\_json()}{el\_state\_load\_json()}}
+{\footnotesize\ttfamily \label{el__state_8h_aef9ba927e0b48a43d9574fc561bde5d9} 
+bool el\+\_\+state\+\_\+load\+\_\+json (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{err}{, }\item[{size\+\_\+t}]{err\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Applies a state saved by el\+\_\+state\+\_\+save\+\_\+json to a model of the same installation. 
+
+\begin{DoxyReturn}{Returns}
+false on a JSON error, with a message in {\ttfamily err}. 
+\end{DoxyReturn}
+\Hypertarget{el__state_8h_a058ff372a0a5d1d719af3b1820872aec}\index{el\_state.h@{el\_state.h}!el\_state\_save\_file@{el\_state\_save\_file}}
+\index{el\_state\_save\_file@{el\_state\_save\_file}!el\_state.h@{el\_state.h}}
+\doxysubsubsection{\texorpdfstring{el\_state\_save\_file()}{el\_state\_save\_file()}}
+{\footnotesize\ttfamily \label{el__state_8h_a058ff372a0a5d1d719af3b1820872aec} 
+bool el\+\_\+state\+\_\+save\+\_\+file (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+
+
+el\+\_\+state\+\_\+save\+\_\+json to a file (created/overwritten). 
+
+\Hypertarget{el__state_8h_a8f24a898afff47be7f58ecad8c0254e9}\index{el\_state.h@{el\_state.h}!el\_state\_save\_json@{el\_state\_save\_json}}
+\index{el\_state\_save\_json@{el\_state\_save\_json}!el\_state.h@{el\_state.h}}
+\doxysubsubsection{\texorpdfstring{el\_state\_save\_json()}{el\_state\_save\_json()}}
+{\footnotesize\ttfamily \label{el__state_8h_a8f24a898afff47be7f58ecad8c0254e9} 
+bool el\+\_\+state\+\_\+save\+\_\+json (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{out\+\_\+size}{}\end{DoxyParamCaption})}
+
+
+
+Serialises the runtime state. 
+
+\begin{DoxyReturn}{Returns}
+false if {\ttfamily out} is too small. 
+\end{DoxyReturn}

@@ -1,0 +1,60 @@
+\doxysection{mqtt\+\_\+broker.\+h}
+\hypertarget{mqtt__broker_8h_source}{}\label{mqtt__broker_8h_source}\index{libs/mqtt/mqtt\_broker.h@{libs/mqtt/mqtt\_broker.h}}
+\mbox{\hyperlink{mqtt__broker_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ minimal\ MQTT\ broker\ (transport-\/independent\ bus\ layer,\ roadmap\ product\ 1).}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Single-\/threaded:\ feed\ one\ incoming\ packet\ at\ a\ time,\ get\ the\ response}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ packet(s)\ back\ in\ an\ out-\/buffer.\ Enough\ for\ tests\ and\ small\ bridges.}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ MQTT\_BROKER\_MAX\_SUBS\ 32}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ MQTT\_BROKER\_MAX\_RETAINED\ 32}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MQTT\_BROKER\_TOPIC\_MAX\ 128}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ MQTT\_BROKER\_PAYLOAD\_MAX\ 256}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structMqttBrokerSub_ad4a580b336476e44a0b5326d255e35dd}{topic}}[\mbox{\hyperlink{mqtt__broker_8h_ad922e100624acd9ed4fd57ef42710cbc}{MQTT\_BROKER\_TOPIC\_MAX}}];}
+\DoxyCodeLine{00020\ \ \ uint8\_t\ \mbox{\hyperlink{structMqttBrokerSub_af21cf9f71523ecd3d29afa074cc82542}{qos}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMqttBrokerSub_a203a4b6ceb33724cd09403ddd38eac84}{owner}};\ \textcolor{comment}{/*\ connection\ id\ that\ subscribed\ (see\ mqtt\_broker\_handle\_ex)\ */}}
+\DoxyCodeLine{00022\ \}\ \mbox{\hyperlink{structMqttBrokerSub}{MqttBrokerSub}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structMqttBrokerRetained_acfacdcc5ceb8771a242121229594ee88}{topic}}[\mbox{\hyperlink{mqtt__broker_8h_ad922e100624acd9ed4fd57ef42710cbc}{MQTT\_BROKER\_TOPIC\_MAX}}];}
+\DoxyCodeLine{00026\ \ \ uint8\_t\ \mbox{\hyperlink{structMqttBrokerRetained_ad511b4f6248ad087d6ed198db64a4903}{payload}}[\mbox{\hyperlink{mqtt__broker_8h_a4f2f33e3d7bfd79cae72376821afa26c}{MQTT\_BROKER\_PAYLOAD\_MAX}}];}
+\DoxyCodeLine{00027\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttBrokerRetained_ac936e855e9878b6f5d5f6d7df37b0026}{len}};}
+\DoxyCodeLine{00028\ \}\ \mbox{\hyperlink{structMqttBrokerRetained}{MqttBrokerRetained}};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{structMqttBrokerSub}{MqttBrokerSub}}\ \mbox{\hyperlink{structMqttBroker_aebe0e3650306e32ed7965328c173a0c9}{subs}}[\mbox{\hyperlink{mqtt__broker_8h_af41232c474e09c81c457b66a35ade6d6}{MQTT\_BROKER\_MAX\_SUBS}}];}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttBroker_a68dc90c08340ab5bb7f8d715883c4e7c}{sub\_count}};}
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{structMqttBrokerRetained}{MqttBrokerRetained}}\ \mbox{\hyperlink{structMqttBroker_a8afe1a4f5e00afeadd08c80c93e536c9}{retained}}[\mbox{\hyperlink{mqtt__broker_8h_a9a7014334e9e605a6ad0fa01ed5f9b71}{MQTT\_BROKER\_MAX\_RETAINED}}];}
+\DoxyCodeLine{00034\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttBroker_a28b9d5b6130d46890e953c40d6f62ddb}{retained\_count}};}
+\DoxyCodeLine{00035\ \}\ \mbox{\hyperlink{structMqttBroker}{MqttBroker}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{mqtt__broker_8h_a0baeea0e9c6626ef588a983e99c62aa8}{mqtt\_broker\_init}}(\mbox{\hyperlink{structMqttBroker}{MqttBroker}}*\ b);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00040\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt__broker_8h_adbfb9dea18cbac6ad1043ba810d00ce1}{mqtt\_topic\_matches}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filter,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ topic);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt__broker_8h_a1db43a2d19482bd2f9669b3158e64a9f}{mqtt\_broker\_handle}}(\mbox{\hyperlink{structMqttBroker}{MqttBroker}}*\ b,\ \textcolor{keyword}{const}\ uint8\_t*\ in,\ \textcolor{keywordtype}{size\_t}\ len,\ uint8\_t*\ out,\ \textcolor{keywordtype}{size\_t}\ cap,\ \textcolor{keywordtype}{size\_t}*\ out\_len);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMqttDelivery_ab6bc109183d30b63471374f223b84f8d}{client\_id}};\ \ \ \ \ \ \textcolor{comment}{/*\ the\ connection\ the\ packet\ belongs\ to\ */}}
+\DoxyCodeLine{00052\ \ \ \textcolor{keyword}{const}\ uint8\_t*\ \mbox{\hyperlink{structMqttDelivery_acb4a2bb77d23290ba86da7c6d0afe29b}{data}};}
+\DoxyCodeLine{00053\ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{structMqttDelivery_a75345c3b9e8cc07497ade551fe25cf90}{len}};}
+\DoxyCodeLine{00054\ \}\ \mbox{\hyperlink{structMqttDelivery}{MqttDelivery}};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{mqtt__broker_8h_ad27f1d1ce7546699b6f4380b1fa014ae}{mqtt\_broker\_handle\_ex}}(\mbox{\hyperlink{structMqttBroker}{MqttBroker}}*\ b,\ \textcolor{keyword}{const}\ uint8\_t*\ in,\ \textcolor{keywordtype}{size\_t}\ len,\ \textcolor{keywordtype}{int}\ client\_id,\ \textcolor{keywordtype}{void}*\ user,}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ (*deliver)(\textcolor{keywordtype}{void}*\ user,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structMqttDelivery}{MqttDelivery}}*\ d));}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00066\ \}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

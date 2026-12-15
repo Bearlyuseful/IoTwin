@@ -11,10 +11,16 @@ var dir_48358fe5dab517bf25a2adc3b77aac40 =
     [ "el_install.h", "el__install_8h.html", "el__install_8h" ],
     [ "el_rules.c", "el__rules_8c.html", "el__rules_8c" ],
     [ "el_rules.h", "el__rules_8h.html", "el__rules_8h" ],
+    [ "el_schematic.c", "el__schematic_8c.html", "el__schematic_8c" ],
+    [ "el_schematic.h", "el__schematic_8h.html", "el__schematic_8h" ],
     [ "el_session.c", "el__session_8c.html", "el__session_8c" ],
     [ "el_session.h", "el__session_8h.html", "el__session_8h" ],
     [ "el_sparse.c", "el__sparse_8c.html", "el__sparse_8c" ],
     [ "el_sparse.h", "el__sparse_8h.html", "el__sparse_8h" ],
+    [ "el_state.c", "el__state_8c.html", "el__state_8c" ],
+    [ "el_state.h", "el__state_8h.html", "el__state_8h" ],
+    [ "el_training.c", "el__training_8c.html", "el__training_8c" ],
+    [ "el_training.h", "el__training_8h.html", "el__training_8h" ],
     [ "elsim.c", "elsim_8c.html", "elsim_8c" ],
     [ "elsim.h", "elsim_8h.html", "elsim_8h" ]
 ];

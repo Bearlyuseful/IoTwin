@@ -986,6 +986,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="iotwin-sim">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#incremental-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incremental removal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -993,6 +1010,17 @@
     <span class="md-ellipsis">
       
         Solver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incremental-solving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incremental solving
       
     </span>
   </a>
@@ -1739,8 +1767,13 @@ terminals, so "downstream of this RCD" works for any installation shape);
 a deterministic PRNG — <strong>the same seed always produces the same faults</strong>, so
 generated scenarios repeat exactly. CLI: <code>iotwin-sim faultgen &lt;kind&gt;|random [seed]</code>.</p>
 <p>The generator injects the fault; the rule engine below is how a trainee (or
-an automated assessment) finds it — the guided training flow (isolation,
-measuring, fixing) is the next step in the electrician-training product line.</p>
+an automated assessment) finds it. The guided training flow is implemented in
+<code>el_training</code> (libs/elsim/el_training.c): the five safety rules become stages
+ISOLATE → VERIFY (prove dead, &lt; EL_SAFE_VOLTAGE) → FIX → RESTORE, with a
+0..100 score; <code>ElFaultPlan.original</code> carries the pre-fault breaker rating so
+a wrong-breaker fault is fixed by restoring it. Reachability for "which
+breaker feeds the fault" skips supply, loads and motors (N-to-L is no wire)
+and open handles. CLI: <code>iotwin-sim train &lt;kind&gt; &lt;breaker&gt;</code>.</p>
 <p>The tests (<code>tests/test_elsim.cpp</code>, <code>tests/elsim/demo-flat.sim</code>) check exactly
 the lessons a trainee should learn, for example:</p>
 <ul>
@@ -1844,6 +1877,10 @@ numbers, and the shipped <code>demo-flat.json</code>.</p>
 <td>appliances</td>
 </tr>
 <tr>
+<td><code>remove device/connection/cable &lt;id&gt;</code></td>
+<td>incremental topology change</td>
+</tr>
+<tr>
 <td><code>u</code>, <code>z</code>, <code>riso &lt;a&gt; &lt;b&gt;</code></td>
 <td>measurements</td>
 </tr>
@@ -1852,12 +1889,32 @@ numbers, and the shipped <code>demo-flat.json</code>.</p>
 <td>let time pass (every change already lets 200 ms pass)</td>
 </tr>
 <tr>
+<td><code>save &lt;file&gt;</code> / <code>load &lt;file&gt;</code></td>
+<td>runtime state round trip (see <code>el_state</code>)</td>
+</tr>
+<tr>
+<td><code>train &lt;kind&gt; &lt;breaker&gt;</code></td>
+<td>training flow: inject, isolate, prove dead, fix, restore</td>
+</tr>
+<tr>
+<td><code>schematic [file]</code></td>
+<td>SVG schematic of the installation (see <code>el_schematic</code>)</td>
+</tr>
+<tr>
 <td><code>expect &lt;id&gt; powered/unpowered/tripped/on/off</code>, <code>expect u/z &lt;a&gt; &lt;b&gt; &lt;min&gt; &lt;max&gt;</code></td>
 <td>checks for scripts</td>
 </tr>
 </tbody>
 </table>
 <p>With <code>--script</code> the exit code is 1 if an <code>expect</code> fails (CTest <code>electrical_demo</code>).</p>
+<h3 id="incremental-removal">Incremental removal<a class="headerlink" href="#incremental-removal" title="Permanent link">&para;</a></h3>
+<p><code>el_model_remove_device/connection/cable</code> take elements out of a running
+installation without a full rebuild: node slots are assigned once at add and
+stay stable, so the remaining devices keep their indices, breaker states and
+the cached factorisation of untouched parts. Removing a device also removes
+every connection and fault that touches its terminals and fixes up
+<code>plugged_into</code> (a device index). <code>el_model_remove_cable</code> fails while a
+connection still uses the cable, so no resistance changes silently.</p>
 <h2 id="solver">Solver<a class="headerlink" href="#solver" title="Permanent link">&para;</a></h2>
 <p>Without ideal voltage sources the nodal admittance matrix Y of the network is
 complex symmetric, and its real part (the conductances, plus 1 GΩ from every
@@ -1940,6 +1997,17 @@ elsim_bench<span class="w"> </span>--circuits<span class="w"> </span><span class
 switch 0.37 ms and a short circuit 3.5 ms - all within the 10 ms step.
 Sparse and dense results agree to about 3·10⁻¹⁰ (CTest <code>electrical_bench_smoke</code>
 checks it).</p>
+<h2 id="incremental-solving">Incremental solving<a class="headerlink" href="#incremental-solving" title="Permanent link">&para;</a></h2>
+<p><code>el_model_step</code> rebuilds and re-solves the network only when it changed. A
+FNV-1a checksum (<code>net_checksum</code> in <code>ElModel</code>) covers everything
+<code>build_and_solve</code> reads: node count, every connection (terminals, open flag,
+resistance), every fault, and every device parameter/state that shapes the
+network. If the checksum and the dimmer revision match the previous step, the
+stored solution is reused; only heat, cable temperatures and
+<code>check_protection</code> still run (a trip forces a full rebuild). Direct writes to
+device fields without <code>el_model_touch</code> are therefore seen as well. The counter
+<code>solves_skipped</code> reports how many steps reused the solution - useful for
+performance checks of a stable installation.</p>
 <h2 id="session-interface">Session interface<a class="headerlink" href="#session-interface" title="Permanent link">&para;</a></h2>
 <p><code>el_session.h</code> is what every frontend uses (<a href="../../adr/0008-simulation-interface/">ADR 0008</a>):</p>
 <div class="highlight"><pre><span></span><code><span class="n">ElSession</span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">el_session_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">model</span><span class="p">);</span><span class="w">                 </span><span class="cm">/* takes over the model */</span>

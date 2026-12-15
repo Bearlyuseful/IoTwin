@@ -100,7 +100,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1a98954a471a84d957fce01b37d99897" id="r_a1a98954a471a84d957fce01b37d99897"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a98954a471a84d957fce01b37d99897">MakeId</a> (const UObject *Object, const FString &amp;Suffix=FString()) const</td></tr>
 <tr class="memitem:a429fde1c4c2c053c24db0332db8ffb8d" id="r_a429fde1c4c2c053c24db0332db8ffb8d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structFElectricalDeviceRef.html">FElectricalDeviceRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a429fde1c4c2c053c24db0332db8ffb8d">AddDevice</a> (const FString &amp;Id, <a class="el" href="elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0">ElDeviceType</a> Type, const FString &amp;Label=FString())</td></tr>
 <tr class="memitem:ad521e80f562951aba6e0b8275a7650ad" id="r_ad521e80f562951aba6e0b8275a7650ad"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad521e80f562951aba6e0b8275a7650ad">AddCable</a> (const FString &amp;Id, double CrossSectionMm2, double LengthM)</td></tr>
-<tr class="memitem:a4409912898a9d0505370ef180059fab6" id="r_a4409912898a9d0505370ef180059fab6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4409912898a9d0505370ef180059fab6">Connect</a> (const FString &amp;From, const FString &amp;To, const TCHAR *Role, const FString &amp;Cable=FString())</td></tr>
+<tr class="memitem:af112647b00645938b930efed45232b40" id="r_af112647b00645938b930efed45232b40"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af112647b00645938b930efed45232b40">Connect</a> (const FString &amp;From, const FString &amp;To, const TCHAR *Role, const FString &amp;Cable=FString(), const FString &amp;Id=FString())</td></tr>
 <tr class="memitem:a1b31f5f7d662e3797ce972ced8c04926" id="r_a1b31f5f7d662e3797ce972ced8c04926"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b31f5f7d662e3797ce972ced8c04926">ConnectToPort</a> (const FString &amp;Device, const UElectricalPortComponent *Port, const FString &amp;Cable=FString())</td></tr>
 <tr class="memitem:a39115cc37e64240ad385f4f8ecbbfdc2" id="r_a39115cc37e64240ad385f4f8ecbbfdc2"><td class="memItemLeft" align="right" valign="top">FString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39115cc37e64240ad385f4f8ecbbfdc2">PortId</a> (const UElectricalPortComponent *Port) const</td></tr>
 <tr class="memitem:a8db884a811987f0b6c61a5bf6996153f" id="r_a8db884a811987f0b6c61a5bf6996153f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8db884a811987f0b6c61a5bf6996153f">ClaimWire</a> (const UElectricalPortComponent *A, const UElectricalPortComponent *B)</td></tr>
@@ -234,8 +234,8 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a4409912898a9d0505370ef180059fab6" name="a4409912898a9d0505370ef180059fab6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4409912898a9d0505370ef180059fab6">&#9670;&#160;</a></span>Connect()</h2>
+<a id="af112647b00645938b930efed45232b40" name="af112647b00645938b930efed45232b40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af112647b00645938b930efed45232b40">&#9670;&#160;</a></span>Connect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -258,11 +258,16 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Cable</em></span><span class="paramdefsep"> = </span><span class="paramdefval">FString()</span>&#160;)</td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Cable</em></span><span class="paramdefsep"> = </span><span class="paramdefval">FString()</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const FString &amp;</td>          <td class="paramname"><span class="paramname"><em>Id</em></span><span class="paramdefsep"> = </span><span class="paramdefval">FString()</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Conductor between two terminals ("device:terminal"); Cable empty = short internal link. </p>
+<p>Conductor between two terminals ("device:terminal"); Cable empty = short internal link. Id empty = generated ("c&lt;N&gt;"); an explicit id lets the owner find the connection later. </p>
 
 </div>
 </div>

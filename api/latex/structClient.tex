@@ -3,6 +3,18 @@
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
+\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\+\_\+socket\+\_\+t}} \mbox{\hyperlink{structClient_a9f5619a67863f578a20cf8e0dc029a9e}{sock}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structClient_a620bb9417ca3fadd010d1856b0a4e8f6}{recv\+\_\+buf}} \mbox{[}\mbox{\hyperlink{main__mqtt__broker_8c_a291e98f5ecaa99321d0c0d746c43de70}{RECV\+\_\+\+CAP}}\mbox{]}
+\item 
+size\+\_\+t \mbox{\hyperlink{structClient_a772786b3829ab394cab5b015fd38f2fd}{recv\+\_\+len}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structClient_ac9f1bd717342c511d227c1b679384d7a}{send\+\_\+buf}} \mbox{[}\mbox{\hyperlink{main__mqtt__broker_8c_a28ff987eeadea04a9fb2f9d7a6cc711c}{SEND\+\_\+\+CAP}}\mbox{]}
+\item 
+size\+\_\+t \mbox{\hyperlink{structClient_a4992ffe9d1089b57efe37fa2fc7b7519}{send\+\_\+len}}
+\item 
+bool \mbox{\hyperlink{structClient_a70250e1c6ec447e42d7a373f87711870}{alive}}
+\item 
 \mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\+\_\+socket\+\_\+t}} \mbox{\hyperlink{structClient_a400a3b63f787ae901582063ffcdcb871}{socket}}
 \item 
 \mbox{\hyperlink{structLineReader}{Line\+Reader}} \mbox{\hyperlink{structClient_acc71ae32b95c79846dd382bd4d7bac33}{reader}}
@@ -24,6 +36,12 @@ uint64\+\_\+t \mbox{\hyperlink{structClient_a0fd96d740e1afc4b4aecefbd0079b0a0}{l
 \label{doc-variable-members}
 \Hypertarget{structClient_doc-variable-members}
 \doxysubsection{Member Data Documentation}
+\Hypertarget{structClient_a70250e1c6ec447e42d7a373f87711870}\index{Client@{Client}!alive@{alive}}
+\index{alive@{alive}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{alive}{alive}}
+{\footnotesize\ttfamily \label{structClient_a70250e1c6ec447e42d7a373f87711870} 
+bool Client\+::alive}
+
 \Hypertarget{structClient_a08b03c5d223cc24875e10b9e0fd6414a}\index{Client@{Client}!connection\_lost@{connection\_lost}}
 \index{connection\_lost@{connection\_lost}!Client@{Client}}
 \doxysubsubsection{\texorpdfstring{connection\_lost}{connection\_lost}}
@@ -48,17 +66,47 @@ uint64\+\_\+t Client\+::last\+\_\+request\+\_\+ms}
 {\footnotesize\ttfamily \label{structClient_acc71ae32b95c79846dd382bd4d7bac33} 
 \mbox{\hyperlink{structLineReader}{Line\+Reader}} Client\+::reader}
 
+\Hypertarget{structClient_a620bb9417ca3fadd010d1856b0a4e8f6}\index{Client@{Client}!recv\_buf@{recv\_buf}}
+\index{recv\_buf@{recv\_buf}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{recv\_buf}{recv\_buf}}
+{\footnotesize\ttfamily \label{structClient_a620bb9417ca3fadd010d1856b0a4e8f6} 
+uint8\+\_\+t Client\+::recv\+\_\+buf\mbox{[}\mbox{\hyperlink{main__mqtt__broker_8c_a291e98f5ecaa99321d0c0d746c43de70}{RECV\+\_\+\+CAP}}\mbox{]}}
+
+\Hypertarget{structClient_a772786b3829ab394cab5b015fd38f2fd}\index{Client@{Client}!recv\_len@{recv\_len}}
+\index{recv\_len@{recv\_len}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{recv\_len}{recv\_len}}
+{\footnotesize\ttfamily \label{structClient_a772786b3829ab394cab5b015fd38f2fd} 
+size\+\_\+t Client\+::recv\+\_\+len}
+
 \Hypertarget{structClient_accdea550ec252c411f1b1bd614b43469}\index{Client@{Client}!rx\_buffer@{rx\_buffer}}
 \index{rx\_buffer@{rx\_buffer}!Client@{Client}}
 \doxysubsubsection{\texorpdfstring{rx\_buffer}{rx\_buffer}}
 {\footnotesize\ttfamily \label{structClient_accdea550ec252c411f1b1bd614b43469} 
 uint8\+\_\+t Client\+::rx\+\_\+buffer\mbox{[}\mbox{\hyperlink{isotp_8h_a8919503e7a32cc6b187807a6ba9484a2}{ISOTP\+\_\+\+MAX\+\_\+\+LENGTH}}\mbox{]}}
 
+\Hypertarget{structClient_ac9f1bd717342c511d227c1b679384d7a}\index{Client@{Client}!send\_buf@{send\_buf}}
+\index{send\_buf@{send\_buf}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{send\_buf}{send\_buf}}
+{\footnotesize\ttfamily \label{structClient_ac9f1bd717342c511d227c1b679384d7a} 
+uint8\+\_\+t Client\+::send\+\_\+buf\mbox{[}\mbox{\hyperlink{main__mqtt__broker_8c_a28ff987eeadea04a9fb2f9d7a6cc711c}{SEND\+\_\+\+CAP}}\mbox{]}}
+
+\Hypertarget{structClient_a4992ffe9d1089b57efe37fa2fc7b7519}\index{Client@{Client}!send\_len@{send\_len}}
+\index{send\_len@{send\_len}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{send\_len}{send\_len}}
+{\footnotesize\ttfamily \label{structClient_a4992ffe9d1089b57efe37fa2fc7b7519} 
+size\+\_\+t Client\+::send\+\_\+len}
+
 \Hypertarget{structClient_a49e357bde7a920baa3d2dbfdd6117ca4}\index{Client@{Client}!session@{session}}
 \index{session@{session}!Client@{Client}}
 \doxysubsubsection{\texorpdfstring{session}{session}}
 {\footnotesize\ttfamily \label{structClient_a49e357bde7a920baa3d2dbfdd6117ca4} 
 uint8\+\_\+t Client\+::session}
+
+\Hypertarget{structClient_a9f5619a67863f578a20cf8e0dc029a9e}\index{Client@{Client}!sock@{sock}}
+\index{sock@{sock}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{sock}{sock}}
+{\footnotesize\ttfamily \label{structClient_a9f5619a67863f578a20cf8e0dc029a9e} 
+\mbox{\hyperlink{net_8h_ac55f128edf45073869b140a7daf019ce}{net\+\_\+socket\+\_\+t}} Client\+::sock}
 
 \Hypertarget{structClient_a400a3b63f787ae901582063ffcdcb871}\index{Client@{Client}!socket@{socket}}
 \index{socket@{socket}!Client@{Client}}
@@ -74,6 +122,7 @@ uint32\+\_\+t Client\+::timeout\+\_\+ms}
 
 
 
-The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 
+apps/mqtt\+\_\+broker/\mbox{\hyperlink{main__mqtt__broker_8c}{main\+\_\+mqtt\+\_\+broker.\+c}}\item 
 apps/uds\+\_\+client/\mbox{\hyperlink{main__uds__client_8c}{main\+\_\+uds\+\_\+client.\+c}}\end{DoxyCompactItemize}

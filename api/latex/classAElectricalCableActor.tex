@@ -17,16 +17,17 @@ Inheritance diagram for AElectrical\+Cable\+Actor\+:\begin{figure}[H]
 \item 
 float \mbox{\hyperlink{classAElectricalCableActor_a0c791863ea4e75872815f093e7eb7202}{Get\+Length\+Meters}} () const
 \item 
+float \mbox{\hyperlink{classAElectricalCableActor_acaae779a5efff9ae8bd5157bdbe90ae8}{Get\+Simulated\+TempC}} () const
+\item 
 virtual void \mbox{\hyperlink{classAElectricalCableActor_a8a403d8801bb4335e4e22ae3c10da692}{Describe\+Electrical}} (\mbox{\hyperlink{classFElectricalModelBuilder}{FElectrical\+Model\+Builder}} \&Builder) override
+\item 
+virtual void \mbox{\hyperlink{classAElectricalCableActor_aa4fece82d42faad6d9e6a98384682eed}{Apply\+Electrical}} (const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&Simulation) override
+\item 
+void \mbox{\hyperlink{classAElectricalCableActor_a115d8e7eb93d780e5bb45682e8316380}{On\+Temperature\+Changed}} (float TempC)
 \item 
 void \mbox{\hyperlink{classAElectricalCableActor_aecd164719faf96e7ae1216c44b003c92}{Connect\+Between}} (UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}A, UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*}B)
 \item 
 void \mbox{\hyperlink{classAElectricalCableActor_afa3c0bc685f87a3732b09d34f97f99ca}{Refresh\+Cable}} ()
-\end{DoxyCompactItemize}
-\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIElectricalElement}{IElectrical\+Element}}}
-\begin{DoxyCompactItemize}
-\item 
-virtual void \mbox{\hyperlink{classIElectricalElement_a6bab038e29705a8fdac3960d7d2c229d}{Apply\+Electrical}} (const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&Simulation)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
@@ -38,6 +39,8 @@ UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAE
 UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAElectricalCableActor_ac17cf8b2d87dff21de85c0bb74b62447}{EndB}}
 \item 
 UCable\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAElectricalCableActor_ab3ee251eb08417c5d86ea604c0cb9b0e}{Cable\+Mesh}}
+\item 
+UHeat\+Bar\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAElectricalCableActor_a1d16d613b1ff3b1452b63c5a24a8e8b0}{Heat\+Bar}}
 \item 
 float \mbox{\hyperlink{classAElectricalCableActor_a09c790e63245ff3e39cedd72b2837b45}{Slack}} = 1.\+15f
 \item 
@@ -67,6 +70,16 @@ AElectrical\+Cable\+Actor\+::\+AElectrical\+Cable\+Actor (\begin{DoxyParamCaptio
 \label{doc-func-members}
 \Hypertarget{classAElectricalCableActor_doc-func-members}
 \doxysubsection{Member Function Documentation}
+\Hypertarget{classAElectricalCableActor_aa4fece82d42faad6d9e6a98384682eed}\index{AElectricalCableActor@{AElectricalCableActor}!ApplyElectrical@{ApplyElectrical}}
+\index{ApplyElectrical@{ApplyElectrical}!AElectricalCableActor@{AElectricalCableActor}}
+\doxysubsubsection{\texorpdfstring{ApplyElectrical()}{ApplyElectrical()}}
+{\footnotesize\ttfamily \label{classAElectricalCableActor_aa4fece82d42faad6d9e6a98384682eed} 
+void AElectrical\+Cable\+Actor\+::\+Apply\+Electrical (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&}]{Simulation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classIElectricalElement_a6bab038e29705a8fdac3960d7d2c229d}{IElectrical\+Element}}.
+
 \Hypertarget{classAElectricalCableActor_aecd164719faf96e7ae1216c44b003c92}\index{AElectricalCableActor@{AElectricalCableActor}!ConnectBetween@{ConnectBetween}}
 \index{ConnectBetween@{ConnectBetween}!AElectricalCableActor@{AElectricalCableActor}}
 \doxysubsubsection{\texorpdfstring{ConnectBetween()}{ConnectBetween()}}
@@ -89,13 +102,25 @@ Implements \mbox{\hyperlink{classIElectricalElement_a105c29291eb0200efd15d0b67c6
 {\footnotesize\ttfamily \label{classAElectricalCableActor_a0c791863ea4e75872815f093e7eb7202} 
 float AElectrical\+Cable\+Actor\+::\+Get\+Length\+Meters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
 
-Length in m used by the simulation\+: distance of the ends times Slack. \Hypertarget{classAElectricalCableActor_a3a880086aa16f27ea49d33120753be5e}\index{AElectricalCableActor@{AElectricalCableActor}!OnConstruction@{OnConstruction}}
+Length in m used by the simulation\+: distance of the ends times Slack. \Hypertarget{classAElectricalCableActor_acaae779a5efff9ae8bd5157bdbe90ae8}\index{AElectricalCableActor@{AElectricalCableActor}!GetSimulatedTempC@{GetSimulatedTempC}}
+\index{GetSimulatedTempC@{GetSimulatedTempC}!AElectricalCableActor@{AElectricalCableActor}}
+\doxysubsubsection{\texorpdfstring{GetSimulatedTempC()}{GetSimulatedTempC()}}
+{\footnotesize\ttfamily \label{classAElectricalCableActor_acaae779a5efff9ae8bd5157bdbe90ae8} 
+float AElectrical\+Cable\+Actor\+::\+Get\+Simulated\+TempC (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Conductor temperature in °C (newest snapshot; ambient while unsolved). \Hypertarget{classAElectricalCableActor_a3a880086aa16f27ea49d33120753be5e}\index{AElectricalCableActor@{AElectricalCableActor}!OnConstruction@{OnConstruction}}
 \index{OnConstruction@{OnConstruction}!AElectricalCableActor@{AElectricalCableActor}}
 \doxysubsubsection{\texorpdfstring{OnConstruction()}{OnConstruction()}}
 {\footnotesize\ttfamily \label{classAElectricalCableActor_a3a880086aa16f27ea49d33120753be5e} 
 void AElectrical\+Cable\+Actor\+::\+On\+Construction (\begin{DoxyParamCaption}\item[{const FTransform \&}]{Transform}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
 
-\Hypertarget{classAElectricalCableActor_afa3c0bc685f87a3732b09d34f97f99ca}\index{AElectricalCableActor@{AElectricalCableActor}!RefreshCable@{RefreshCable}}
+\Hypertarget{classAElectricalCableActor_a115d8e7eb93d780e5bb45682e8316380}\index{AElectricalCableActor@{AElectricalCableActor}!OnTemperatureChanged@{OnTemperatureChanged}}
+\index{OnTemperatureChanged@{OnTemperatureChanged}!AElectricalCableActor@{AElectricalCableActor}}
+\doxysubsubsection{\texorpdfstring{OnTemperatureChanged()}{OnTemperatureChanged()}}
+{\footnotesize\ttfamily \label{classAElectricalCableActor_a115d8e7eb93d780e5bb45682e8316380} 
+void AElectrical\+Cable\+Actor\+::\+On\+Temperature\+Changed (\begin{DoxyParamCaption}\item[{float}]{TempC}{}\end{DoxyParamCaption})}
+
+The cable temperature changed (Phase B\+: colour ramp, emissive above 60 °C). \Hypertarget{classAElectricalCableActor_afa3c0bc685f87a3732b09d34f97f99ca}\index{AElectricalCableActor@{AElectricalCableActor}!RefreshCable@{RefreshCable}}
 \index{RefreshCable@{RefreshCable}!AElectricalCableActor@{AElectricalCableActor}}
 \doxysubsubsection{\texorpdfstring{RefreshCable()}{RefreshCable()}}
 {\footnotesize\ttfamily \label{classAElectricalCableActor_afa3c0bc685f87a3732b09d34f97f99ca} 
@@ -130,7 +155,13 @@ UElectrical\+Port\+Component\texorpdfstring{$\ast$}{*} AElectrical\+Cable\+Actor
 {\footnotesize\ttfamily \label{classAElectricalCableActor_ac17cf8b2d87dff21de85c0bb74b62447} 
 UElectrical\+Port\+Component\texorpdfstring{$\ast$}{*} AElectrical\+Cable\+Actor\+::\+EndB}
 
-\Hypertarget{classAElectricalCableActor_a71635e5bf4eb76cace3a1b87be560438}\index{AElectricalCableActor@{AElectricalCableActor}!Root@{Root}}
+\Hypertarget{classAElectricalCableActor_a1d16d613b1ff3b1452b63c5a24a8e8b0}\index{AElectricalCableActor@{AElectricalCableActor}!HeatBar@{HeatBar}}
+\index{HeatBar@{HeatBar}!AElectricalCableActor@{AElectricalCableActor}}
+\doxysubsubsection{\texorpdfstring{HeatBar}{HeatBar}}
+{\footnotesize\ttfamily \label{classAElectricalCableActor_a1d16d613b1ff3b1452b63c5a24a8e8b0} 
+UHeat\+Bar\+Component\texorpdfstring{$\ast$}{*} AElectrical\+Cable\+Actor\+::\+Heat\+Bar}
+
+Phase B thermal bar\+: colour/height track the hottest conductor. \Hypertarget{classAElectricalCableActor_a71635e5bf4eb76cace3a1b87be560438}\index{AElectricalCableActor@{AElectricalCableActor}!Root@{Root}}
 \index{Root@{Root}!AElectricalCableActor@{AElectricalCableActor}}
 \doxysubsubsection{\texorpdfstring{Root}{Root}}
 {\footnotesize\ttfamily \label{classAElectricalCableActor_a71635e5bf4eb76cace3a1b87be560438} 

@@ -6,5 +6,7 @@ var dir_6736f74c3a5cdbde5b784b565f834b34 =
     [ "ElectricalModelBuilder.cpp", "ElectricalModelBuilder_8cpp.html", null ],
     [ "ElectricalModelBuilder.h", "ElectricalModelBuilder_8h.html", "ElectricalModelBuilder_8h" ],
     [ "IoTwinElectricalSubsystem.cpp", "IoTwinElectricalSubsystem_8cpp.html", "IoTwinElectricalSubsystem_8cpp" ],
-    [ "IoTwinElectricalSubsystem.h", "IoTwinElectricalSubsystem_8h.html", "IoTwinElectricalSubsystem_8h" ]
+    [ "IoTwinElectricalSubsystem.h", "IoTwinElectricalSubsystem_8h.html", "IoTwinElectricalSubsystem_8h" ],
+    [ "IoTwinInstallationImporter.cpp", "IoTwinInstallationImporter_8cpp.html", null ],
+    [ "IoTwinInstallationImporter.h", "IoTwinInstallationImporter_8h.html", "IoTwinInstallationImporter_8h" ]
 ];

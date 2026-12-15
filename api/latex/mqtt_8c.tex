@@ -1,0 +1,153 @@
+\doxysection{libs/mqtt/mqtt.c File Reference}
+\hypertarget{mqtt_8c}{}\label{mqtt_8c}\index{libs/mqtt/mqtt.c@{libs/mqtt/mqtt.c}}
+{\ttfamily \#include "{}mqtt.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t \mbox{\hyperlink{mqtt_8c_adb85481af5f03de1b7dc40c80c731c23}{mqtt\+\_\+remaining\+\_\+len\+\_\+bytes}} (uint32\+\_\+t value)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a057ba9133261007c89a3c835ca0e9b9b}{mqtt\+\_\+fixed\+\_\+header}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}} type, uint8\+\_\+t flags, size\+\_\+t remaining)
+\item 
+int \mbox{\hyperlink{mqtt_8c_ab13ecd5c72de0614aa8fe6f05882180a}{mqtt\+\_\+encode\+\_\+connect}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, const char \texorpdfstring{$\ast$}{*}client\+\_\+id, uint16\+\_\+t keepalive\+\_\+s)
+\item 
+int \mbox{\hyperlink{mqtt_8c_ac3817a20a90574f3856fc533a1d76c3d}{mqtt\+\_\+encode\+\_\+connack}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint8\+\_\+t session\+\_\+present, uint8\+\_\+t return\+\_\+code)
+\item 
+int \mbox{\hyperlink{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc}{mqtt\+\_\+encode\+\_\+publish}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, const char \texorpdfstring{$\ast$}{*}topic, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}payload, size\+\_\+t len, uint8\+\_\+t qos, int retain, uint16\+\_\+t packet\+\_\+id)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a12a99508f249844b4c574578a9adf070}{mqtt\+\_\+encode\+\_\+subscribe}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, const char \texorpdfstring{$\ast$}{*}topic\+\_\+filter, uint16\+\_\+t packet\+\_\+id, uint8\+\_\+t qos)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a3e2e6314de0a5257a8cc563501777433}{mqtt\+\_\+encode\+\_\+pingreq}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a44737677738d0a72adcd679dfc04630d}{mqtt\+\_\+encode\+\_\+pingresp}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
+\item 
+int \mbox{\hyperlink{mqtt_8c_acff8bf95cea08078208877f21b72f375}{mqtt\+\_\+encode\+\_\+disconnect}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a926b80c716221396a092c4b45a8a0af0}{mqtt\+\_\+client\+\_\+connect}} (\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}out, const char \texorpdfstring{$\ast$}{*}client\+\_\+id)
+\item 
+int \mbox{\hyperlink{mqtt_8c_ab44e35d993da7f917b28826e4283a7b7}{mqtt\+\_\+client\+\_\+publish}} (\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}out, const char \texorpdfstring{$\ast$}{*}topic, const void \texorpdfstring{$\ast$}{*}payload, size\+\_\+t len)
+\item 
+int \mbox{\hyperlink{mqtt_8c_ad8413471165074b00ab0935056795ead}{mqtt\+\_\+encode\+\_\+event\+\_\+publish}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, const char \texorpdfstring{$\ast$}{*}device\+\_\+id, const char \texorpdfstring{$\ast$}{*}kind, const char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Retained PUBLISH for one electrical event\+: topic iotwin/events/$<$device$>$/$<$kind$>$. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{mqtt_8c_a1c8217030e04e6a91cbc14ccfb721b70}{mqtt\+\_\+client\+\_\+disconnect}} (\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}out)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a2b5f6bbf2a0399077da61fd904a5d21e}{mqtt\+\_\+encode\+\_\+suback}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, uint16\+\_\+t packet\+\_\+id, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}return\+\_\+codes, size\+\_\+t n)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a059d4bc2d0dcee89df58de6a7daacedc}{mqtt\+\_\+encode\+\_\+ping}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t cap, \mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}} type)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a0b39fec21797f23b8af8d7c9584cbf89}{mqtt\+\_\+parse}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len, \mbox{\hyperlink{structMqttPacket}{Mqtt\+Packet}} \texorpdfstring{$\ast$}{*}out)
+\item 
+int \mbox{\hyperlink{mqtt_8c_a1bd8ab57fa3905e345930fcc6d75a4e8}{mqtt\+\_\+parse\+\_\+publish}} (const \mbox{\hyperlink{structMqttPacket}{Mqtt\+Packet}} \texorpdfstring{$\ast$}{*}pkt, const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}topic, size\+\_\+t \texorpdfstring{$\ast$}{*}topic\+\_\+len, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}payload, size\+\_\+t \texorpdfstring{$\ast$}{*}payload\+\_\+len)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{mqtt_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mqtt_8c_a926b80c716221396a092c4b45a8a0af0}\index{mqtt.c@{mqtt.c}!mqtt\_client\_connect@{mqtt\_client\_connect}}
+\index{mqtt\_client\_connect@{mqtt\_client\_connect}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_client\_connect()}{mqtt\_client\_connect()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a926b80c716221396a092c4b45a8a0af0} 
+int mqtt\+\_\+client\+\_\+connect (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{client\+\_\+id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a1c8217030e04e6a91cbc14ccfb721b70}\index{mqtt.c@{mqtt.c}!mqtt\_client\_disconnect@{mqtt\_client\_disconnect}}
+\index{mqtt\_client\_disconnect@{mqtt\_client\_disconnect}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_client\_disconnect()}{mqtt\_client\_disconnect()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a1c8217030e04e6a91cbc14ccfb721b70} 
+int mqtt\+\_\+client\+\_\+disconnect (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_ab44e35d993da7f917b28826e4283a7b7}\index{mqtt.c@{mqtt.c}!mqtt\_client\_publish@{mqtt\_client\_publish}}
+\index{mqtt\_client\_publish@{mqtt\_client\_publish}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_client\_publish()}{mqtt\_client\_publish()}}
+{\footnotesize\ttfamily \label{mqtt_8c_ab44e35d993da7f917b28826e4283a7b7} 
+int mqtt\+\_\+client\+\_\+publish (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttClientOut}{Mqtt\+Client\+Out}} \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{topic}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_ac3817a20a90574f3856fc533a1d76c3d}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_connack@{mqtt\_encode\_connack}}
+\index{mqtt\_encode\_connack@{mqtt\_encode\_connack}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_connack()}{mqtt\_encode\_connack()}}
+{\footnotesize\ttfamily \label{mqtt_8c_ac3817a20a90574f3856fc533a1d76c3d} 
+int mqtt\+\_\+encode\+\_\+connack (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint8\+\_\+t}]{session\+\_\+present}{, }\item[{uint8\+\_\+t}]{return\+\_\+code}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_ab13ecd5c72de0614aa8fe6f05882180a}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_connect@{mqtt\_encode\_connect}}
+\index{mqtt\_encode\_connect@{mqtt\_encode\_connect}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_connect()}{mqtt\_encode\_connect()}}
+{\footnotesize\ttfamily \label{mqtt_8c_ab13ecd5c72de0614aa8fe6f05882180a} 
+int mqtt\+\_\+encode\+\_\+connect (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{client\+\_\+id}{, }\item[{uint16\+\_\+t}]{keepalive\+\_\+s}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_acff8bf95cea08078208877f21b72f375}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_disconnect@{mqtt\_encode\_disconnect}}
+\index{mqtt\_encode\_disconnect@{mqtt\_encode\_disconnect}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_disconnect()}{mqtt\_encode\_disconnect()}}
+{\footnotesize\ttfamily \label{mqtt_8c_acff8bf95cea08078208877f21b72f375} 
+int mqtt\+\_\+encode\+\_\+disconnect (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_ad8413471165074b00ab0935056795ead}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_event\_publish@{mqtt\_encode\_event\_publish}}
+\index{mqtt\_encode\_event\_publish@{mqtt\_encode\_event\_publish}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_event\_publish()}{mqtt\_encode\_event\_publish()}}
+{\footnotesize\ttfamily \label{mqtt_8c_ad8413471165074b00ab0935056795ead} 
+int mqtt\+\_\+encode\+\_\+event\+\_\+publish (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{device\+\_\+id}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{kind}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Retained PUBLISH for one electrical event\+: topic iotwin/events/$<$device$>$/$<$kind$>$. 
+
+\Hypertarget{mqtt_8c_a059d4bc2d0dcee89df58de6a7daacedc}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_ping@{mqtt\_encode\_ping}}
+\index{mqtt\_encode\_ping@{mqtt\_encode\_ping}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_ping()}{mqtt\_encode\_ping()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a059d4bc2d0dcee89df58de6a7daacedc} 
+int mqtt\+\_\+encode\+\_\+ping (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}}}]{type}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a3e2e6314de0a5257a8cc563501777433}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_pingreq@{mqtt\_encode\_pingreq}}
+\index{mqtt\_encode\_pingreq@{mqtt\_encode\_pingreq}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_pingreq()}{mqtt\_encode\_pingreq()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a3e2e6314de0a5257a8cc563501777433} 
+int mqtt\+\_\+encode\+\_\+pingreq (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
+
+Control packets with no variable header (PINGREQ/\+PINGRESP/\+DISCONNECT). \Hypertarget{mqtt_8c_a44737677738d0a72adcd679dfc04630d}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_pingresp@{mqtt\_encode\_pingresp}}
+\index{mqtt\_encode\_pingresp@{mqtt\_encode\_pingresp}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_pingresp()}{mqtt\_encode\_pingresp()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a44737677738d0a72adcd679dfc04630d} 
+int mqtt\+\_\+encode\+\_\+pingresp (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_publish@{mqtt\_encode\_publish}}
+\index{mqtt\_encode\_publish@{mqtt\_encode\_publish}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_publish()}{mqtt\_encode\_publish()}}
+{\footnotesize\ttfamily \label{mqtt_8c_ac45f42dbccda507af2cf2679d5725cbc} 
+int mqtt\+\_\+encode\+\_\+publish (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{topic}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t}]{len}{, }\item[{uint8\+\_\+t}]{qos}{, }\item[{int}]{retain}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a2b5f6bbf2a0399077da61fd904a5d21e}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_suback@{mqtt\_encode\_suback}}
+\index{mqtt\_encode\_suback@{mqtt\_encode\_suback}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_suback()}{mqtt\_encode\_suback()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a2b5f6bbf2a0399077da61fd904a5d21e} 
+int mqtt\+\_\+encode\+\_\+suback (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{return\+\_\+codes}{, }\item[{size\+\_\+t}]{n}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a12a99508f249844b4c574578a9adf070}\index{mqtt.c@{mqtt.c}!mqtt\_encode\_subscribe@{mqtt\_encode\_subscribe}}
+\index{mqtt\_encode\_subscribe@{mqtt\_encode\_subscribe}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_encode\_subscribe()}{mqtt\_encode\_subscribe()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a12a99508f249844b4c574578a9adf070} 
+int mqtt\+\_\+encode\+\_\+subscribe (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{topic\+\_\+filter}{, }\item[{uint16\+\_\+t}]{packet\+\_\+id}{, }\item[{uint8\+\_\+t}]{qos}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a057ba9133261007c89a3c835ca0e9b9b}\index{mqtt.c@{mqtt.c}!mqtt\_fixed\_header@{mqtt\_fixed\_header}}
+\index{mqtt\_fixed\_header@{mqtt\_fixed\_header}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_fixed\_header()}{mqtt\_fixed\_header()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a057ba9133261007c89a3c835ca0e9b9b} 
+int mqtt\+\_\+fixed\+\_\+header (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{cap}{, }\item[{\mbox{\hyperlink{mqtt_8h_af493e21bbe77301de9216bcaff14d70c}{Mqtt\+Type}}}]{type}{, }\item[{uint8\+\_\+t}]{flags}{, }\item[{size\+\_\+t}]{remaining}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a0b39fec21797f23b8af8d7c9584cbf89}\index{mqtt.c@{mqtt.c}!mqtt\_parse@{mqtt\_parse}}
+\index{mqtt\_parse@{mqtt\_parse}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_parse()}{mqtt\_parse()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a0b39fec21797f23b8af8d7c9584cbf89} 
+int mqtt\+\_\+parse (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{, }\item[{\mbox{\hyperlink{structMqttPacket}{Mqtt\+Packet}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_a1bd8ab57fa3905e345930fcc6d75a4e8}\index{mqtt.c@{mqtt.c}!mqtt\_parse\_publish@{mqtt\_parse\_publish}}
+\index{mqtt\_parse\_publish@{mqtt\_parse\_publish}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_parse\_publish()}{mqtt\_parse\_publish()}}
+{\footnotesize\ttfamily \label{mqtt_8c_a1bd8ab57fa3905e345930fcc6d75a4e8} 
+int mqtt\+\_\+parse\+\_\+publish (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structMqttPacket}{Mqtt\+Packet}} \texorpdfstring{$\ast$}{*}}]{pkt}{, }\item[{const char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{topic}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{topic\+\_\+len}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{payload}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{payload\+\_\+len}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt_8c_adb85481af5f03de1b7dc40c80c731c23}\index{mqtt.c@{mqtt.c}!mqtt\_remaining\_len\_bytes@{mqtt\_remaining\_len\_bytes}}
+\index{mqtt\_remaining\_len\_bytes@{mqtt\_remaining\_len\_bytes}!mqtt.c@{mqtt.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_remaining\_len\_bytes()}{mqtt\_remaining\_len\_bytes()}}
+{\footnotesize\ttfamily \label{mqtt_8c_adb85481af5f03de1b7dc40c80c731c23} 
+size\+\_\+t mqtt\+\_\+remaining\+\_\+len\+\_\+bytes (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{value}{}\end{DoxyParamCaption})}
+

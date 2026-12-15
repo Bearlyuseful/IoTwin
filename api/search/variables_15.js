@@ -14,5 +14,6 @@ var searchData=
   ['unique_5fid_11',['unique_id',['../structGatewayIo.html#a5dda457906e8444de07286a6d1b0a32d',1,'GatewayIo']]],
   ['unit_12',['Unit',['../structFCanSignalDef.html#ad3ec92635ebd3657889c2307c9bcf30e',1,'FCanSignalDef']]],
   ['unit_13',['unit',['../structDbcSignal.html#a80ea9c9466304107709b030ed5fe727e',1,'DbcSignal::unit'],['../structDidInfo.html#ab7a16b4a2f2d0f556a6d5d78e327144b',1,'DidInfo::unit']]],
-  ['used_14',['used',['../structSparseEntry.html#a0974859c8fef43ea3e412327b10b18dc',1,'SparseEntry']]]
+  ['used_14',['used',['../structSparseEntry.html#a0974859c8fef43ea3e412327b10b18dc',1,'SparseEntry']]],
+  ['user_15',['user',['../structEmitCtx.html#ad9394cca9da8d723c904145ef8f24cfd',1,'EmitCtx::user'],['../structZenohSubCtx.html#ab7df29b7b73faadb0e27550906bbf5a3',1,'ZenohSubCtx::user']]]
 ];

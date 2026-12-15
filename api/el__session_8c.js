@@ -12,6 +12,7 @@ var el__session_8c =
     [ "el_session_device_type", "el__session_8c.html#a73ce2da8a8b16062adf3debf1649f5cb", null ],
     [ "el_session_dropped_events", "el__session_8c.html#a1fcdf66861f88220a7b9638370c26e65", null ],
     [ "el_session_find_device", "el__session_8c.html#a6e34490c3de0cae701ea84f04e206bdc", null ],
+    [ "el_session_model", "el__session_8c.html#a35a229d86cadf86ea7d8abfdddbf2b01", null ],
     [ "el_session_next_event", "el__session_8c.html#a182ad2f0e344f96dbda98fdaaccab337", null ],
     [ "el_session_rated_power", "el__session_8c.html#a3c6f0cf45420c2c3495d2bab5c72958b", null ],
     [ "el_session_send", "el__session_8c.html#a52c1159df76a452a746dd7e6010ba798", null ],

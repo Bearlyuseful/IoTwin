@@ -1,0 +1,103 @@
+\doxysection{libs/elsim/el\+\_\+training.c File Reference}
+\hypertarget{el__training_8c}{}\label{el__training_8c}\index{libs/elsim/el\_training.c@{libs/elsim/el\_training.c}}
+{\ttfamily \#include "{}el\+\_\+training.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}el\+\_\+rules.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__training_8c_a766302bc502d838b6a56e92fa52c042b}{el\+\_\+training\+\_\+rule\+\_\+name}} (int rule)
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__training_8c_ac460380a16c361d5df77e2f1ff70b431}{el\+\_\+training\+\_\+rule\+\_\+text}} (int rule)
+\item 
+bool \mbox{\hyperlink{el__training_8c_a5ef2c0e49f028d1806f6bb556801f67b}{el\+\_\+training\+\_\+begin}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training, \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}} kind)
+\begin{DoxyCompactList}\small\item\em Injects one fault of {\ttfamily kind} and starts the flow at EL\+\_\+\+TRAIN\+\_\+\+ISOLATE. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__training_8c_a41a11d65a8caf7755f7ffdf548292e68}{el\+\_\+training\+\_\+isolate}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training, const char \texorpdfstring{$\ast$}{*}breaker)
+\begin{DoxyCompactList}\small\item\em Opens {\ttfamily breaker} (must be a breaker feeding the faulty circuit). \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__training_8c_af67298b9c99184febe4b01bbfcc39a1b}{el\+\_\+training\+\_\+verify}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training, const char \texorpdfstring{$\ast$}{*}a, const char \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em Proves the fault location dead\+: voltage(a,b) \texorpdfstring{$<$}{<} EL\+\_\+\+SAFE\+\_\+\+VOLTAGE. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__training_8c_a516f4439758e0098122a674e91d0610e}{el\+\_\+training\+\_\+fix}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training)
+\begin{DoxyCompactList}\small\item\em Removes the fault; for a wrong breaker the original rating returns. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{el__training_8c_a955bb2f6f3c897bb9f75dcc3aee5f3a6}{el\+\_\+training\+\_\+restore}} (\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training, const char \texorpdfstring{$\ast$}{*}breaker)
+\begin{DoxyCompactList}\small\item\em Closes {\ttfamily breaker} again and finishes the flow. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{el__training_8c_a78eafa153ecbe1250085731c56404af2}{el\+\_\+training\+\_\+score}} (const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}model, const \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}training)
+\begin{DoxyCompactList}\small\item\em 0..100\+: 20 per completed stage, 100 when done and no rule fails. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{el__training_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{el__training_8c_a5ef2c0e49f028d1806f6bb556801f67b}\index{el\_training.c@{el\_training.c}!el\_training\_begin@{el\_training\_begin}}
+\index{el\_training\_begin@{el\_training\_begin}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_begin()}{el\_training\_begin()}}
+{\footnotesize\ttfamily \label{el__training_8c_a5ef2c0e49f028d1806f6bb556801f67b} 
+bool el\+\_\+training\+\_\+begin (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{, }\item[{\mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{El\+Fault\+Kind}}}]{kind}{}\end{DoxyParamCaption})}
+
+
+
+Injects one fault of {\ttfamily kind} and starts the flow at EL\+\_\+\+TRAIN\+\_\+\+ISOLATE. 
+
+\Hypertarget{el__training_8c_a516f4439758e0098122a674e91d0610e}\index{el\_training.c@{el\_training.c}!el\_training\_fix@{el\_training\_fix}}
+\index{el\_training\_fix@{el\_training\_fix}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_fix()}{el\_training\_fix()}}
+{\footnotesize\ttfamily \label{el__training_8c_a516f4439758e0098122a674e91d0610e} 
+bool el\+\_\+training\+\_\+fix (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{}\end{DoxyParamCaption})}
+
+
+
+Removes the fault; for a wrong breaker the original rating returns. 
+
+\Hypertarget{el__training_8c_a41a11d65a8caf7755f7ffdf548292e68}\index{el\_training.c@{el\_training.c}!el\_training\_isolate@{el\_training\_isolate}}
+\index{el\_training\_isolate@{el\_training\_isolate}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_isolate()}{el\_training\_isolate()}}
+{\footnotesize\ttfamily \label{el__training_8c_a41a11d65a8caf7755f7ffdf548292e68} 
+bool el\+\_\+training\+\_\+isolate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{breaker}{}\end{DoxyParamCaption})}
+
+
+
+Opens {\ttfamily breaker} (must be a breaker feeding the faulty circuit). 
+
+\Hypertarget{el__training_8c_a955bb2f6f3c897bb9f75dcc3aee5f3a6}\index{el\_training.c@{el\_training.c}!el\_training\_restore@{el\_training\_restore}}
+\index{el\_training\_restore@{el\_training\_restore}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_restore()}{el\_training\_restore()}}
+{\footnotesize\ttfamily \label{el__training_8c_a955bb2f6f3c897bb9f75dcc3aee5f3a6} 
+bool el\+\_\+training\+\_\+restore (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{breaker}{}\end{DoxyParamCaption})}
+
+
+
+Closes {\ttfamily breaker} again and finishes the flow. 
+
+\Hypertarget{el__training_8c_a766302bc502d838b6a56e92fa52c042b}\index{el\_training.c@{el\_training.c}!el\_training\_rule\_name@{el\_training\_rule\_name}}
+\index{el\_training\_rule\_name@{el\_training\_rule\_name}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_rule\_name()}{el\_training\_rule\_name()}}
+{\footnotesize\ttfamily \label{el__training_8c_a766302bc502d838b6a56e92fa52c042b} 
+const char \texorpdfstring{$\ast$}{*} el\+\_\+training\+\_\+rule\+\_\+name (\begin{DoxyParamCaption}\item[{int}]{rule}{}\end{DoxyParamCaption})}
+
+0..4, NULL outside \Hypertarget{el__training_8c_ac460380a16c361d5df77e2f1ff70b431}\index{el\_training.c@{el\_training.c}!el\_training\_rule\_text@{el\_training\_rule\_text}}
+\index{el\_training\_rule\_text@{el\_training\_rule\_text}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_rule\_text()}{el\_training\_rule\_text()}}
+{\footnotesize\ttfamily \label{el__training_8c_ac460380a16c361d5df77e2f1ff70b431} 
+const char \texorpdfstring{$\ast$}{*} el\+\_\+training\+\_\+rule\+\_\+text (\begin{DoxyParamCaption}\item[{int}]{rule}{}\end{DoxyParamCaption})}
+
+\Hypertarget{el__training_8c_a78eafa153ecbe1250085731c56404af2}\index{el\_training.c@{el\_training.c}!el\_training\_score@{el\_training\_score}}
+\index{el\_training\_score@{el\_training\_score}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_score()}{el\_training\_score()}}
+{\footnotesize\ttfamily \label{el__training_8c_a78eafa153ecbe1250085731c56404af2} 
+double el\+\_\+training\+\_\+score (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{const \mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{}\end{DoxyParamCaption})}
+
+
+
+0..100\+: 20 per completed stage, 100 when done and no rule fails. 
+
+\Hypertarget{el__training_8c_af67298b9c99184febe4b01bbfcc39a1b}\index{el\_training.c@{el\_training.c}!el\_training\_verify@{el\_training\_verify}}
+\index{el\_training\_verify@{el\_training\_verify}!el\_training.c@{el\_training.c}}
+\doxysubsubsection{\texorpdfstring{el\_training\_verify()}{el\_training\_verify()}}
+{\footnotesize\ttfamily \label{el__training_8c_af67298b9c99184febe4b01bbfcc39a1b} 
+bool el\+\_\+training\+\_\+verify (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*}}]{model}{, }\item[{\mbox{\hyperlink{structElTraining}{El\+Training}} \texorpdfstring{$\ast$}{*}}]{training}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{b}{}\end{DoxyParamCaption})}
+
+
+
+Proves the fault location dead\+: voltage(a,b) \texorpdfstring{$<$}{<} EL\+\_\+\+SAFE\+\_\+\+VOLTAGE. 
+

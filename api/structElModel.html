@@ -114,6 +114,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad229d7ee42ede16b13e5e0c6ededad4f" id="r_ad229d7ee42ede16b13e5e0c6ededad4f"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad229d7ee42ede16b13e5e0c6ededad4f">event_count</a></td></tr>
 <tr class="memitem:a25f148570c659bdb56caaea7a63c596f" id="r_a25f148570c659bdb56caaea7a63c596f"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25f148570c659bdb56caaea7a63c596f">revision</a></td></tr>
 <tr class="memitem:ad8965f63daf726f98493d19a71bd28ce" id="r_ad8965f63daf726f98493d19a71bd28ce"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8965f63daf726f98493d19a71bd28ce">dimmer_revision</a></td></tr>
+<tr class="memitem:a62770dedd1f3f3506759d7a5cb984dd8" id="r_a62770dedd1f3f3506759d7a5cb984dd8"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62770dedd1f3f3506759d7a5cb984dd8">net_checksum</a></td></tr>
+<tr class="memitem:abf609fc0f395c6a32451578138a1bca9" id="r_abf609fc0f395c6a32451578138a1bca9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf609fc0f395c6a32451578138a1bca9">net_valid</a></td></tr>
+<tr class="memitem:ae4a891265a21d0695ef3cacfa0ff84cc" id="r_ae4a891265a21d0695ef3cacfa0ff84cc"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4a891265a21d0695ef3cacfa0ff84cc">solves_skipped</a></td></tr>
 </table>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="aeb3662d9b11d7f7238af1f13ce673243" name="aeb3662d9b11d7f7238af1f13ce673243"></a>
@@ -327,6 +330,36 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a62770dedd1f3f3506759d7a5cb984dd8" name="a62770dedd1f3f3506759d7a5cb984dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62770dedd1f3f3506759d7a5cb984dd8">&#9670;&#160;</a></span>net_checksum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned ElModel::net_checksum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>FNV-1a over the network build_and_solve reads </p>
+
+</div>
+</div>
+<a id="abf609fc0f395c6a32451578138a1bca9" name="abf609fc0f395c6a32451578138a1bca9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf609fc0f395c6a32451578138a1bca9">&#9670;&#160;</a></span>net_valid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ElModel::net_valid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>net_checksum matches the current network state </p>
+
+</div>
+</div>
 <a id="aa743b299f44fabd5d08a438317e4034f" name="aa743b299f44fabd5d08a438317e4034f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa743b299f44fabd5d08a438317e4034f">&#9670;&#160;</a></span>node_count</h2>
 
@@ -354,6 +387,21 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>incremented by every change of the network </p>
+
+</div>
+</div>
+<a id="ae4a891265a21d0695ef3cacfa0ff84cc" name="ae4a891265a21d0695ef3cacfa0ff84cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4a891265a21d0695ef3cacfa0ff84cc">&#9670;&#160;</a></span>solves_skipped</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned ElModel::solves_skipped</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>el_model_step calls that reused the last solution </p>
 
 </div>
 </div>

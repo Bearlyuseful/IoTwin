@@ -1,0 +1,106 @@
+\doxysection{AFault\+Panel\+Actor Class Reference}
+\hypertarget{classAFaultPanelActor}{}\label{classAFaultPanelActor}\index{AFaultPanelActor@{AFaultPanelActor}}
+
+
+{\ttfamily \#include $<$Fault\+Panel\+Actor.\+h$>$}
+
+Inheritance diagram for AFault\+Panel\+Actor\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classAFaultPanelActor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAFaultPanelActor_afbb131eff3b7f8320b154a392ca1f767}{AFault\+Panel\+Actor}} ()
+\item 
+bool \mbox{\hyperlink{classAFaultPanelActor_a4ec17361ea65d5aad32e584d72a56cd6}{Apply}} ()
+\item 
+bool \mbox{\hyperlink{classAFaultPanelActor_a704f910438743acaa317573b28b8940a}{Clear}} ()
+\item 
+void \mbox{\hyperlink{classAFaultPanelActor_a8ca06b896ba8936f963852f5f34d4fca}{On\+Fault\+Applied}} (bool b\+Ok)
+\item 
+void \mbox{\hyperlink{classAFaultPanelActor_a420a26828a09f305471842c2fe3aa2b5}{On\+Faults\+Cleared}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+UScene\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAFaultPanelActor_a170d5fe4d4b4a1dba65d5329cf20aafd}{Root}}
+\item 
+FString \mbox{\hyperlink{classAFaultPanelActor_a259efcb87536e1c0fea7dc1c42eb020e}{Fault\+Kind}}
+\item 
+int32 \mbox{\hyperlink{classAFaultPanelActor_a1dfea623daf6d5e82eb563470fd4cfea}{Seed}} = -\/1
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Training fault panel (Phase C\+: "{}fault panel, kind + seed, replayable"{}). Thin wrapper around the subsystem\+: Apply\+Fault(kind, seed) with a fixed seed replays the exact same fault; Clear\+Faults removes them all. 
+
+\label{doc-constructors}
+\Hypertarget{classAFaultPanelActor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAFaultPanelActor_afbb131eff3b7f8320b154a392ca1f767}\index{AFaultPanelActor@{AFaultPanelActor}!AFaultPanelActor@{AFaultPanelActor}}
+\index{AFaultPanelActor@{AFaultPanelActor}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{AFaultPanelActor()}{AFaultPanelActor()}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_afbb131eff3b7f8320b154a392ca1f767} 
+AFault\+Panel\+Actor\+::\+AFault\+Panel\+Actor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classAFaultPanelActor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAFaultPanelActor_a4ec17361ea65d5aad32e584d72a56cd6}\index{AFaultPanelActor@{AFaultPanelActor}!Apply@{Apply}}
+\index{Apply@{Apply}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{Apply()}{Apply()}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a4ec17361ea65d5aad32e584d72a56cd6} 
+bool AFault\+Panel\+Actor\+::\+Apply (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Injects the fault via the subsystem; fires On\+Fault\+Applied. \Hypertarget{classAFaultPanelActor_a704f910438743acaa317573b28b8940a}\index{AFaultPanelActor@{AFaultPanelActor}!Clear@{Clear}}
+\index{Clear@{Clear}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{Clear()}{Clear()}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a704f910438743acaa317573b28b8940a} 
+bool AFault\+Panel\+Actor\+::\+Clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Removes all faults; fires On\+Faults\+Cleared. \Hypertarget{classAFaultPanelActor_a8ca06b896ba8936f963852f5f34d4fca}\index{AFaultPanelActor@{AFaultPanelActor}!OnFaultApplied@{OnFaultApplied}}
+\index{OnFaultApplied@{OnFaultApplied}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{OnFaultApplied()}{OnFaultApplied()}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a8ca06b896ba8936f963852f5f34d4fca} 
+void AFault\+Panel\+Actor\+::\+On\+Fault\+Applied (\begin{DoxyParamCaption}\item[{bool}]{b\+Ok}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classAFaultPanelActor_a420a26828a09f305471842c2fe3aa2b5}\index{AFaultPanelActor@{AFaultPanelActor}!OnFaultsCleared@{OnFaultsCleared}}
+\index{OnFaultsCleared@{OnFaultsCleared}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{OnFaultsCleared()}{OnFaultsCleared()}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a420a26828a09f305471842c2fe3aa2b5} 
+void AFault\+Panel\+Actor\+::\+On\+Faults\+Cleared (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classAFaultPanelActor_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classAFaultPanelActor_a259efcb87536e1c0fea7dc1c42eb020e}\index{AFaultPanelActor@{AFaultPanelActor}!FaultKind@{FaultKind}}
+\index{FaultKind@{FaultKind}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{FaultKind}{FaultKind}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a259efcb87536e1c0fea7dc1c42eb020e} 
+FString AFault\+Panel\+Actor\+::\+Fault\+Kind}
+
+Fault kind\+: insulation, short, open-\/l, open-\/n, open-\/pe, wrong-\/breaker, swap-\/n-\/pe, overload; empty = random 1-\/3 faults. \Hypertarget{classAFaultPanelActor_a170d5fe4d4b4a1dba65d5329cf20aafd}\index{AFaultPanelActor@{AFaultPanelActor}!Root@{Root}}
+\index{Root@{Root}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{Root}{Root}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a170d5fe4d4b4a1dba65d5329cf20aafd} 
+UScene\+Component\texorpdfstring{$\ast$}{*} AFault\+Panel\+Actor\+::\+Root}
+
+\Hypertarget{classAFaultPanelActor_a1dfea623daf6d5e82eb563470fd4cfea}\index{AFaultPanelActor@{AFaultPanelActor}!Seed@{Seed}}
+\index{Seed@{Seed}!AFaultPanelActor@{AFaultPanelActor}}
+\doxysubsubsection{\texorpdfstring{Seed}{Seed}}
+{\footnotesize\ttfamily \label{classAFaultPanelActor_a1dfea623daf6d5e82eb563470fd4cfea} 
+int32 AFault\+Panel\+Actor\+::\+Seed = -\/1}
+
+Seed \texorpdfstring{$>$}{>}= 0 makes random faults deterministic (replayable). 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{FaultPanelActor_8h}{Fault\+Panel\+Actor.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{FaultPanelActor_8cpp}{Fault\+Panel\+Actor.\+cpp}}\end{DoxyCompactItemize}

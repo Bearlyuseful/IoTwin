@@ -12,12 +12,15 @@ var searchData=
   ['heap_9',['Heap',['../structHeap.html',1,'']]],
   ['heapitem_10',['HeapItem',['../structHeapItem.html',1,'']]],
   ['heat_11',['heat',['../structElDevice.html#a479ff6e380b72aabec74a2a53531c312',1,'ElDevice::heat'],['../structFuse.html#a3dcd938510cc5eab75b423359840787e',1,'Fuse::heat']]],
-  ['hi_12',['hi',['../structPairKey.html#af8e29d3893880126b68f59cbee05ad81',1,'PairKey']]],
-  ['history_13',['history',['../structRunner.html#ae1caba98f6c4ad76158d33f1c96d555e',1,'Runner']]],
-  ['history_5fcount_14',['history_count',['../structRunner.html#aa71bc645fdc31c4046ae721836161fa3',1,'Runner']]],
-  ['history_5fframes_15',['HISTORY_FRAMES',['../main__can__scenario_8c.html#aa1190872896ddd67bc681c52e2450fc6',1,'main_can_scenario.c']]],
-  ['host_16',['Host',['../classUIoTwinBusSubsystem.html#ab2bb3f119e740984fa0280911980b522',1,'UIoTwinBusSubsystem']]],
-  ['host_17',['host',['../structSimOptions.html#a6293b81d036841cc6bf0238e667f991f',1,'SimOptions']]],
-  ['housing_18',['Housing',['../classAPowerSourceActor.html#a3cfceccc77ab1c960d2fc9a5b394fc4a',1,'APowerSourceActor']]],
-  ['housingbasematerial_19',['HousingBaseMaterial',['../classAPowerSourceActor.html#a31186cc3354eecc502498833ffc4281a',1,'APowerSourceActor']]]
+  ['heatbar_12',['HeatBar',['../classABreakerActor.html#a9e0fc072698bf1d964defdfcda27ed86',1,'ABreakerActor::HeatBar'],['../classAElectricalCableActor.html#a1d16d613b1ff3b1452b63c5a24a8e8b0',1,'AElectricalCableActor::HeatBar']]],
+  ['heatbarcomponent_2ecpp_13',['HeatBarComponent.cpp',['../HeatBarComponent_8cpp.html',1,'']]],
+  ['heatbarcomponent_2eh_14',['HeatBarComponent.h',['../HeatBarComponent_8h.html',1,'']]],
+  ['hi_15',['hi',['../structPairKey.html#af8e29d3893880126b68f59cbee05ad81',1,'PairKey']]],
+  ['history_16',['history',['../structRunner.html#ae1caba98f6c4ad76158d33f1c96d555e',1,'Runner']]],
+  ['history_5fcount_17',['history_count',['../structRunner.html#aa71bc645fdc31c4046ae721836161fa3',1,'Runner']]],
+  ['history_5fframes_18',['HISTORY_FRAMES',['../main__can__scenario_8c.html#aa1190872896ddd67bc681c52e2450fc6',1,'main_can_scenario.c']]],
+  ['host_19',['Host',['../classUIoTwinBusSubsystem.html#ab2bb3f119e740984fa0280911980b522',1,'UIoTwinBusSubsystem']]],
+  ['host_20',['host',['../structSimOptions.html#a6293b81d036841cc6bf0238e667f991f',1,'SimOptions']]],
+  ['housing_21',['Housing',['../classAPowerSourceActor.html#a3cfceccc77ab1c960d2fc9a5b394fc4a',1,'APowerSourceActor']]],
+  ['housingbasematerial_22',['HousingBaseMaterial',['../classAPowerSourceActor.html#a31186cc3354eecc502498833ffc4281a',1,'APowerSourceActor']]]
 ];

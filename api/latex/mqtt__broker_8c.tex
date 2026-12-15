@@ -1,0 +1,54 @@
+\doxysection{libs/mqtt/mqtt\+\_\+broker.c File Reference}
+\hypertarget{mqtt__broker_8c}{}\label{mqtt__broker_8c}\index{libs/mqtt/mqtt\_broker.c@{libs/mqtt/mqtt\_broker.c}}
+{\ttfamily \#include "{}mqtt\+\_\+broker.\+h"{}}\newline
+{\ttfamily \#include "{}mqtt.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structEmitCtx}{Emit\+Ctx}}
+\item 
+struct \mbox{\hyperlink{structCollectCtx}{Collect\+Ctx}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{mqtt__broker_8c_adbfb9dea18cbac6ad1043ba810d00ce1}{mqtt\+\_\+topic\+\_\+matches}} (const char \texorpdfstring{$\ast$}{*}filter, const char \texorpdfstring{$\ast$}{*}topic)
+\item 
+int \mbox{\hyperlink{mqtt__broker_8c_ad27f1d1ce7546699b6f4380b1fa014ae}{mqtt\+\_\+broker\+\_\+handle\+\_\+ex}} (\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}b, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}in, size\+\_\+t len, int client\+\_\+id, void \texorpdfstring{$\ast$}{*}user, int(\texorpdfstring{$\ast$}{*}deliver)(void \texorpdfstring{$\ast$}{*}user, const \mbox{\hyperlink{structMqttDelivery}{Mqtt\+Delivery}} \texorpdfstring{$\ast$}{*}d))
+\item 
+int \mbox{\hyperlink{mqtt__broker_8c_a1db43a2d19482bd2f9669b3158e64a9f}{mqtt\+\_\+broker\+\_\+handle}} (\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}b, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}in, size\+\_\+t len, uint8\+\_\+t \texorpdfstring{$\ast$}{*}out, size\+\_\+t cap, size\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+len)
+\item 
+void \mbox{\hyperlink{mqtt__broker_8c_a0baeea0e9c6626ef588a983e99c62aa8}{mqtt\+\_\+broker\+\_\+init}} (\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}b)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{mqtt__broker_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mqtt__broker_8c_a1db43a2d19482bd2f9669b3158e64a9f}\index{mqtt\_broker.c@{mqtt\_broker.c}!mqtt\_broker\_handle@{mqtt\_broker\_handle}}
+\index{mqtt\_broker\_handle@{mqtt\_broker\_handle}!mqtt\_broker.c@{mqtt\_broker.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_broker\_handle()}{mqtt\_broker\_handle()}}
+{\footnotesize\ttfamily \label{mqtt__broker_8c_a1db43a2d19482bd2f9669b3158e64a9f} 
+int mqtt\+\_\+broker\+\_\+handle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}}]{b}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{size\+\_\+t}]{len}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{, }\item[{size\+\_\+t}]{cap}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+len}{}\end{DoxyParamCaption})}
+
+Handle one incoming packet. Appends the response packet(s) (CONNACK, SUBACK + retained deliveries, routed PUBLISHes, PINGRESP) to out. Returns 0 on success, -\/1 on a parse error or an out-\/buffer that is too small. \texorpdfstring{$\ast$}{*}out\+\_\+len is the total length written. \Hypertarget{mqtt__broker_8c_ad27f1d1ce7546699b6f4380b1fa014ae}\index{mqtt\_broker.c@{mqtt\_broker.c}!mqtt\_broker\_handle\_ex@{mqtt\_broker\_handle\_ex}}
+\index{mqtt\_broker\_handle\_ex@{mqtt\_broker\_handle\_ex}!mqtt\_broker.c@{mqtt\_broker.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_broker\_handle\_ex()}{mqtt\_broker\_handle\_ex()}}
+{\footnotesize\ttfamily \label{mqtt__broker_8c_ad27f1d1ce7546699b6f4380b1fa014ae} 
+int mqtt\+\_\+broker\+\_\+handle\+\_\+ex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}}]{b}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{size\+\_\+t}]{len}{, }\item[{int}]{client\+\_\+id}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user}{, }\item[{int(\texorpdfstring{$\ast$}{*}}]{deliver~}{)(void \texorpdfstring{$\ast$}{*}user, const \mbox{\hyperlink{structMqttDelivery}{Mqtt\+Delivery}} \texorpdfstring{$\ast$}{*}d)}\end{DoxyParamCaption})}
+
+Like mqtt\+\_\+broker\+\_\+handle, but every response packet is handed to deliver() with its target client id (subscriptions carry an owner). New subscriptions from client\+\_\+id are stored with that owner. Returns 0 on success, -\/1 on a parse error or if deliver returns nonzero. \Hypertarget{mqtt__broker_8c_a0baeea0e9c6626ef588a983e99c62aa8}\index{mqtt\_broker.c@{mqtt\_broker.c}!mqtt\_broker\_init@{mqtt\_broker\_init}}
+\index{mqtt\_broker\_init@{mqtt\_broker\_init}!mqtt\_broker.c@{mqtt\_broker.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_broker\_init()}{mqtt\_broker\_init()}}
+{\footnotesize\ttfamily \label{mqtt__broker_8c_a0baeea0e9c6626ef588a983e99c62aa8} 
+void mqtt\+\_\+broker\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMqttBroker}{Mqtt\+Broker}} \texorpdfstring{$\ast$}{*}}]{b}{}\end{DoxyParamCaption})}
+
+\Hypertarget{mqtt__broker_8c_adbfb9dea18cbac6ad1043ba810d00ce1}\index{mqtt\_broker.c@{mqtt\_broker.c}!mqtt\_topic\_matches@{mqtt\_topic\_matches}}
+\index{mqtt\_topic\_matches@{mqtt\_topic\_matches}!mqtt\_broker.c@{mqtt\_broker.c}}
+\doxysubsubsection{\texorpdfstring{mqtt\_topic\_matches()}{mqtt\_topic\_matches()}}
+{\footnotesize\ttfamily \label{mqtt__broker_8c_adbfb9dea18cbac6ad1043ba810d00ce1} 
+int mqtt\+\_\+topic\+\_\+matches (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filter}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{topic}{}\end{DoxyParamCaption})}
+
+MQTT topic filter match with + (one level) and \# (rest, incl. none). 

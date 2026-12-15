@@ -1,0 +1,67 @@
+\doxysection{Breaker\+Actor.\+h}
+\hypertarget{BreakerActor_8h_source}{}\label{BreakerActor_8h_source}\index{visualizer/Source/IoTwin/Systems/BreakerActor.h@{visualizer/Source/IoTwin/Systems/BreakerActor.h}}
+\mbox{\hyperlink{BreakerActor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ breaker/fuse\ digital\ twin:\ thermal\ bar\ tracks\ the\ load\ current,\ trip\ is\ visible.}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}CoreMinimal.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}GameFramework/Actor.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ElectricalElement_8h}{Electrical/ElectricalElement.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{elsim_8h}{elsim.h}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}BreakerActor.generated.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }UHeatBarComponent;}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }UStaticMeshComponent;}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00021\ UCLASS()}
+\DoxyCodeLine{00022\ class\ IOTWIN\_API\ \mbox{\hyperlink{classABreakerActor_a120d1de0e4d4c482f448ee0511563e82}{ABreakerActor}}\ :\ public\ AActor,\ public\ \mbox{\hyperlink{classIElectricalElement}{IElectricalElement}}}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{classABreakerActor_a120d1de0e4d4c482f448ee0511563e82}{ABreakerActor}}();}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00030\ \ \ \ \ USceneComponent*\ \mbox{\hyperlink{classABreakerActor_a24964c7415be19cf513b0fe1269bc169}{Root}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00033\ \ \ \ \ UStaticMeshComponent*\ \mbox{\hyperlink{classABreakerActor_a38f6b439308a2f194eabe9df5d3576ff}{Body}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00036\ \ \ \ \ UHeatBarComponent*\ \mbox{\hyperlink{classABreakerActor_a9e0fc072698bf1d964defdfcda27ed86}{HeatBar}};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00039\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00040\ \ \ \ \ TEnumAsByte<\mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{ElDeviceType}}>\ \mbox{\hyperlink{classABreakerActor_ad16fd1ed39dd431b6cd9a24a13b48776}{DeviceType}}\ =\ \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0a5c08f8a6faf9cd13d761ce6fa400b7d9}{EL\_BREAKER}};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00044\ \ \ \ \ FString\ \mbox{\hyperlink{classABreakerActor_a15f440880add6e6ace17624b1cfb87b5}{BreakerId}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00047\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}},\ meta=(ClampMin=0.5))}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classABreakerActor_a6b1ae6d8cace582fdadc3ab1abc0f44d}{RatedCurrentA}}\ =\ 16.0f;}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00051\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classABreakerActor_a0d641ccbe87ba880aee0c4fec578bf1b}{AmbientC}}\ =\ 20.0f;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00055\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}},\ meta=(ClampMin=1.0))}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classABreakerActor_a25962e5508c9af081dcd69d3f7c1901f}{FullLoadRiseC}}\ =\ 60.0f;}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00059\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classABreakerActor_ac9403559af0ca5ee8c7b944fde11a37a}{bTripped}}\ =\ false;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00063\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classABreakerActor_a97b7a2ef617e953b551fcb0ca0e67b29}{TrippedAtS}}\ =\ -\/1.0f;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00067\ \ \ \ \ UFUNCTION(BlueprintImplementableEvent,\ Category=\textcolor{stringliteral}{"{}Breaker"{}})}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classABreakerActor_a30f8ef3865b939511ef3bf1ad39948ec}{OnTripped}}(\textcolor{keywordtype}{float}\ CurrentA);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\string~\ IElectricalElement}}
+\DoxyCodeLine{00071\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classABreakerActor_a899c7cbb09ec4c2e4669d6b408c778e7}{DescribeElectrical}}(\mbox{\hyperlink{classFElectricalModelBuilder}{FElectricalModelBuilder}}\&\ Builder)\ override;}
+\DoxyCodeLine{00072\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classABreakerActor_a861d847823353924160c5c98a9682388}{ApplyElectrical}}(const\ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}\&\ Simulation)\ override;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ private:}
+\DoxyCodeLine{00076\ \ \ \ \ FString\ ResolvedId;}
+\DoxyCodeLine{00077\ \};}
+
+\end{DoxyCode}

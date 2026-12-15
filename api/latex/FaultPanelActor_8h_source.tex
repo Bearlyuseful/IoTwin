@@ -1,0 +1,48 @@
+\doxysection{Fault\+Panel\+Actor.\+h}
+\hypertarget{FaultPanelActor_8h_source}{}\label{FaultPanelActor_8h_source}\index{visualizer/Source/IoTwin/Systems/FaultPanelActor.h@{visualizer/Source/IoTwin/Systems/FaultPanelActor.h}}
+\mbox{\hyperlink{FaultPanelActor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ fault\ panel\ (Phase\ C):\ pick\ kind\ +\ seed,\ inject\ or\ clear\ faults.}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}CoreMinimal.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}GameFramework/Actor.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}FaultPanelActor.generated.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00016\ UCLASS()}
+\DoxyCodeLine{00017\ class\ IOTWIN\_API\ \mbox{\hyperlink{classAFaultPanelActor_afbb131eff3b7f8320b154a392ca1f767}{AFaultPanelActor}}\ :\ public\ AActor}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{classAFaultPanelActor_afbb131eff3b7f8320b154a392ca1f767}{AFaultPanelActor}}();}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00025\ \ \ \ \ USceneComponent*\ \mbox{\hyperlink{classAFaultPanelActor_a170d5fe4d4b4a1dba65d5329cf20aafd}{Root}};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00029\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00030\ \ \ \ \ FString\ \mbox{\hyperlink{classAFaultPanelActor_a259efcb87536e1c0fea7dc1c42eb020e}{FaultKind}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00033\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00034\ \ \ \ \ int32\ \mbox{\hyperlink{classAFaultPanelActor_a1dfea623daf6d5e82eb563470fd4cfea}{Seed}}\ =\ -\/1;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAFaultPanelActor_a4ec17361ea65d5aad32e584d72a56cd6}{Apply}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAFaultPanelActor_a704f910438743acaa317573b28b8940a}{Clear}}();}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ UFUNCTION(BlueprintImplementableEvent,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAFaultPanelActor_a8ca06b896ba8936f963852f5f34d4fca}{OnFaultApplied}}(\textcolor{keywordtype}{bool}\ bOk);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ UFUNCTION(BlueprintImplementableEvent,\ Category=\textcolor{stringliteral}{"{}FaultPanel"{}})}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAFaultPanelActor_a420a26828a09f305471842c2fe3aa2b5}{OnFaultsCleared}}();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ private:}
+\DoxyCodeLine{00051\ \ \ \ \ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}*\ GetSubsystem()\ const;}
+\DoxyCodeLine{00052\ \};}
+
+\end{DoxyCode}

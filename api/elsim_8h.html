@@ -114,6 +114,7 @@ Macros</h2></td></tr>
 <tr class="memitem:a713bc251729b43fd9922d91fff8009c8" id="r_a713bc251729b43fd9922d91fff8009c8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a713bc251729b43fd9922d91fff8009c8">EL_ID_MAX</a>&#160;&#160;&#160;48</td></tr>
 <tr class="memitem:a3b4741695aa2b335c2c550d2f10d5ba8" id="r_a3b4741695aa2b335c2c550d2f10d5ba8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b4741695aa2b335c2c550d2f10d5ba8">EL_TEXT_MAX</a>&#160;&#160;&#160;112</td></tr>
 <tr class="memitem:a1c57264ca5a0f5f57668147517a038b7" id="r_a1c57264ca5a0f5f57668147517a038b7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c57264ca5a0f5f57668147517a038b7">EL_MAX_EVENTS</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a86d89ddd41d9ef3b6cd9362f7ed02aee" id="r_a86d89ddd41d9ef3b6cd9362f7ed02aee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86d89ddd41d9ef3b6cd9362f7ed02aee">EL_FAULT_RESERVE</a>&#160;&#160;&#160;16</td></tr>
 <tr class="memitem:a4b3fb4becf42f710a135bf09e183b5c3" id="r_a4b3fb4becf42f710a135bf09e183b5c3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3fb4becf42f710a135bf09e183b5c3">EL_MAX_TERMINALS</a>&#160;&#160;&#160;5</td></tr>
 <tr class="memitem:a4e2a20b4f87a060dd28cf448b33c9efe" id="r_a4e2a20b4f87a060dd28cf448b33c9efe"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e2a20b4f87a060dd28cf448b33c9efe">EL_COPPER_RESISTIVITY</a>&#160;&#160;&#160;0.0178</td></tr>
 <tr class="memitem:ae20d1e1b72ee2c1c38b0c79712608863" id="r_ae20d1e1b72ee2c1c38b0c79712608863"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae20d1e1b72ee2c1c38b0c79712608863">EL_COPPER_ALPHA</a>&#160;&#160;&#160;0.00393</td></tr>
@@ -187,7 +188,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a158f6aa26b17484ae9b4c9637ca0b43e" id="r_a158f6aa26b17484ae9b4c9637ca0b43e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a158f6aa26b17484ae9b4c9637ca0b43e">el_model_set_connection_open</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *id, bool open)</td></tr>
 <tr class="memdesc:a158f6aa26b17484ae9b4c9637ca0b43e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interrupts (or restores) a conductor.  <br /></td></tr>
 <tr class="memitem:a77ba76faa9ceda6dc982462de7b089a3" id="r_a77ba76faa9ceda6dc982462de7b089a3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77ba76faa9ceda6dc982462de7b089a3">el_model_clear_faults</a> (<a class="el" href="structElModel.html">ElModel</a> *model)</td></tr>
-<tr id="func-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Measurements (no time passes)</div></td></tr>
+<tr id="func-members-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Removing from the installation (incremental topology)</div></td></tr>
+<tr class="memitem:a7fd3d832a0ff24935fd4f132cef83135" id="r_a7fd3d832a0ff24935fd4f132cef83135"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fd3d832a0ff24935fd4f132cef83135">el_model_remove_device</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *id)</td></tr>
+<tr class="memitem:a12fa175c0bb148e5fca9f4730f6b5c04" id="r_a12fa175c0bb148e5fca9f4730f6b5c04"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12fa175c0bb148e5fca9f4730f6b5c04">el_model_remove_connection</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *id)</td></tr>
+<tr class="memitem:a2d2481cab47d6d382325cb423e13fa44" id="r_a2d2481cab47d6d382325cb423e13fa44"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d2481cab47d6d382325cb423e13fa44">el_model_remove_cable</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *id)</td></tr>
+<tr id="func-members-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Measurements (no time passes)</div></td></tr>
 <tr class="memitem:a69822dfb463ef5dd0f7801d636118c8b" id="r_a69822dfb463ef5dd0f7801d636118c8b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69822dfb463ef5dd0f7801d636118c8b">el_model_measure_voltage</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *a, const char *b, <a class="el" href="structElPhasor.html">ElPhasor</a> *voltage)</td></tr>
 <tr class="memdesc:a69822dfb463ef5dd0f7801d636118c8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage V(a) - V(b) of the present state.  <br /></td></tr>
 <tr class="memitem:a2c8c0828d3e64648482e7d14b298c0c4" id="r_a2c8c0828d3e64648482e7d14b298c0c4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c8c0828d3e64648482e7d14b298c0c4">el_model_measure_impedance</a> (<a class="el" href="structElModel.html">ElModel</a> *model, const char *a, const char *b, <a class="el" href="structElPhasor.html">ElPhasor</a> *impedance)</td></tr>
@@ -265,6 +270,21 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Copper at 20 °C in Ohm mm^2 / m. </p>
+
+</div>
+</div>
+<a id="a86d89ddd41d9ef3b6cd9362f7ed02aee" name="a86d89ddd41d9ef3b6cd9362f7ed02aee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86d89ddd41d9ef3b6cd9362f7ed02aee">&#9670;&#160;</a></span>EL_FAULT_RESERVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define EL_FAULT_RESERVE&#160;&#160;&#160;16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Fault elements get fixed circuit slots up to this count, so adding or removing a fault does not shift the element indices of connections and devices and the sparse solver keeps its cached factorisation. Faults beyond this count are appended as before (indices may shift then). </p>
 
 </div>
 </div>
@@ -897,6 +917,71 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Presses the test button of an RCD for one step. </p>
+
+</div>
+</div>
+<a id="a2d2481cab47d6d382325cb423e13fa44" name="a2d2481cab47d6d382325cb423e13fa44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d2481cab47d6d382325cb423e13fa44">&#9670;&#160;</a></span>el_model_remove_cable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool el_model_remove_cable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structElModel.html">ElModel</a> *</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Removes a cable; fails while a connection still uses it. </p>
+
+</div>
+</div>
+<a id="a12fa175c0bb148e5fca9f4730f6b5c04" name="a12fa175c0bb148e5fca9f4730f6b5c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12fa175c0bb148e5fca9f4730f6b5c04">&#9670;&#160;</a></span>el_model_remove_connection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool el_model_remove_connection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structElModel.html">ElModel</a> *</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7fd3d832a0ff24935fd4f132cef83135" name="a7fd3d832a0ff24935fd4f132cef83135"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fd3d832a0ff24935fd4f132cef83135">&#9670;&#160;</a></span>el_model_remove_device()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool el_model_remove_device </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structElModel.html">ElModel</a> *</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>id</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Removes a device together with every connection and fault that touches its terminals. The node slots of the remaining devices keep their index, so breaker states and the cached factorisation of untouched parts stay; only the removed slot leaves a (harmless) gap. </p>
 
 </div>
 </div>

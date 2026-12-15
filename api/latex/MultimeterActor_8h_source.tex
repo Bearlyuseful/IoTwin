@@ -1,0 +1,71 @@
+\doxysection{Multimeter\+Actor.\+h}
+\hypertarget{MultimeterActor_8h_source}{}\label{MultimeterActor_8h_source}\index{visualizer/Source/IoTwin/Systems/MultimeterActor.h@{visualizer/Source/IoTwin/Systems/MultimeterActor.h}}
+\mbox{\hyperlink{MultimeterActor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ multimeter\ (Phase\ C):\ U\ /\ Z\ /\ Riso\ between\ two\ terminals,\ with\ the\ five-\/safety-\/rules\ gate.}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}CoreMinimal.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}GameFramework/Actor.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}MultimeterActor.generated.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00012\ UENUM(BlueprintType)}
+\DoxyCodeLine{00013\ enum\ class\ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0}{EIoTwinMeasureMode}}\ :\ uint8}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ Volts\ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}}(DisplayName=\textcolor{stringliteral}{"{}Voltage\ (V)"{}}),}
+\DoxyCodeLine{00016\ \ \ \ \ Impedance\ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}}(DisplayName=\textcolor{stringliteral}{"{}Loop\ impedance\ (Z)"{}}),}
+\DoxyCodeLine{00017\ \ \ \ \ Insulation\ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0aa3f80d8f0f1b4ffa8c475f5d60ea5635}{UMETA}}(DisplayName=\textcolor{stringliteral}{"{}Insulation\ (Riso)"{}})}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00026\ UCLASS()}
+\DoxyCodeLine{00027\ class\ IOTWIN\_API\ \mbox{\hyperlink{classAMultimeterActor_aad10e2a4961f666d5421a9f0c004969f}{AMultimeterActor}}\ :\ public\ AActor}
+\DoxyCodeLine{00028\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{classAMultimeterActor_aad10e2a4961f666d5421a9f0c004969f}{AMultimeterActor}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00035\ \ \ \ \ USceneComponent*\ \mbox{\hyperlink{classAMultimeterActor_a772b8f929f1444b1475ac793a3a66296}{Root}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00038\ \ \ \ \ UStaticMeshComponent*\ \mbox{\hyperlink{classAMultimeterActor_a4e00925844febd39e4a70f626f3c3862}{Body}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00042\ \ \ \ \ FString\ \mbox{\hyperlink{classAMultimeterActor_aaaae026e18b89236d2a8f323e78cc575}{ProbeA}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00045\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00046\ \ \ \ \ FString\ \mbox{\hyperlink{classAMultimeterActor_ade8ce7d6ae59a8ace19096735679b590}{ProbeB}};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadWrite,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0}{EIoTwinMeasureMode}}\ \mbox{\hyperlink{classAMultimeterActor_a7646920e38bec54619343caa3ec1a079}{Mode}}\ =\ \mbox{\hyperlink{MultimeterActor_8h_a6b8afce4e5ceca7c7ad3592fc853a8c0}{EIoTwinMeasureMode}}::Volts;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00052\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classAMultimeterActor_a4031f11c52c090b6b233d037fb08f52e}{LastValue}}\ =\ 0.0f;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classAMultimeterActor_a97952a5f2e47e57fe56d6e6b655494d4}{LastFaultCurrentA}}\ =\ 0.0f;}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00060\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAMultimeterActor_acf076b98a3dbc0db581519a68da47b6c}{bSafeToMeasure}}\ =\ false;}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00064\ \ \ \ \ UPROPERTY(BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00065\ \ \ \ \ FString\ \mbox{\hyperlink{classAMultimeterActor_a7739bf9f6696aa52e5566eb1cd086e12}{LastError}};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00068\ \ \ \ \ UFUNCTION(BlueprintImplementableEvent,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAMultimeterActor_a99ed6954b416030babb0cc5a9e813ed7}{OnMeasured}}(\textcolor{keywordtype}{bool}\ bOk);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00072\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAMultimeterActor_acd127153a534bfca103ef66a160acbcb}{Measure}}();}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ \ \ \ \ UFUNCTION(BlueprintCallable,\ Category=\textcolor{stringliteral}{"{}Multimeter"{}})}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAMultimeterActor_a1fc6ace72feef766a5fb8a167c4b3025}{CheckSafety}}();}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ private:}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIoTwinElectricalSubsystem}}*\ GetSubsystem()\ const;}
+\DoxyCodeLine{00081\ \};}
+
+\end{DoxyCode}

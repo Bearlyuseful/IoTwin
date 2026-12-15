@@ -38,6 +38,11 @@ var searchData=
   ['el_5fswitch_35',['EL_SWITCH',['../elsim_8h.html#a80059183db089c9f33dcabaf5cb941d0acf271f3d73e947594a2c5346d336cd91',1,'elsim.h']]],
   ['el_5ftn_5fc_5fs_36',['EL_TN_C_S',['../elsim_8h.html#a3de5758270d1a8a2bd617fb14a377064a5f54d1734849495d7f6888ce3d54d4db',1,'elsim.h']]],
   ['el_5ftn_5fs_37',['EL_TN_S',['../elsim_8h.html#a3de5758270d1a8a2bd617fb14a377064a9641e879371007213d23afbd171c353c',1,'elsim.h']]],
-  ['el_5ftt_38',['EL_TT',['../elsim_8h.html#a3de5758270d1a8a2bd617fb14a377064ad108dd3d3320d2237f2113d78a027dff',1,'elsim.h']]],
-  ['el_5fvoltage_5fsource_39',['EL_VOLTAGE_SOURCE',['../el__circuit_8h.html#a3f6c5860d3cddeb93bc3c480d47036e6ae6d14230277448fcc1ca76b693f46f95',1,'el_circuit.h']]]
+  ['el_5ftrain_5fdone_38',['EL_TRAIN_DONE',['../el__training_8h.html#aac33685a7173a66d0109f97cb5fd00f6ac7f867fd9ef1b696a89cc693cd752a06',1,'el_training.h']]],
+  ['el_5ftrain_5ffix_39',['EL_TRAIN_FIX',['../el__training_8h.html#aac33685a7173a66d0109f97cb5fd00f6a72f7602af7708b1c15c785305313518e',1,'el_training.h']]],
+  ['el_5ftrain_5fisolate_40',['EL_TRAIN_ISOLATE',['../el__training_8h.html#aac33685a7173a66d0109f97cb5fd00f6af7f25f74e3e8370b34ccb5747f39ee83',1,'el_training.h']]],
+  ['el_5ftrain_5frestore_41',['EL_TRAIN_RESTORE',['../el__training_8h.html#aac33685a7173a66d0109f97cb5fd00f6aebca4fb8d88972e307b7ffd387380612',1,'el_training.h']]],
+  ['el_5ftrain_5fverify_42',['EL_TRAIN_VERIFY',['../el__training_8h.html#aac33685a7173a66d0109f97cb5fd00f6aadb5618d19ef89ae79ca2fca0932ed0b',1,'el_training.h']]],
+  ['el_5ftt_43',['EL_TT',['../elsim_8h.html#a3de5758270d1a8a2bd617fb14a377064ad108dd3d3320d2237f2113d78a027dff',1,'elsim.h']]],
+  ['el_5fvoltage_5fsource_44',['EL_VOLTAGE_SOURCE',['../el__circuit_8h.html#a3f6c5860d3cddeb93bc3c480d47036e6ae6d14230277448fcc1ca76b693f46f95',1,'el_circuit.h']]]
 ];

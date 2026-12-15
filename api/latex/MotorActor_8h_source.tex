@@ -1,0 +1,50 @@
+\doxysection{Motor\+Actor.\+h}
+\hypertarget{MotorActor_8h_source}{}\label{MotorActor_8h_source}\index{visualizer/Source/IoTwin/Systems/MotorActor.h@{visualizer/Source/IoTwin/Systems/MotorActor.h}}
+\mbox{\hyperlink{MotorActor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IoTwin\ -\/\ 400\ V\ motor/fan\ actor\ (Phase\ D):\ three-\/phase\ device\ with\ cos\ phi.}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}CoreMinimal.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}GameFramework/Actor.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ElectricalElement_8h}{Electrical/ElectricalElement.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}MotorActor.generated.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }UElectricalPortComponent;}
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }UStaticMeshComponent;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00019\ UCLASS()}
+\DoxyCodeLine{00020\ class\ IOTWIN\_API\ \mbox{\hyperlink{classAMotorActor_aa87f96efc4f9586d3e96df9c6e677bf2}{AMotorActor}}\ :\ public\ AActor,\ public\ \mbox{\hyperlink{classIElectricalElement}{IElectricalElement}}}
+\DoxyCodeLine{00021\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ GENERATED\_BODY()}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{classAMotorActor_aa87f96efc4f9586d3e96df9c6e677bf2}{AMotorActor}}();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}})}
+\DoxyCodeLine{00028\ \ \ \ \ USceneComponent*\ \mbox{\hyperlink{classAMotorActor_a5fe141fe5b3b4bd7998ce401fad7c592}{Root}};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}})}
+\DoxyCodeLine{00031\ \ \ \ \ UStaticMeshComponent*\ \mbox{\hyperlink{classAMotorActor_a2eb6457df450df8ae0d77d481a8c138d}{Body}};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00034\ \ \ \ \ UPROPERTY(VisibleAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}})}
+\DoxyCodeLine{00035\ \ \ \ \ UElectricalPortComponent*\ \mbox{\hyperlink{classAMotorActor_abc63f75e1a9fd116540cb9ae06ddfd8b}{Port}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}})}
+\DoxyCodeLine{00039\ \ \ \ \ FString\ \mbox{\hyperlink{classAMotorActor_a87cebd98a2a17d1c80d6044d94d6edbb}{MotorId}};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00042\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}},\ meta=(ClampMin=1.0))}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classAMotorActor_ae7842672efc9d55cbf958b5b1d09af1b}{RatedPowerW}}\ =\ 2000.0f;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00046\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}},\ meta=(ClampMin=1.0))}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classAMotorActor_a178af9ccb511cb8334190d8d4256d79b}{VoltageV}}\ =\ 400.0f;}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00050\ \ \ \ \ UPROPERTY(EditAnywhere,\ BlueprintReadOnly,\ Category=\textcolor{stringliteral}{"{}Motor"{}},\ meta=(ClampMin=0.1,\ ClampMax=1.0))}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{classAMotorActor_ae0cca0fcdbbbe6ceab460b41f79fdd1c}{PowerFactor}}\ =\ 0.8f;}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\string~\ IElectricalElement}}
+\DoxyCodeLine{00054\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classAMotorActor_ace99ec3d4a14167bb70b84044c9c2710}{DescribeElectrical}}(\mbox{\hyperlink{classFElectricalModelBuilder}{FElectricalModelBuilder}}\&\ Builder)\ override;}
+\DoxyCodeLine{00055\ \};}
+
+\end{DoxyCode}

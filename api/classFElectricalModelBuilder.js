@@ -5,7 +5,7 @@ var classFElectricalModelBuilder =
     [ "AddDevice", "classFElectricalModelBuilder.html#a429fde1c4c2c053c24db0332db8ffb8d", null ],
     [ "AddPort", "classFElectricalModelBuilder.html#ae6a1519d1d9cfd15dcb8ea26573dd4c7", null ],
     [ "ClaimWire", "classFElectricalModelBuilder.html#a8db884a811987f0b6c61a5bf6996153f", null ],
-    [ "Connect", "classFElectricalModelBuilder.html#a4409912898a9d0505370ef180059fab6", null ],
+    [ "Connect", "classFElectricalModelBuilder.html#af112647b00645938b930efed45232b40", null ],
     [ "ConnectToPort", "classFElectricalModelBuilder.html#a1b31f5f7d662e3797ce972ced8c04926", null ],
     [ "GetFailures", "classFElectricalModelBuilder.html#a4d50d1d64d1c31a9372e5eb0a050e89d", null ],
     [ "IsWireClaimed", "classFElectricalModelBuilder.html#adcacecd8eeec8908caa64a2940c28926", null ],

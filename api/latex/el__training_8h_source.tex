@@ -1,0 +1,52 @@
+\doxysection{el\+\_\+training.\+h}
+\hypertarget{el__training_8h_source}{}\label{el__training_8h_source}\index{libs/elsim/el\_training.h@{libs/elsim/el\_training.h}}
+\mbox{\hyperlink{el__training_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IOTWIN\_EL\_TRAINING\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IOTWIN\_EL\_TRAINING\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{el__faultgen_8h}{el\_faultgen.h}}"{}}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{elsim_8h}{elsim.h}}"{}}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6af7f25f74e3e8370b34ccb5747f39ee83}{EL\_TRAIN\_ISOLATE}},}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6aadb5618d19ef89ae79ca2fca0932ed0b}{EL\_TRAIN\_VERIFY}},}
+\DoxyCodeLine{00033\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6a72f7602af7708b1c15c785305313518e}{EL\_TRAIN\_FIX}},}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6aebca4fb8d88972e307b7ffd387380612}{EL\_TRAIN\_RESTORE}},}
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6ac7f867fd9ef1b696a89cc693cd752a06}{EL\_TRAIN\_DONE}}}
+\DoxyCodeLine{00036\ \}\ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6}{ElTrainStage}};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00039\ \ \ \mbox{\hyperlink{el__training_8h_aac33685a7173a66d0109f97cb5fd00f6}{ElTrainStage}}\ \mbox{\hyperlink{structElTraining_a7f0c915641771699e534fdb9794812d3}{stage}};}
+\DoxyCodeLine{00040\ \ \ \mbox{\hyperlink{structElFaultPlan}{ElFaultPlan}}\ \mbox{\hyperlink{structElTraining_a212fc789799a74aa6981818e01a3a84a}{plan}};\ \ \ }
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structElTraining_aff2cf65b1a47ae0c1c89c572314cfc80}{rules}}[5];\ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structElTraining_a48438f57fc93835e3b5889663e770779}{score}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \}\ \mbox{\hyperlink{structElTraining}{ElTraining}};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__training_8h_a766302bc502d838b6a56e92fa52c042b}{el\_training\_rule\_name}}(\textcolor{keywordtype}{int}\ rule);\ \ \ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{el__training_8h_ac460380a16c361d5df77e2f1ff70b431}{el\_training\_rule\_text}}(\textcolor{keywordtype}{int}\ rule);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__training_8h_a5ef2c0e49f028d1806f6bb556801f67b}{el\_training\_begin}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training,\ \mbox{\hyperlink{el__faultgen_8h_ac660c4d791ea2e81b92fdd8eb9285767}{ElFaultKind}}\ kind);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__training_8h_a41a11d65a8caf7755f7ffdf548292e68}{el\_training\_isolate}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ breaker);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__training_8h_af67298b9c99184febe4b01bbfcc39a1b}{el\_training\_verify}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ a,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ b);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__training_8h_a516f4439758e0098122a674e91d0610e}{el\_training\_fix}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00065\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{el__training_8h_a955bb2f6f3c897bb9f75dcc3aee5f3a6}{el\_training\_restore}}(\mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ breaker);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{el__training_8h_a78eafa153ecbe1250085731c56404af2}{el\_training\_score}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structElModel}{ElModel}}*\ model,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structElTraining}{ElTraining}}*\ training);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00071\ \}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ IOTWIN\_EL\_TRAINING\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

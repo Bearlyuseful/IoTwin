@@ -1,0 +1,123 @@
+\doxysection{AMotor\+Actor Class Reference}
+\hypertarget{classAMotorActor}{}\label{classAMotorActor}\index{AMotorActor@{AMotorActor}}
+
+
+{\ttfamily \#include $<$Motor\+Actor.\+h$>$}
+
+Inheritance diagram for AMotor\+Actor\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classAMotorActor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAMotorActor_aa87f96efc4f9586d3e96df9c6e677bf2}{AMotor\+Actor}} ()
+\item 
+virtual void \mbox{\hyperlink{classAMotorActor_ace99ec3d4a14167bb70b84044c9c2710}{Describe\+Electrical}} (\mbox{\hyperlink{classFElectricalModelBuilder}{FElectrical\+Model\+Builder}} \&Builder) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIElectricalElement}{IElectrical\+Element}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classIElectricalElement_a6bab038e29705a8fdac3960d7d2c229d}{Apply\+Electrical}} (const \mbox{\hyperlink{classUIoTwinElectricalSubsystem}{UIo\+Twin\+Electrical\+Subsystem}} \&Simulation)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+UScene\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAMotorActor_a5fe141fe5b3b4bd7998ce401fad7c592}{Root}}
+\item 
+UStatic\+Mesh\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAMotorActor_a2eb6457df450df8ae0d77d481a8c138d}{Body}}
+\item 
+UElectrical\+Port\+Component \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classAMotorActor_abc63f75e1a9fd116540cb9ae06ddfd8b}{Port}}
+\item 
+FString \mbox{\hyperlink{classAMotorActor_a87cebd98a2a17d1c80d6044d94d6edbb}{Motor\+Id}}
+\item 
+float \mbox{\hyperlink{classAMotorActor_ae7842672efc9d55cbf958b5b1d09af1b}{Rated\+PowerW}} = 2000.\+0f
+\item 
+float \mbox{\hyperlink{classAMotorActor_a178af9ccb511cb8334190d8d4256d79b}{VoltageV}} = 400.\+0f
+\item 
+float \mbox{\hyperlink{classAMotorActor_ae0cca0fcdbbbe6ceab460b41f79fdd1c}{Power\+Factor}} = 0.\+8f
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Digital twin of a 400 V three-\/phase motor or fan (Phase D). Adds an EL\+\_\+\+MOTOR device (star-\/connected, L1/\+L2/\+L3/\+PE) to the electrical model and wires its L1 to the actor\textquotesingle{}s port; L2/\+L3 stay open (balanced star, so the simulation still runs). cos phi (power\+\_\+factor) makes the current lag. 
+
+\label{doc-constructors}
+\Hypertarget{classAMotorActor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classAMotorActor_aa87f96efc4f9586d3e96df9c6e677bf2}\index{AMotorActor@{AMotorActor}!AMotorActor@{AMotorActor}}
+\index{AMotorActor@{AMotorActor}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{AMotorActor()}{AMotorActor()}}
+{\footnotesize\ttfamily \label{classAMotorActor_aa87f96efc4f9586d3e96df9c6e677bf2} 
+AMotor\+Actor\+::\+AMotor\+Actor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-func-members}
+\Hypertarget{classAMotorActor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classAMotorActor_ace99ec3d4a14167bb70b84044c9c2710}\index{AMotorActor@{AMotorActor}!DescribeElectrical@{DescribeElectrical}}
+\index{DescribeElectrical@{DescribeElectrical}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{DescribeElectrical()}{DescribeElectrical()}}
+{\footnotesize\ttfamily \label{classAMotorActor_ace99ec3d4a14167bb70b84044c9c2710} 
+void AMotor\+Actor\+::\+Describe\+Electrical (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classFElectricalModelBuilder}{FElectrical\+Model\+Builder}} \&}]{Builder}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classIElectricalElement_a105c29291eb0200efd15d0b67c6e69ce}{IElectrical\+Element}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{classAMotorActor_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classAMotorActor_a2eb6457df450df8ae0d77d481a8c138d}\index{AMotorActor@{AMotorActor}!Body@{Body}}
+\index{Body@{Body}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{Body}{Body}}
+{\footnotesize\ttfamily \label{classAMotorActor_a2eb6457df450df8ae0d77d481a8c138d} 
+UStatic\+Mesh\+Component\texorpdfstring{$\ast$}{*} AMotor\+Actor\+::\+Body}
+
+\Hypertarget{classAMotorActor_a87cebd98a2a17d1c80d6044d94d6edbb}\index{AMotorActor@{AMotorActor}!MotorId@{MotorId}}
+\index{MotorId@{MotorId}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{MotorId}{MotorId}}
+{\footnotesize\ttfamily \label{classAMotorActor_a87cebd98a2a17d1c80d6044d94d6edbb} 
+FString AMotor\+Actor\+::\+Motor\+Id}
+
+Device id in the model; empty = generated from the actor name. \Hypertarget{classAMotorActor_abc63f75e1a9fd116540cb9ae06ddfd8b}\index{AMotorActor@{AMotorActor}!Port@{Port}}
+\index{Port@{Port}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{Port}{Port}}
+{\footnotesize\ttfamily \label{classAMotorActor_abc63f75e1a9fd116540cb9ae06ddfd8b} 
+UElectrical\+Port\+Component\texorpdfstring{$\ast$}{*} AMotor\+Actor\+::\+Port}
+
+Port whose L terminal feeds the motor\textquotesingle{}s L1. \Hypertarget{classAMotorActor_ae0cca0fcdbbbe6ceab460b41f79fdd1c}\index{AMotorActor@{AMotorActor}!PowerFactor@{PowerFactor}}
+\index{PowerFactor@{PowerFactor}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{PowerFactor}{PowerFactor}}
+{\footnotesize\ttfamily \label{classAMotorActor_ae0cca0fcdbbbe6ceab460b41f79fdd1c} 
+float AMotor\+Actor\+::\+Power\+Factor = 0.\+8f}
+
+cos phi\+: 1 resistive, \texorpdfstring{$<$}{<} 1 inductive (current lags). \Hypertarget{classAMotorActor_ae7842672efc9d55cbf958b5b1d09af1b}\index{AMotorActor@{AMotorActor}!RatedPowerW@{RatedPowerW}}
+\index{RatedPowerW@{RatedPowerW}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{RatedPowerW}{RatedPowerW}}
+{\footnotesize\ttfamily \label{classAMotorActor_ae7842672efc9d55cbf958b5b1d09af1b} 
+float AMotor\+Actor\+::\+Rated\+PowerW = 2000.\+0f}
+
+Real power at rated voltage (W). \Hypertarget{classAMotorActor_a5fe141fe5b3b4bd7998ce401fad7c592}\index{AMotorActor@{AMotorActor}!Root@{Root}}
+\index{Root@{Root}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{Root}{Root}}
+{\footnotesize\ttfamily \label{classAMotorActor_a5fe141fe5b3b4bd7998ce401fad7c592} 
+UScene\+Component\texorpdfstring{$\ast$}{*} AMotor\+Actor\+::\+Root}
+
+\Hypertarget{classAMotorActor_a178af9ccb511cb8334190d8d4256d79b}\index{AMotorActor@{AMotorActor}!VoltageV@{VoltageV}}
+\index{VoltageV@{VoltageV}!AMotorActor@{AMotorActor}}
+\doxysubsubsection{\texorpdfstring{VoltageV}{VoltageV}}
+{\footnotesize\ttfamily \label{classAMotorActor_a178af9ccb511cb8334190d8d4256d79b} 
+float AMotor\+Actor\+::\+VoltageV = 400.\+0f}
+
+Line voltage (V); 400 for a three-\/phase motor. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MotorActor_8h}{Motor\+Actor.\+h}}\item 
+visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MotorActor_8cpp}{Motor\+Actor.\+cpp}}\end{DoxyCompactItemize}

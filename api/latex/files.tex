@@ -23,6 +23,7 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{apps/can\+\_\+sim/\mbox{\hyperlink{main__can__sim_8c}{main\+\_\+can\+\_\+sim.\+c}} \\*Can\+\_\+sim\+: simulated light control ECU on the \doxylink{classIoTwin}{Io\+Twin} CAN bus }{\pageref{main__can__sim_8c}}{}
 \item\contentsline{section}{apps/elsim\+\_\+bench/\mbox{\hyperlink{main__elsim__bench_8c}{main\+\_\+elsim\+\_\+bench.\+c}} }{\pageref{main__elsim__bench_8c}}{}
 \item\contentsline{section}{apps/iotwin\+\_\+sim/\mbox{\hyperlink{main__iotwin__sim_8c}{main\+\_\+iotwin\+\_\+sim.\+c}} \\*Iotwin-\/sim\+: electrical simulation of a house installation (ADR 0007) }{\pageref{main__iotwin__sim_8c}}{}
+\item\contentsline{section}{apps/mqtt\+\_\+broker/\mbox{\hyperlink{main__mqtt__broker_8c}{main\+\_\+mqtt\+\_\+broker.\+c}} }{\pageref{main__mqtt__broker_8c}}{}
 \item\contentsline{section}{apps/serial\+\_\+bridge/\mbox{\hyperlink{bridge__core_8c}{bridge\+\_\+core.\+c}} }{\pageref{bridge__core_8c}}{}
 \item\contentsline{section}{apps/serial\+\_\+bridge/\mbox{\hyperlink{bridge__core_8h}{bridge\+\_\+core.\+h}} \\*Translation between an SLCAN adapter (serial) and iotwin-\/bus (TCP text lines) }{\pageref{bridge__core_8h}}{}
 \item\contentsline{section}{apps/serial\+\_\+bridge/\mbox{\hyperlink{main__serial__bridge_8c}{main\+\_\+serial\+\_\+bridge.\+c}} \\*Serial\+\_\+bridge\+: connects an SLCAN adapter (e.\+g. the \doxylink{classIoTwin}{Io\+Twin} STM32 gateway) to iotwin-\/bus }{\pageref{main__serial__bridge_8c}}{}
@@ -71,16 +72,26 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__install_8h}{el\+\_\+install.\+h}} \\*Loads an installation (a JSON file in data/installations) into an \doxylink{structElModel}{El\+Model} }{\pageref{el__install_8h}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__rules_8c}{el\+\_\+rules.\+c}} \\*Implementation of the installation checks (see \doxylink{el__rules_8h}{el\+\_\+rules.\+h}) }{\pageref{el__rules_8c}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__rules_8h}{el\+\_\+rules.\+h}} \\*Installation checks as data (product line\+: electrician training) }{\pageref{el__rules_8h}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__schematic_8c}{el\+\_\+schematic.\+c}} }{\pageref{el__schematic_8c}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__schematic_8h}{el\+\_\+schematic.\+h}} \\*A simple SVG schematic of an installation (training product 4) }{\pageref{el__schematic_8h}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__session_8c}{el\+\_\+session.\+c}} }{\pageref{el__session_8c}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__session_8h}{el\+\_\+session.\+h}} \\*Transport-\/independent interface of the electrical simulation (ADR 0008) }{\pageref{el__session_8h}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__sparse_8c}{el\+\_\+sparse.\+c}} }{\pageref{el__sparse_8c}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__sparse_8h}{el\+\_\+sparse.\+h}} \\*Sparse LDL\texorpdfstring{$^\wedge$}{\string^}T factorization of complex symmetric matrices (nodal admittance matrices) }{\pageref{el__sparse_8h}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__state_8c}{el\+\_\+state.\+c}} }{\pageref{el__state_8c}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__state_8h}{el\+\_\+state.\+h}} \\*Saving and loading the runtime state of an installation (PLAN\+: "{}saving        and loading a house"{}) }{\pageref{el__state_8h}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__training_8c}{el\+\_\+training.\+c}} }{\pageref{el__training_8c}}{}
+\item\contentsline{section}{libs/elsim/\mbox{\hyperlink{el__training_8h}{el\+\_\+training.\+h}} \\*Training flow for product 3 (electrician training)\+: the five safety rules as a stage machine, then assessment }{\pageref{el__training_8h}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{elsim_8c}{elsim.\+c}} }{\pageref{elsim_8c}}{}
 \item\contentsline{section}{libs/elsim/\mbox{\hyperlink{elsim_8h}{elsim.\+h}} \\*Electrical installation of a house\+: model, time steps, protection, measurements }{\pageref{elsim_8h}}{}
 \item\contentsline{section}{libs/json/\mbox{\hyperlink{json_8c}{json.\+c}} }{\pageref{json_8c}}{}
 \item\contentsline{section}{libs/json/\mbox{\hyperlink{json_8h}{json.\+h}} \\*Small JSON reader (RFC 8259) for the engineering data in data/ }{\pageref{json_8h}}{}
 \item\contentsline{section}{libs/log/\mbox{\hyperlink{log_8c}{log.\+c}} }{\pageref{log_8c}}{}
 \item\contentsline{section}{libs/log/\mbox{\hyperlink{log_8h}{log.\+h}} \\*Small thread-\/safe logger with severity levels and timestamps }{\pageref{log_8h}}{}
+\item\contentsline{section}{libs/mqtt/\mbox{\hyperlink{mqtt_8c}{mqtt.\+c}} }{\pageref{mqtt_8c}}{}
+\item\contentsline{section}{libs/mqtt/\mbox{\hyperlink{mqtt_8h}{mqtt.\+h}} }{\pageref{mqtt_8h}}{}
+\item\contentsline{section}{libs/mqtt/\mbox{\hyperlink{mqtt__broker_8c}{mqtt\+\_\+broker.\+c}} }{\pageref{mqtt__broker_8c}}{}
+\item\contentsline{section}{libs/mqtt/\mbox{\hyperlink{mqtt__broker_8h}{mqtt\+\_\+broker.\+h}} }{\pageref{mqtt__broker_8h}}{}
 \item\contentsline{section}{libs/net/\mbox{\hyperlink{bus__link_8c}{bus\+\_\+link.\+c}} }{\pageref{bus__link_8c}}{}
 \item\contentsline{section}{libs/net/\mbox{\hyperlink{bus__link_8h}{bus\+\_\+link.\+h}} \\*\doxylink{structClient}{Client} connection to iotwin-\/bus for tools (replay, scenarios) }{\pageref{bus__link_8h}}{}
 \item\contentsline{section}{libs/net/\mbox{\hyperlink{line__reader_8c}{line\+\_\+reader.\+c}} }{\pageref{line__reader_8c}}{}
@@ -99,6 +110,8 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{libs/power/\mbox{\hyperlink{power__path_8h}{power\+\_\+path.\+h}} \\*Electrical model of one switched output of an ECU (quasi-\/static, per time step) }{\pageref{power__path_8h}}{}
 \item\contentsline{section}{libs/serial/\mbox{\hyperlink{serial__port_8c}{serial\+\_\+port.\+c}} }{\pageref{serial__port_8c}}{}
 \item\contentsline{section}{libs/serial/\mbox{\hyperlink{serial__port_8h}{serial\+\_\+port.\+h}} \\*Minimal portable serial port (Win32 COM ports / POSIX termios) }{\pageref{serial__port_8h}}{}
+\item\contentsline{section}{libs/zenoh/\mbox{\hyperlink{zenoh__adapter_8c}{zenoh\+\_\+adapter.\+c}} }{\pageref{zenoh__adapter_8c}}{}
+\item\contentsline{section}{libs/zenoh/\mbox{\hyperlink{zenoh__adapter_8h}{zenoh\+\_\+adapter.\+h}} \\*Zenoh adapter for the simulation session (ADR 0008), skeleton }{\pageref{zenoh__adapter_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\mbox{\hyperlink{IoTwin_8Build_8cs}{Io\+Twin.\+Build.\+cs}} }{\pageref{IoTwin_8Build_8cs}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\mbox{\hyperlink{IoTwin_8cpp}{Io\+Twin.\+cpp}} }{\pageref{IoTwin_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\mbox{\hyperlink{IoTwin_8h}{Io\+Twin.\+h}} }{\pageref{IoTwin_8h}}{}
@@ -126,6 +139,8 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{ElectricalModelBuilder_8h}{Electrical\+Model\+Builder.\+h}} }{\pageref{ElectricalModelBuilder_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinElectricalSubsystem_8cpp}{Io\+Twin\+Electrical\+Subsystem.\+cpp}} }{\pageref{IoTwinElectricalSubsystem_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinElectricalSubsystem_8h}{Io\+Twin\+Electrical\+Subsystem.\+h}} }{\pageref{IoTwinElectricalSubsystem_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinInstallationImporter_8cpp}{Io\+Twin\+Installation\+Importer.\+cpp}} }{\pageref{IoTwinInstallationImporter_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\mbox{\hyperlink{IoTwinInstallationImporter_8h}{Io\+Twin\+Installation\+Importer.\+h}} }{\pageref{IoTwinInstallationImporter_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\+Core/\mbox{\hyperlink{Core__el__circuit_8c}{Core\+\_\+el\+\_\+circuit.\+c}} }{\pageref{Core__el__circuit_8c}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\+Core/\mbox{\hyperlink{Core__el__session_8c}{Core\+\_\+el\+\_\+session.\+c}} }{\pageref{Core__el__session_8c}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Electrical/\+Core/\mbox{\hyperlink{Core__el__sparse_8c}{Core\+\_\+el\+\_\+sparse.\+c}} }{\pageref{Core__el__sparse_8c}}{}
@@ -144,6 +159,8 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Schematic/\mbox{\hyperlink{UdsText_8cpp}{Uds\+Text.\+cpp}} }{\pageref{UdsText_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Schematic/\mbox{\hyperlink{UdsText_8h}{Uds\+Text.\+h}} }{\pageref{UdsText_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Schematic/\+Tests/\mbox{\hyperlink{SchematicTests_8cpp}{Schematic\+Tests.\+cpp}} }{\pageref{SchematicTests_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{BreakerActor_8cpp}{Breaker\+Actor.\+cpp}} }{\pageref{BreakerActor_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{BreakerActor_8h}{Breaker\+Actor.\+h}} }{\pageref{BreakerActor_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalCableActor_8cpp}{Electrical\+Cable\+Actor.\+cpp}} }{\pageref{ElectricalCableActor_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalCableActor_8h}{Electrical\+Cable\+Actor.\+h}} }{\pageref{ElectricalCableActor_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalDevice_8cpp}{Electrical\+Device.\+cpp}} }{\pageref{ElectricalDevice_8cpp}}{}
@@ -152,13 +169,23 @@ Here is a list of all files with brief descriptions\+:\begin{DoxyCompactList}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalDeviceComponent_8h}{Electrical\+Device\+Component.\+h}} }{\pageref{ElectricalDeviceComponent_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalPortComponent_8cpp}{Electrical\+Port\+Component.\+cpp}} }{\pageref{ElectricalPortComponent_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{ElectricalPortComponent_8h}{Electrical\+Port\+Component.\+h}} }{\pageref{ElectricalPortComponent_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{FaultPanelActor_8cpp}{Fault\+Panel\+Actor.\+cpp}} }{\pageref{FaultPanelActor_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{FaultPanelActor_8h}{Fault\+Panel\+Actor.\+h}} }{\pageref{FaultPanelActor_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{HeatBarComponent_8cpp}{Heat\+Bar\+Component.\+cpp}} }{\pageref{HeatBarComponent_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{HeatBarComponent_8h}{Heat\+Bar\+Component.\+h}} }{\pageref{HeatBarComponent_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{LampActor_8cpp}{Lamp\+Actor.\+cpp}} }{\pageref{LampActor_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{LampActor_8h}{Lamp\+Actor.\+h}} }{\pageref{LampActor_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{LightEmitterComponent_8cpp}{Light\+Emitter\+Component.\+cpp}} }{\pageref{LightEmitterComponent_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{LightEmitterComponent_8h}{Light\+Emitter\+Component.\+h}} }{\pageref{LightEmitterComponent_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MotorActor_8cpp}{Motor\+Actor.\+cpp}} }{\pageref{MotorActor_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MotorActor_8h}{Motor\+Actor.\+h}} }{\pageref{MotorActor_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MultimeterActor_8cpp}{Multimeter\+Actor.\+cpp}} }{\pageref{MultimeterActor_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{MultimeterActor_8h}{Multimeter\+Actor.\+h}} }{\pageref{MultimeterActor_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{PowerInterface_8h}{Power\+Interface.\+h}} }{\pageref{PowerInterface_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{PowerSourceActor_8cpp}{Power\+Source\+Actor.\+cpp}} }{\pageref{PowerSourceActor_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{PowerSourceActor_8h}{Power\+Source\+Actor.\+h}} }{\pageref{PowerSourceActor_8h}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{RuleInspectorActor_8cpp}{Rule\+Inspector\+Actor.\+cpp}} }{\pageref{RuleInspectorActor_8cpp}}{}
+\item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{RuleInspectorActor_8h}{Rule\+Inspector\+Actor.\+h}} }{\pageref{RuleInspectorActor_8h}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{WallSwitchActor_8cpp}{Wall\+Switch\+Actor.\+cpp}} }{\pageref{WallSwitchActor_8cpp}}{}
 \item\contentsline{section}{visualizer/\+Source/\+Io\+Twin/\+Systems/\mbox{\hyperlink{WallSwitchActor_8h}{Wall\+Switch\+Actor.\+h}} }{\pageref{WallSwitchActor_8h}}{}
 \end{DoxyCompactList}

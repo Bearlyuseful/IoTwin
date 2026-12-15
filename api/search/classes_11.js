@@ -8,6 +8,7 @@ var searchData=
   ['uelectricalelement_5',['UElectricalElement',['../classUElectricalElement.html',1,'']]],
   ['uiotwinbussubsystem_6',['UIoTwinBusSubsystem',['../classUIoTwinBusSubsystem.html',1,'']]],
   ['uiotwinelectricalsubsystem_7',['UIoTwinElectricalSubsystem',['../classUIoTwinElectricalSubsystem.html',1,'']]],
-  ['uiotwinschematicsubsystem_8',['UIoTwinSchematicSubsystem',['../classUIoTwinSchematicSubsystem.html',1,'']]],
-  ['upowerinterface_9',['UPowerInterface',['../classUPowerInterface.html',1,'']]]
+  ['uiotwininstallationimporter_8',['UIoTwinInstallationImporter',['../classUIoTwinInstallationImporter.html',1,'']]],
+  ['uiotwinschematicsubsystem_9',['UIoTwinSchematicSubsystem',['../classUIoTwinSchematicSubsystem.html',1,'']]],
+  ['upowerinterface_10',['UPowerInterface',['../classUPowerInterface.html',1,'']]]
 ];

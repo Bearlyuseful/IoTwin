@@ -80,7 +80,9 @@ const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__session_8h_aa7ee7134f
 \mbox{\hyperlink{elsim_8h_a80059183db089c9f33dcabaf5cb941d0}{El\+Device\+Type}} \mbox{\hyperlink{el__session_8h_a73ce2da8a8b16062adf3debf1649f5cb}{el\+\_\+session\+\_\+device\+\_\+type}} (const \mbox{\hyperlink{structElSession}{El\+Session}} \texorpdfstring{$\ast$}{*}session, size\+\_\+t index)
 \item 
 double \mbox{\hyperlink{el__session_8h_a3c6f0cf45420c2c3495d2bab5c72958b}{el\+\_\+session\+\_\+rated\+\_\+power}} (const \mbox{\hyperlink{structElSession}{El\+Session}} \texorpdfstring{$\ast$}{*}session, size\+\_\+t index)
-\begin{DoxyCompactList}\small\item\em Rated power of a load (W) -\/ a fixed parameter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Rated power of a load (W) -\/ a fixed parameter. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{el__session_8h_a35a229d86cadf86ea7d8abfdddbf2b01}{el\+\_\+session\+\_\+model}} (\mbox{\hyperlink{structElSession}{El\+Session}} \texorpdfstring{$\ast$}{*}session)
+\begin{DoxyCompactList}\small\item\em The model the session runs (rules, faultgen, measurements). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \end{Indent}
 
 
@@ -244,7 +246,17 @@ Events lost because the reader did not keep up.
 {\footnotesize\ttfamily \label{el__session_8h_a6e34490c3de0cae701ea84f04e206bdc} 
 int el\+\_\+session\+\_\+find\+\_\+device (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structElSession}{El\+Session}} \texorpdfstring{$\ast$}{*}}]{session}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{id}{}\end{DoxyParamCaption})}
 
-\Hypertarget{el__session_8h_a182ad2f0e344f96dbda98fdaaccab337}\index{el\_session.h@{el\_session.h}!el\_session\_next\_event@{el\_session\_next\_event}}
+\Hypertarget{el__session_8h_a35a229d86cadf86ea7d8abfdddbf2b01}\index{el\_session.h@{el\_session.h}!el\_session\_model@{el\_session\_model}}
+\index{el\_session\_model@{el\_session\_model}!el\_session.h@{el\_session.h}}
+\doxysubsubsection{\texorpdfstring{el\_session\_model()}{el\_session\_model()}}
+{\footnotesize\ttfamily \label{el__session_8h_a35a229d86cadf86ea7d8abfdddbf2b01} 
+\mbox{\hyperlink{structElModel}{El\+Model}} \texorpdfstring{$\ast$}{*} el\+\_\+session\+\_\+model (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structElSession}{El\+Session}} \texorpdfstring{$\ast$}{*}}]{session}{}\end{DoxyParamCaption})}
+
+
+
+The model the session runs (rules, faultgen, measurements). 
+
+Callers outside the simulation thread must not step the model while a step runs; reading it between steps is fine. \Hypertarget{el__session_8h_a182ad2f0e344f96dbda98fdaaccab337}\index{el\_session.h@{el\_session.h}!el\_session\_next\_event@{el\_session\_next\_event}}
 \index{el\_session\_next\_event@{el\_session\_next\_event}!el\_session.h@{el\_session.h}}
 \doxysubsubsection{\texorpdfstring{el\_session\_next\_event()}{el\_session\_next\_event()}}
 {\footnotesize\ttfamily \label{el__session_8h_a182ad2f0e344f96dbda98fdaaccab337} 

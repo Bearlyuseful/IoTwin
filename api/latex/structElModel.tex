@@ -42,6 +42,12 @@ size\+\_\+t \mbox{\hyperlink{structElModel_ad229d7ee42ede16b13e5e0c6ededad4f}{ev
 unsigned \mbox{\hyperlink{structElModel_a25f148570c659bdb56caaea7a63c596f}{revision}}
 \item 
 unsigned \mbox{\hyperlink{structElModel_ad8965f63daf726f98493d19a71bd28ce}{dimmer\+\_\+revision}}
+\item 
+unsigned \mbox{\hyperlink{structElModel_a62770dedd1f3f3506759d7a5cb984dd8}{net\+\_\+checksum}}
+\item 
+bool \mbox{\hyperlink{structElModel_abf609fc0f395c6a32451578138a1bca9}{net\+\_\+valid}}
+\item 
+unsigned \mbox{\hyperlink{structElModel_ae4a891265a21d0695ef3cacfa0ff84cc}{solves\+\_\+skipped}}
 \end{DoxyCompactItemize}
 
 
@@ -138,7 +144,19 @@ char El\+Model\+::id\mbox{[}\mbox{\hyperlink{elsim_8h_a713bc251729b43fd9922d91ff
 {\footnotesize\ttfamily \label{structElModel_adb139da1deeb8a453dcc4f19d35bda78} 
 char El\+Model\+::name\mbox{[}\mbox{\hyperlink{elsim_8h_a3b4741695aa2b335c2c550d2f10d5ba8}{EL\+\_\+\+TEXT\+\_\+\+MAX}}\mbox{]}}
 
-\Hypertarget{structElModel_aa743b299f44fabd5d08a438317e4034f}\index{ElModel@{ElModel}!node\_count@{node\_count}}
+\Hypertarget{structElModel_a62770dedd1f3f3506759d7a5cb984dd8}\index{ElModel@{ElModel}!net\_checksum@{net\_checksum}}
+\index{net\_checksum@{net\_checksum}!ElModel@{ElModel}}
+\doxysubsubsection{\texorpdfstring{net\_checksum}{net\_checksum}}
+{\footnotesize\ttfamily \label{structElModel_a62770dedd1f3f3506759d7a5cb984dd8} 
+unsigned El\+Model\+::net\+\_\+checksum}
+
+FNV-\/1a over the network build\+\_\+and\+\_\+solve reads \Hypertarget{structElModel_abf609fc0f395c6a32451578138a1bca9}\index{ElModel@{ElModel}!net\_valid@{net\_valid}}
+\index{net\_valid@{net\_valid}!ElModel@{ElModel}}
+\doxysubsubsection{\texorpdfstring{net\_valid}{net\_valid}}
+{\footnotesize\ttfamily \label{structElModel_abf609fc0f395c6a32451578138a1bca9} 
+bool El\+Model\+::net\+\_\+valid}
+
+net\+\_\+checksum matches the current network state \Hypertarget{structElModel_aa743b299f44fabd5d08a438317e4034f}\index{ElModel@{ElModel}!node\_count@{node\_count}}
 \index{node\_count@{node\_count}!ElModel@{ElModel}}
 \doxysubsubsection{\texorpdfstring{node\_count}{node\_count}}
 {\footnotesize\ttfamily \label{structElModel_aa743b299f44fabd5d08a438317e4034f} 
@@ -150,7 +168,13 @@ incl. node 0 (earth) \Hypertarget{structElModel_a25f148570c659bdb56caaea7a63c596
 {\footnotesize\ttfamily \label{structElModel_a25f148570c659bdb56caaea7a63c596f} 
 unsigned El\+Model\+::revision}
 
-incremented by every change of the network \Hypertarget{structElModel_a1fa4c2bbcc8ecb7cbce923845b740934}\index{ElModel@{ElModel}!time\_s@{time\_s}}
+incremented by every change of the network \Hypertarget{structElModel_ae4a891265a21d0695ef3cacfa0ff84cc}\index{ElModel@{ElModel}!solves\_skipped@{solves\_skipped}}
+\index{solves\_skipped@{solves\_skipped}!ElModel@{ElModel}}
+\doxysubsubsection{\texorpdfstring{solves\_skipped}{solves\_skipped}}
+{\footnotesize\ttfamily \label{structElModel_ae4a891265a21d0695ef3cacfa0ff84cc} 
+unsigned El\+Model\+::solves\+\_\+skipped}
+
+el\+\_\+model\+\_\+step calls that reused the last solution \Hypertarget{structElModel_a1fa4c2bbcc8ecb7cbce923845b740934}\index{ElModel@{ElModel}!time\_s@{time\_s}}
 \index{time\_s@{time\_s}!ElModel@{ElModel}}
 \doxysubsubsection{\texorpdfstring{time\_s}{time\_s}}
 {\footnotesize\ttfamily \label{structElModel_a1fa4c2bbcc8ecb7cbce923845b740934} 
