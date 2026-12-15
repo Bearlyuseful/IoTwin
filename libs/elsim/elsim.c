@@ -807,8 +807,82 @@ static void update_dimmers(ElModel* model) {
   model->dimmer_revision = model->revision;
 }
 
+/*
+ * FNV-1a over everything build_and_solve reads: structure (counts, nodes,
+ * terminals) and every value that shapes the network (contacts, resistances,
+ * source data, levels, states). Lets el_model_step skip the rebuild when
+ * nothing changed - even when the caller wrote device fields directly without
+ * el_model_touch (the old revision-only check missed those).
+ */
+static void cs_add(unsigned* h, const void* p, size_t n) {
+  const unsigned char* b = p;
+  for (size_t i = 0; i < n; i++) {
+    *h ^= b[i];
+    *h *= 16777619u;
+  }
+}
+
+static unsigned net_checksum(ElModel* m) {
+  unsigned h = 2166136261u;
+  cs_add(&h, &m->node_count, sizeof m->node_count);
+  cs_add(&h, &m->connection_count, sizeof m->connection_count);
+  for (size_t i = 0; i < m->connection_count; i++) {
+    const ElConnection* k = &m->connections[i];
+    cs_add(&h, &k->a, sizeof k->a);
+    cs_add(&h, &k->b, sizeof k->b);
+    cs_add(&h, &k->open, sizeof k->open);
+    cs_add(&h, &k->resistance_ohm, sizeof k->resistance_ohm);
+  }
+  cs_add(&h, &m->fault_count, sizeof m->fault_count);
+  for (size_t i = 0; i < m->fault_count; i++) {
+    const ElFault* f = &m->faults[i];
+    cs_add(&h, &f->a, sizeof f->a);
+    cs_add(&h, &f->b, sizeof f->b);
+    cs_add(&h, &f->resistance_ohm, sizeof f->resistance_ohm);
+  }
+  cs_add(&h, &m->device_count, sizeof m->device_count);
+  for (size_t i = 0; i < m->device_count; i++) {
+    const ElDevice* d = &m->devices[i];
+    cs_add(&h, &d->type, sizeof d->type);
+    cs_add(&h, &d->first_node, sizeof d->first_node);
+    cs_add(&h, &d->internal_node, sizeof d->internal_node);
+    cs_add(&h, &d->on, sizeof d->on);
+    cs_add(&h, &d->tripped, sizeof d->tripped);
+    cs_add(&h, &d->test_pressed, sizeof d->test_pressed);
+    cs_add(&h, &d->plugged_into, sizeof d->plugged_into);
+    cs_add(&h, &d->earthing, sizeof d->earthing);
+    cs_add(&h, &d->contact_ohm, sizeof d->contact_ohm);
+    cs_add(&h, &d->voltage_v, sizeof d->voltage_v);
+    cs_add(&h, &d->power_factor, sizeof d->power_factor);
+    cs_add(&h, &d->rated_power_w, sizeof d->rated_power_w);
+    cs_add(&h, &d->level, sizeof d->level);
+    cs_add(&h, &d->residual_rated_a, sizeof d->residual_rated_a);
+    cs_add(&h, &d->source_earth_ohm, sizeof d->source_earth_ohm);
+    cs_add(&h, &d->earth_electrode_ohm, sizeof d->earth_electrode_ohm);
+    cs_add(&h, &d->loop_impedance_ohm, sizeof d->loop_impedance_ohm);
+  }
+  return h;
+}
+
 bool el_model_step(ElModel* model, double dt_s) {
+  const unsigned cs = net_checksum(model);
+  const bool unchanged =
+      model->net_valid && cs == model->net_checksum && model->dimmer_revision == model->revision;
   bool ok = true;
+  if (unchanged) {
+    /* Network and dimmer state identical to the last solve: keep the stored
+     * solution, only integrate the thermal state. Protection still has to be
+     * checked - heat can reach the trip limit without the network changing. */
+    update_heat(model, dt_s);
+    update_cable_temperatures(model, dt_s);
+    if (!check_protection(model)) {
+      model->net_checksum = cs;
+      model->net_valid = true;
+      model->time_s += dt_s;
+      return true;
+    }
+    /* A device tripped: the network changed, solve again below. */
+  }
   for (int iteration = 0; iteration < MAX_TRIP_ITERATIONS; iteration++) {
     if (model->dimmer_revision != model->revision) {
       update_dimmers(model);
@@ -832,6 +906,8 @@ bool el_model_step(ElModel* model, double dt_s) {
       model->revision++;
     }
   }
+  model->net_checksum = cs;
+  model->net_valid = true;
   model->time_s += dt_s;
   return ok;
 }
