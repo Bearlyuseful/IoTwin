@@ -84,3 +84,6 @@ AppData/
 
 # zenoh-c source checkout (built locally, not vendored)
 third_party/zenoh-c/
+
+# lokaler Cargo-Cache (vendored deps, kein Quellcode)
+.cargo/
