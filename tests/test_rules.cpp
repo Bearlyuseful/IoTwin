@@ -48,9 +48,8 @@ struct House {
   explicit House(bool with_rcd = true, double cable_mm2 = 2.5) {
     el_model_init(&m);
     el_model_add_device(&m, "supply", EL_SUPPLY);
-    int rcd = -1;
     if (with_rcd) {
-      rcd = el_model_add_device(&m, "rcd", EL_RCD);
+      el_model_add_device(&m, "rcd", EL_RCD);
     }
     const int f1 = el_model_add_device(&m, "f1", EL_BREAKER);
     m.devices[f1].rated_current_a = 16.0;

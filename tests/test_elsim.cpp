@@ -546,7 +546,7 @@ TEST_CASE("Incremental removal: devices, connections and cables leave the networ
   REQUIRE(el_model_step(&in.m, 0.01));
 
   // plugged_into is a device index and follows a removal.
-  const int s1 = el_model_add_device(&in.m, "s1", EL_SOCKET);
+  el_model_add_device(&in.m, "s1", EL_SOCKET);
   const int s2 = el_model_add_device(&in.m, "s2", EL_SOCKET);
   const int l2 = el_model_add_device(&in.m, "l2", EL_LOAD);
   REQUIRE(el_model_plug(&in.m, "l2", "s2"));
