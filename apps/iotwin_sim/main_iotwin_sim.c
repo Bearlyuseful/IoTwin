@@ -19,6 +19,9 @@
 #include "el_state.h"
 #include "el_training.h"
 #include "el_schematic.h"
+#ifdef IOTWIN_ZENOH
+#include "zenoh_adapter.h"
+#endif
 #include "el_install.h"
 #include "elsim.h"
 
@@ -48,6 +51,9 @@ static void print_help(void) {
          "  load <file>                    restore a state saved by 'save'\n"
          "  train <kind> <breaker>         training flow: inject, isolate, prove dead, fix, restore\n"
          "  schematic [file]               write an SVG schematic of the installation\n"
+#ifdef IOTWIN_ZENOH
+         "  publish <keyexpr> <payload>     publish a payload via Zenoh (peer mode)\n"
+#endif
          "  open <conn> | close <conn>  interrupt / restore a conductor\n"
          "  clear                       remove all faults\n"
          "  plug <load> <socket> | unplug <load>\n"
@@ -308,6 +314,14 @@ static bool handle(Sim* sim, char* line) {
     } else if (ok) {
       printf("  schematic written to %s\n", argv[1]);
     }
+  } else if (strcmp(cmd, "publish") == 0 && argc == 3) {
+#ifdef IOTWIN_ZENOH
+    ok = el_zenoh_hello("p", argv[1], argv[2]);
+    printf(ok ? "  published %s\n" : "  publish failed\n", argv[1]);
+#else
+    ok = false;
+    printf("  publish needs -DIOTWIN_ZENOH=ON\n");
+#endif
   } else if (strcmp(cmd, "save") == 0 && argc == 2) {
     ok = el_state_save_file(m, argv[1]);
     if (ok) {
