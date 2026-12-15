@@ -1,0 +1,10 @@
+prefix=F:/IoTwin/third_party/zenoh-c
+exec_prefix=${prefix}
+libdir=${prefix}/build/release/target/release
+includedir=${prefix}/build/release/include
+
+Name: zenoh-c
+Description: Zenoh client library (C bindings)
+Version: 1.0.0
+Libs: -L${libdir} -lzenohc
+Cflags: -I${includedir}

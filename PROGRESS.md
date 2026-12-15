@@ -74,7 +74,12 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
-- [ ] Zenoh-Volladapter, sobald zenoh-c verfügbar
+- [x] **Zenoh-Volladapter**: zenoh-c 1.10.2 aus Source gebaut (Rust via pacman,
+      `third_party/zenoh-c`, nicht committet) + Hand-made `zenoh-c.pc`
+      (`third_party/zenoh-pc/`). Adapter auf aktuelle API umgeschrieben
+      (z_open/z_put/z_close, z_move/z_loan). Build mit `-DIOTWIN_ZENOH=ON`
+      (`build-zenoh/`), 247/247 ctest grün. Runterladen des Adapters bleibt
+      BP-/App-Seite; C-Fläche steht.
 
 ## Probleme / Umgebungs-Hacks
 
