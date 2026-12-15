@@ -113,6 +113,9 @@ find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
     add_test(NAME data_validation
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/validate_data.py ${PROJECT_SOURCE_DIR}/data)
+    # perf_suite parser guard: elsim_bench output must expose solves_skipped.
+    add_test(NAME perf_parse
+             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/test_perf_parse.py $<TARGET_FILE:elsim_bench>)
     # Scenario scripts against a real iotwin-bus and can_sim (fresh processes per scenario).
     add_test(NAME scenarios
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/run_scenarios.py
