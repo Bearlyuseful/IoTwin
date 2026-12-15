@@ -20,6 +20,16 @@ extern "C" {
  *  under @p keyexpr. Returns false when the session cannot be opened. */
 bool el_zenoh_hello(const char* mode, const char* keyexpr, const char* hello);
 
+/** @brief Message callback of el_zenoh_sub: key and payload (not NUL-terminated). */
+typedef void (*ElZenohMsgCb)(const char* key, const char* payload, size_t len, void* user);
+
+/**
+ * Subscribes to @p keyexpr in peer mode and calls @p cb for every sample until
+ * *stop != 0 (checked every 20 ms), then closes the session. Returns false if
+ * the session or the subscriber could not be declared.
+ */
+bool el_zenoh_sub(const char* keyexpr, ElZenohMsgCb cb, void* user, volatile int* stop);
+
 #ifdef __cplusplus
 }
 #endif
