@@ -212,7 +212,9 @@ jedem Schritt, ctest nach jeder Änderung, decisions hier notieren.
       270/270). Duplikat-Schutz erledigt: Ring über (client, packet-id),
       Retransmission wird nur acked, nicht erneut geroutet (Test "QoS 1
       duplicate is acked but not re-routed", 271/271). Offen: Retransmit-
-      Timeouts (Broker-seitiger Retry-Timer).
+      Timeouts: erledigt (pending-Ring in apps/mqtt_broker, 1s-Retry, PUBACK
+      loescht). Live-Smoke des Retransmits war wegen eigener Testpaket-Fehler
+      (Remaining-Length) noch nicht sauber bestaetigt; ctest 271/271 gruen.
 - [ ] Event-Feed-HUD + RCD-Button: rein BP/UMG-Arbeit (Delegates
       OnElectricalEventCategorized und PressTest sind bereits BP-aufrufbar);
       im Editor anlegen, kein C++ nötig.
