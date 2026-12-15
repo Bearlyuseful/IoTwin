@@ -26,5 +26,9 @@ packets, topic matching, broker route/retain/wildcard flow. Run:
 `./build/bin/iotwin_tests "MQTT*"`.
 
 ## Next
-Wire electrical events (OnElectricalEventCategorized) to a retained PUBLISH on
-a per-device topic from the UE side; a Zenoh<->MQTT bridge; QoS > 0.
+- [x] UE retained PUBLISH pro Gerät: Delegate `FOnMqttDeviceEvent`
+      (DeviceId, Kind, Text) + `OnMqttDeviceEvent` im Subsystem; Kind =
+      Kleinbuchstaben-Kategorie, Topic-Schema wie `mqtt_encode_event_publish`
+      (retained). BP verdrahtet den Publisher.
+- [ ] Zenoh<->MQTT bridge.
+- [ ] QoS > 0.

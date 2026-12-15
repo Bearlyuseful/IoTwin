@@ -350,6 +350,7 @@ void UIoTwinElectricalSubsystem::ApplySnapshot()
 		const EIoTwinElectricalEventCategory Category = ClassifyEvent(Message);
 		OnElectricalEventCategorized.Broadcast(Text, Category);
 		OnMqttEvent.Broadcast(Text, Category);
+		OnMqttDeviceEvent.Broadcast(Device, CategoryKindName(Category), Text);
 	}
 
 	for (const TPair<TWeakObjectPtr<const UElectricalPortComponent>, FString>& Port : PortIds)
@@ -460,6 +461,19 @@ int32 UIoTwinElectricalSubsystem::ResetProtection()
 		}
 	}
 	return Count;
+}
+
+FString UIoTwinElectricalSubsystem::CategoryKindName(EIoTwinElectricalEventCategory Category)
+{
+	// Lower-case kind token for the iotwin/events/<device>/<kind> topic scheme.
+	switch (Category)
+	{
+	case EIoTwinElectricalEventCategory::Trip:		return TEXT("trip");
+	case EIoTwinElectricalEventCategory::Overheat:	return TEXT("overheat");
+	case EIoTwinElectricalEventCategory::Residual:	return TEXT("residual");
+	case EIoTwinElectricalEventCategory::Fault:		return TEXT("fault");
+	default:										return TEXT("info");
+	}
 }
 
 EIoTwinElectricalEventCategory UIoTwinElectricalSubsystem::ClassifyEvent(const FString& Message)

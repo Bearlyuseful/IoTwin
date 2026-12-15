@@ -1,0 +1,2 @@
+add_executable(zenoh_mqtt_bridge main_zenoh_mqtt_bridge.c)
+target_link_libraries(zenoh_mqtt_bridge PRIVATE iotwin_zenoh iotwin_mqtt iotwin_net)
